@@ -159,7 +159,7 @@ lb config \
   --cache-indices true \
   --cache-packages true \
   --cache-stages "bootstrap" \
-  --bootappend-live "boot=live components quiet splash locales=en_US.UTF-8,vi_VN.UTF-8" \
+  --bootappend-live "boot=live components quiet splash video=Virtual-1:800x600 locales=en_US.UTF-8,vi_VN.UTF-8" \
   --iso-application "VOS" \
   --iso-preparer "VOS" \
   --iso-publisher "VOS" \

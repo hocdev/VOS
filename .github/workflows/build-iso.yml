@@ -21,6 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      actions: write
 
     steps:
       - name: Maximize free disk space on runner
@@ -31,11 +32,14 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v6
 
-      - name: Cache Debian bootstrap
-        uses: actions/cache@v5
+      - name: Restore Debian bootstrap
+        id: bootstrap
+        uses: actions/cache/restore@v5
         with:
           path: .lb-cache/bootstrap.tar.zst
-          key: vos-bookworm-bootstrap-v1-${{ hashFiles('live-build/build.sh') }}
+          key: vos-bookworm-bootstrap-v2-${{ runner.arch }}
+          restore-keys: |
+            vos-bookworm-bootstrap-v1-
 
       - name: Restore built VOS packages
         id: vos-debs
@@ -80,7 +84,8 @@ jobs:
           '
 
       - name: Save built VOS packages
-        if: ${{ hashFiles('build/debs/.cache-updated') != '' }}
+        id: save-debs
+        if: ${{ github.event_name != 'pull_request' && startsWith(github.ref, 'refs/heads/') && hashFiles('build/debs/.cache-updated') != '' }}
         uses: actions/cache/save@v5
         with:
           path: .deb-cache
@@ -126,6 +131,38 @@ jobs:
               # The preceding step built and verified the packages in build/debs.
               ./live-build/build.sh 2>&1 | tee -a out/build.log
             '
+
+      - name: Save Debian bootstrap
+        if: ${{ github.event_name != 'pull_request' && startsWith(github.ref, 'refs/heads/') && steps.bootstrap.outputs.cache-hit != 'true' && hashFiles('.lb-cache/bootstrap.tar.zst') != '' }}
+        uses: actions/cache/save@v5
+        with:
+          path: .lb-cache/bootstrap.tar.zst
+          key: ${{ steps.bootstrap.outputs.cache-primary-key }}
+
+      - name: Remove superseded build caches on this branch
+        if: ${{ !cancelled() && github.event_name != 'pull_request' && startsWith(github.ref, 'refs/heads/') }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BOOTSTRAP_KEY: ${{ steps.bootstrap.outputs.cache-primary-key }}
+          DEB_CACHE_KEY: ${{ steps.save-debs.outcome == 'success' && steps.vos-debs.outputs.cache-primary-key || steps.vos-debs.outputs.cache-matched-key }}
+          DEB_CACHE_PREFIX: vos-bookworm-debs-v1-${{ runner.arch }}-
+        run: |
+          obsolete=$(gh api --paginate --method GET "repos/$GITHUB_REPOSITORY/actions/caches" \
+            -f ref="$GITHUB_REF" -F per_page=100 | jq -rs \
+            --arg bootstrap "$BOOTSTRAP_KEY" --arg debs "$DEB_CACHE_KEY" --arg prefix "$DEB_CACHE_PREFIX" '
+              [.[].actions_caches[]] as $caches |
+              ($caches | any(.key == $bootstrap)) as $hasBootstrap |
+              ($caches | any(.key == $debs)) as $hasDebs |
+              $caches[] |
+              select(
+                ($hasBootstrap and (.key | startswith("vos-bookworm-bootstrap-v1-"))) or
+                ($hasDebs and .key != $debs and (.key | startswith($prefix)))
+              ) | .id
+            ')
+          while IFS= read -r id; do
+            [ -n "$id" ] || continue
+            gh api --method DELETE "repos/$GITHUB_REPOSITORY/actions/caches/$id"
+          done <<< "$obsolete"
 
       - name: Report Debian bootstrap cache size
         if: ${{ !cancelled() }}
