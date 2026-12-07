@@ -1,9 +1,12 @@
+menu resolution 800 600
+menu background splash800x600.png
+
 label live-@FLAVOUR@
     menu label ^VOS Live (@FLAVOUR@)
     menu default
     linux @LINUX@
     initrd @INITRD@
-    append @APPEND_LIVE@
+    append @APPEND_LIVE@ video=VGA-1:800x600
 
 label live-@FLAVOUR@-failsafe
     menu label VOS Live (@FLAVOUR@ fail-safe mode)
