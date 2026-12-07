@@ -44,5 +44,5 @@ exec unshare --mount --propagation private bash -eu -c '
             umount "$scratch/mounts/$name"
         fi
     done
-    "$program" "$@"
+    sh "$program" "$@"
 ' grub-overlay "$@"

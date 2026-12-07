@@ -1,10 +1,19 @@
 #!/bin/sh
 set -eu
 
-# live-build runs this hook from the ISO tree before computing its checksums.
-printf '%s\n' 'VOS Live amd64' > .disk/info
-sed -i 's/^menuentry "Live system (/menuentry "VOS Live (/' boot/grub/grub.cfg
-sed -i 's/\(menu label \^\?\)Live system (/\1VOS Live (/' isolinux/live.cfg
-
-# The offline package index is generated separately from the build-time APT repo.
-sed -i -e 's/^Origin:.*/Origin: VOS/' -e 's/^Label:.*/Label: VOS/' dists/bookworm/Release
+# Generate the offline APT metadata from the ISO tree before checksums.
+release=dists/bookworm/Release
+date_rfc2822=$(date -R)
+rm -f "$release"
+apt-ftparchive \
+    -o APT::FTPArchive::Release::Origin=VOS \
+    -o APT::FTPArchive::Release::Label=VOS \
+    -o APT::FTPArchive::Release::Version=12 \
+    -o APT::FTPArchive::Release::Suite=bookworm \
+    -o APT::FTPArchive::Release::Codename=bookworm \
+    -o APT::FTPArchive::Release::Architectures=amd64 \
+    -o 'APT::FTPArchive::Release::Components=main contrib non-free non-free-firmware' \
+    -o "APT::FTPArchive::Release::Date=$date_rfc2822" \
+    -o "APT::FTPArchive::Release::Description=Last updated: $date_rfc2822" \
+    release dists/bookworm > dists/Release.new
+mv dists/Release.new "$release"

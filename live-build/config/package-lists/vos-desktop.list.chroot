@@ -20,6 +20,7 @@ efibootmgr
 # Xorg + Display Manager
 xorg
 xserver-xorg
+dbus-user-session
 dbus-x11
 x11-xserver-utils
 xdg-user-dirs

@@ -66,10 +66,6 @@ fi
 
 # Ensure LightDM is the sole DM and defaults to cdos-xorg
 echo "/usr/sbin/lightdm" > /etc/X11/default-display-manager
-if [ -f /etc/lightdm/lightdm.conf ]; then
-    sed -i 's/^#*user-session=.*/user-session=cdos-xorg/' /etc/lightdm/lightdm.conf || true
-    sed -i 's/^#*greeter-session=.*/greeter-session=lightdm-gtk-greeter/' /etc/lightdm/lightdm.conf || true
-fi
 
 # Ensure Plymouth uses voslogo theme
 if command -v plymouth-set-default-theme >/dev/null 2>&1; then
@@ -86,11 +82,7 @@ for f in /usr/share/xsessions/*.desktop; do
 done
 
 # Set default system locales (English + Vietnamese UTF-8)
-if [ -f /etc/locale.gen ]; then
-    sed -i 's/^# *en_US.UTF-8 UTF-8/en_US.UTF-8 UTF-8/' /etc/locale.gen
-    sed -i 's/^# *vi_VN UTF-8/vi_VN UTF-8/' /etc/locale.gen
-    locale-gen || true
-fi
+locale-gen
 
 # Isolate found-control-center from Debian 12 libgoa (libsoup-3.0) so libsoup-2.4 does not abort
 if [ -x /usr/bin/found-control-center ] && [ ! -e /usr/libexec/found-control-center.real ]; then

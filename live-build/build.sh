@@ -103,7 +103,6 @@ fi
 
 cp -a "${ROOT_DIR}/live-build/config" "${WORK_DIR}/config"
 chmod +x "${WORK_DIR}/config/hooks/live/"*.hook.chroot
-bash "${ROOT_DIR}/live-build/write-build-info.sh" "${WORK_DIR}/config/includes.chroot/etc/vos/build-info"
 
 # Protect only the packages supplied by VOS from replacement by Debian updates.
 APT_PREFS_DIR="${WORK_DIR}/config/includes.chroot/etc/apt/preferences.d"
@@ -159,7 +158,7 @@ lb config \
   --cache-indices true \
   --cache-packages true \
   --cache-stages "bootstrap" \
-  --bootappend-live "boot=live components quiet splash video=800x600 locales=en_US.UTF-8,vi_VN.UTF-8" \
+  --bootappend-live "boot=live components quiet splash locales=en_US.UTF-8,vi_VN.UTF-8" \
   --iso-application "VOS" \
   --iso-preparer "VOS" \
   --iso-publisher "VOS" \
