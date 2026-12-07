@@ -25,6 +25,10 @@ curl --fail --location --retry 3 -o fcitx5-configtool.tar.xz \
     https://deb.debian.org/debian/pool/main/f/fcitx5-configtool/fcitx5-configtool_5.0.16.orig.tar.xz
 printf '%s\n' 'ee2bce5a65508b804ac8eb6b2ec06b200ed548e0ea830d2d01b956352bf4c81a  fcitx5-configtool.tar.xz' | sha256sum --check
 tar -xf fcitx5-configtool.tar.xz
+patch --batch --fuzz=0 -d libime-1.1.18 -p1 \
+    < "$sources/fcitx-patches/libime-1.1.18-gcc12.patch"
+patch --batch --fuzz=0 -d fcitx5-configtool-5.0.16 -p1 \
+    < "$sources/fcitx-patches/fcitx5-configtool-5.0.16-standardpaths.patch"
 
 # Bookworm's GCC 12 lacks std::format and cannot lower the braced vector
 # initializer inside the IBus frontend coroutine.
@@ -95,7 +99,7 @@ while IFS= read -r source; do
         sed -i '1i#include <fcitx-utils/stringutils.h>' "$source"
     fi
 done < <(grep -rlF --include='*.cpp' 'stringutils::' fcitx5-configtool-5.0.16/src)
-build fcitx5-configtool-5.0.16 -DENABLE_KCM=OFF
+build fcitx5-configtool-5.0.16 -DENABLE_KCM=OFF -DCMAKE_CXX_STANDARD=20
 test -x "$stage/usr/bin/fcitx5-config-qt"
 
 for component in fcitx5-5.1.25 xcb-imdkit-1.0.9 libime-1.1.18 fcitx5-gtk-5.1.8 fcitx5-qt-5.1.17 fcitx5-chinese-addons-5.1.16 fcitx5-configtool-5.0.16; do

@@ -154,7 +154,8 @@ private:
 template <typename Value, typename>
 void Variant::setData(Value &&value) {
     using value_type = std::remove_cv_t<std::remove_reference_t<Value>>;
-    signature_ = DBusSignatureTraits<value_type>::signature::data();
+    using signature_type = typename DBusSignatureTraits<value_type>::signature;
+    signature_ = std::string(signature_type::data(), signature_type::size());
     data_ = std::make_shared<value_type>(std::forward<Value>(value));
     helper_ = std::make_shared<VariantHelper<value_type>>();
 }

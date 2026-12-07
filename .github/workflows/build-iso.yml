@@ -96,6 +96,7 @@ jobs:
                 xz-utils \
                 zstd \
                 dpkg-dev \
+                patch \
                 apt-utils \
                 gcc \
                 libc6-dev \

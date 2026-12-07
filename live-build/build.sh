@@ -26,6 +26,7 @@ fi
 
 # Fetch the vendor browser for this build without committing its binary package.
 bash "${ROOT_DIR}/live-build/download-chrome.sh" "${REPO_DIR}/pool/main"
+bash "${ROOT_DIR}/live-build/bookworm/packages/build.sh" "${REPO_DIR}/pool/main"
 
 # Build APT repository metadata for local VOS packages
 cd "${REPO_DIR}"
@@ -107,7 +108,7 @@ chmod +x "${WORK_DIR}/config/hooks/live/"*.hook.chroot
 # Protect only the packages supplied by VOS from replacement by Debian updates.
 APT_PREFS_DIR="${WORK_DIR}/config/includes.chroot/etc/apt/preferences.d"
 mkdir -p "${APT_PREFS_DIR}"
-VOS_PACKAGES="$(awk '/^Package: / && $2 != "google-chrome-stable" { print $2 }' "${REPO_DIR}/Packages" | sort -u | paste -sd ' ' -)"
+VOS_PACKAGES="$(awk '/^Package: / && $2 !~ /^(google-chrome-stable|cpufrequtils|live-tools|usbmuxd)$/ { print $2 }' "${REPO_DIR}/Packages" | sort -u | paste -sd ' ' -)"
 printf 'Package: %s\nPin: release o=Debian\nPin-Priority: -1\n' "${VOS_PACKAGES}" \
     > "${APT_PREFS_DIR}/vos-protected-packages.pref"
 
