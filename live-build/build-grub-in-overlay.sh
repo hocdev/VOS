@@ -7,7 +7,9 @@ exec unshare --mount --propagation private bash -eu -c '
     root=$(realpath chroot)
     packages=chroot.installed_tmp_pkgs
     test ! -e "$packages"
-    scratch=$(mktemp -d)
+    # Use the build volume for the writable layer. Inside Docker, /tmp can
+    # be on the container overlay, which cannot serve as an OverlayFS upperdir.
+    scratch=$(mktemp -d "${root%/*}/.grub-overlay.XXXXXXXX")
     overlay=false
     cleanup() {
         if "$overlay"; then
@@ -18,13 +20,15 @@ exec unshare --mount --propagation private bash -eu -c '
                 umount "$scratch/mounts/$name" || return
             fi
         done
-        umount -R "$scratch/lower" || return
+        if mountpoint -q "$scratch/lower"; then
+            umount -R "$scratch/lower" || return
+        fi
         rm -f "$packages"
         rm -rf "$scratch"
     }
+    trap cleanup EXIT
     mkdir "$scratch/lower" "$scratch/upper" "$scratch/work" "$scratch/mounts"
     mount --bind "$root" "$scratch/lower"
-    trap cleanup EXIT
 
     for name in dev dev/pts proc sys; do
         if mountpoint -q "$root/$name"; then
