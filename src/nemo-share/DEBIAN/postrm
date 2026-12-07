@@ -1,0 +1,34 @@
+#! /bin/sh
+
+SMB_CONF_FILE="/etc/samba/smb.conf"
+case "$1" in
+    remove|purge) ;;
+    *) exit 0 ;;
+esac
+
+if [ -f $SMB_CONF_FILE ]; then
+    if [ `grep -c "client min protocol = NT1" $SMB_CONF_FILE` -eq '1' ]; then
+        sed -i '/^[[:space:]]*client min protocol = NT1[[:space:]]*$/d' "$SMB_CONF_FILE"
+    fi
+    
+    if [ `grep -c "max protocol = SMB3" $SMB_CONF_FILE` -eq '1' ]; then
+        sed -i '/^[[:space:]]*max protocol = SMB3[[:space:]]*$/d' "$SMB_CONF_FILE"
+    fi
+
+    if [ `grep -c "inherit owner = yes" $SMB_CONF_FILE` -eq '1' ]; then
+        sudo sed -i '/inherit owner = yes/d' $SMB_CONF_FILE
+    fi
+
+    if [ `grep -c "inherit permissions = yes" $SMB_CONF_FILE` -eq '1' ]; then
+        sudo sed -i '/inherit permissions = yes/d' $SMB_CONF_FILE
+    fi
+
+    res=`sed -n '/comment = Home Directories/{n;p;}' $SMB_CONF_FILE | grep '   available = no'`
+    if [ -n "$res" ]; then
+        sudo sed -i '/comment = Home Directories/{n;/available = no/d}' $SMB_CONF_FILE
+    fi
+    
+    sed -i '/create files with group=rw permissions/{n;s/0755/0700/;}' $SMB_CONF_FILE
+    
+    sed -i '/create dirs. with group=rw permissions/{n;s/0755/0700/;}' $SMB_CONF_FILE
+fi

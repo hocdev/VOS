@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+<title>Nexuiz</title>
+<defs>
+  <linearGradient id="case" x2="0" y2="1"><stop stop-color="#162d45"/><stop offset="1" stop-color="#060d18"/></linearGradient>
+  <linearGradient id="letter" x2="0" y2="1"><stop stop-color="#f4fcff"/><stop offset="1" stop-color="#69d7ff"/></linearGradient>
+  <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M0 16V0h16" fill="none" stroke="#2d8bd6" opacity=".23"/></pattern>
+</defs>
+<rect x="5" y="5" width="86" height="86" rx="14" fill="url(#case)" stroke="#3c536a" stroke-width="3"/>
+<rect x="8" y="8" width="80" height="80" rx="11" fill="url(#grid)"/>
+<path d="M25 72V24h11l25 29V24h11v48H61L36 42v30z" fill="#13549b" stroke="#108bd8" stroke-width="8" stroke-linejoin="round" opacity=".57"/>
+<path d="M25 72V24h11l25 29V24h11v48H61L36 42v30z" fill="url(#letter)" stroke="#51b7fc" stroke-width="2" stroke-linejoin="round"/>
+</svg>

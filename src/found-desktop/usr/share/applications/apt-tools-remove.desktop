@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Deb package remove
+Comment=Remove the deb package from your computer.
+Exec=apt-tools-remove
+Icon=package
+NoDisplay=true
+Categories=GTK;Utility;

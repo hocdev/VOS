@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16px" height="16px" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="tile" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop stop-color="#174e63"/>
+      <stop offset="1" stop-color="#081b32"/>
+    </linearGradient>
+    <linearGradient id="groove" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop stop-color="#b9fff0"/>
+      <stop offset="1" stop-color="#33bbba"/>
+    </linearGradient>
+    <linearGradient id="crest" x1="0%" y1="10%" x2="90%" y2="100%">
+      <stop stop-color="#fff9da"/>
+      <stop offset="1" stop-color="#83e5ce"/>
+    </linearGradient>
+  </defs>
+  <rect x="3" y="3" width="58" height="58" rx="15" fill="url(#tile)" stroke="#57939a" stroke-width="1"/>
+  <path d="M13.5 21 17.8 16l6.5 2.7L35 43l-5.5 7.4-4.4-3.6Z" fill="url(#groove)"/>
+  <path d="M29.5 50.5 31.7 41.3 43.4 17.7 51 14.4 49.2 22.8 38.1 46 32.7 50.5Z" fill="url(#crest)"/>
+  <path d="M11 51c8-4 13-2 20 1s13 4 22-1" fill="none" stroke="#82e6d2" stroke-width="1.2" stroke-linecap="round" opacity=".62"/>
+</svg>

@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=X-Found-Colortheme
+Name=Cinnabar
+Comment=Cinnabar
+Encoding=UTF-8
+
+[X Found Metatheme]
+Represent=#f83d12
+MetaTheme=Found
+GtkTheme=Found
+MetacityTheme=Found
+IconTheme=Found
+CursorTheme=default

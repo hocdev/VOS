@@ -1,0 +1,9 @@
+#!/bin/bash
+
+		BASEPATH="/usr/share/found-monitors-switcher"
+		modefile=$BASEPATH"/mode.config"
+		pysh=$BASEPATH"/main.py"
+		[ -e  $modefile ] || mode=2
+		[ -e  $modefile ] && mode=`cat $modefile` 
+		[[ "x$mode" == "x" ]] && mode=2
+		python $pysh $mode

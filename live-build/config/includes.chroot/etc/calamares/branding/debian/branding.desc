@@ -1,0 +1,32 @@
+---
+componentName:   debian
+welcomeStyleCalamares: true
+welcomeExpandingLogo: true
+windowExpanding: normal
+windowSize: 800px,520px
+windowPlacement: center
+
+strings:
+    productName:         VOS Desktop
+    shortProductName:    VOS
+    version:             12
+    shortVersion:        12
+    versionedName:       VOS OS
+    shortVersionedName:  VOS OS
+    bootloaderEntryName: VOS OS
+    productUrl:          https://linux.hocdev.com
+
+images:
+    productLogo:         "debian-logo.png"
+    productIcon:         "debian-logo.png"
+    productWelcome:      "welcome.png"
+
+slideshow:               "show.qml"
+
+style:
+   sidebarBackground:    "#2c3133"
+   sidebarText:          "#FFFFFF"
+   sidebarTextSelect:    "#292F34"
+   sidebarTextHighlight: "#4d7079"
+
+slideshowAPI: 2

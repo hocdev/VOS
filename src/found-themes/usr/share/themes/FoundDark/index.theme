@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=X-Found-Metatheme
+Name=Dark
+Comment=Found desktop dark theme
+Encoding=UTF-8
+
+[X Found Metatheme]
+Represent=#000000
+MetaTheme=FoundDark
+GtkTheme=FoundDark
+MetacityTheme=FoundDark
+IconTheme=FoundDark
+CursorTheme=FoundDark
+ColorHue=dark

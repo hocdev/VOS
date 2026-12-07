@@ -1,0 +1,15 @@
+[Nemo Action]
+
+Name=Screen Resolution
+
+Comment=Screen Resolution
+
+Exec=/bin/bash /usr/share/nemo/scripts/screen-resolution
+
+Selection=None
+
+Extensions=any;
+
+Dependencies=found-control-center;
+
+Conditions=desktop;

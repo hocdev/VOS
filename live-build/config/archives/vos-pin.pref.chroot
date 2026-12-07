@@ -1,0 +1,4 @@
+# Force all packages from the local VOS repository (including mutter 3.36)
+Package: *
+Pin: release o=VOS
+Pin-Priority: 1001

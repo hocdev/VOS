@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=X-Found-Colortheme
+Name=Cyan
+Comment=Cyan
+Encoding=UTF-8
+
+[X Found Metatheme]
+Represent=#4c4a48
+MetaTheme=FoundDark
+GtkTheme=FoundDark
+MetacityTheme=FoundDark
+IconTheme=FoundDark
+CursorTheme=default
+ColorHue=dark

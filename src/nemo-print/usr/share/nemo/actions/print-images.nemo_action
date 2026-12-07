@@ -1,0 +1,9 @@
+[Nemo Action]
+Name=Printer images
+Comment=Print the selected images.
+Exec=nemo-print %U
+Selection=notnone
+Icon-Name=printer
+Mimetypes=image/*;
+Name[en_GB]=Print
+Comment[en_GB]=Print the selected images.

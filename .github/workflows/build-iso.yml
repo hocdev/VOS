@@ -1,0 +1,166 @@
+name: Build VOS ISO
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Optional tag name to publish ISO release (e.g. v1.0.0)"
+        required: false
+        default: ""
+
+concurrency:
+  group: build-iso-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-iso:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: write
+
+    steps:
+      - name: Maximize free disk space on runner
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+          df -h
+
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Restore cached VOS base and APT packages
+        uses: actions/cache@v5
+        with:
+          path: .lb-cache
+          key: vos-bookworm-lb-cache-v3-${{ hashFiles('live-build/config/package-lists/vos-desktop.list.chroot') }}
+          restore-keys: |
+            vos-bookworm-lb-cache-v3-
+
+      - name: Keep only the latest cache entry
+        if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          KEEP_KEY: vos-bookworm-lb-cache-v3-${{ hashFiles('live-build/config/package-lists/vos-desktop.list.chroot') }}
+        run: |
+          python3 - <<'PY' || true
+          import json, os, urllib.request
+          repo = os.environ["GITHUB_REPOSITORY"]
+          token = os.environ["GH_TOKEN"]
+          keep = os.environ["KEEP_KEY"]
+          headers = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}
+          req = urllib.request.Request(f"https://api.github.com/repos/{repo}/actions/caches?per_page=100", headers=headers)
+          with urllib.request.urlopen(req, timeout=15) as r:
+              caches = json.load(r).get("actions_caches", [])
+          for c in caches:
+              if c.get("key") != keep:
+                  dreq = urllib.request.Request(f"https://api.github.com/repos/{repo}/actions/caches/{c['id']}", headers=headers, method="DELETE")
+                  urllib.request.urlopen(dreq, timeout=15).read()
+                  print(f"Deleted old cache: {c.get('key')}")
+          PY
+
+      - name: Build .deb packages from src/ & Verify all .deb packages
+        run: |
+          docker run --rm -v "${{ github.workspace }}:/work" -w /work debian:bookworm bash -c '
+            set -euo pipefail
+            export DEBIAN_FRONTEND=noninteractive
+            export LC_ALL=C.UTF-8
+            apt-get update
+            apt-get install -y --no-install-recommends ca-certificates
+            apt-get install -y --no-install-recommends gcc git make libcanberra-gtk3-dev libice-dev libsm-dev libxext-dev libxrender-dev libxtst-dev xtrans-dev libcolord-dev libcups2-dev libdbus-glib-1-dev libgeoclue-2-dev libgeocode-glib-dev libglib2.0-dev libgnomekbd-dev libgtk-3-dev libgudev-1.0-dev liblcms2-dev libnotify-dev libpolkit-gobject-1-dev libpulse-dev libsystemd-dev libupower-glib-dev libwacom-dev libxcb-randr0-dev libxkbregistry0 libxklavier-dev pkg-config dpkg-dev binutils patchelf python3 libdbusmenu-gtk3-dev libegl-dev libgirepository1.0-dev libgl-dev libgles-dev libnm-dev libnma-dev libxml2-dev libxcomposite-dev meson ninja-build valac libgraphene-1.0-dev libjson-glib-dev libsoup2.4-dev gsettings-desktop-schemas-dev libseccomp-dev libudev-dev libxkbregistry-dev iso-codes zlib1g-dev libpam0g-dev libsqlite3-dev libstemmer-dev uuid-dev \
+              g++ gettext binutils-dev libaccountsservice-dev libcaribou-dev libgnome-menu-3-dev libpolkit-agent-1-dev libsecret-1-dev libstartup-notification0-dev \
+              gnome-settings-daemon-dev libgnome-desktop-3-dev libcanberra-dev libdrm-dev libgbm-dev libinput-dev libwayland-dev wayland-protocols \
+              libx11-xcb-dev libxcb-res0-dev libxcb-xkb-dev libxinerama-dev libxkbcommon-x11-dev libxkbfile-dev xcvt xwayland \
+              libgail-3-dev libexif-dev libexempi-dev libselinux1-dev libffmpegthumbnailer-dev libpoppler-glib-dev gtk-update-icon-cache \
+              debhelper cmake extra-cmake-modules libevdev-dev libdbus-1-dev libxcb-xtest0-dev libwayland-bin curl \
+              appstream libboost-iostreams-dev libcurl4-openssl-dev libfmt-dev qtbase5-dev \
+              patch libqpdf-dev libcupsimage2-dev libfontconfig-dev libpng-dev libpoppler-cpp-dev ghostscript poppler-utils \
+              libkf5itemviews-dev libkf5widgetsaddons-dev libqt5x11extras5-dev libqt5svg5-dev \
+              zstd uthash-dev libxcb-util-dev libxcb-keysyms1-dev libxcb-xkb-dev libxcb-xfixes0-dev libxcb-icccm4-dev libxcb-xinerama0-dev libxcb-randr0-dev libxcb-ewmh-dev libenchant-2-dev nlohmann-json3-dev libxcb-image0-dev libxkbcommon-x11-dev libgtk2.0-dev libopencc-dev librsvg2-dev libexpat1-dev qtbase5-private-dev \
+              libhandy-1-dev libgoa-1.0-dev libgoa-backend-1.0-dev libgnome-bluetooth-dev libcolord-gtk-dev libgrilo-0.3-dev libgsound-dev libgtop2-dev libibus-1.0-dev libkrb5-dev libmate-desktop-dev libmm-glib-dev libpwquality-dev libsmbclient-dev libudisks2-dev
+            mkdir -p out
+            bash src/build.sh 2>&1 | tee out/build.log
+            count=0
+            for deb in repo/pool/main/*.deb build/debs/*.deb; do
+              [ -e "$deb" ] || continue
+              dpkg-deb --info "$deb" >/dev/null
+              dpkg-deb --contents "$deb" >/dev/null
+              count=$((count + 1))
+            done
+            echo "Verified ${count} .deb packages successfully."
+          '
+
+      - name: Build VOS Live ISO
+        run: |
+          chmod +x live-build/build.sh
+          docker run --privileged --rm \
+            -v "${{ github.workspace }}:/work" \
+            -w /work \
+            debian:bookworm \
+            bash -c '
+              set -euo pipefail
+              export DEBIAN_FRONTEND=noninteractive
+              export LC_ALL=C.UTF-8
+              apt-get update
+              apt-get install -y --no-install-recommends \
+                live-build \
+                debootstrap \
+                squashfs-tools \
+                xorriso \
+                isolinux \
+                syslinux-common \
+                grub-pc-bin \
+                grub-efi-amd64-bin \
+                dosfstools \
+                mtools \
+                cpio \
+                xz-utils \
+                zstd \
+                dpkg-dev \
+                apt-utils \
+                gcc \
+                libc6-dev \
+                libglib2.0-dev \
+                pkg-config \
+                python3 \
+                curl \
+                gnupg \
+                ca-certificates
+              # The preceding step built and verified the packages in build/debs.
+              ./live-build/build.sh 2>&1 | tee -a out/build.log
+            '
+
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: build-log
+          path: out/build.log
+          retention-days: 7
+
+      - name: Upload ISO artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: vos-desktop-amd64-iso
+          path: out/*.iso
+          retention-days: 14
+
+      - name: Upload SHA256 artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: vos-desktop-amd64-sha256
+          path: out/*.sha256
+          retention-days: 14
+
+      - name: Publish GitHub Release (when release_tag provided)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.release_tag != '' }}
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.release_tag }}
+          name: "VOS (${{ inputs.release_tag }})"
+          files: |
+            out/*.iso
+            out/*.sha256

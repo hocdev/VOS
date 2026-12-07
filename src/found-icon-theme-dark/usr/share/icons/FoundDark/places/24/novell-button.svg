@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: Adobe Illustrator 18.0.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg version="1.1" id="扁平" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 width="24px" height="24px" viewBox="-1 -1 24 24" enable-background="new -1 -1 24 24" xml:space="preserve">
+<linearGradient id="SVGID_1_" gradientUnits="userSpaceOnUse" x1="11" y1="1.1086" x2="11" y2="25" gradientTransform="matrix(1 0 0 -1 0 24)">
+	<stop  offset="0" style="stop-color:#F47D5E"/>
+	<stop  offset="1" style="stop-color:#DE3306"/>
+</linearGradient>
+<path fill="url(#SVGID_1_)" d="M-1,5.4C-1,1.8,1.7-1,5.2-1h11.6C20.3-1,23,1.8,23,5.4v11.2c0,3.5-2.7,6.4-6.2,6.4H5.2
+	C1.7,22.9-1,20.1-1,16.5V5.4z"/>
+<g>
+	<g>
+		<g id="vos-wordmark" transform="translate(1.880 7.978) scale(0.4317)" fill="#ffffff" opacity="1">
+<path d="M0 0h3.4l3.7 10L10.8 0h3.4L8.8 14H5.4z"/>
+<path fill-rule="evenodd" d="M22 0a7 7 0 1 0 0 14 7 7 0 1 0 0-14zm0 3a4 4 0 1 1 0 8 4 4 0 1 1 0-8z"/>
+<path d="M35 0h7v3h-7a1.25 1.25 0 0 0 0 2.5h3a4.25 4.25 0 0 1 0 8.5h-8v-3h8a1.25 1.25 0 0 0 0-2.5h-3A4.25 4.25 0 0 1 35 0z"/>
+</g>
+	</g>
+</g>
+</svg>

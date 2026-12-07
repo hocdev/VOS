@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=X-Found-Colortheme
+Name=Emerald
+Comment=Emerald
+Encoding=UTF-8
+
+[X Found Metatheme]
+Represent=#819d8e
+MetaTheme=FoundDark
+GtkTheme=FoundDark
+MetacityTheme=FoundDark
+IconTheme=FoundDark
+CursorTheme=default
+ColorHue=dark
