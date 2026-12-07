@@ -6,9 +6,69 @@ REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 SRC_ROOT="$REPO_ROOT/src"
 TASKBAR_DIR="$SRC_ROOT/found-desktop/taskbar"
 OUT_DIR="$REPO_ROOT/build/debs"
+DEB_CACHE_DIR="$REPO_ROOT/.deb-cache"
 
 source "$SCRIPT_DIR/branding.env"
-mkdir -p "$OUT_DIR"
+mkdir -p "$OUT_DIR" "$DEB_CACHE_DIR"
+rm -f -- "$OUT_DIR"/*.deb "$OUT_DIR/.cache-updated"
+
+# A package can only be reused with the same build tools and shared recipe.
+build_environment=$(
+  {
+    dpkg-query -W -f='${binary:Package}\t${Version}\t${db:Status-Abbrev}\n'
+    sha256sum < "$SCRIPT_DIR/build.sh"
+    sha256sum < "$SCRIPT_DIR/branding.env"
+    printf '%s\0' "${CC:-}" "${CXX:-}" "${CFLAGS:-}" "${CPPFLAGS:-}" \
+      "${CXXFLAGS:-}" "${LDFLAGS:-}" "${SOURCE_DATE_EPOCH:-}" \
+      "${PKG_CONFIG_PATH:-}" "${LD_LIBRARY_PATH:-}" "${CPLUS_INCLUDE_PATH:-}"
+  } | sha256sum
+)
+
+build_cached_debs() (
+  local name="$1"
+  shift
+  local -a build_command=()
+  while [ "$1" != -- ]; do
+    build_command+=("$1")
+    shift
+  done
+  shift
+
+  local cached="$DEB_CACHE_DIR/$name"
+  local source_hash key pending
+  source_hash=$(LC_ALL=C tar --sort=name --format=gnu --mtime=@0 \
+    --owner=0 --group=0 --numeric-owner -C "$SRC_ROOT" -cf - -- "$@" | sha256sum)
+  key="${build_environment%% *}:${source_hash%% *}"
+
+  shopt -s nullglob
+  local -a debs=("$cached"/*.deb)
+  if [ "${#debs[@]}" -gt 0 ] && [ -f "$cached/source-key" ] &&
+     [ "$(cat "$cached/source-key")" = "$key" ] &&
+     (cd "$cached" && sha256sum -- *.deb | cmp -s - SHA256SUMS); then
+    echo "Reusing cached .deb for $name"
+    cp -- "${debs[@]}" "$OUT_DIR/"
+    return
+  fi
+
+  echo "Building .deb for $name"
+  pending=$(mktemp -d "$DEB_CACHE_DIR/.$name.XXXXXXXX")
+  trap 'rm -rf -- "$pending"' EXIT
+  "${build_command[@]}" "$pending"
+  debs=("$pending"/*.deb)
+  if [ "${#debs[@]}" -eq 0 ]; then
+    echo "ERROR: No .deb produced for $name" >&2
+    return 1
+  fi
+  (cd "$pending" && sha256sum -- *.deb > SHA256SUMS)
+  printf '%s\n' "$key" > "$pending/source-key"
+  # Docker builds as root, but the runner needs to read the cache.
+  chmod 0755 "$pending"
+  chmod 0644 "${debs[@]}" "$pending/SHA256SUMS" "$pending/source-key"
+  cp -- "${debs[@]}" "$OUT_DIR/"
+  rm -rf -- "$cached"
+  mv -- "$pending" "$cached"
+  printf '%s\n' "$name" >> "$OUT_DIR/.cache-updated"
+)
 
 build_c_executable() {
   local source_file="$1"
@@ -29,10 +89,10 @@ build_c_executable() {
     "${cflags[@]}" "$source_file" "${libs[@]}" -o "$executable"
 }
 
-build_pkg_from_src() (
+build_pkg_archive() (
   local name="$1"
   local deb_file="$2"
-  local out_deb="$OUT_DIR/$deb_file"
+  local out_deb="$3/$deb_file"
   local src_dir="$SRC_ROOT/$name"
   local stage
   stage=$(mktemp -d) || return 1
@@ -269,6 +329,33 @@ PY
   dpkg-deb --root-owner-group --build "$stage" "$out_deb"
 )
 
+build_pkg_from_src() {
+  local name="$1"
+  local -a inputs=("$name")
+  case "$name" in
+    found-desktop)
+      inputs+=(libmutter-6-0 libfound-desktop-4 vos-compat-libs/src/libcroco)
+      ;;
+    mutter)
+      inputs+=(libmutter-6-0)
+      ;;
+    found-session)
+      inputs+=(libfound-gtk3/src)
+      ;;
+    found-settings-daemon)
+      inputs+=(libfound-desktop-4 vos-compat-libs/src/{gnome-desktop,libwacom,geocode})
+      ;;
+    found-control-center)
+      inputs+=(libfound-gtk3 vos-compat-libs/src/gnome-desktop
+        found-settings-daemon/src/power/csd-enums.h)
+      ;;
+    nemo)
+      inputs+=(libfound-gtk3 libxapp1 vos-compat-libs libnemo-extension1/src)
+      ;;
+  esac
+  build_cached_debs "$name" build_pkg_archive "$name" "$2" -- "${inputs[@]}"
+}
+
 echo "=== 2. Building packages from src/ ==="
 mutter_deb=libmutter-6-0_3.36.11-m38+1vos5_amd64.deb
 found_desktop_lib_deb=libfound-desktop-4_4.0.10-m1+2vos5_amd64.deb
@@ -319,7 +406,8 @@ build_pkg_from_src "found-control-center"       "found-control-center_1_3.38.5-m
 build_pkg_from_src "nemo"                       "nemo_4.8.6-m262+1vos5_amd64.deb"
 build_pkg_from_src "found-icon-theme-dark"      "found-icon-theme-dark_4.0.6-m10+1vos5_all.deb"
 build_pkg_from_src "vos-installer"              "vos-installer_1.0.0+1vos5_amd64.deb"
-bash "$SRC_ROOT/build-fcitx5.sh" "$OUT_DIR"
+build_cached_debs fcitx5 bash "$SRC_ROOT/build-fcitx5.sh" -- \
+  fcitx fcitx-patches build-fcitx5.sh package-fcitx5.sh
 
 echo "=== 3. Built packages in $OUT_DIR ==="
 ls -lh "$OUT_DIR"

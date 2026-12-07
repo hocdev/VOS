@@ -37,6 +37,16 @@ jobs:
           path: .lb-cache/bootstrap.tar.zst
           key: vos-bookworm-bootstrap-v1-${{ hashFiles('live-build/build.sh') }}
 
+      - name: Restore built VOS packages
+        id: vos-debs
+        uses: actions/cache/restore@v5
+        with:
+          path: .deb-cache
+          key: vos-bookworm-debs-v1-${{ runner.arch }}-${{ hashFiles('src/**', '.github/workflows/build-iso.yml') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            vos-bookworm-debs-v1-${{ runner.arch }}-${{ hashFiles('src/**', '.github/workflows/build-iso.yml') }}-
+            vos-bookworm-debs-v1-${{ runner.arch }}-
+
       - name: Build .deb packages from src/ & Verify all .deb packages
         run: |
           docker run --rm -v "${{ github.workspace }}:/work" \
@@ -68,6 +78,13 @@ jobs:
             done
             echo "Verified ${count} .deb packages successfully."
           '
+
+      - name: Save built VOS packages
+        if: ${{ hashFiles('build/debs/.cache-updated') != '' }}
+        uses: actions/cache/save@v5
+        with:
+          path: .deb-cache
+          key: ${{ steps.vos-debs.outputs.cache-primary-key }}
 
       - name: Build VOS Live ISO
         run: |
