@@ -31,32 +31,19 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v6
 
-      - name: Restore Debian build caches
-        id: debian-cache
-        uses: actions/cache/restore@v5
+      - name: Cache Debian bootstrap
+        uses: actions/cache@v5
         with:
-          path: |
-            .lb-cache
-            .apt-cache/*.deb
-          key: vos-bookworm-cache-v4-${{ hashFiles('live-build/config/package-lists/vos-desktop.list.chroot', '.github/workflows/build-iso.yml') }}-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: |
-            vos-bookworm-cache-v4-${{ hashFiles('live-build/config/package-lists/vos-desktop.list.chroot', '.github/workflows/build-iso.yml') }}-
-            vos-bookworm-cache-v4-
-
-      - name: Prepare Docker APT archive cache
-        run: |
-          mkdir -p .apt-cache
-          echo "Restored $(find .apt-cache -maxdepth 1 -name '*.deb' -type f | wc -l) Docker APT archives."
+          path: .lb-cache/bootstrap.tar.zst
+          key: vos-bookworm-bootstrap-v1-${{ hashFiles('live-build/build.sh') }}
 
       - name: Build .deb packages from src/ & Verify all .deb packages
         run: |
           docker run --rm -v "${{ github.workspace }}:/work" \
-            -v "${{ github.workspace }}/.apt-cache:/var/cache/apt/archives" \
             -w /work debian:bookworm bash -c '
             set -euo pipefail
             export DEBIAN_FRONTEND=noninteractive
             export LC_ALL=C.UTF-8
-            rm -f /etc/apt/apt.conf.d/docker-clean
             apt-get update
             apt-get install -y --no-install-recommends ca-certificates
             apt-get install -y --no-install-recommends gcc git make libcanberra-gtk3-dev libice-dev libsm-dev libxext-dev libxrender-dev libxtst-dev xtrans-dev libcolord-dev libcups2-dev libdbus-glib-1-dev libgeoclue-2-dev libgeocode-glib-dev libglib2.0-dev libgnomekbd-dev libgtk-3-dev libgudev-1.0-dev liblcms2-dev libnotify-dev libpolkit-gobject-1-dev libpulse-dev libsystemd-dev libupower-glib-dev libwacom-dev libxcb-randr0-dev libxkbregistry0 libxklavier-dev pkg-config dpkg-dev binutils patchelf python3 libdbusmenu-gtk3-dev libegl-dev libgirepository1.0-dev libgl-dev libgles-dev libnm-dev libnma-dev libxml2-dev libxcomposite-dev meson ninja-build valac libgraphene-1.0-dev libjson-glib-dev libsoup2.4-dev gsettings-desktop-schemas-dev libseccomp-dev libudev-dev libxkbregistry-dev iso-codes zlib1g-dev libpam0g-dev libsqlite3-dev libstemmer-dev uuid-dev \
@@ -87,14 +74,12 @@ jobs:
           chmod +x live-build/build.sh
           docker run --privileged --rm \
             -v "${{ github.workspace }}:/work" \
-            -v "${{ github.workspace }}/.apt-cache:/var/cache/apt/archives" \
             -w /work \
             debian:bookworm \
             bash -c '
               set -euo pipefail
               export DEBIAN_FRONTEND=noninteractive
               export LC_ALL=C.UTF-8
-              rm -f /etc/apt/apt.conf.d/docker-clean
               apt-get update
               apt-get install -y --no-install-recommends \
                 live-build \
@@ -124,23 +109,12 @@ jobs:
               ./live-build/build.sh 2>&1 | tee -a out/build.log
             '
 
-      - name: Check for reusable Debian cache files
-        id: cache-files
-        if: ${{ !cancelled() && steps.debian-cache.outcome == 'success' }}
+      - name: Report Debian bootstrap cache size
+        if: ${{ !cancelled() }}
         run: |
-          if [ -f .lb-cache/bootstrap.tar.zst ] || compgen -G '.apt-cache/*.deb' >/dev/null ||
-             { [ -d .lb-cache ] && [ -n "$(find .lb-cache -type f -name '*.deb' -print -quit)" ]; }; then
-            echo 'present=true' >> "$GITHUB_OUTPUT"
+          if [ -f .lb-cache/bootstrap.tar.zst ]; then
+            du -h .lb-cache/bootstrap.tar.zst
           fi
-
-      - name: Save Debian build caches
-        if: ${{ !cancelled() && steps.cache-files.outputs.present == 'true' }}
-        uses: actions/cache/save@v5
-        with:
-          path: |
-            .lb-cache
-            .apt-cache/*.deb
-          key: ${{ steps.debian-cache.outputs.cache-primary-key }}
 
       - name: Upload build log
         if: always()
