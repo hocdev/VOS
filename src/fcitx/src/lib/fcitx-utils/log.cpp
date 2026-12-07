@@ -20,7 +20,7 @@
 #include <unordered_set>
 #include <utility>
 #include <vector>
-#include <format>
+#include <fmt/chrono.h>
 #include <version>
 #if defined(__cpp_lib_syncbuf) && __cpp_lib_syncbuf >= 201803L
 #define FCITX_HAS_SYNCSTREAM 1
@@ -252,9 +252,9 @@ LogMessageBuilder::LogMessageBuilder(std::ostream &out, LogLevel l,
             const auto *current_zone = std::chrono::current_zone();
             std::chrono::zoned_time zoned_time{current_zone, now};
 
-            auto timeString = std::format("{:%F %T}", zoned_time);
+            auto timeString = fmt::format("{:%F %T}", zoned_time);
 #else
-            auto timeString = std::format("{:%F %T}", now);
+            auto timeString = fmt::format("{:%F %T}", now);
 #endif
             out_ << timeString << " ";
         } catch (...) {

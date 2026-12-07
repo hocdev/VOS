@@ -50,15 +50,7 @@
                 "--disable-introspection"
             ],
             "sources" : [
-                {
-                    "type" : "git",
-                    "url" : "https://gitlab.gnome.org/GNOME/glade.git",
-                    "tag" : "GLADE_3_36_0"
-                },
-                {
-                    "type" : "patch",
-                    "path" : "rename-id.patch"
-                }
+                {"type": "dir", "path": "sources/glade-3.36.0"}
             ]
         },
         {

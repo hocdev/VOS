@@ -18,7 +18,7 @@
 #include <string_view>
 #include <utility>
 #include <vector>
-#include <format>
+#include <fmt/format.h>
 #include "fcitx-utils/cutf8.h"
 #include "fcitx-utils/endian_p.h"
 #include "fcitx-utils/fs.h"
@@ -231,7 +231,7 @@ public:
 
 void SpellCustomDict::loadDict(const std::string &lang) {
     auto fd = StandardPaths::global().open(
-        StandardPathsType::PkgData, std::format("spell/{}_dict.fscd", lang),
+        StandardPathsType::PkgData, fmt::format("spell/{}_dict.fscd", lang),
         StandardPathsMode::System);
 
     if (!fd.isValid()) {
@@ -295,7 +295,7 @@ SpellCustomDict *SpellCustomDict::requestDict(const std::string &lang) {
 bool SpellCustomDict::checkDict(const std::string &lang) {
     return !StandardPaths::global()
                 .locate(StandardPathsType::PkgData,
-                        std::format("spell/{}_dict.fscd", lang),
+                        fmt::format("spell/{}_dict.fscd", lang),
                         StandardPathsMode::System)
                 .empty();
 }

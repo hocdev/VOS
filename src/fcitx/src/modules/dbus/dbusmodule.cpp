@@ -18,7 +18,7 @@
 #include <unordered_set>
 #include <utility>
 #include <vector>
-#include <format>
+#include <fmt/format.h>
 #include "fcitx-config/configuration.h"
 #include "fcitx-config/dbushelper.h"
 #include "fcitx-config/rawconfig.h"
@@ -662,11 +662,11 @@ public:
             group->foreach([&ss](InputContext *ic) {
                 ss << "  IC [";
                 for (auto v : ic->uuid()) {
-                    ss << std::format("{:02x}", static_cast<int>(v));
+                    ss << fmt::format("{:02x}", static_cast<int>(v));
                 }
                 ss << "] program:" << ic->program()
                    << " frontend:" << ic->frontendName() << " cap:"
-                   << std::format("{:x}",
+                   << fmt::format("{:x}",
                                   static_cast<uint64_t>(ic->capabilityFlags()))
                    << " focus:" << ic->hasFocus() << '\n';
                 return true;
@@ -683,7 +683,7 @@ public:
             }
             ss << "  IC [";
             for (auto v : ic->uuid()) {
-                ss << std::format("{:02x}", static_cast<int>(v));
+                ss << fmt::format("{:02x}", static_cast<int>(v));
             }
             ss << "] program:" << ic->program()
                << " frontend:" << ic->frontendName()

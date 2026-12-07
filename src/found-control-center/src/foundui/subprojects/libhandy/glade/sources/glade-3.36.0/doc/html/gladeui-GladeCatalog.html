@@ -1,0 +1,737 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>GladeCatalog: Glade User Interface Designer Reference Manual</title>
+<meta name="generator" content="DocBook XSL Stylesheets Vsnapshot">
+<link rel="home" href="index.html" title="Glade User Interface Designer Reference Manual">
+<link rel="up" href="core.html" title="Part II. Glade Core">
+<link rel="prev" href="gladeui-Initializing-the-library.html" title="Initializing the library">
+<link rel="next" href="GladeApp.html" title="GladeApp">
+<meta name="generator" content="GTK-Doc V1.32.1 (XML mode)">
+<link rel="stylesheet" href="style.css" type="text/css">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table class="navigation" id="top" width="100%" summary="Navigation header" cellpadding="2" cellspacing="5"><tr valign="middle">
+<td width="100%" align="left" class="shortcuts">
+<a href="#" class="shortcut">Top</a><span id="nav_description">  <span class="dim">|</span> 
+                  <a href="#gladeui-GladeCatalog.description" class="shortcut">Description</a></span>
+</td>
+<td><a accesskey="h" href="index.html"><img src="home.png" width="16" height="16" border="0" alt="Home"></a></td>
+<td><a accesskey="u" href="core.html"><img src="up.png" width="16" height="16" border="0" alt="Up"></a></td>
+<td><a accesskey="p" href="gladeui-Initializing-the-library.html"><img src="left.png" width="16" height="16" border="0" alt="Prev"></a></td>
+<td><a accesskey="n" href="GladeApp.html"><img src="right.png" width="16" height="16" border="0" alt="Next"></a></td>
+</tr></table>
+<div class="refentry">
+<a name="gladeui-GladeCatalog"></a><div class="titlepage"></div>
+<div class="refnamediv"><table width="100%"><tr>
+<td valign="top">
+<h2><span class="refentrytitle"><a name="gladeui-GladeCatalog.top_of_page"></a>GladeCatalog</span></h2>
+<p>GladeCatalog</p>
+</td>
+<td class="gallery_image" valign="top" align="right"></td>
+</tr></table></div>
+<div class="refsect1">
+<a name="gladeui-GladeCatalog.functions"></a><h2>Functions</h2>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="functions_proto_type">
+<col class="functions_proto_name">
+</colgroup>
+<tbody>
+<tr>
+<td class="function_type">
+<span class="returnvalue">void</span>
+</td>
+<td class="function_name">
+<span class="c_punctuation">(</span><a class="link" href="gladeui-GladeCatalog.html#GladeCatalogInitFunc" title="GladeCatalogInitFunc ()">*GladeCatalogInitFunc</a><span class="c_punctuation">)</span> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">const <a href="https://developer.gnome.org/glib/unstable/glib-Doubly-Linked-Lists.html#GList"><span class="returnvalue">GList</span></a> *
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladeCatalog.html#glade-catalog-load-all" title="glade_catalog_load_all ()">glade_catalog_load_all</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<span class="returnvalue">void</span>
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladeCatalog.html#glade-catalog-destroy-all" title="glade_catalog_destroy_all ()">glade_catalog_destroy_all</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<span class="returnvalue">void</span>
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladeCatalog.html#glade-catalog-add-path" title="glade_catalog_add_path ()">glade_catalog_add_path</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<span class="returnvalue">void</span>
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladeCatalog.html#glade-catalog-remove-path" title="glade_catalog_remove_path ()">glade_catalog_remove_path</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<a href="https://developer.gnome.org/glib/unstable/glib-Doubly-Linked-Lists.html#GList"><span class="returnvalue">GList</span></a> *
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladeCatalog.html#glade-catalog-get-adaptors" title="glade_catalog_get_adaptors ()">glade_catalog_get_adaptors</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="returnvalue">gboolean</span></a>
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladeCatalog.html#glade-catalog-is-loaded" title="glade_catalog_is_loaded ()">glade_catalog_is_loaded</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">const <a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gchar"><span class="returnvalue">gchar</span></a> *
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladeCatalog.html#glade-catalog-get-book" title="glade_catalog_get_book ()">glade_catalog_get_book</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">const <a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gchar"><span class="returnvalue">gchar</span></a> *
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladeCatalog.html#glade-catalog-get-domain" title="glade_catalog_get_domain ()">glade_catalog_get_domain</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">const <a href="https://developer.gnome.org/glib/unstable/glib-Doubly-Linked-Lists.html#GList"><span class="returnvalue">GList</span></a> *
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladeCatalog.html#glade-catalog-get-extra-paths" title="glade_catalog_get_extra_paths ()">glade_catalog_get_extra_paths</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">const <a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gchar"><span class="returnvalue">gchar</span></a> *
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladeCatalog.html#glade-catalog-get-icon-prefix" title="glade_catalog_get_icon_prefix ()">glade_catalog_get_icon_prefix</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#guint16"><span class="returnvalue">guint16</span></a>
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladeCatalog.html#glade-catalog-get-major-version" title="glade_catalog_get_major_version ()">glade_catalog_get_major_version</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#guint16"><span class="returnvalue">guint16</span></a>
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladeCatalog.html#glade-catalog-get-minor-version" title="glade_catalog_get_minor_version ()">glade_catalog_get_minor_version</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">const <a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gchar"><span class="returnvalue">gchar</span></a> *
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladeCatalog.html#glade-catalog-get-name" title="glade_catalog_get_name ()">glade_catalog_get_name</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">const <a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gchar"><span class="returnvalue">gchar</span></a> *
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladeCatalog.html#glade-catalog-get-prefix" title="glade_catalog_get_prefix ()">glade_catalog_get_prefix</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<a href="https://developer.gnome.org/glib/unstable/glib-Doubly-Linked-Lists.html#GList"><span class="returnvalue">GList</span></a> *
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladeCatalog.html#glade-catalog-get-targets" title="glade_catalog_get_targets ()">glade_catalog_get_targets</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<a href="https://developer.gnome.org/glib/unstable/glib-Doubly-Linked-Lists.html#GList"><span class="returnvalue">GList</span></a> *
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladeCatalog.html#glade-catalog-get-widget-groups" title="glade_catalog_get_widget_groups ()">glade_catalog_get_widget_groups</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">const <a href="https://developer.gnome.org/glib/unstable/glib-Doubly-Linked-Lists.html#GList"><span class="returnvalue">GList</span></a> *
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladeCatalog.html#glade-widget-group-get-adaptors" title="glade_widget_group_get_adaptors ()">glade_widget_group_get_adaptors</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="returnvalue">gboolean</span></a>
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladeCatalog.html#glade-widget-group-get-expanded" title="glade_widget_group_get_expanded ()">glade_widget_group_get_expanded</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">const <a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gchar"><span class="returnvalue">gchar</span></a> *
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladeCatalog.html#glade-widget-group-get-name" title="glade_widget_group_get_name ()">glade_widget_group_get_name</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">const <a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gchar"><span class="returnvalue">gchar</span></a> *
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladeCatalog.html#glade-widget-group-get-title" title="glade_widget_group_get_title ()">glade_widget_group_get_title</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="refsect1">
+<a name="gladeui-GladeCatalog.other"></a><h2>Types and Values</h2>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="other_proto_type">
+<col class="other_proto_name">
+</colgroup>
+<tbody>
+<tr>
+<td class="datatype_keyword"> </td>
+<td class="function_name"><a class="link" href="gladeui-GladeCatalog.html#GladeCatalog" title="GladeCatalog">GladeCatalog</a></td>
+</tr>
+<tr>
+<td class="datatype_keyword"> </td>
+<td class="function_name"><a class="link" href="gladeui-GladeCatalog.html#GladeTargetableVersion" title="GladeTargetableVersion">GladeTargetableVersion</a></td>
+</tr>
+<tr>
+<td class="datatype_keyword"> </td>
+<td class="function_name"><a class="link" href="gladeui-GladeCatalog.html#GladeWidgetGroup" title="GladeWidgetGroup">GladeWidgetGroup</a></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="refsect1">
+<a name="gladeui-GladeCatalog.description"></a><h2>Description</h2>
+</div>
+<div class="refsect1">
+<a name="gladeui-GladeCatalog.functions_details"></a><h2>Functions</h2>
+<div class="refsect2">
+<a name="GladeCatalogInitFunc"></a><h3>GladeCatalogInitFunc ()</h3>
+<pre class="programlisting"><span class="returnvalue">void</span>
+<span class="c_punctuation">(</span>*GladeCatalogInitFunc<span class="c_punctuation">)</span> (<em class="parameter"><code>const <a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gchar"><span class="type">gchar</span></a> *name</code></em>);</pre>
+<p>Called once at glade startup time for every catalog, catalogs
+are initialized in order of dependencies.</p>
+<div class="refsect3">
+<a name="GladeCatalogInitFunc.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody><tr>
+<td class="parameter_name"><p>name</p></td>
+<td class="parameter_description"><p>The name of the catalog</p></td>
+<td class="parameter_annotations"> </td>
+</tr></tbody>
+</table></div>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-catalog-load-all"></a><h3>glade_catalog_load_all ()</h3>
+<pre class="programlisting">const <a href="https://developer.gnome.org/glib/unstable/glib-Doubly-Linked-Lists.html#GList"><span class="returnvalue">GList</span></a> *
+glade_catalog_load_all (<em class="parameter"><code><span class="type">void</span></code></em>);</pre>
+<p>Loads all available catalogs in the system.
+First loads catalogs from GLADE_ENV_CATALOG_PATH,
+then from <a class="link" href="GladeApp.html#glade-app-get-catalogs-dir" title="glade_app_get_catalogs_dir ()"><code class="function">glade_app_get_catalogs_dir()</code></a> and finally from paths specified with
+<a class="link" href="gladeui-GladeCatalog.html#glade-catalog-add-path" title="glade_catalog_add_path ()"><code class="function">glade_catalog_add_path()</code></a></p>
+<div class="refsect3">
+<a name="glade-catalog-load-all.returns"></a><h4>Returns</h4>
+<p>the list of loaded GladeCatalog *. </p>
+<p><span class="annotation">[<acronym title="Generics and defining elements of containers and arrays."><span class="acronym">element-type</span></acronym> GladeCatalog][<acronym title="Don't free data after the code is done."><span class="acronym">transfer none</span></acronym>]</span></p>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-catalog-destroy-all"></a><h3>glade_catalog_destroy_all ()</h3>
+<pre class="programlisting"><span class="returnvalue">void</span>
+glade_catalog_destroy_all (<em class="parameter"><code><span class="type">void</span></code></em>);</pre>
+<p>Destroy and free all resources related with every loaded catalog.</p>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-catalog-add-path"></a><h3>glade_catalog_add_path ()</h3>
+<pre class="programlisting"><span class="returnvalue">void</span>
+glade_catalog_add_path (<em class="parameter"><code>const <a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gchar"><span class="type">gchar</span></a> *path</code></em>);</pre>
+<p>Adds a new path to the list of path to look catalogs for.</p>
+<div class="refsect3">
+<a name="glade-catalog-add-path.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody><tr>
+<td class="parameter_name"><p>path</p></td>
+<td class="parameter_description"><p>the new path containing catalogs</p></td>
+<td class="parameter_annotations"> </td>
+</tr></tbody>
+</table></div>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-catalog-remove-path"></a><h3>glade_catalog_remove_path ()</h3>
+<pre class="programlisting"><span class="returnvalue">void</span>
+glade_catalog_remove_path (<em class="parameter"><code>const <a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gchar"><span class="type">gchar</span></a> *path</code></em>);</pre>
+<p>Remove path from the list of path to look catalogs for.
+<a href="https://developer.gnome.org/glib/unstable/glib-Standard-Macros.html#NULL:CAPS"><code class="literal">NULL</code></a> to remove all paths.</p>
+<div class="refsect3">
+<a name="glade-catalog-remove-path.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody><tr>
+<td class="parameter_name"><p>path</p></td>
+<td class="parameter_description"><p>the new path containing catalogs or <a href="https://developer.gnome.org/glib/unstable/glib-Standard-Macros.html#NULL:CAPS"><code class="literal">NULL</code></a> to remove all of them. </p></td>
+<td class="parameter_annotations"><span class="annotation">[<acronym title="NULL may be passed as the value in, out, in-out; or as a return value."><span class="acronym">nullable</span></acronym>]</span></td>
+</tr></tbody>
+</table></div>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-catalog-get-adaptors"></a><h3>glade_catalog_get_adaptors ()</h3>
+<pre class="programlisting"><a href="https://developer.gnome.org/glib/unstable/glib-Doubly-Linked-Lists.html#GList"><span class="returnvalue">GList</span></a> *
+glade_catalog_get_adaptors (<em class="parameter"><code><a class="link" href="gladeui-GladeCatalog.html#GladeCatalog" title="GladeCatalog"><span class="type">GladeCatalog</span></a> *catalog</code></em>);</pre>
+<div class="refsect3">
+<a name="glade-catalog-get-adaptors.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody><tr>
+<td class="parameter_name"><p>catalog</p></td>
+<td class="parameter_description"><p>a catalog object</p></td>
+<td class="parameter_annotations"> </td>
+</tr></tbody>
+</table></div>
+</div>
+<div class="refsect3">
+<a name="glade-catalog-get-adaptors.returns"></a><h4>Returns</h4>
+<p>the list of widget class adaptors. </p>
+<p><span class="annotation">[<acronym title="Don't free data after the code is done."><span class="acronym">transfer none</span></acronym>][<acronym title="Generics and defining elements of containers and arrays."><span class="acronym">element-type</span></acronym> GladeWidgetAdaptor]</span></p>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-catalog-is-loaded"></a><h3>glade_catalog_is_loaded ()</h3>
+<pre class="programlisting"><a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="returnvalue">gboolean</span></a>
+glade_catalog_is_loaded (<em class="parameter"><code>const <a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gchar"><span class="type">gchar</span></a> *name</code></em>);</pre>
+<div class="refsect3">
+<a name="glade-catalog-is-loaded.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody><tr>
+<td class="parameter_name"><p>name</p></td>
+<td class="parameter_description"><p>a catalog object</p></td>
+<td class="parameter_annotations"> </td>
+</tr></tbody>
+</table></div>
+</div>
+<div class="refsect3">
+<a name="glade-catalog-is-loaded.returns"></a><h4>Returns</h4>
+<p> Whether <em class="parameter"><code>name</code></em>
+is loaded or not</p>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-catalog-get-book"></a><h3>glade_catalog_get_book ()</h3>
+<pre class="programlisting">const <a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gchar"><span class="returnvalue">gchar</span></a> *
+glade_catalog_get_book (<em class="parameter"><code><a class="link" href="gladeui-GladeCatalog.html#GladeCatalog" title="GladeCatalog"><span class="type">GladeCatalog</span></a> *catalog</code></em>);</pre>
+<div class="refsect3">
+<a name="glade-catalog-get-book.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody><tr>
+<td class="parameter_name"><p>catalog</p></td>
+<td class="parameter_description"><p>a catalog object</p></td>
+<td class="parameter_annotations"> </td>
+</tr></tbody>
+</table></div>
+</div>
+<div class="refsect3">
+<a name="glade-catalog-get-book.returns"></a><h4>Returns</h4>
+<p> The Devhelp search domain.</p>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-catalog-get-domain"></a><h3>glade_catalog_get_domain ()</h3>
+<pre class="programlisting">const <a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gchar"><span class="returnvalue">gchar</span></a> *
+glade_catalog_get_domain (<em class="parameter"><code><a class="link" href="gladeui-GladeCatalog.html#GladeCatalog" title="GladeCatalog"><span class="type">GladeCatalog</span></a> *catalog</code></em>);</pre>
+<div class="refsect3">
+<a name="glade-catalog-get-domain.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody><tr>
+<td class="parameter_name"><p>catalog</p></td>
+<td class="parameter_description"><p>a catalog object</p></td>
+<td class="parameter_annotations"> </td>
+</tr></tbody>
+</table></div>
+</div>
+<div class="refsect3">
+<a name="glade-catalog-get-domain.returns"></a><h4>Returns</h4>
+<p> The domain to be used to translate strings from this catalog</p>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-catalog-get-extra-paths"></a><h3>glade_catalog_get_extra_paths ()</h3>
+<pre class="programlisting">const <a href="https://developer.gnome.org/glib/unstable/glib-Doubly-Linked-Lists.html#GList"><span class="returnvalue">GList</span></a> *
+glade_catalog_get_extra_paths (<em class="parameter"><code><span class="type">void</span></code></em>);</pre>
+<div class="refsect3">
+<a name="glade-catalog-get-extra-paths.returns"></a><h4>Returns</h4>
+<p>a list paths added by <a class="link" href="gladeui-GladeCatalog.html#glade-catalog-add-path" title="glade_catalog_add_path ()"><code class="function">glade_catalog_add_path()</code></a>. </p>
+<p><span class="annotation">[<acronym title="Generics and defining elements of containers and arrays."><span class="acronym">element-type</span></acronym> utf8][<acronym title="Don't free data after the code is done."><span class="acronym">transfer none</span></acronym>]</span></p>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-catalog-get-icon-prefix"></a><h3>glade_catalog_get_icon_prefix ()</h3>
+<pre class="programlisting">const <a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gchar"><span class="returnvalue">gchar</span></a> *
+glade_catalog_get_icon_prefix (<em class="parameter"><code><a class="link" href="gladeui-GladeCatalog.html#GladeCatalog" title="GladeCatalog"><span class="type">GladeCatalog</span></a> *catalog</code></em>);</pre>
+<div class="refsect3">
+<a name="glade-catalog-get-icon-prefix.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody><tr>
+<td class="parameter_name"><p>catalog</p></td>
+<td class="parameter_description"><p>a catalog object</p></td>
+<td class="parameter_annotations"> </td>
+</tr></tbody>
+</table></div>
+</div>
+<div class="refsect3">
+<a name="glade-catalog-get-icon-prefix.returns"></a><h4>Returns</h4>
+<p> The prefix for icons.</p>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-catalog-get-major-version"></a><h3>glade_catalog_get_major_version ()</h3>
+<pre class="programlisting"><a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#guint16"><span class="returnvalue">guint16</span></a>
+glade_catalog_get_major_version (<em class="parameter"><code><a class="link" href="gladeui-GladeCatalog.html#GladeCatalog" title="GladeCatalog"><span class="type">GladeCatalog</span></a> *catalog</code></em>);</pre>
+<div class="refsect3">
+<a name="glade-catalog-get-major-version.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody><tr>
+<td class="parameter_name"><p>catalog</p></td>
+<td class="parameter_description"><p>a catalog object</p></td>
+<td class="parameter_annotations"> </td>
+</tr></tbody>
+</table></div>
+</div>
+<div class="refsect3">
+<a name="glade-catalog-get-major-version.returns"></a><h4>Returns</h4>
+<p> The catalog version</p>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-catalog-get-minor-version"></a><h3>glade_catalog_get_minor_version ()</h3>
+<pre class="programlisting"><a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#guint16"><span class="returnvalue">guint16</span></a>
+glade_catalog_get_minor_version (<em class="parameter"><code><a class="link" href="gladeui-GladeCatalog.html#GladeCatalog" title="GladeCatalog"><span class="type">GladeCatalog</span></a> *catalog</code></em>);</pre>
+<div class="refsect3">
+<a name="glade-catalog-get-minor-version.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody><tr>
+<td class="parameter_name"><p>catalog</p></td>
+<td class="parameter_description"><p>a catalog object</p></td>
+<td class="parameter_annotations"> </td>
+</tr></tbody>
+</table></div>
+</div>
+<div class="refsect3">
+<a name="glade-catalog-get-minor-version.returns"></a><h4>Returns</h4>
+<p> The catalog minor version</p>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-catalog-get-name"></a><h3>glade_catalog_get_name ()</h3>
+<pre class="programlisting">const <a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gchar"><span class="returnvalue">gchar</span></a> *
+glade_catalog_get_name (<em class="parameter"><code><a class="link" href="gladeui-GladeCatalog.html#GladeCatalog" title="GladeCatalog"><span class="type">GladeCatalog</span></a> *catalog</code></em>);</pre>
+<div class="refsect3">
+<a name="glade-catalog-get-name.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody><tr>
+<td class="parameter_name"><p>catalog</p></td>
+<td class="parameter_description"><p>a catalog object</p></td>
+<td class="parameter_annotations"> </td>
+</tr></tbody>
+</table></div>
+</div>
+<div class="refsect3">
+<a name="glade-catalog-get-name.returns"></a><h4>Returns</h4>
+<p> The symbolic catalog name.</p>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-catalog-get-prefix"></a><h3>glade_catalog_get_prefix ()</h3>
+<pre class="programlisting">const <a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gchar"><span class="returnvalue">gchar</span></a> *
+glade_catalog_get_prefix (<em class="parameter"><code><a class="link" href="gladeui-GladeCatalog.html#GladeCatalog" title="GladeCatalog"><span class="type">GladeCatalog</span></a> *catalog</code></em>);</pre>
+<div class="refsect3">
+<a name="glade-catalog-get-prefix.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody><tr>
+<td class="parameter_name"><p>catalog</p></td>
+<td class="parameter_description"><p>a catalog object</p></td>
+<td class="parameter_annotations"> </td>
+</tr></tbody>
+</table></div>
+</div>
+<div class="refsect3">
+<a name="glade-catalog-get-prefix.returns"></a><h4>Returns</h4>
+<p> The catalog path prefix.</p>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-catalog-get-targets"></a><h3>glade_catalog_get_targets ()</h3>
+<pre class="programlisting"><a href="https://developer.gnome.org/glib/unstable/glib-Doubly-Linked-Lists.html#GList"><span class="returnvalue">GList</span></a> *
+glade_catalog_get_targets (<em class="parameter"><code><a class="link" href="gladeui-GladeCatalog.html#GladeCatalog" title="GladeCatalog"><span class="type">GladeCatalog</span></a> *catalog</code></em>);</pre>
+<div class="refsect3">
+<a name="glade-catalog-get-targets.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody><tr>
+<td class="parameter_name"><p>catalog</p></td>
+<td class="parameter_description"><p>a catalog object</p></td>
+<td class="parameter_annotations"> </td>
+</tr></tbody>
+</table></div>
+</div>
+<div class="refsect3">
+<a name="glade-catalog-get-targets.returns"></a><h4>Returns</h4>
+<p>the list of suitable version targets. </p>
+<p><span class="annotation">[<acronym title="Don't free data after the code is done."><span class="acronym">transfer none</span></acronym>][<acronym title="Generics and defining elements of containers and arrays."><span class="acronym">element-type</span></acronym> GladeTargetableVersion]</span></p>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-catalog-get-widget-groups"></a><h3>glade_catalog_get_widget_groups ()</h3>
+<pre class="programlisting"><a href="https://developer.gnome.org/glib/unstable/glib-Doubly-Linked-Lists.html#GList"><span class="returnvalue">GList</span></a> *
+glade_catalog_get_widget_groups (<em class="parameter"><code><a class="link" href="gladeui-GladeCatalog.html#GladeCatalog" title="GladeCatalog"><span class="type">GladeCatalog</span></a> *catalog</code></em>);</pre>
+<div class="refsect3">
+<a name="glade-catalog-get-widget-groups.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody><tr>
+<td class="parameter_name"><p>catalog</p></td>
+<td class="parameter_description"><p>a catalog object</p></td>
+<td class="parameter_annotations"> </td>
+</tr></tbody>
+</table></div>
+</div>
+<div class="refsect3">
+<a name="glade-catalog-get-widget-groups.returns"></a><h4>Returns</h4>
+<p>the list of widget groups (palette). </p>
+<p><span class="annotation">[<acronym title="Don't free data after the code is done."><span class="acronym">transfer none</span></acronym>][<acronym title="Generics and defining elements of containers and arrays."><span class="acronym">element-type</span></acronym> GladeWidgetGroup]</span></p>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-widget-group-get-adaptors"></a><h3>glade_widget_group_get_adaptors ()</h3>
+<pre class="programlisting">const <a href="https://developer.gnome.org/glib/unstable/glib-Doubly-Linked-Lists.html#GList"><span class="returnvalue">GList</span></a> *
+glade_widget_group_get_adaptors (<em class="parameter"><code><a class="link" href="gladeui-GladeCatalog.html#GladeWidgetGroup" title="GladeWidgetGroup"><span class="type">GladeWidgetGroup</span></a> *group</code></em>);</pre>
+<div class="refsect3">
+<a name="glade-widget-group-get-adaptors.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody><tr>
+<td class="parameter_name"><p>group</p></td>
+<td class="parameter_description"><p>a widget group</p></td>
+<td class="parameter_annotations"> </td>
+</tr></tbody>
+</table></div>
+</div>
+<div class="refsect3">
+<a name="glade-widget-group-get-adaptors.returns"></a><h4>Returns</h4>
+<p>a list of class adaptors in the palette. </p>
+<p><span class="annotation">[<acronym title="Don't free data after the code is done."><span class="acronym">transfer none</span></acronym>][<acronym title="Generics and defining elements of containers and arrays."><span class="acronym">element-type</span></acronym> GladeWidgetAdaptor]</span></p>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-widget-group-get-expanded"></a><h3>glade_widget_group_get_expanded ()</h3>
+<pre class="programlisting"><a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="returnvalue">gboolean</span></a>
+glade_widget_group_get_expanded (<em class="parameter"><code><a class="link" href="gladeui-GladeCatalog.html#GladeWidgetGroup" title="GladeWidgetGroup"><span class="type">GladeWidgetGroup</span></a> *group</code></em>);</pre>
+<div class="refsect3">
+<a name="glade-widget-group-get-expanded.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody><tr>
+<td class="parameter_name"><p>group</p></td>
+<td class="parameter_description"><p>a widget group</p></td>
+<td class="parameter_annotations"> </td>
+</tr></tbody>
+</table></div>
+</div>
+<div class="refsect3">
+<a name="glade-widget-group-get-expanded.returns"></a><h4>Returns</h4>
+<p> Whether group is expanded in the palette</p>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-widget-group-get-name"></a><h3>glade_widget_group_get_name ()</h3>
+<pre class="programlisting">const <a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gchar"><span class="returnvalue">gchar</span></a> *
+glade_widget_group_get_name (<em class="parameter"><code><a class="link" href="gladeui-GladeCatalog.html#GladeWidgetGroup" title="GladeWidgetGroup"><span class="type">GladeWidgetGroup</span></a> *group</code></em>);</pre>
+<div class="refsect3">
+<a name="glade-widget-group-get-name.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody><tr>
+<td class="parameter_name"><p>group</p></td>
+<td class="parameter_description"><p>a widget group</p></td>
+<td class="parameter_annotations"> </td>
+</tr></tbody>
+</table></div>
+</div>
+<div class="refsect3">
+<a name="glade-widget-group-get-name.returns"></a><h4>Returns</h4>
+<p> the widget group name</p>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-widget-group-get-title"></a><h3>glade_widget_group_get_title ()</h3>
+<pre class="programlisting">const <a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gchar"><span class="returnvalue">gchar</span></a> *
+glade_widget_group_get_title (<em class="parameter"><code><a class="link" href="gladeui-GladeCatalog.html#GladeWidgetGroup" title="GladeWidgetGroup"><span class="type">GladeWidgetGroup</span></a> *group</code></em>);</pre>
+<div class="refsect3">
+<a name="glade-widget-group-get-title.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody><tr>
+<td class="parameter_name"><p>group</p></td>
+<td class="parameter_description"><p>a widget group</p></td>
+<td class="parameter_annotations"> </td>
+</tr></tbody>
+</table></div>
+</div>
+<div class="refsect3">
+<a name="glade-widget-group-get-title.returns"></a><h4>Returns</h4>
+<p> the widget group name used in the palette</p>
+</div>
+</div>
+</div>
+<div class="refsect1">
+<a name="gladeui-GladeCatalog.other_details"></a><h2>Types and Values</h2>
+<div class="refsect2">
+<a name="GladeCatalog"></a><h3>GladeCatalog</h3>
+<pre class="programlisting">typedef struct _GladeCatalog GladeCatalog;</pre>
+</div>
+<hr>
+<div class="refsect2">
+<a name="GladeTargetableVersion"></a><h3>GladeTargetableVersion</h3>
+<pre class="programlisting">typedef struct {
+  gint major;
+  gint minor;
+} GladeTargetableVersion;
+</pre>
+</div>
+<hr>
+<div class="refsect2">
+<a name="GladeWidgetGroup"></a><h3>GladeWidgetGroup</h3>
+<pre class="programlisting">typedef struct _GladeWidgetGroup GladeWidgetGroup;</pre>
+</div>
+</div>
+</div>
+<div class="footer">
+<hr>Generated by GTK-Doc V1.32.1</div>
+</body>
+</html>

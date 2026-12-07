@@ -1,0 +1,1270 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>GladeCommand: Glade User Interface Designer Reference Manual</title>
+<meta name="generator" content="DocBook XSL Stylesheets Vsnapshot">
+<link rel="home" href="index.html" title="Glade User Interface Designer Reference Manual">
+<link rel="up" href="core.html" title="Part II. Glade Core">
+<link rel="prev" href="gladeui-GladePropertyDef.html" title="GladePropertyDef">
+<link rel="next" href="GladeClipboard.html" title="GladeClipboard">
+<meta name="generator" content="GTK-Doc V1.32.1 (XML mode)">
+<link rel="stylesheet" href="style.css" type="text/css">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table class="navigation" id="top" width="100%" summary="Navigation header" cellpadding="2" cellspacing="5"><tr valign="middle">
+<td width="100%" align="left" class="shortcuts">
+<a href="#" class="shortcut">Top</a><span id="nav_description">  <span class="dim">|</span> 
+                  <a href="#GladeCommand.description" class="shortcut">Description</a></span><span id="nav_hierarchy">  <span class="dim">|</span> 
+                  <a href="#GladeCommand.object-hierarchy" class="shortcut">Object Hierarchy</a></span>
+</td>
+<td><a accesskey="h" href="index.html"><img src="home.png" width="16" height="16" border="0" alt="Home"></a></td>
+<td><a accesskey="u" href="core.html"><img src="up.png" width="16" height="16" border="0" alt="Up"></a></td>
+<td><a accesskey="p" href="gladeui-GladePropertyDef.html"><img src="left.png" width="16" height="16" border="0" alt="Prev"></a></td>
+<td><a accesskey="n" href="GladeClipboard.html"><img src="right.png" width="16" height="16" border="0" alt="Next"></a></td>
+</tr></table>
+<div class="refentry">
+<a name="GladeCommand"></a><div class="titlepage"></div>
+<div class="refnamediv"><table width="100%"><tr>
+<td valign="top">
+<h2><span class="refentrytitle"><a name="GladeCommand.top_of_page"></a>GladeCommand</span></h2>
+<p>GladeCommand — An event filter to implement the Undo/Redo stack.</p>
+</td>
+<td class="gallery_image" valign="top" align="right"></td>
+</tr></table></div>
+<div class="refsect1">
+<a name="GladeCommand.functions"></a><h2>Functions</h2>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="functions_proto_type">
+<col class="functions_proto_name">
+</colgroup>
+<tbody>
+<tr>
+<td class="function_type">
+<span class="returnvalue">void</span>
+</td>
+<td class="function_name">
+<a class="link" href="GladeCommand.html#glade-command-push-group" title="glade_command_push_group ()">glade_command_push_group</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<span class="returnvalue">void</span>
+</td>
+<td class="function_name">
+<a class="link" href="GladeCommand.html#glade-command-pop-group" title="glade_command_pop_group ()">glade_command_pop_group</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="returnvalue">gboolean</span></a>
+</td>
+<td class="function_name">
+<a class="link" href="GladeCommand.html#glade-command-execute" title="glade_command_execute ()">glade_command_execute</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="returnvalue">gboolean</span></a>
+</td>
+<td class="function_name">
+<a class="link" href="GladeCommand.html#glade-command-undo" title="glade_command_undo ()">glade_command_undo</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="returnvalue">gboolean</span></a>
+</td>
+<td class="function_name">
+<a class="link" href="GladeCommand.html#glade-command-unifies" title="glade_command_unifies ()">glade_command_unifies</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<span class="returnvalue">void</span>
+</td>
+<td class="function_name">
+<a class="link" href="GladeCommand.html#glade-command-collapse" title="glade_command_collapse ()">glade_command_collapse</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<span class="returnvalue">void</span>
+</td>
+<td class="function_name">
+<a class="link" href="GladeCommand.html#glade-command-set-property" title="glade_command_set_property ()">glade_command_set_property</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<span class="returnvalue">void</span>
+</td>
+<td class="function_name">
+<a class="link" href="GladeCommand.html#glade-command-set-property-value" title="glade_command_set_property_value ()">glade_command_set_property_value</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<span class="returnvalue">void</span>
+</td>
+<td class="function_name">
+<a class="link" href="GladeCommand.html#glade-command-set-properties" title="glade_command_set_properties ()">glade_command_set_properties</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<span class="returnvalue">void</span>
+</td>
+<td class="function_name">
+<a class="link" href="GladeCommand.html#glade-command-set-properties-list" title="glade_command_set_properties_list ()">glade_command_set_properties_list</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<span class="returnvalue">void</span>
+</td>
+<td class="function_name">
+<a class="link" href="GladeCommand.html#glade-command-set-name" title="glade_command_set_name ()">glade_command_set_name</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<span class="returnvalue">void</span>
+</td>
+<td class="function_name">
+<a class="link" href="GladeCommand.html#glade-command-delete" title="glade_command_delete ()">glade_command_delete</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<a class="link" href="GladeWidget.html" title="GladeWidget"><span class="returnvalue">GladeWidget</span></a> *
+</td>
+<td class="function_name">
+<a class="link" href="GladeCommand.html#glade-command-create" title="glade_command_create ()">glade_command_create</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<span class="returnvalue">void</span>
+</td>
+<td class="function_name">
+<a class="link" href="GladeCommand.html#glade-command-cut" title="glade_command_cut ()">glade_command_cut</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<span class="returnvalue">void</span>
+</td>
+<td class="function_name">
+<a class="link" href="GladeCommand.html#glade-command-paste" title="glade_command_paste ()">glade_command_paste</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<span class="returnvalue">void</span>
+</td>
+<td class="function_name">
+<a class="link" href="GladeCommand.html#glade-command-dnd" title="glade_command_dnd ()">glade_command_dnd</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<span class="returnvalue">void</span>
+</td>
+<td class="function_name">
+<a class="link" href="GladeCommand.html#glade-command-add-signal" title="glade_command_add_signal ()">glade_command_add_signal</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<span class="returnvalue">void</span>
+</td>
+<td class="function_name">
+<a class="link" href="GladeCommand.html#glade-command-remove-signal" title="glade_command_remove_signal ()">glade_command_remove_signal</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<span class="returnvalue">void</span>
+</td>
+<td class="function_name">
+<a class="link" href="GladeCommand.html#glade-command-change-signal" title="glade_command_change_signal ()">glade_command_change_signal</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<span class="returnvalue">void</span>
+</td>
+<td class="function_name">
+<a class="link" href="GladeCommand.html#glade-command-set-i18n" title="glade_command_set_i18n ()">glade_command_set_i18n</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<span class="returnvalue">void</span>
+</td>
+<td class="function_name">
+<a class="link" href="GladeCommand.html#glade-command-add" title="glade_command_add ()">glade_command_add</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">const <a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gchar"><span class="returnvalue">gchar</span></a> *
+</td>
+<td class="function_name">
+<a class="link" href="GladeCommand.html#glade-command-description" title="glade_command_description ()">glade_command_description</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gint"><span class="returnvalue">gint</span></a>
+</td>
+<td class="function_name">
+<a class="link" href="GladeCommand.html#glade-command-get-group-depth" title="glade_command_get_group_depth ()">glade_command_get_group_depth</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gint"><span class="returnvalue">gint</span></a>
+</td>
+<td class="function_name">
+<a class="link" href="GladeCommand.html#glade-command-group-id" title="glade_command_group_id ()">glade_command_group_id</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<span class="returnvalue">void</span>
+</td>
+<td class="function_name">
+<a class="link" href="GladeCommand.html#glade-command-lock-widget" title="glade_command_lock_widget ()">glade_command_lock_widget</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<span class="returnvalue">void</span>
+</td>
+<td class="function_name">
+<a class="link" href="GladeCommand.html#glade-command-unlock-widget" title="glade_command_unlock_widget ()">glade_command_unlock_widget</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<span class="returnvalue">void</span>
+</td>
+<td class="function_name">
+<a class="link" href="GladeCommand.html#glade-command-set-project-domain" title="glade_command_set_project_domain ()">glade_command_set_project_domain</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<span class="returnvalue">void</span>
+</td>
+<td class="function_name">
+<a class="link" href="GladeCommand.html#glade-command-set-project-license" title="glade_command_set_project_license ()">glade_command_set_project_license</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<span class="returnvalue">void</span>
+</td>
+<td class="function_name">
+<a class="link" href="GladeCommand.html#glade-command-set-project-resource-path" title="glade_command_set_project_resource_path ()">glade_command_set_project_resource_path</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<span class="returnvalue">void</span>
+</td>
+<td class="function_name">
+<a class="link" href="GladeCommand.html#glade-command-set-project-target" title="glade_command_set_project_target ()">glade_command_set_project_target</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<span class="returnvalue">void</span>
+</td>
+<td class="function_name">
+<a class="link" href="GladeCommand.html#glade-command-set-project-template" title="glade_command_set_project_template ()">glade_command_set_project_template</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<span class="returnvalue">void</span>
+</td>
+<td class="function_name">
+<a class="link" href="GladeCommand.html#glade-command-set-property-enabled" title="glade_command_set_property_enabled ()">glade_command_set_property_enabled</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="refsect1">
+<a name="GladeCommand.other"></a><h2>Types and Values</h2>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="other_proto_type">
+<col class="other_proto_name">
+</colgroup>
+<tbody>
+<tr>
+<td class="datatype_keyword">struct</td>
+<td class="function_name"><a class="link" href="GladeCommand.html#GladeCommandSetPropData" title="struct GladeCommandSetPropData">GladeCommandSetPropData</a></td>
+</tr>
+<tr>
+<td class="datatype_keyword"> </td>
+<td class="function_name"><a class="link" href="GladeCommand.html#GladeCommand-struct" title="GladeCommand">GladeCommand</a></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="refsect1">
+<a name="GladeCommand.object-hierarchy"></a><h2>Object Hierarchy</h2>
+<pre class="screen">    <a href="https://developer.gnome.org/gobject/unstable/gobject-The-Base-Object-Type.html#GObject-struct">GObject</a>
+    <span class="lineart">╰──</span> GladeCommand
+</pre>
+</div>
+<div class="refsect1">
+<a name="GladeCommand.description"></a><h2>Description</h2>
+<p>The Glade Command api allows us to view user actions as items and execute 
+and undo those items; each <a class="link" href="GladeProject.html" title="GladeProject"><span class="type">GladeProject</span></a> has its own Undo/Redo stack.</p>
+</div>
+<div class="refsect1">
+<a name="GladeCommand.functions_details"></a><h2>Functions</h2>
+<div class="refsect2">
+<a name="glade-command-push-group"></a><h3>glade_command_push_group ()</h3>
+<pre class="programlisting"><span class="returnvalue">void</span>
+glade_command_push_group (<em class="parameter"><code>const <a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gchar"><span class="type">gchar</span></a> *fmt</code></em>,
+                          <em class="parameter"><code>...</code></em>);</pre>
+<p>Marks the beginning of a group.</p>
+<div class="refsect3">
+<a name="glade-command-push-group.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody>
+<tr>
+<td class="parameter_name"><p>fmt</p></td>
+<td class="parameter_description"><p>The collective description of the command group.
+only the description of the first group on the
+stack is used when embedding groups.</p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+<tr>
+<td class="parameter_name"><p>...</p></td>
+<td class="parameter_description"><p>args to the format string.</p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-command-pop-group"></a><h3>glade_command_pop_group ()</h3>
+<pre class="programlisting"><span class="returnvalue">void</span>
+glade_command_pop_group (<em class="parameter"><code><span class="type">void</span></code></em>);</pre>
+<p>Mark the end of a command group.</p>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-command-execute"></a><h3>glade_command_execute ()</h3>
+<pre class="programlisting"><a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="returnvalue">gboolean</span></a>
+glade_command_execute (<em class="parameter"><code><a class="link" href="GladeCommand.html" title="GladeCommand"><span class="type">GladeCommand</span></a> *command</code></em>);</pre>
+<p>Executes <em class="parameter"><code>command</code></em>
+</p>
+<div class="refsect3">
+<a name="glade-command-execute.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody><tr>
+<td class="parameter_name"><p>command</p></td>
+<td class="parameter_description"><p>A <a class="link" href="GladeCommand.html" title="GladeCommand"><span class="type">GladeCommand</span></a></p></td>
+<td class="parameter_annotations"> </td>
+</tr></tbody>
+</table></div>
+</div>
+<div class="refsect3">
+<a name="glade-command-execute.returns"></a><h4>Returns</h4>
+<p> whether the command was successfully executed</p>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-command-undo"></a><h3>glade_command_undo ()</h3>
+<pre class="programlisting"><a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="returnvalue">gboolean</span></a>
+glade_command_undo (<em class="parameter"><code><a class="link" href="GladeCommand.html" title="GladeCommand"><span class="type">GladeCommand</span></a> *command</code></em>);</pre>
+<p>Undo the effects of <em class="parameter"><code>command</code></em>
+</p>
+<div class="refsect3">
+<a name="glade-command-undo.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody><tr>
+<td class="parameter_name"><p>command</p></td>
+<td class="parameter_description"><p>A <a class="link" href="GladeCommand.html" title="GladeCommand"><span class="type">GladeCommand</span></a></p></td>
+<td class="parameter_annotations"> </td>
+</tr></tbody>
+</table></div>
+</div>
+<div class="refsect3">
+<a name="glade-command-undo.returns"></a><h4>Returns</h4>
+<p> whether the command was successfully reversed</p>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-command-unifies"></a><h3>glade_command_unifies ()</h3>
+<pre class="programlisting"><a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="returnvalue">gboolean</span></a>
+glade_command_unifies (<em class="parameter"><code><a class="link" href="GladeCommand.html" title="GladeCommand"><span class="type">GladeCommand</span></a> *command</code></em>,
+                       <em class="parameter"><code><a class="link" href="GladeCommand.html" title="GladeCommand"><span class="type">GladeCommand</span></a> *other</code></em>);</pre>
+<p>Checks whether <em class="parameter"><code>command</code></em>
+ and <em class="parameter"><code>other</code></em>
+ can be unified
+to make one single command.</p>
+<div class="refsect3">
+<a name="glade-command-unifies.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody>
+<tr>
+<td class="parameter_name"><p>command</p></td>
+<td class="parameter_description"><p>A <a class="link" href="GladeCommand.html" title="GladeCommand"><span class="type">GladeCommand</span></a></p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+<tr>
+<td class="parameter_name"><p>other</p></td>
+<td class="parameter_description"><p>another <a class="link" href="GladeCommand.html" title="GladeCommand"><span class="type">GladeCommand</span></a></p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="refsect3">
+<a name="glade-command-unifies.returns"></a><h4>Returns</h4>
+<p> whether they can be unified.</p>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-command-collapse"></a><h3>glade_command_collapse ()</h3>
+<pre class="programlisting"><span class="returnvalue">void</span>
+glade_command_collapse (<em class="parameter"><code><a class="link" href="GladeCommand.html" title="GladeCommand"><span class="type">GladeCommand</span></a> *command</code></em>,
+                        <em class="parameter"><code><a class="link" href="GladeCommand.html" title="GladeCommand"><span class="type">GladeCommand</span></a> *other</code></em>);</pre>
+<p>Merges <em class="parameter"><code>other</code></em>
+ into <em class="parameter"><code>command</code></em>
+, so that <em class="parameter"><code>command</code></em>
+ now
+covers both commands and <em class="parameter"><code>other</code></em>
+ can be dispensed with.</p>
+<div class="refsect3">
+<a name="glade-command-collapse.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody>
+<tr>
+<td class="parameter_name"><p>command</p></td>
+<td class="parameter_description"><p>A <a class="link" href="GladeCommand.html" title="GladeCommand"><span class="type">GladeCommand</span></a></p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+<tr>
+<td class="parameter_name"><p>other</p></td>
+<td class="parameter_description"><p>another <a class="link" href="GladeCommand.html" title="GladeCommand"><span class="type">GladeCommand</span></a></p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-command-set-property"></a><h3>glade_command_set_property ()</h3>
+<pre class="programlisting"><span class="returnvalue">void</span>
+glade_command_set_property (<em class="parameter"><code><a class="link" href="GladeProperty.html" title="GladeProperty"><span class="type">GladeProperty</span></a> *property</code></em>,
+                            <em class="parameter"><code>...</code></em>);</pre>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-command-set-property-value"></a><h3>glade_command_set_property_value ()</h3>
+<pre class="programlisting"><span class="returnvalue">void</span>
+glade_command_set_property_value (<em class="parameter"><code><a class="link" href="GladeProperty.html" title="GladeProperty"><span class="type">GladeProperty</span></a> *property</code></em>,
+                                  <em class="parameter"><code>const <a href="https://developer.gnome.org/gobject/unstable/gobject-Generic-values.html#GValue-struct"><span class="type">GValue</span></a> *value</code></em>);</pre>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-command-set-properties"></a><h3>glade_command_set_properties ()</h3>
+<pre class="programlisting"><span class="returnvalue">void</span>
+glade_command_set_properties (<em class="parameter"><code><a class="link" href="GladeProperty.html" title="GladeProperty"><span class="type">GladeProperty</span></a> *property</code></em>,
+                              <em class="parameter"><code>const <a href="https://developer.gnome.org/gobject/unstable/gobject-Generic-values.html#GValue-struct"><span class="type">GValue</span></a> *old_value</code></em>,
+                              <em class="parameter"><code>const <a href="https://developer.gnome.org/gobject/unstable/gobject-Generic-values.html#GValue-struct"><span class="type">GValue</span></a> *new_value</code></em>,
+                              <em class="parameter"><code>...</code></em>);</pre>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-command-set-properties-list"></a><h3>glade_command_set_properties_list ()</h3>
+<pre class="programlisting"><span class="returnvalue">void</span>
+glade_command_set_properties_list (<em class="parameter"><code><a class="link" href="GladeProject.html" title="GladeProject"><span class="type">GladeProject</span></a> *project</code></em>,
+                                   <em class="parameter"><code><a href="https://developer.gnome.org/glib/unstable/glib-Doubly-Linked-Lists.html#GList"><span class="type">GList</span></a> *props</code></em>);</pre>
+<div class="refsect3">
+<a name="glade-command-set-properties-list.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody>
+<tr>
+<td class="parameter_name"><p>project</p></td>
+<td class="parameter_description"><p>a <a class="link" href="GladeProject.html" title="GladeProject"><span class="type">GladeProject</span></a></p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+<tr>
+<td class="parameter_name"><p>props</p></td>
+<td class="parameter_description"><p>List of <a class="link" href="GladeProperty.html" title="GladeProperty"><span class="type">GladeProperty</span></a>. </p></td>
+<td class="parameter_annotations"><span class="annotation">[<acronym title="Generics and defining elements of containers and arrays."><span class="acronym">element-type</span></acronym> GladeProperty]</span></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-command-set-name"></a><h3>glade_command_set_name ()</h3>
+<pre class="programlisting"><span class="returnvalue">void</span>
+glade_command_set_name (<em class="parameter"><code><a class="link" href="GladeWidget.html" title="GladeWidget"><span class="type">GladeWidget</span></a> *glade_widget</code></em>,
+                        <em class="parameter"><code>const <a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gchar"><span class="type">gchar</span></a> *name</code></em>);</pre>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-command-delete"></a><h3>glade_command_delete ()</h3>
+<pre class="programlisting"><span class="returnvalue">void</span>
+glade_command_delete (<em class="parameter"><code><a href="https://developer.gnome.org/glib/unstable/glib-Doubly-Linked-Lists.html#GList"><span class="type">GList</span></a> *widgets</code></em>);</pre>
+<p>Performs a delete command on the list of widgets.</p>
+<div class="refsect3">
+<a name="glade-command-delete.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody><tr>
+<td class="parameter_name"><p>widgets</p></td>
+<td class="parameter_description"><p>a <a href="https://developer.gnome.org/glib/unstable/glib-Doubly-Linked-Lists.html#GList"><span class="type">GList</span></a> of <a href="GladeWidget.html#GladeWidget-struct"><span class="type">GladeWidgets</span></a>. </p></td>
+<td class="parameter_annotations"><span class="annotation">[<acronym title="Generics and defining elements of containers and arrays."><span class="acronym">element-type</span></acronym> GladeWidget]</span></td>
+</tr></tbody>
+</table></div>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-command-create"></a><h3>glade_command_create ()</h3>
+<pre class="programlisting"><a class="link" href="GladeWidget.html" title="GladeWidget"><span class="returnvalue">GladeWidget</span></a> *
+glade_command_create (<em class="parameter"><code><a class="link" href="GladeWidgetAdaptor.html" title="GladeWidgetAdaptor"><span class="type">GladeWidgetAdaptor</span></a> *adaptor</code></em>,
+                      <em class="parameter"><code><a class="link" href="GladeWidget.html" title="GladeWidget"><span class="type">GladeWidget</span></a> *parent</code></em>,
+                      <em class="parameter"><code><a class="link" href="GladePlaceholder.html" title="GladePlaceholder"><span class="type">GladePlaceholder</span></a> *placeholder</code></em>,
+                      <em class="parameter"><code><a class="link" href="GladeProject.html" title="GladeProject"><span class="type">GladeProject</span></a> *project</code></em>);</pre>
+<p>Creates a new widget using <em class="parameter"><code>adaptor</code></em>
+ and put in place of the <em class="parameter"><code>placeholder</code></em>
+
+in the <em class="parameter"><code>project</code></em>
+</p>
+<div class="refsect3">
+<a name="glade-command-create.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody>
+<tr>
+<td class="parameter_name"><p>adaptor</p></td>
+<td class="parameter_description"><p>A <a class="link" href="GladeWidgetAdaptor.html" title="GladeWidgetAdaptor"><span class="type">GladeWidgetAdaptor</span></a></p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+<tr>
+<td class="parameter_name"><p>parent</p></td>
+<td class="parameter_description"><p>the parent <a class="link" href="GladeWidget.html" title="GladeWidget"><span class="type">GladeWidget</span></a> to add the new widget to. </p></td>
+<td class="parameter_annotations"><span class="annotation">[<acronym title="NULL may be passed as the value in, out, in-out; or as a return value."><span class="acronym">nullable</span></acronym>]</span></td>
+</tr>
+<tr>
+<td class="parameter_name"><p>placeholder</p></td>
+<td class="parameter_description"><p>the placeholder which will be substituted by the widget. </p></td>
+<td class="parameter_annotations"><span class="annotation">[<acronym title="NULL may be passed as the value in, out, in-out; or as a return value."><span class="acronym">nullable</span></acronym>]</span></td>
+</tr>
+<tr>
+<td class="parameter_name"><p>project</p></td>
+<td class="parameter_description"><p>the project his widget belongs to.</p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="refsect3">
+<a name="glade-command-create.returns"></a><h4>Returns</h4>
+<p>the newly created widget. </p>
+<p><span class="annotation">[<acronym title="Free data after the code is done."><span class="acronym">transfer full</span></acronym>]</span></p>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-command-cut"></a><h3>glade_command_cut ()</h3>
+<pre class="programlisting"><span class="returnvalue">void</span>
+glade_command_cut (<em class="parameter"><code><a href="https://developer.gnome.org/glib/unstable/glib-Doubly-Linked-Lists.html#GList"><span class="type">GList</span></a> *widgets</code></em>);</pre>
+<p>Removes the list of widgets and adds them to the clipboard.</p>
+<div class="refsect3">
+<a name="glade-command-cut.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody><tr>
+<td class="parameter_name"><p>widgets</p></td>
+<td class="parameter_description"><p>a <a href="https://developer.gnome.org/glib/unstable/glib-Doubly-Linked-Lists.html#GList"><span class="type">GList</span></a> of <a href="GladeWidget.html#GladeWidget-struct"><span class="type">GladeWidgets</span></a>. </p></td>
+<td class="parameter_annotations"><span class="annotation">[<acronym title="Generics and defining elements of containers and arrays."><span class="acronym">element-type</span></acronym> GladeWidget]</span></td>
+</tr></tbody>
+</table></div>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-command-paste"></a><h3>glade_command_paste ()</h3>
+<pre class="programlisting"><span class="returnvalue">void</span>
+glade_command_paste (<em class="parameter"><code><a href="https://developer.gnome.org/glib/unstable/glib-Doubly-Linked-Lists.html#GList"><span class="type">GList</span></a> *widgets</code></em>,
+                     <em class="parameter"><code><a class="link" href="GladeWidget.html" title="GladeWidget"><span class="type">GladeWidget</span></a> *parent</code></em>,
+                     <em class="parameter"><code><a class="link" href="GladePlaceholder.html" title="GladePlaceholder"><span class="type">GladePlaceholder</span></a> *placeholder</code></em>,
+                     <em class="parameter"><code><a class="link" href="GladeProject.html" title="GladeProject"><span class="type">GladeProject</span></a> *project</code></em>);</pre>
+<p>Performs a paste command on all widgets in <em class="parameter"><code>widgets</code></em>
+ to <em class="parameter"><code>parent</code></em>
+, possibly
+replacing <em class="parameter"><code>placeholder</code></em>
+ (note toplevels dont need a parent; the active project
+will be used when pasting toplevel objects).</p>
+<div class="refsect3">
+<a name="glade-command-paste.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody>
+<tr>
+<td class="parameter_name"><p>widgets</p></td>
+<td class="parameter_description"><p>a <a href="https://developer.gnome.org/glib/unstable/glib-Doubly-Linked-Lists.html#GList"><span class="type">GList</span></a> of <a class="link" href="GladeWidget.html" title="GladeWidget"><span class="type">GladeWidget</span></a>. </p></td>
+<td class="parameter_annotations"><span class="annotation">[<acronym title="Generics and defining elements of containers and arrays."><span class="acronym">element-type</span></acronym> GladeWidget]</span></td>
+</tr>
+<tr>
+<td class="parameter_name"><p>parent</p></td>
+<td class="parameter_description"><p>a <a class="link" href="GladeWidget.html" title="GladeWidget"><span class="type">GladeWidget</span></a>. </p></td>
+<td class="parameter_annotations"><span class="annotation">[<acronym title="NULL is OK, both for passing and for returning."><span class="acronym">allow-none</span></acronym>]</span></td>
+</tr>
+<tr>
+<td class="parameter_name"><p>placeholder</p></td>
+<td class="parameter_description"><p>a <a class="link" href="GladePlaceholder.html" title="GladePlaceholder"><span class="type">GladePlaceholder</span></a>. </p></td>
+<td class="parameter_annotations"><span class="annotation">[<acronym title="NULL is OK, both for passing and for returning."><span class="acronym">allow-none</span></acronym>]</span></td>
+</tr>
+<tr>
+<td class="parameter_name"><p>project</p></td>
+<td class="parameter_description"><p>a <a class="link" href="GladeProject.html" title="GladeProject"><span class="type">GladeProject</span></a></p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-command-dnd"></a><h3>glade_command_dnd ()</h3>
+<pre class="programlisting"><span class="returnvalue">void</span>
+glade_command_dnd (<em class="parameter"><code><a href="https://developer.gnome.org/glib/unstable/glib-Doubly-Linked-Lists.html#GList"><span class="type">GList</span></a> *widgets</code></em>,
+                   <em class="parameter"><code><a class="link" href="GladeWidget.html" title="GladeWidget"><span class="type">GladeWidget</span></a> *parent</code></em>,
+                   <em class="parameter"><code><a class="link" href="GladePlaceholder.html" title="GladePlaceholder"><span class="type">GladePlaceholder</span></a> *placeholder</code></em>);</pre>
+<p>Performs a drag-n-drop command, i.e. removes the list of widgets and adds them 
+to the new parent, possibly replacing <em class="parameter"><code>placeholder</code></em>
+ (note toplevels dont need a 
+parent; the active project will be used when pasting toplevel objects).</p>
+<div class="refsect3">
+<a name="glade-command-dnd.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody>
+<tr>
+<td class="parameter_name"><p>widgets</p></td>
+<td class="parameter_description"><p>a <a href="https://developer.gnome.org/glib/unstable/glib-Doubly-Linked-Lists.html#GList"><span class="type">GList</span></a> of <a class="link" href="GladeWidget.html" title="GladeWidget"><span class="type">GladeWidget</span></a>. </p></td>
+<td class="parameter_annotations"><span class="annotation">[<acronym title="Generics and defining elements of containers and arrays."><span class="acronym">element-type</span></acronym> GladeWidget]</span></td>
+</tr>
+<tr>
+<td class="parameter_name"><p>parent</p></td>
+<td class="parameter_description"><p>a <a class="link" href="GladeWidget.html" title="GladeWidget"><span class="type">GladeWidget</span></a>. </p></td>
+<td class="parameter_annotations"><span class="annotation">[<acronym title="NULL is OK, both for passing and for returning."><span class="acronym">allow-none</span></acronym>]</span></td>
+</tr>
+<tr>
+<td class="parameter_name"><p>placeholder</p></td>
+<td class="parameter_description"><p>a <a class="link" href="GladePlaceholder.html" title="GladePlaceholder"><span class="type">GladePlaceholder</span></a>. </p></td>
+<td class="parameter_annotations"><span class="annotation">[<acronym title="NULL is OK, both for passing and for returning."><span class="acronym">allow-none</span></acronym>]</span></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-command-add-signal"></a><h3>glade_command_add_signal ()</h3>
+<pre class="programlisting"><span class="returnvalue">void</span>
+glade_command_add_signal (<em class="parameter"><code><a class="link" href="GladeWidget.html" title="GladeWidget"><span class="type">GladeWidget</span></a> *glade_widget</code></em>,
+                          <em class="parameter"><code>const <a class="link" href="GladeSignal.html" title="GladeSignal"><span class="type">GladeSignal</span></a> *signal</code></em>);</pre>
+<p>TODO: write me</p>
+<div class="refsect3">
+<a name="glade-command-add-signal.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody>
+<tr>
+<td class="parameter_name"><p>glade_widget</p></td>
+<td class="parameter_description"><p>a <a class="link" href="GladeWidget.html" title="GladeWidget"><span class="type">GladeWidget</span></a></p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+<tr>
+<td class="parameter_name"><p>signal</p></td>
+<td class="parameter_description"><p>a <a class="link" href="GladeSignal.html" title="GladeSignal"><span class="type">GladeSignal</span></a></p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-command-remove-signal"></a><h3>glade_command_remove_signal ()</h3>
+<pre class="programlisting"><span class="returnvalue">void</span>
+glade_command_remove_signal (<em class="parameter"><code><a class="link" href="GladeWidget.html" title="GladeWidget"><span class="type">GladeWidget</span></a> *glade_widget</code></em>,
+                             <em class="parameter"><code>const <a class="link" href="GladeSignal.html" title="GladeSignal"><span class="type">GladeSignal</span></a> *signal</code></em>);</pre>
+<p>TODO: write me</p>
+<div class="refsect3">
+<a name="glade-command-remove-signal.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody>
+<tr>
+<td class="parameter_name"><p>glade_widget</p></td>
+<td class="parameter_description"><p>a <a class="link" href="GladeWidget.html" title="GladeWidget"><span class="type">GladeWidget</span></a></p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+<tr>
+<td class="parameter_name"><p>signal</p></td>
+<td class="parameter_description"><p>a <a class="link" href="GladeSignal.html" title="GladeSignal"><span class="type">GladeSignal</span></a></p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-command-change-signal"></a><h3>glade_command_change_signal ()</h3>
+<pre class="programlisting"><span class="returnvalue">void</span>
+glade_command_change_signal (<em class="parameter"><code><a class="link" href="GladeWidget.html" title="GladeWidget"><span class="type">GladeWidget</span></a> *glade_widget</code></em>,
+                             <em class="parameter"><code>const <a class="link" href="GladeSignal.html" title="GladeSignal"><span class="type">GladeSignal</span></a> *old_signal</code></em>,
+                             <em class="parameter"><code>const <a class="link" href="GladeSignal.html" title="GladeSignal"><span class="type">GladeSignal</span></a> *new_signal</code></em>);</pre>
+<p>TODO: write me</p>
+<div class="refsect3">
+<a name="glade-command-change-signal.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody>
+<tr>
+<td class="parameter_name"><p>glade_widget</p></td>
+<td class="parameter_description"><p>a <a class="link" href="GladeWidget.html" title="GladeWidget"><span class="type">GladeWidget</span></a></p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+<tr>
+<td class="parameter_name"><p>old_signal</p></td>
+<td class="parameter_description"><p>a <a class="link" href="GladeSignal.html" title="GladeSignal"><span class="type">GladeSignal</span></a></p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+<tr>
+<td class="parameter_name"><p>new_signal</p></td>
+<td class="parameter_description"><p>a <a class="link" href="GladeSignal.html" title="GladeSignal"><span class="type">GladeSignal</span></a></p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-command-set-i18n"></a><h3>glade_command_set_i18n ()</h3>
+<pre class="programlisting"><span class="returnvalue">void</span>
+glade_command_set_i18n (<em class="parameter"><code><a class="link" href="GladeProperty.html" title="GladeProperty"><span class="type">GladeProperty</span></a> *property</code></em>,
+                        <em class="parameter"><code><a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="type">gboolean</span></a> translatable</code></em>,
+                        <em class="parameter"><code>const <a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gchar"><span class="type">gchar</span></a> *context</code></em>,
+                        <em class="parameter"><code>const <a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gchar"><span class="type">gchar</span></a> *comment</code></em>);</pre>
+<p>Sets the i18n data on the property.</p>
+<div class="refsect3">
+<a name="glade-command-set-i18n.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody>
+<tr>
+<td class="parameter_name"><p>property</p></td>
+<td class="parameter_description"><p>a <a class="link" href="GladeProperty.html" title="GladeProperty"><span class="type">GladeProperty</span></a></p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+<tr>
+<td class="parameter_name"><p>translatable</p></td>
+<td class="parameter_description"><p>a <a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="type">gboolean</span></a></p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+<tr>
+<td class="parameter_name"><p>context</p></td>
+<td class="parameter_description"><p>a <span class="type">const</span> gchar *</p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+<tr>
+<td class="parameter_name"><p>comment</p></td>
+<td class="parameter_description"><p>a <span class="type">const</span> gchar *</p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-command-add"></a><h3>glade_command_add ()</h3>
+<pre class="programlisting"><span class="returnvalue">void</span>
+glade_command_add (<em class="parameter"><code><a href="https://developer.gnome.org/glib/unstable/glib-Doubly-Linked-Lists.html#GList"><span class="type">GList</span></a> *widgets</code></em>,
+                   <em class="parameter"><code><a class="link" href="GladeWidget.html" title="GladeWidget"><span class="type">GladeWidget</span></a> *parent</code></em>,
+                   <em class="parameter"><code><a class="link" href="GladePlaceholder.html" title="GladePlaceholder"><span class="type">GladePlaceholder</span></a> *placeholder</code></em>,
+                   <em class="parameter"><code><a class="link" href="GladeProject.html" title="GladeProject"><span class="type">GladeProject</span></a> *project</code></em>,
+                   <em class="parameter"><code><a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="type">gboolean</span></a> pasting</code></em>);</pre>
+<p>Performs an add command on all widgets in <em class="parameter"><code>widgets</code></em>
+ to <em class="parameter"><code>parent</code></em>
+, possibly
+replacing <em class="parameter"><code>placeholder</code></em>
+ (note toplevels don't need a parent; the active project
+will be used when pasting toplevel objects).
+Pasted widgets will persist packing properties from their cut/copy source
+while newly added widgets will prefer packing defaults.</p>
+<div class="refsect3">
+<a name="glade-command-add.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody>
+<tr>
+<td class="parameter_name"><p>widgets</p></td>
+<td class="parameter_description"><p>a <a href="https://developer.gnome.org/glib/unstable/glib-Doubly-Linked-Lists.html#GList"><span class="type">GList</span></a>. </p></td>
+<td class="parameter_annotations"><span class="annotation">[<acronym title="Generics and defining elements of containers and arrays."><span class="acronym">element-type</span></acronym> GladeWidget]</span></td>
+</tr>
+<tr>
+<td class="parameter_name"><p>parent</p></td>
+<td class="parameter_description"><p>a <a class="link" href="GladeWidget.html" title="GladeWidget"><span class="type">GladeWidget</span></a></p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+<tr>
+<td class="parameter_name"><p>placeholder</p></td>
+<td class="parameter_description"><p>a <a class="link" href="GladePlaceholder.html" title="GladePlaceholder"><span class="type">GladePlaceholder</span></a></p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+<tr>
+<td class="parameter_name"><p>project</p></td>
+<td class="parameter_description"><p>a <a class="link" href="GladeProject.html" title="GladeProject"><span class="type">GladeProject</span></a></p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+<tr>
+<td class="parameter_name"><p>pasting</p></td>
+<td class="parameter_description"><p>whether we are pasting an existing widget or creating a new one.</p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-command-description"></a><h3>glade_command_description ()</h3>
+<pre class="programlisting">const <a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gchar"><span class="returnvalue">gchar</span></a> *
+glade_command_description (<em class="parameter"><code><a class="link" href="GladeCommand.html" title="GladeCommand"><span class="type">GladeCommand</span></a> *command</code></em>);</pre>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-command-get-group-depth"></a><h3>glade_command_get_group_depth ()</h3>
+<pre class="programlisting"><a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gint"><span class="returnvalue">gint</span></a>
+glade_command_get_group_depth (<em class="parameter"><code><span class="type">void</span></code></em>);</pre>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-command-group-id"></a><h3>glade_command_group_id ()</h3>
+<pre class="programlisting"><a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gint"><span class="returnvalue">gint</span></a>
+glade_command_group_id (<em class="parameter"><code><a class="link" href="GladeCommand.html" title="GladeCommand"><span class="type">GladeCommand</span></a> *command</code></em>);</pre>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-command-lock-widget"></a><h3>glade_command_lock_widget ()</h3>
+<pre class="programlisting"><span class="returnvalue">void</span>
+glade_command_lock_widget (<em class="parameter"><code><a class="link" href="GladeWidget.html" title="GladeWidget"><span class="type">GladeWidget</span></a> *widget</code></em>,
+                           <em class="parameter"><code><a class="link" href="GladeWidget.html" title="GladeWidget"><span class="type">GladeWidget</span></a> *locked</code></em>);</pre>
+<p>Sets <em class="parameter"><code>locked</code></em>
+ to be in a locked up state
+spoken for by <em class="parameter"><code>widget</code></em>
+, locked widgets cannot
+be removed from the project until unlocked.</p>
+<div class="refsect3">
+<a name="glade-command-lock-widget.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody>
+<tr>
+<td class="parameter_name"><p>widget</p></td>
+<td class="parameter_description"><p>A <a class="link" href="GladeWidget.html" title="GladeWidget"><span class="type">GladeWidget</span></a></p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+<tr>
+<td class="parameter_name"><p>locked</p></td>
+<td class="parameter_description"><p>The <a class="link" href="GladeWidget.html" title="GladeWidget"><span class="type">GladeWidget</span></a> to lock</p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-command-unlock-widget"></a><h3>glade_command_unlock_widget ()</h3>
+<pre class="programlisting"><span class="returnvalue">void</span>
+glade_command_unlock_widget (<em class="parameter"><code><a class="link" href="GladeWidget.html" title="GladeWidget"><span class="type">GladeWidget</span></a> *widget</code></em>);</pre>
+<p>Unlocks <em class="parameter"><code>widget</code></em>
+ so that it can be removed
+from the project again</p>
+<div class="refsect3">
+<a name="glade-command-unlock-widget.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody><tr>
+<td class="parameter_name"><p>widget</p></td>
+<td class="parameter_description"><p>A <a class="link" href="GladeWidget.html" title="GladeWidget"><span class="type">GladeWidget</span></a></p></td>
+<td class="parameter_annotations"> </td>
+</tr></tbody>
+</table></div>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-command-set-project-domain"></a><h3>glade_command_set_project_domain ()</h3>
+<pre class="programlisting"><span class="returnvalue">void</span>
+glade_command_set_project_domain (<em class="parameter"><code><a class="link" href="GladeProject.html" title="GladeProject"><span class="type">GladeProject</span></a> *project</code></em>,
+                                  <em class="parameter"><code>const <a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gchar"><span class="type">gchar</span></a> *domain</code></em>);</pre>
+<p>Sets <em class="parameter"><code>domain</code></em>
+ as the translation domain for <em class="parameter"><code>project</code></em>
+.</p>
+<div class="refsect3">
+<a name="glade-command-set-project-domain.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody>
+<tr>
+<td class="parameter_name"><p>project</p></td>
+<td class="parameter_description"><p>A <a class="link" href="GladeProject.html" title="GladeProject"><span class="type">GladeProject</span></a></p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+<tr>
+<td class="parameter_name"><p>domain</p></td>
+<td class="parameter_description"><p>The translation domain for <em class="parameter"><code>project</code></em>
+</p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-command-set-project-license"></a><h3>glade_command_set_project_license ()</h3>
+<pre class="programlisting"><span class="returnvalue">void</span>
+glade_command_set_project_license (<em class="parameter"><code><a class="link" href="GladeProject.html" title="GladeProject"><span class="type">GladeProject</span></a> *project</code></em>,
+                                   <em class="parameter"><code>const <a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gchar"><span class="type">gchar</span></a> *license</code></em>);</pre>
+<p>Sets the license agreement for <em class="parameter"><code>project</code></em>
+. It will be saved in the xml as comment.</p>
+<div class="refsect3">
+<a name="glade-command-set-project-license.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody>
+<tr>
+<td class="parameter_name"><p>project</p></td>
+<td class="parameter_description"><p>A <a class="link" href="GladeProject.html" title="GladeProject"><span class="type">GladeProject</span></a></p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+<tr>
+<td class="parameter_name"><p>license</p></td>
+<td class="parameter_description"><p>License of <em class="parameter"><code>project</code></em>
+</p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-command-set-project-resource-path"></a><h3>glade_command_set_project_resource_path ()</h3>
+<pre class="programlisting"><span class="returnvalue">void</span>
+glade_command_set_project_resource_path
+                               (<em class="parameter"><code><a class="link" href="GladeProject.html" title="GladeProject"><span class="type">GladeProject</span></a> *project</code></em>,
+                                <em class="parameter"><code>const <a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gchar"><span class="type">gchar</span></a> *path</code></em>);</pre>
+<p>Sets a resource path <em class="parameter"><code>project</code></em>
+.</p>
+<div class="refsect3">
+<a name="glade-command-set-project-resource-path.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody>
+<tr>
+<td class="parameter_name"><p>project</p></td>
+<td class="parameter_description"><p>A <a class="link" href="GladeProject.html" title="GladeProject"><span class="type">GladeProject</span></a></p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+<tr>
+<td class="parameter_name"><p>path</p></td>
+<td class="parameter_description"><p>path to load resources from. </p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-command-set-project-target"></a><h3>glade_command_set_project_target ()</h3>
+<pre class="programlisting"><span class="returnvalue">void</span>
+glade_command_set_project_target (<em class="parameter"><code><a class="link" href="GladeProject.html" title="GladeProject"><span class="type">GladeProject</span></a> *project</code></em>,
+                                  <em class="parameter"><code>const <a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gchar"><span class="type">gchar</span></a> *catalog</code></em>,
+                                  <em class="parameter"><code><a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gint"><span class="type">gint</span></a> major</code></em>,
+                                  <em class="parameter"><code><a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gint"><span class="type">gint</span></a> minor</code></em>);</pre>
+<p>Sets the target of <em class="parameter"><code>catalog</code></em>
+ to <em class="parameter"><code>major</code></em>
+.<em class="parameter"><code>minor</code></em>
+ in <em class="parameter"><code>project</code></em>
+.</p>
+<div class="refsect3">
+<a name="glade-command-set-project-target.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody>
+<tr>
+<td class="parameter_name"><p>project</p></td>
+<td class="parameter_description"><p>A <a class="link" href="GladeProject.html" title="GladeProject"><span class="type">GladeProject</span></a></p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+<tr>
+<td class="parameter_name"><p>catalog</p></td>
+<td class="parameter_description"><p>The name of the catalog to set the project's target for</p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+<tr>
+<td class="parameter_name"><p>major</p></td>
+<td class="parameter_description"><p>The new major version of <em class="parameter"><code>catalog</code></em>
+to target</p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+<tr>
+<td class="parameter_name"><p>minor</p></td>
+<td class="parameter_description"><p>The new minor version of <em class="parameter"><code>catalog</code></em>
+to target</p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-command-set-project-template"></a><h3>glade_command_set_project_template ()</h3>
+<pre class="programlisting"><span class="returnvalue">void</span>
+glade_command_set_project_template (<em class="parameter"><code><a class="link" href="GladeProject.html" title="GladeProject"><span class="type">GladeProject</span></a> *project</code></em>,
+                                    <em class="parameter"><code><a class="link" href="GladeWidget.html" title="GladeWidget"><span class="type">GladeWidget</span></a> *widget</code></em>);</pre>
+<p>Sets <em class="parameter"><code>widget</code></em>
+ to be the template widget in <em class="parameter"><code>project</code></em>
+.</p>
+<div class="refsect3">
+<a name="glade-command-set-project-template.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody>
+<tr>
+<td class="parameter_name"><p>project</p></td>
+<td class="parameter_description"><p>A <a class="link" href="GladeProject.html" title="GladeProject"><span class="type">GladeProject</span></a></p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+<tr>
+<td class="parameter_name"><p>widget</p></td>
+<td class="parameter_description"><p>The <a class="link" href="GladeWidget.html" title="GladeWidget"><span class="type">GladeWidget</span></a> to make template</p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-command-set-property-enabled"></a><h3>glade_command_set_property_enabled ()</h3>
+<pre class="programlisting"><span class="returnvalue">void</span>
+glade_command_set_property_enabled (<em class="parameter"><code><a class="link" href="GladeProperty.html" title="GladeProperty"><span class="type">GladeProperty</span></a> *property</code></em>,
+                                    <em class="parameter"><code><a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="type">gboolean</span></a> enabled</code></em>);</pre>
+<p>Enables or disables <em class="parameter"><code>property</code></em>
+.</p>
+<p><em class="parameter"><code>property</code></em>
+ must be an optional property.</p>
+<div class="refsect3">
+<a name="glade-command-set-property-enabled.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody>
+<tr>
+<td class="parameter_name"><p>property</p></td>
+<td class="parameter_description"><p>An optional <a class="link" href="GladeProperty.html" title="GladeProperty"><span class="type">GladeProperty</span></a></p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+<tr>
+<td class="parameter_name"><p>enabled</p></td>
+<td class="parameter_description"><p>Whether the property should be enabled</p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+</div>
+<div class="refsect1">
+<a name="GladeCommand.other_details"></a><h2>Types and Values</h2>
+<div class="refsect2">
+<a name="GladeCommandSetPropData"></a><h3>struct GladeCommandSetPropData</h3>
+<pre class="programlisting">struct GladeCommandSetPropData {
+  GladeProperty *property;
+  GValue        *new_value;
+  GValue        *old_value;
+};
+</pre>
+<p><a class="link" href="GladeProperty.html" title="GladeProperty"><span class="type">GladeProperty</span></a> can be set in a list as one command,
+for Undo purposes; we store the list of <a class="link" href="GladeCommand.html#GladeCommandSetPropData" title="struct GladeCommandSetPropData"><span class="type">GladeCommandSetPropData</span></a> with
+their old and new <a href="https://developer.gnome.org/gobject/unstable/gobject-Generic-values.html#GValue-struct"><span class="type">GValue</span></a>.</p>
+<div class="refsect3">
+<a name="GladeCommandSetPropData.members"></a><h4>Members</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="300px" class="struct_members_name">
+<col class="struct_members_description">
+<col width="200px" class="struct_members_annotations">
+</colgroup>
+<tbody>
+<tr>
+<td class="struct_member_name"><p><a class="link" href="GladeProperty.html" title="GladeProperty"><span class="type">GladeProperty</span></a> *<em class="structfield"><code><a name="GladeCommandSetPropData.property"></a>property</code></em>;</p></td>
+<td class="struct_member_description"><p>A <a class="link" href="GladeProperty.html" title="GladeProperty"><span class="type">GladeProperty</span></a> to set</p></td>
+<td class="struct_member_annotations"> </td>
+</tr>
+<tr>
+<td class="struct_member_name"><p><a href="https://developer.gnome.org/gobject/unstable/gobject-Generic-values.html#GValue-struct"><span class="type">GValue</span></a> *<em class="structfield"><code><a name="GladeCommandSetPropData.new-value"></a>new_value</code></em>;</p></td>
+<td class="struct_member_description"><p>The new <a href="https://developer.gnome.org/gobject/unstable/gobject-Generic-values.html#GValue-struct"><span class="type">GValue</span></a> to assign to <em class="parameter"><code>property</code></em>
+</p></td>
+<td class="struct_member_annotations"> </td>
+</tr>
+<tr>
+<td class="struct_member_name"><p><a href="https://developer.gnome.org/gobject/unstable/gobject-Generic-values.html#GValue-struct"><span class="type">GValue</span></a> *<em class="structfield"><code><a name="GladeCommandSetPropData.old-value"></a>old_value</code></em>;</p></td>
+<td class="struct_member_description"><p>The old <a href="https://developer.gnome.org/gobject/unstable/gobject-Generic-values.html#GValue-struct"><span class="type">GValue</span></a> of <em class="parameter"><code>property</code></em>
+</p></td>
+<td class="struct_member_annotations"> </td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="GladeCommand-struct"></a><h3>GladeCommand</h3>
+<pre class="programlisting">typedef struct _GladeCommand GladeCommand;</pre>
+</div>
+</div>
+</div>
+<div class="footer">
+<hr>Generated by GTK-Doc V1.32.1</div>
+</body>
+</html>

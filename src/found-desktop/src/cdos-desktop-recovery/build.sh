@@ -59,6 +59,5 @@ meson setup "$work/build" "$sources/found-desktop-4.0.1" --prefix=/usr --libdir=
     --libexecdir=libexec --buildtype=plain -Dtests=false -Dgtk_doc=false -Dintrospection=false -Dalsa=false
 ninja -C "$work/build" -j 4 src/libcdos-desktop.so
 
-library="$work/build/src/libcdos-desktop.so"
-patchelf --set-rpath '$ORIGIN:/usr/lib/x86_64-linux-gnu/mutter-6' "$library"
-install -D -s -m 755 "$library" "$output"
+meson install -C "$work/build" --no-rebuild --tags vos-cdos-desktop --destdir "$work/stage"
+install -D -s -m 755 "$work/stage/usr/lib/x86_64-linux-gnu/found-desktop/libcdos-desktop.so" "$output"

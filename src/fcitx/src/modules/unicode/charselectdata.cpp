@@ -26,7 +26,7 @@
 #include <string_view>
 #include <utility>
 #include <vector>
-#include <format>
+#include <fmt/format.h>
 #include <span>
 #include "fcitx-utils/charutils.h"
 #include "fcitx-utils/i18n.h"
@@ -67,7 +67,7 @@ const char JAMO_T_TABLE[][4] = {
 };
 
 std::string FormatCode(uint32_t code, int length, const char *prefix) {
-    return std::format("{0}{1:0{2}x}", prefix, code, length);
+    return fmt::format("{0}{1:0{2}x}", prefix, code, length);
 }
 
 int viewCaseCompare(std::string_view s1, std::string_view s2) noexcept {

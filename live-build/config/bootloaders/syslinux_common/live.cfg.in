@@ -1,5 +1,5 @@
-menu resolution 800 600
-menu background splash800x600.png
+menu resolution 640 480
+menu background splash.png
 
 label live-@FLAVOUR@
     menu label ^VOS Live (@FLAVOUR@)

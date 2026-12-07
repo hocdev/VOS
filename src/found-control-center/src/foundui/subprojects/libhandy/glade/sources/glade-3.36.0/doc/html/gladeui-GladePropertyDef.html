@@ -1,0 +1,1568 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>GladePropertyDef: Glade User Interface Designer Reference Manual</title>
+<meta name="generator" content="DocBook XSL Stylesheets Vsnapshot">
+<link rel="home" href="index.html" title="Glade User Interface Designer Reference Manual">
+<link rel="up" href="core.html" title="Part II. Glade Core">
+<link rel="prev" href="GladeProperty.html" title="GladeProperty">
+<link rel="next" href="GladeCommand.html" title="GladeCommand">
+<meta name="generator" content="GTK-Doc V1.32.1 (XML mode)">
+<link rel="stylesheet" href="style.css" type="text/css">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table class="navigation" id="top" width="100%" summary="Navigation header" cellpadding="2" cellspacing="5"><tr valign="middle">
+<td width="100%" align="left" class="shortcuts">
+<a href="#" class="shortcut">Top</a><span id="nav_description">  <span class="dim">|</span> 
+                  <a href="#gladeui-GladePropertyDef.description" class="shortcut">Description</a></span>
+</td>
+<td><a accesskey="h" href="index.html"><img src="home.png" width="16" height="16" border="0" alt="Home"></a></td>
+<td><a accesskey="u" href="core.html"><img src="up.png" width="16" height="16" border="0" alt="Up"></a></td>
+<td><a accesskey="p" href="GladeProperty.html"><img src="left.png" width="16" height="16" border="0" alt="Prev"></a></td>
+<td><a accesskey="n" href="GladeCommand.html"><img src="right.png" width="16" height="16" border="0" alt="Next"></a></td>
+</tr></table>
+<div class="refentry">
+<a name="gladeui-GladePropertyDef"></a><div class="titlepage"></div>
+<div class="refnamediv"><table width="100%"><tr>
+<td valign="top">
+<h2><span class="refentrytitle"><a name="gladeui-GladePropertyDef.top_of_page"></a>GladePropertyDef</span></h2>
+<p>GladePropertyDef — Property Definition metadata.</p>
+</td>
+<td class="gallery_image" valign="top" align="right"></td>
+</tr></table></div>
+<div class="refsect1">
+<a name="gladeui-GladePropertyDef.functions"></a><h2>Functions</h2>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="functions_proto_type">
+<col class="functions_proto_name">
+</colgroup>
+<tbody>
+<tr>
+<td class="function_type">
+<a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="returnvalue">GladePropertyDef</span></a> *
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladePropertyDef.html#glade-property-def-new" title="glade_property_def_new ()">glade_property_def_new</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="returnvalue">GladePropertyDef</span></a> *
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladePropertyDef.html#glade-property-def-new-from-spec" title="glade_property_def_new_from_spec ()">glade_property_def_new_from_spec</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="returnvalue">GladePropertyDef</span></a> *
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladePropertyDef.html#glade-property-def-clone" title="glade_property_def_clone ()">glade_property_def_clone</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<span class="returnvalue">void</span>
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladePropertyDef.html#glade-property-def-free" title="glade_property_def_free ()">glade_property_def_free</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="returnvalue">gboolean</span></a>
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladePropertyDef.html#glade-property-def-is-visible" title="glade_property_def_is_visible ()">glade_property_def_is_visible</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="returnvalue">gboolean</span></a>
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladePropertyDef.html#glade-property-def-is-object" title="glade_property_def_is_object ()">glade_property_def_is_object</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#guint"><span class="returnvalue">guint</span></a>
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladePropertyDef.html#glade-property-def-make-flags-from-string" title="glade_property_def_make_flags_from_string ()">glade_property_def_make_flags_from_string</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<a href="https://developer.gnome.org/gobject/unstable/gobject-Generic-values.html#GValue-struct"><span class="returnvalue">GValue</span></a> *
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladePropertyDef.html#glade-property-def-make-gvalue-from-string" title="glade_property_def_make_gvalue_from_string ()">glade_property_def_make_gvalue_from_string</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gchar"><span class="returnvalue">gchar</span></a> *
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladePropertyDef.html#glade-property-def-make-string-from-gvalue" title="glade_property_def_make_string_from_gvalue ()">glade_property_def_make_string_from_gvalue</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<a href="https://developer.gnome.org/gobject/unstable/gobject-Generic-values.html#GValue-struct"><span class="returnvalue">GValue</span></a> *
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladePropertyDef.html#glade-property-def-make-gvalue-from-vl" title="glade_property_def_make_gvalue_from_vl ()">glade_property_def_make_gvalue_from_vl</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<span class="returnvalue">void</span>
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladePropertyDef.html#glade-property-def-set-vl-from-gvalue" title="glade_property_def_set_vl_from_gvalue ()">glade_property_def_set_vl_from_gvalue</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<a href="https://developer.gnome.org/gobject/unstable/gobject-Generic-values.html#GValue-struct"><span class="returnvalue">GValue</span></a> *
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladePropertyDef.html#glade-property-def-make-gvalue" title="glade_property_def_make_gvalue ()">glade_property_def_make_gvalue</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<span class="returnvalue">void</span>
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladePropertyDef.html#glade-property-def-get-from-gvalue" title="glade_property_def_get_from_gvalue ()">glade_property_def_get_from_gvalue</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="returnvalue">gboolean</span></a>
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladePropertyDef.html#glade-property-def-update-from-node" title="glade_property_def_update_from_node ()">glade_property_def_update_from_node</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<a href="https://developer.gnome.org/gtk3/GtkAdjustment.html#GtkAdjustment-struct"><span class="returnvalue">GtkAdjustment</span></a> *
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladePropertyDef.html#glade-property-def-make-adjustment" title="glade_property_def_make_adjustment ()">glade_property_def_make_adjustment</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="returnvalue">gboolean</span></a>
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladePropertyDef.html#glade-property-def-match" title="glade_property_def_match ()">glade_property_def_match</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="returnvalue">gboolean</span></a>
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladePropertyDef.html#glade-property-def-void-value" title="glade_property_def_void_value ()">glade_property_def_void_value</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="returnvalue">gboolean</span></a>
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladePropertyDef.html#glade-property-def-atk" title="glade_property_def_atk ()">glade_property_def_atk</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="returnvalue">gboolean</span></a>
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladePropertyDef.html#glade-property-def-common" title="glade_property_def_common ()">glade_property_def_common</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gint"><span class="returnvalue">gint</span></a>
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladePropertyDef.html#glade-property-def-compare" title="glade_property_def_compare ()">glade_property_def_compare</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">const <a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gchar"><span class="returnvalue">gchar</span></a> *
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladePropertyDef.html#glade-property-def-create-type" title="glade_property_def_create_type ()">glade_property_def_create_type</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="returnvalue">gboolean</span></a>
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladePropertyDef.html#glade-property-def-custom-layout" title="glade_property_def_custom_layout ()">glade_property_def_custom_layout</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="returnvalue">gboolean</span></a>
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladePropertyDef.html#glade-property-def-deprecated" title="glade_property_def_deprecated ()">glade_property_def_deprecated</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<a class="link" href="GladeWidgetAdaptor.html" title="GladeWidgetAdaptor"><span class="returnvalue">GladeWidgetAdaptor</span></a> *
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladePropertyDef.html#glade-property-def-get-adaptor" title="glade_property_def_get_adaptor ()">glade_property_def_get_adaptor</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="returnvalue">gboolean</span></a>
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladePropertyDef.html#glade-property-def-get-construct-only" title="glade_property_def_get_construct_only ()">glade_property_def_get_construct_only</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">const <a href="https://developer.gnome.org/gobject/unstable/gobject-Generic-values.html#GValue-struct"><span class="returnvalue">GValue</span></a> *
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladePropertyDef.html#glade-property-def-get-default" title="glade_property_def_get_default ()">glade_property_def_get_default</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<a href="https://developer.gnome.org/gobject/unstable/gobject-Generic-values.html#GValue-struct"><span class="returnvalue">GValue</span></a> *
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladePropertyDef.html#glade-property-def-get-default-from-spec" title="glade_property_def_get_default_from_spec ()">glade_property_def_get_default_from_spec</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="returnvalue">gboolean</span></a>
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladePropertyDef.html#glade-property-def-get-ignore" title="glade_property_def_get_ignore ()">glade_property_def_get_ignore</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="returnvalue">gboolean</span></a>
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladePropertyDef.html#glade-property-def-get-is-packing" title="glade_property_def_get_is_packing ()">glade_property_def_get_is_packing</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">const <a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gchar"><span class="returnvalue">gchar</span></a> *
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladePropertyDef.html#glade-property-def-get-name" title="glade_property_def_get_name ()">glade_property_def_get_name</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">const <a href="https://developer.gnome.org/gobject/unstable/gobject-Generic-values.html#GValue-struct"><span class="returnvalue">GValue</span></a> *
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladePropertyDef.html#glade-property-def-get-original-default" title="glade_property_def_get_original_default ()">glade_property_def_get_original_default</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<a href="https://developer.gnome.org/gobject/unstable/gobject-GParamSpec.html#GParamSpec"><span class="returnvalue">GParamSpec</span></a> *
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladePropertyDef.html#glade-property-def-get-pspec" title="glade_property_def_get_pspec ()">glade_property_def_get_pspec</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">const <a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gchar"><span class="returnvalue">gchar</span></a> *
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladePropertyDef.html#glade-property-def-get-tooltip" title="glade_property_def_get_tooltip ()">glade_property_def_get_tooltip</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="returnvalue">gboolean</span></a>
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladePropertyDef.html#glade-property-def-get-virtual" title="glade_property_def_get_virtual ()">glade_property_def_get_virtual</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">const <a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gchar"><span class="returnvalue">gchar</span></a> *
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladePropertyDef.html#glade-property-def-id" title="glade_property_def_id ()">glade_property_def_id</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<span class="returnvalue">void</span>
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladePropertyDef.html#glade-property-def-load-defaults-from-spec" title="glade_property_def_load_defaults_from_spec ()">glade_property_def_load_defaults_from_spec</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="returnvalue">gboolean</span></a>
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladePropertyDef.html#glade-property-def-multiline" title="glade_property_def_multiline ()">glade_property_def_multiline</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="returnvalue">gboolean</span></a>
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladePropertyDef.html#glade-property-def-needs-sync" title="glade_property_def_needs_sync ()">glade_property_def_needs_sync</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="returnvalue">GladePropertyDef</span></a> *
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladePropertyDef.html#glade-property-def-new-from-spec-full" title="glade_property_def_new_from_spec_full ()">glade_property_def_new_from_spec_full</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="returnvalue">gboolean</span></a>
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladePropertyDef.html#glade-property-def-optional" title="glade_property_def_optional ()">glade_property_def_optional</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="returnvalue">gboolean</span></a>
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladePropertyDef.html#glade-property-def-optional-default" title="glade_property_def_optional_default ()">glade_property_def_optional_default</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="returnvalue">gboolean</span></a>
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladePropertyDef.html#glade-property-def-parentless-widget" title="glade_property_def_parentless_widget ()">glade_property_def_parentless_widget</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="returnvalue">gboolean</span></a>
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladePropertyDef.html#glade-property-def-query" title="glade_property_def_query ()">glade_property_def_query</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="returnvalue">gboolean</span></a>
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladePropertyDef.html#glade-property-def-save" title="glade_property_def_save ()">glade_property_def_save</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="returnvalue">gboolean</span></a>
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladePropertyDef.html#glade-property-def-save-always" title="glade_property_def_save_always ()">glade_property_def_save_always</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<span class="returnvalue">void</span>
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladePropertyDef.html#glade-property-def-set-adaptor" title="glade_property_def_set_adaptor ()">glade_property_def_set_adaptor</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<span class="returnvalue">void</span>
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladePropertyDef.html#glade-property-def-set-construct-only" title="glade_property_def_set_construct_only ()">glade_property_def_set_construct_only</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<span class="returnvalue">void</span>
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladePropertyDef.html#glade-property-def-set-ignore" title="glade_property_def_set_ignore ()">glade_property_def_set_ignore</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<span class="returnvalue">void</span>
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladePropertyDef.html#glade-property-def-set-is-packing" title="glade_property_def_set_is_packing ()">glade_property_def_set_is_packing</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<span class="returnvalue">void</span>
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladePropertyDef.html#glade-property-def-set-name" title="glade_property_def_set_name ()">glade_property_def_set_name</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<span class="returnvalue">void</span>
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladePropertyDef.html#glade-property-def-set-pspec" title="glade_property_def_set_pspec ()">glade_property_def_set_pspec</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<span class="returnvalue">void</span>
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladePropertyDef.html#glade-property-def-set-tooltip" title="glade_property_def_set_tooltip ()">glade_property_def_set_tooltip</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<span class="returnvalue">void</span>
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladePropertyDef.html#glade-property-def-set-virtual" title="glade_property_def_set_virtual ()">glade_property_def_set_virtual</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<span class="returnvalue">void</span>
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladePropertyDef.html#glade-property-def-set-weights" title="glade_property_def_set_weights ()">glade_property_def_set_weights</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#guint16"><span class="returnvalue">guint16</span></a>
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladePropertyDef.html#glade-property-def-since-major" title="glade_property_def_since_major ()">glade_property_def_since_major</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#guint16"><span class="returnvalue">guint16</span></a>
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladePropertyDef.html#glade-property-def-since-minor" title="glade_property_def_since_minor ()">glade_property_def_since_minor</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="returnvalue">gboolean</span></a>
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladePropertyDef.html#glade-property-def-stock" title="glade_property_def_stock ()">glade_property_def_stock</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="returnvalue">gboolean</span></a>
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladePropertyDef.html#glade-property-def-stock-icon" title="glade_property_def_stock_icon ()">glade_property_def_stock_icon</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="returnvalue">gboolean</span></a>
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladePropertyDef.html#glade-property-def-themed-icon" title="glade_property_def_themed_icon ()">glade_property_def_themed_icon</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="returnvalue">gboolean</span></a>
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladePropertyDef.html#glade-property-def-transfer-on-paste" title="glade_property_def_transfer_on_paste ()">glade_property_def_transfer_on_paste</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="returnvalue">gboolean</span></a>
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladePropertyDef.html#glade-property-def-translatable" title="glade_property_def_translatable ()">glade_property_def_translatable</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gdouble"><span class="returnvalue">gdouble</span></a>
+</td>
+<td class="function_name">
+<a class="link" href="gladeui-GladePropertyDef.html#glade-property-def-weight" title="glade_property_def_weight ()">glade_property_def_weight</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="refsect1">
+<a name="gladeui-GladePropertyDef.other"></a><h2>Types and Values</h2>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="other_proto_type">
+<col class="other_proto_name">
+</colgroup>
+<tbody>
+<tr>
+<td class="datatype_keyword"> </td>
+<td class="function_name"><a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef">GladePropertyDef</a></td>
+</tr>
+<tr>
+<td class="define_keyword">#define</td>
+<td class="function_name"><a class="link" href="gladeui-GladePropertyDef.html#GLADE-PROPERTY-DEF-OBJECT-DELIMITER:CAPS" title="GLADE_PROPERTY_DEF_OBJECT_DELIMITER">GLADE_PROPERTY_DEF_OBJECT_DELIMITER</a></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="refsect1">
+<a name="gladeui-GladePropertyDef.description"></a><h2>Description</h2>
+<p><a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a> is a structure based on a <a href="https://developer.gnome.org/gobject/unstable/gobject-GParamSpec.html#GParamSpec"><span class="type">GParamSpec</span></a> and parameters
+from the Glade catalog files and describes how properties are to be handled
+in Glade; it also provides an interface to convert <a href="https://developer.gnome.org/gobject/unstable/gobject-Generic-values.html#GValue-struct"><span class="type">GValue</span></a> to strings and
+va_lists etc (back and forth).</p>
+</div>
+<div class="refsect1">
+<a name="gladeui-GladePropertyDef.functions_details"></a><h2>Functions</h2>
+<div class="refsect2">
+<a name="glade-property-def-new"></a><h3>glade_property_def_new ()</h3>
+<pre class="programlisting"><a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="returnvalue">GladePropertyDef</span></a> *
+glade_property_def_new (<em class="parameter"><code><a class="link" href="GladeWidgetAdaptor.html" title="GladeWidgetAdaptor"><span class="type">GladeWidgetAdaptor</span></a> *adaptor</code></em>,
+                        <em class="parameter"><code>const <a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gchar"><span class="type">gchar</span></a> *id</code></em>);</pre>
+<div class="refsect3">
+<a name="glade-property-def-new.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody>
+<tr>
+<td class="parameter_name"><p>adaptor</p></td>
+<td class="parameter_description"><p>The <a class="link" href="GladeWidgetAdaptor.html" title="GladeWidgetAdaptor"><span class="type">GladeWidgetAdaptor</span></a> to create this property for</p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+<tr>
+<td class="parameter_name"><p>id</p></td>
+<td class="parameter_description"><p>the id for the new property class</p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="refsect3">
+<a name="glade-property-def-new.returns"></a><h4>Returns</h4>
+<p> a new <a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a></p>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-property-def-new-from-spec"></a><h3>glade_property_def_new_from_spec ()</h3>
+<pre class="programlisting"><a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="returnvalue">GladePropertyDef</span></a> *
+glade_property_def_new_from_spec (<em class="parameter"><code><a class="link" href="GladeWidgetAdaptor.html" title="GladeWidgetAdaptor"><span class="type">GladeWidgetAdaptor</span></a> *adaptor</code></em>,
+                                  <em class="parameter"><code><a href="https://developer.gnome.org/gobject/unstable/gobject-GParamSpec.html#GParamSpec"><span class="type">GParamSpec</span></a> *spec</code></em>);</pre>
+<div class="refsect3">
+<a name="glade-property-def-new-from-spec.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody>
+<tr>
+<td class="parameter_name"><p>adaptor</p></td>
+<td class="parameter_description"><p>A generic pointer (i.e. a <a class="link" href="GladeWidgetAdaptor.html" title="GladeWidgetAdaptor"><span class="type">GladeWidgetAdaptor</span></a>)</p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+<tr>
+<td class="parameter_name"><p>spec</p></td>
+<td class="parameter_description"><p>A <a href="https://developer.gnome.org/gobject/unstable/gobject-GParamSpec.html#GParamSpec"><span class="type">GParamSpec</span></a></p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="refsect3">
+<a name="glade-property-def-new-from-spec.returns"></a><h4>Returns</h4>
+<p> a newly created <a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a> based on <em class="parameter"><code>spec</code></em>
+or <a href="https://developer.gnome.org/glib/unstable/glib-Standard-Macros.html#NULL:CAPS"><code class="literal">NULL</code></a> if its unsupported.</p>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-property-def-clone"></a><h3>glade_property_def_clone ()</h3>
+<pre class="programlisting"><a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="returnvalue">GladePropertyDef</span></a> *
+glade_property_def_clone (<em class="parameter"><code><a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a> *property_def</code></em>);</pre>
+<div class="refsect3">
+<a name="glade-property-def-clone.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody><tr>
+<td class="parameter_name"><p>property_def</p></td>
+<td class="parameter_description"><p>a <a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a></p></td>
+<td class="parameter_annotations"> </td>
+</tr></tbody>
+</table></div>
+</div>
+<div class="refsect3">
+<a name="glade-property-def-clone.returns"></a><h4>Returns</h4>
+<p>a new <a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a> cloned from <em class="parameter"><code>property_def</code></em>
+. </p>
+<p><span class="annotation">[<acronym title="Free data after the code is done."><span class="acronym">transfer full</span></acronym>]</span></p>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-property-def-free"></a><h3>glade_property_def_free ()</h3>
+<pre class="programlisting"><span class="returnvalue">void</span>
+glade_property_def_free (<em class="parameter"><code><a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a> *property_def</code></em>);</pre>
+<p>Frees <em class="parameter"><code>property_def</code></em>
+ and its associated memory.</p>
+<div class="refsect3">
+<a name="glade-property-def-free.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody><tr>
+<td class="parameter_name"><p>property_def</p></td>
+<td class="parameter_description"><p>a <a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a></p></td>
+<td class="parameter_annotations"> </td>
+</tr></tbody>
+</table></div>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-property-def-is-visible"></a><h3>glade_property_def_is_visible ()</h3>
+<pre class="programlisting"><a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="returnvalue">gboolean</span></a>
+glade_property_def_is_visible (<em class="parameter"><code><a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a> *property_def</code></em>);</pre>
+<div class="refsect3">
+<a name="glade-property-def-is-visible.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody><tr>
+<td class="parameter_name"><p>property_def</p></td>
+<td class="parameter_description"><p>A <a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a></p></td>
+<td class="parameter_annotations"> </td>
+</tr></tbody>
+</table></div>
+</div>
+<div class="refsect3">
+<a name="glade-property-def-is-visible.returns"></a><h4>Returns</h4>
+<p> whether or not to show this property in the editor</p>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-property-def-is-object"></a><h3>glade_property_def_is_object ()</h3>
+<pre class="programlisting"><a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="returnvalue">gboolean</span></a>
+glade_property_def_is_object (<em class="parameter"><code><a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a> *property_def</code></em>);</pre>
+<div class="refsect3">
+<a name="glade-property-def-is-object.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody><tr>
+<td class="parameter_name"><p>property_def</p></td>
+<td class="parameter_description"><p>A <a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a></p></td>
+<td class="parameter_annotations"> </td>
+</tr></tbody>
+</table></div>
+</div>
+<div class="refsect3">
+<a name="glade-property-def-is-object.returns"></a><h4>Returns</h4>
+<p> whether or not this is an object property
+that refers to another object in this project.</p>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-property-def-make-flags-from-string"></a><h3>glade_property_def_make_flags_from_string ()</h3>
+<pre class="programlisting"><a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#guint"><span class="returnvalue">guint</span></a>
+glade_property_def_make_flags_from_string
+                               (<em class="parameter"><code><a href="https://developer.gnome.org/gobject/unstable/gobject-Type-Information.html#GType"><span class="type">GType</span></a> type</code></em>,
+                                <em class="parameter"><code>const <span class="type">char</span> *string</code></em>);</pre>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-property-def-make-gvalue-from-string"></a><h3>glade_property_def_make_gvalue_from_string ()</h3>
+<pre class="programlisting"><a href="https://developer.gnome.org/gobject/unstable/gobject-Generic-values.html#GValue-struct"><span class="returnvalue">GValue</span></a> *
+glade_property_def_make_gvalue_from_string
+                               (<em class="parameter"><code><a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a> *property_def</code></em>,
+                                <em class="parameter"><code>const <a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gchar"><span class="type">gchar</span></a> *string</code></em>,
+                                <em class="parameter"><code><a class="link" href="GladeProject.html" title="GladeProject"><span class="type">GladeProject</span></a> *project</code></em>);</pre>
+<div class="refsect3">
+<a name="glade-property-def-make-gvalue-from-string.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody>
+<tr>
+<td class="parameter_name"><p>property_def</p></td>
+<td class="parameter_description"><p>A <a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a></p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+<tr>
+<td class="parameter_name"><p>string</p></td>
+<td class="parameter_description"><p>a string representation of this property</p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+<tr>
+<td class="parameter_name"><p>project</p></td>
+<td class="parameter_description"><p>the <a class="link" href="GladeProject.html" title="GladeProject"><span class="type">GladeProject</span></a> that the property should be resolved for</p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="refsect3">
+<a name="glade-property-def-make-gvalue-from-string.returns"></a><h4>Returns</h4>
+<p> A <a href="https://developer.gnome.org/gobject/unstable/gobject-Generic-values.html#GValue-struct"><span class="type">GValue</span></a> created based on the <em class="parameter"><code>property_def</code></em>
+and <em class="parameter"><code>string</code></em>
+criteria.</p>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-property-def-make-string-from-gvalue"></a><h3>glade_property_def_make_string_from_gvalue ()</h3>
+<pre class="programlisting"><a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gchar"><span class="returnvalue">gchar</span></a> *
+glade_property_def_make_string_from_gvalue
+                               (<em class="parameter"><code><a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a> *property_def</code></em>,
+                                <em class="parameter"><code>const <a href="https://developer.gnome.org/gobject/unstable/gobject-Generic-values.html#GValue-struct"><span class="type">GValue</span></a> *value</code></em>);</pre>
+<div class="refsect3">
+<a name="glade-property-def-make-string-from-gvalue.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody>
+<tr>
+<td class="parameter_name"><p>property_def</p></td>
+<td class="parameter_description"><p>A <a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a></p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+<tr>
+<td class="parameter_name"><p>value</p></td>
+<td class="parameter_description"><p>A <a href="https://developer.gnome.org/gobject/unstable/gobject-Generic-values.html#GValue-struct"><span class="type">GValue</span></a></p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="refsect3">
+<a name="glade-property-def-make-string-from-gvalue.returns"></a><h4>Returns</h4>
+<p> A newly allocated string representation of <em class="parameter"><code>value</code></em>
+</p>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-property-def-make-gvalue-from-vl"></a><h3>glade_property_def_make_gvalue_from_vl ()</h3>
+<pre class="programlisting"><a href="https://developer.gnome.org/gobject/unstable/gobject-Generic-values.html#GValue-struct"><span class="returnvalue">GValue</span></a> *
+glade_property_def_make_gvalue_from_vl
+                               (<em class="parameter"><code><a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a> *property_def</code></em>,
+                                <em class="parameter"><code><span class="type">va_list</span> vl</code></em>);</pre>
+<div class="refsect3">
+<a name="glade-property-def-make-gvalue-from-vl.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody>
+<tr>
+<td class="parameter_name"><p>property_def</p></td>
+<td class="parameter_description"><p>A <a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a></p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+<tr>
+<td class="parameter_name"><p>vl</p></td>
+<td class="parameter_description"><p>a <span class="type">va_list</span> holding one argument of the correct type
+specified by <em class="parameter"><code>property_def</code></em>
+</p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="refsect3">
+<a name="glade-property-def-make-gvalue-from-vl.returns"></a><h4>Returns</h4>
+<p> A <a href="https://developer.gnome.org/gobject/unstable/gobject-Generic-values.html#GValue-struct"><span class="type">GValue</span></a> created based on the <em class="parameter"><code>property_def</code></em>
+and a <em class="parameter"><code>vl</code></em>
+arg of the correct type.</p>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-property-def-set-vl-from-gvalue"></a><h3>glade_property_def_set_vl_from_gvalue ()</h3>
+<pre class="programlisting"><span class="returnvalue">void</span>
+glade_property_def_set_vl_from_gvalue (<em class="parameter"><code><a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a> *property_def</code></em>,
+                                       <em class="parameter"><code><a href="https://developer.gnome.org/gobject/unstable/gobject-Generic-values.html#GValue-struct"><span class="type">GValue</span></a> *value</code></em>,
+                                       <em class="parameter"><code><span class="type">va_list</span> vl</code></em>);</pre>
+<p>Sets <em class="parameter"><code>vl</code></em>
+ from <em class="parameter"><code>value</code></em>
+ based on <em class="parameter"><code>property_def</code></em>
+ criteria.</p>
+<div class="refsect3">
+<a name="glade-property-def-set-vl-from-gvalue.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody>
+<tr>
+<td class="parameter_name"><p>property_def</p></td>
+<td class="parameter_description"><p>A <a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a></p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+<tr>
+<td class="parameter_name"><p>value</p></td>
+<td class="parameter_description"><p>A <a href="https://developer.gnome.org/gobject/unstable/gobject-Generic-values.html#GValue-struct"><span class="type">GValue</span></a> to set</p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+<tr>
+<td class="parameter_name"><p>vl</p></td>
+<td class="parameter_description"><p>a <span class="type">va_list</span> holding one argument of the correct type
+specified by <em class="parameter"><code>property_def</code></em>
+</p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-property-def-make-gvalue"></a><h3>glade_property_def_make_gvalue ()</h3>
+<pre class="programlisting"><a href="https://developer.gnome.org/gobject/unstable/gobject-Generic-values.html#GValue-struct"><span class="returnvalue">GValue</span></a> *
+glade_property_def_make_gvalue (<em class="parameter"><code><a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a> *property_def</code></em>,
+                                <em class="parameter"><code>...</code></em>);</pre>
+<div class="refsect3">
+<a name="glade-property-def-make-gvalue.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody>
+<tr>
+<td class="parameter_name"><p>property_def</p></td>
+<td class="parameter_description"><p>A <a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a></p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+<tr>
+<td class="parameter_name"><p>...</p></td>
+<td class="parameter_description"><p>an argument of the correct type specified by <em class="parameter"><code>property_def</code></em>
+</p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="refsect3">
+<a name="glade-property-def-make-gvalue.returns"></a><h4>Returns</h4>
+<p> A <a href="https://developer.gnome.org/gobject/unstable/gobject-Generic-values.html#GValue-struct"><span class="type">GValue</span></a> created based on the <em class="parameter"><code>property_def</code></em>
+and the provided argument.</p>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-property-def-get-from-gvalue"></a><h3>glade_property_def_get_from_gvalue ()</h3>
+<pre class="programlisting"><span class="returnvalue">void</span>
+glade_property_def_get_from_gvalue (<em class="parameter"><code><a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a> *property_def</code></em>,
+                                    <em class="parameter"><code><a href="https://developer.gnome.org/gobject/unstable/gobject-Generic-values.html#GValue-struct"><span class="type">GValue</span></a> *value</code></em>,
+                                    <em class="parameter"><code>...</code></em>);</pre>
+<p>Assignes the provided return location to <em class="parameter"><code>value</code></em>
+</p>
+<div class="refsect3">
+<a name="glade-property-def-get-from-gvalue.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody>
+<tr>
+<td class="parameter_name"><p>property_def</p></td>
+<td class="parameter_description"><p>A <a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a></p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+<tr>
+<td class="parameter_name"><p>value</p></td>
+<td class="parameter_description"><p>A <a href="https://developer.gnome.org/gobject/unstable/gobject-Generic-values.html#GValue-struct"><span class="type">GValue</span></a> to set</p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+<tr>
+<td class="parameter_name"><p>...</p></td>
+<td class="parameter_description"><p>a return location of the correct type</p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-property-def-update-from-node"></a><h3>glade_property_def_update_from_node ()</h3>
+<pre class="programlisting"><a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="returnvalue">gboolean</span></a>
+glade_property_def_update_from_node (<em class="parameter"><code><a class="link" href="gladeui-Xml-Utils.html#GladeXmlNode" title="GladeXmlNode"><span class="type">GladeXmlNode</span></a> *node</code></em>,
+                                     <em class="parameter"><code><a href="https://developer.gnome.org/gobject/unstable/gobject-Type-Information.html#GType"><span class="type">GType</span></a> object_type</code></em>,
+                                     <em class="parameter"><code><a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a> **property_def_ref</code></em>,
+                                     <em class="parameter"><code>const <a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gchar"><span class="type">gchar</span></a> *domain</code></em>);</pre>
+<p>Updates the <em class="parameter"><code>property_def_ref</code></em>
+ with the contents of the node in the xml
+file. Only the values found in the xml file are overridden.</p>
+<div class="refsect3">
+<a name="glade-property-def-update-from-node.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody>
+<tr>
+<td class="parameter_name"><p>node</p></td>
+<td class="parameter_description"><p>the property node</p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+<tr>
+<td class="parameter_name"><p>object_type</p></td>
+<td class="parameter_description"><p>the <a href="https://developer.gnome.org/gobject/unstable/gobject-Type-Information.html#GType"><span class="type">GType</span></a> of the owning object</p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+<tr>
+<td class="parameter_name"><p>property_def_ref</p></td>
+<td class="parameter_description"><p>a pointer to the property class. </p></td>
+<td class="parameter_annotations"><span class="annotation">[<acronym title="Parameter for input and for returning results. Default is transfer full."><span class="acronym">inout</span></acronym>][<acronym title="NULL may be passed as the value in, out, in-out; or as a return value."><span class="acronym">nullable</span></acronym>]</span></td>
+</tr>
+<tr>
+<td class="parameter_name"><p>domain</p></td>
+<td class="parameter_description"><p>the domain to translate catalog strings from</p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="refsect3">
+<a name="glade-property-def-update-from-node.returns"></a><h4>Returns</h4>
+<p> <a href="https://developer.gnome.org/glib/unstable/glib-Standard-Macros.html#TRUE:CAPS"><code class="literal">TRUE</code></a> on success. <em class="parameter"><code>property_def_ref</code></em>
+is set to NULL if the property
+has Disabled="TRUE".</p>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-property-def-make-adjustment"></a><h3>glade_property_def_make_adjustment ()</h3>
+<pre class="programlisting"><a href="https://developer.gnome.org/gtk3/GtkAdjustment.html#GtkAdjustment-struct"><span class="returnvalue">GtkAdjustment</span></a> *
+glade_property_def_make_adjustment (<em class="parameter"><code><a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a> *property_def</code></em>);</pre>
+<p>Creates and appropriate GtkAdjustment for use in the editor</p>
+<div class="refsect3">
+<a name="glade-property-def-make-adjustment.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody><tr>
+<td class="parameter_name"><p>property_def</p></td>
+<td class="parameter_description"><p>a pointer to the property class</p></td>
+<td class="parameter_annotations"> </td>
+</tr></tbody>
+</table></div>
+</div>
+<div class="refsect3">
+<a name="glade-property-def-make-adjustment.returns"></a><h4>Returns</h4>
+<p>An appropriate <a href="https://developer.gnome.org/gtk3/GtkAdjustment.html#GtkAdjustment-struct"><span class="type">GtkAdjustment</span></a> for use in the Property editor. </p>
+<p><span class="annotation">[<acronym title="Free data after the code is done."><span class="acronym">transfer full</span></acronym>]</span></p>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-property-def-match"></a><h3>glade_property_def_match ()</h3>
+<pre class="programlisting"><a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="returnvalue">gboolean</span></a>
+glade_property_def_match (<em class="parameter"><code><a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a> *property_def</code></em>,
+                          <em class="parameter"><code><a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a> *comp</code></em>);</pre>
+<div class="refsect3">
+<a name="glade-property-def-match.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody>
+<tr>
+<td class="parameter_name"><p>property_def</p></td>
+<td class="parameter_description"><p>a <a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a></p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+<tr>
+<td class="parameter_name"><p>comp</p></td>
+<td class="parameter_description"><p>a <a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a></p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="refsect3">
+<a name="glade-property-def-match.returns"></a><h4>Returns</h4>
+<p> whether <em class="parameter"><code>property_def</code></em>
+and <em class="parameter"><code>comp</code></em>
+are a match or not
+(properties in separate descendant hierarchies that
+have the same name are not matches).</p>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-property-def-void-value"></a><h3>glade_property_def_void_value ()</h3>
+<pre class="programlisting"><a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="returnvalue">gboolean</span></a>
+glade_property_def_void_value (<em class="parameter"><code><a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a> *property_def</code></em>,
+                               <em class="parameter"><code><a href="https://developer.gnome.org/gobject/unstable/gobject-Generic-values.html#GValue-struct"><span class="type">GValue</span></a> *value</code></em>);</pre>
+<div class="refsect3">
+<a name="glade-property-def-void-value.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody>
+<tr>
+<td class="parameter_name"><p>property_def</p></td>
+<td class="parameter_description"><p>a <a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a></p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+<tr>
+<td class="parameter_name"><p>value</p></td>
+<td class="parameter_description"><p>a GValue of correct type for <em class="parameter"><code>property_def</code></em>
+</p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="refsect3">
+<a name="glade-property-def-void-value.returns"></a><h4>Returns</h4>
+<p> Whether <em class="parameter"><code>value</code></em>
+for this <em class="parameter"><code>property_def</code></em>
+is voided; a voided value
+can be a <a href="https://developer.gnome.org/glib/unstable/glib-Standard-Macros.html#NULL:CAPS"><code class="literal">NULL</code></a> value for boxed or object type param specs.</p>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-property-def-atk"></a><h3>glade_property_def_atk ()</h3>
+<pre class="programlisting"><a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="returnvalue">gboolean</span></a>
+glade_property_def_atk (<em class="parameter"><code><a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a> *property_def</code></em>);</pre>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-property-def-common"></a><h3>glade_property_def_common ()</h3>
+<pre class="programlisting"><a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="returnvalue">gboolean</span></a>
+glade_property_def_common (<em class="parameter"><code><a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a> *property_def</code></em>);</pre>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-property-def-compare"></a><h3>glade_property_def_compare ()</h3>
+<pre class="programlisting"><a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gint"><span class="returnvalue">gint</span></a>
+glade_property_def_compare (<em class="parameter"><code><a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a> *property_def</code></em>,
+                            <em class="parameter"><code>const <a href="https://developer.gnome.org/gobject/unstable/gobject-Generic-values.html#GValue-struct"><span class="type">GValue</span></a> *value1</code></em>,
+                            <em class="parameter"><code>const <a href="https://developer.gnome.org/gobject/unstable/gobject-Generic-values.html#GValue-struct"><span class="type">GValue</span></a> *value2</code></em>);</pre>
+<p>Compares value1 with value2 according to <em class="parameter"><code>property_def</code></em>
+.</p>
+<div class="refsect3">
+<a name="glade-property-def-compare.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody>
+<tr>
+<td class="parameter_name"><p>property_def</p></td>
+<td class="parameter_description"><p>a <a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a></p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+<tr>
+<td class="parameter_name"><p>value1</p></td>
+<td class="parameter_description"><p>a GValue of correct type for <em class="parameter"><code>property_def</code></em>
+</p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+<tr>
+<td class="parameter_name"><p>value2</p></td>
+<td class="parameter_description"><p>a GValue of correct type for <em class="parameter"><code>property_def</code></em>
+</p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="refsect3">
+<a name="glade-property-def-compare.returns"></a><h4>Returns</h4>
+<p> -1, 0 or +1, if value1 is found to be less than,
+equal to or greater than value2, respectively.</p>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-property-def-create-type"></a><h3>glade_property_def_create_type ()</h3>
+<pre class="programlisting">const <a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gchar"><span class="returnvalue">gchar</span></a> *
+glade_property_def_create_type (<em class="parameter"><code><a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a> *property_def</code></em>);</pre>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-property-def-custom-layout"></a><h3>glade_property_def_custom_layout ()</h3>
+<pre class="programlisting"><a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="returnvalue">gboolean</span></a>
+glade_property_def_custom_layout (<em class="parameter"><code><a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a> *property_def</code></em>);</pre>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-property-def-deprecated"></a><h3>glade_property_def_deprecated ()</h3>
+<pre class="programlisting"><a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="returnvalue">gboolean</span></a>
+glade_property_def_deprecated (<em class="parameter"><code><a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a> *property_def</code></em>);</pre>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-property-def-get-adaptor"></a><h3>glade_property_def_get_adaptor ()</h3>
+<pre class="programlisting"><a class="link" href="GladeWidgetAdaptor.html" title="GladeWidgetAdaptor"><span class="returnvalue">GladeWidgetAdaptor</span></a> *
+glade_property_def_get_adaptor (<em class="parameter"><code><a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a> *property_def</code></em>);</pre>
+<div class="refsect3">
+<a name="glade-property-def-get-adaptor.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody><tr>
+<td class="parameter_name"><p>property_def</p></td>
+<td class="parameter_description"><p>A <a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a></p></td>
+<td class="parameter_annotations"> </td>
+</tr></tbody>
+</table></div>
+</div>
+<div class="refsect3">
+<a name="glade-property-def-get-adaptor.returns"></a><h4>Returns</h4>
+<p>The <a class="link" href="GladeWidgetAdaptor.html" title="GladeWidgetAdaptor"><span class="type">GladeWidgetAdaptor</span></a> associated with the <em class="parameter"><code>property_def</code></em>
+. </p>
+<p><span class="annotation">[<acronym title="Don't free data after the code is done."><span class="acronym">transfer none</span></acronym>]</span></p>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-property-def-get-construct-only"></a><h3>glade_property_def_get_construct_only ()</h3>
+<pre class="programlisting"><a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="returnvalue">gboolean</span></a>
+glade_property_def_get_construct_only (<em class="parameter"><code><a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a> *property_def</code></em>);</pre>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-property-def-get-default"></a><h3>glade_property_def_get_default ()</h3>
+<pre class="programlisting">const <a href="https://developer.gnome.org/gobject/unstable/gobject-Generic-values.html#GValue-struct"><span class="returnvalue">GValue</span></a> *
+glade_property_def_get_default (<em class="parameter"><code><a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a> *property_def</code></em>);</pre>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-property-def-get-default-from-spec"></a><h3>glade_property_def_get_default_from_spec ()</h3>
+<pre class="programlisting"><a href="https://developer.gnome.org/gobject/unstable/gobject-Generic-values.html#GValue-struct"><span class="returnvalue">GValue</span></a> *
+glade_property_def_get_default_from_spec
+                               (<em class="parameter"><code><a href="https://developer.gnome.org/gobject/unstable/gobject-GParamSpec.html#GParamSpec"><span class="type">GParamSpec</span></a> *spec</code></em>);</pre>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-property-def-get-ignore"></a><h3>glade_property_def_get_ignore ()</h3>
+<pre class="programlisting"><a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="returnvalue">gboolean</span></a>
+glade_property_def_get_ignore (<em class="parameter"><code><a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a> *property_def</code></em>);</pre>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-property-def-get-is-packing"></a><h3>glade_property_def_get_is_packing ()</h3>
+<pre class="programlisting"><a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="returnvalue">gboolean</span></a>
+glade_property_def_get_is_packing (<em class="parameter"><code><a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a> *property_def</code></em>);</pre>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-property-def-get-name"></a><h3>glade_property_def_get_name ()</h3>
+<pre class="programlisting">const <a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gchar"><span class="returnvalue">gchar</span></a> *
+glade_property_def_get_name (<em class="parameter"><code><a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a> *property_def</code></em>);</pre>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-property-def-get-original-default"></a><h3>glade_property_def_get_original_default ()</h3>
+<pre class="programlisting">const <a href="https://developer.gnome.org/gobject/unstable/gobject-Generic-values.html#GValue-struct"><span class="returnvalue">GValue</span></a> *
+glade_property_def_get_original_default
+                               (<em class="parameter"><code><a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a> *property_def</code></em>);</pre>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-property-def-get-pspec"></a><h3>glade_property_def_get_pspec ()</h3>
+<pre class="programlisting"><a href="https://developer.gnome.org/gobject/unstable/gobject-GParamSpec.html#GParamSpec"><span class="returnvalue">GParamSpec</span></a> *
+glade_property_def_get_pspec (<em class="parameter"><code><a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a> *property_def</code></em>);</pre>
+<div class="refsect3">
+<a name="glade-property-def-get-pspec.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody><tr>
+<td class="parameter_name"><p>property_def</p></td>
+<td class="parameter_description"><p>A <a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a></p></td>
+<td class="parameter_annotations"> </td>
+</tr></tbody>
+</table></div>
+</div>
+<div class="refsect3">
+<a name="glade-property-def-get-pspec.returns"></a><h4>Returns</h4>
+<p>The <a href="https://developer.gnome.org/gobject/unstable/gobject-GParamSpec.html#GParamSpec"><span class="type">GParamSpec</span></a> associated with the <em class="parameter"><code>property_def</code></em>
+. </p>
+<p><span class="annotation">[<acronym title="Don't free data after the code is done."><span class="acronym">transfer none</span></acronym>]</span></p>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-property-def-get-tooltip"></a><h3>glade_property_def_get_tooltip ()</h3>
+<pre class="programlisting">const <a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gchar"><span class="returnvalue">gchar</span></a> *
+glade_property_def_get_tooltip (<em class="parameter"><code><a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a> *property_def</code></em>);</pre>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-property-def-get-virtual"></a><h3>glade_property_def_get_virtual ()</h3>
+<pre class="programlisting"><a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="returnvalue">gboolean</span></a>
+glade_property_def_get_virtual (<em class="parameter"><code><a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a> *property_def</code></em>);</pre>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-property-def-id"></a><h3>glade_property_def_id ()</h3>
+<pre class="programlisting">const <a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gchar"><span class="returnvalue">gchar</span></a> *
+glade_property_def_id (<em class="parameter"><code><a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a> *property_def</code></em>);</pre>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-property-def-load-defaults-from-spec"></a><h3>glade_property_def_load_defaults_from_spec ()</h3>
+<pre class="programlisting"><span class="returnvalue">void</span>
+glade_property_def_load_defaults_from_spec
+                               (<em class="parameter"><code><a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a> *property_def</code></em>);</pre>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-property-def-multiline"></a><h3>glade_property_def_multiline ()</h3>
+<pre class="programlisting"><a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="returnvalue">gboolean</span></a>
+glade_property_def_multiline (<em class="parameter"><code><a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a> *property_def</code></em>);</pre>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-property-def-needs-sync"></a><h3>glade_property_def_needs_sync ()</h3>
+<pre class="programlisting"><a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="returnvalue">gboolean</span></a>
+glade_property_def_needs_sync (<em class="parameter"><code><a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a> *property_def</code></em>);</pre>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-property-def-new-from-spec-full"></a><h3>glade_property_def_new_from_spec_full ()</h3>
+<pre class="programlisting"><a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="returnvalue">GladePropertyDef</span></a> *
+glade_property_def_new_from_spec_full (<em class="parameter"><code><a class="link" href="GladeWidgetAdaptor.html" title="GladeWidgetAdaptor"><span class="type">GladeWidgetAdaptor</span></a> *adaptor</code></em>,
+                                       <em class="parameter"><code><a href="https://developer.gnome.org/gobject/unstable/gobject-GParamSpec.html#GParamSpec"><span class="type">GParamSpec</span></a> *spec</code></em>,
+                                       <em class="parameter"><code><a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="type">gboolean</span></a> need_handle</code></em>);</pre>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-property-def-optional"></a><h3>glade_property_def_optional ()</h3>
+<pre class="programlisting"><a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="returnvalue">gboolean</span></a>
+glade_property_def_optional (<em class="parameter"><code><a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a> *property_def</code></em>);</pre>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-property-def-optional-default"></a><h3>glade_property_def_optional_default ()</h3>
+<pre class="programlisting"><a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="returnvalue">gboolean</span></a>
+glade_property_def_optional_default (<em class="parameter"><code><a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a> *property_def</code></em>);</pre>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-property-def-parentless-widget"></a><h3>glade_property_def_parentless_widget ()</h3>
+<pre class="programlisting"><a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="returnvalue">gboolean</span></a>
+glade_property_def_parentless_widget (<em class="parameter"><code><a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a> *property_def</code></em>);</pre>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-property-def-query"></a><h3>glade_property_def_query ()</h3>
+<pre class="programlisting"><a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="returnvalue">gboolean</span></a>
+glade_property_def_query (<em class="parameter"><code><a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a> *property_def</code></em>);</pre>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-property-def-save"></a><h3>glade_property_def_save ()</h3>
+<pre class="programlisting"><a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="returnvalue">gboolean</span></a>
+glade_property_def_save (<em class="parameter"><code><a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a> *property_def</code></em>);</pre>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-property-def-save-always"></a><h3>glade_property_def_save_always ()</h3>
+<pre class="programlisting"><a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="returnvalue">gboolean</span></a>
+glade_property_def_save_always (<em class="parameter"><code><a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a> *property_def</code></em>);</pre>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-property-def-set-adaptor"></a><h3>glade_property_def_set_adaptor ()</h3>
+<pre class="programlisting"><span class="returnvalue">void</span>
+glade_property_def_set_adaptor (<em class="parameter"><code><a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a> *property_def</code></em>,
+                                <em class="parameter"><code><a class="link" href="GladeWidgetAdaptor.html" title="GladeWidgetAdaptor"><span class="type">GladeWidgetAdaptor</span></a> *adaptor</code></em>);</pre>
+<div class="refsect3">
+<a name="glade-property-def-set-adaptor.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody>
+<tr>
+<td class="parameter_name"><p>property_def</p></td>
+<td class="parameter_description"><p>A <a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a></p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+<tr>
+<td class="parameter_name"><p>adaptor</p></td>
+<td class="parameter_description"><p>A <a class="link" href="GladeWidgetAdaptor.html" title="GladeWidgetAdaptor"><span class="type">GladeWidgetAdaptor</span></a>. </p></td>
+<td class="parameter_annotations"><span class="annotation">[<acronym title="Free data after the code is done."><span class="acronym">transfer full</span></acronym>]</span></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-property-def-set-construct-only"></a><h3>glade_property_def_set_construct_only ()</h3>
+<pre class="programlisting"><span class="returnvalue">void</span>
+glade_property_def_set_construct_only (<em class="parameter"><code><a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a> *property_def</code></em>,
+                                       <em class="parameter"><code><a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="type">gboolean</span></a> construct_only</code></em>);</pre>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-property-def-set-ignore"></a><h3>glade_property_def_set_ignore ()</h3>
+<pre class="programlisting"><span class="returnvalue">void</span>
+glade_property_def_set_ignore (<em class="parameter"><code><a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a> *property_def</code></em>,
+                               <em class="parameter"><code><a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="type">gboolean</span></a> ignore</code></em>);</pre>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-property-def-set-is-packing"></a><h3>glade_property_def_set_is_packing ()</h3>
+<pre class="programlisting"><span class="returnvalue">void</span>
+glade_property_def_set_is_packing (<em class="parameter"><code><a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a> *property_def</code></em>,
+                                   <em class="parameter"><code><a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="type">gboolean</span></a> is_packing</code></em>);</pre>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-property-def-set-name"></a><h3>glade_property_def_set_name ()</h3>
+<pre class="programlisting"><span class="returnvalue">void</span>
+glade_property_def_set_name (<em class="parameter"><code><a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a> *property_def</code></em>,
+                             <em class="parameter"><code>const <a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gchar"><span class="type">gchar</span></a> *name</code></em>);</pre>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-property-def-set-pspec"></a><h3>glade_property_def_set_pspec ()</h3>
+<pre class="programlisting"><span class="returnvalue">void</span>
+glade_property_def_set_pspec (<em class="parameter"><code><a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a> *property_def</code></em>,
+                              <em class="parameter"><code><a href="https://developer.gnome.org/gobject/unstable/gobject-GParamSpec.html#GParamSpec"><span class="type">GParamSpec</span></a> *pspec</code></em>);</pre>
+<div class="refsect3">
+<a name="glade-property-def-set-pspec.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody>
+<tr>
+<td class="parameter_name"><p>property_def</p></td>
+<td class="parameter_description"><p>A <a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a></p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+<tr>
+<td class="parameter_name"><p>pspec</p></td>
+<td class="parameter_description"><p>A <a href="https://developer.gnome.org/gobject/unstable/gobject-GParamSpec.html#GParamSpec"><span class="type">GParamSpec</span></a>. </p></td>
+<td class="parameter_annotations"><span class="annotation">[<acronym title="Free data after the code is done."><span class="acronym">transfer full</span></acronym>]</span></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-property-def-set-tooltip"></a><h3>glade_property_def_set_tooltip ()</h3>
+<pre class="programlisting"><span class="returnvalue">void</span>
+glade_property_def_set_tooltip (<em class="parameter"><code><a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a> *property_def</code></em>,
+                                <em class="parameter"><code>const <a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gchar"><span class="type">gchar</span></a> *tooltip</code></em>);</pre>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-property-def-set-virtual"></a><h3>glade_property_def_set_virtual ()</h3>
+<pre class="programlisting"><span class="returnvalue">void</span>
+glade_property_def_set_virtual (<em class="parameter"><code><a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a> *property_def</code></em>,
+                                <em class="parameter"><code><a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="type">gboolean</span></a> value</code></em>);</pre>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-property-def-set-weights"></a><h3>glade_property_def_set_weights ()</h3>
+<pre class="programlisting"><span class="returnvalue">void</span>
+glade_property_def_set_weights (<em class="parameter"><code><a href="https://developer.gnome.org/glib/unstable/glib-Doubly-Linked-Lists.html#GList"><span class="type">GList</span></a> **properties</code></em>,
+                                <em class="parameter"><code><a href="https://developer.gnome.org/gobject/unstable/gobject-Type-Information.html#GType"><span class="type">GType</span></a> parent</code></em>);</pre>
+<p>This function assigns "weight" to each property in its natural order staring from 1.
+If parent is 0 weight will be set for every <a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a> in the list.
+This function will not override weight if it is already set (weight &gt;= 0.0)</p>
+<div class="refsect3">
+<a name="glade-property-def-set-weights.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody>
+<tr>
+<td class="parameter_name"><p>properties</p></td>
+<td class="parameter_description"><p>a list of <a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a>. </p></td>
+<td class="parameter_annotations"><span class="annotation">[<acronym title="Generics and defining elements of containers and arrays."><span class="acronym">element-type</span></acronym> GladePropertyDef]</span></td>
+</tr>
+<tr>
+<td class="parameter_name"><p>parent</p></td>
+<td class="parameter_description"><p>the <a href="https://developer.gnome.org/gobject/unstable/gobject-Type-Information.html#GType"><span class="type">GType</span></a> of the parent</p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-property-def-since-major"></a><h3>glade_property_def_since_major ()</h3>
+<pre class="programlisting"><a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#guint16"><span class="returnvalue">guint16</span></a>
+glade_property_def_since_major (<em class="parameter"><code><a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a> *property_def</code></em>);</pre>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-property-def-since-minor"></a><h3>glade_property_def_since_minor ()</h3>
+<pre class="programlisting"><a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#guint16"><span class="returnvalue">guint16</span></a>
+glade_property_def_since_minor (<em class="parameter"><code><a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a> *property_def</code></em>);</pre>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-property-def-stock"></a><h3>glade_property_def_stock ()</h3>
+<pre class="programlisting"><a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="returnvalue">gboolean</span></a>
+glade_property_def_stock (<em class="parameter"><code><a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a> *property_def</code></em>);</pre>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-property-def-stock-icon"></a><h3>glade_property_def_stock_icon ()</h3>
+<pre class="programlisting"><a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="returnvalue">gboolean</span></a>
+glade_property_def_stock_icon (<em class="parameter"><code><a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a> *property_def</code></em>);</pre>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-property-def-themed-icon"></a><h3>glade_property_def_themed_icon ()</h3>
+<pre class="programlisting"><a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="returnvalue">gboolean</span></a>
+glade_property_def_themed_icon (<em class="parameter"><code><a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a> *property_def</code></em>);</pre>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-property-def-transfer-on-paste"></a><h3>glade_property_def_transfer_on_paste ()</h3>
+<pre class="programlisting"><a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="returnvalue">gboolean</span></a>
+glade_property_def_transfer_on_paste (<em class="parameter"><code><a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a> *property_def</code></em>);</pre>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-property-def-translatable"></a><h3>glade_property_def_translatable ()</h3>
+<pre class="programlisting"><a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="returnvalue">gboolean</span></a>
+glade_property_def_translatable (<em class="parameter"><code><a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a> *property_def</code></em>);</pre>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-property-def-weight"></a><h3>glade_property_def_weight ()</h3>
+<pre class="programlisting"><a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gdouble"><span class="returnvalue">gdouble</span></a>
+glade_property_def_weight (<em class="parameter"><code><a class="link" href="gladeui-GladePropertyDef.html#GladePropertyDef" title="GladePropertyDef"><span class="type">GladePropertyDef</span></a> *property_def</code></em>);</pre>
+</div>
+</div>
+<div class="refsect1">
+<a name="gladeui-GladePropertyDef.other_details"></a><h2>Types and Values</h2>
+<div class="refsect2">
+<a name="GladePropertyDef"></a><h3>GladePropertyDef</h3>
+<pre class="programlisting">typedef struct _GladePropertyDef GladePropertyDef;</pre>
+</div>
+<hr>
+<div class="refsect2">
+<a name="GLADE-PROPERTY-DEF-OBJECT-DELIMITER:CAPS"></a><h3>GLADE_PROPERTY_DEF_OBJECT_DELIMITER</h3>
+<pre class="programlisting">#define GLADE_PROPERTY_DEF_OBJECT_DELIMITER ", "
+</pre>
+</div>
+</div>
+</div>
+<div class="footer">
+<hr>Generated by GTK-Doc V1.32.1</div>
+</body>
+</html>

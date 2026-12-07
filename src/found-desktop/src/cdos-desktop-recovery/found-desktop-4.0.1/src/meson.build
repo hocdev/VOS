@@ -145,8 +145,9 @@ libcdos = library('cdos-desktop',
   c_args: cdos_cflags,
   link_with: [libtray, libgvc],
   build_rpath: mutter_typelibdir,
-  install_rpath: install_rpath,
+  install_rpath: '$ORIGIN:/usr/lib/x86_64-linux-gnu/mutter-6',
   install_dir: pkglibdir,
+  install_tag: 'vos-cdos-desktop',
   install: true
 )
 

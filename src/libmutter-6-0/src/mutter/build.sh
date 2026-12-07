@@ -3,26 +3,18 @@ set -euo pipefail
 
 sources="$(cd "$(dirname "$0")" && pwd)"
 libdir=$1
-archive="$sources/mutter-3.36.9.tar.xz"
-archive_sha256=cd726f2e23b157150ce4f5d2eb2783a3c50ac022ba9623b6e47e6254439f071e
+source="$sources/graphics-source"
 work=$(mktemp -d)
 trap 'rm -rf -- "$work"' EXIT
 
-printf '%s  %s\n' "$archive_sha256" "$archive" | sha256sum --check --status
-mkdir -p "$work/source"
-tar -xf "$archive" -C "$work/source" --strip-components=1
-git -C "$work/source" apply --whitespace=error \
-    "$sources/mutter-cogl-6.patch" "$sources/mutter-clutter-6.patch"
-cp "$sources/meson.build" "$work/source/meson.build"
-
 cogl=cogl/cogl/libmutter-cogl-6.so.0.0.0
 clutter=clutter/clutter/libmutter-clutter-6.so.0.0.0
-meson setup "$work/build" "$work/source" --prefix=/usr --libdir=lib/x86_64-linux-gnu \
+meson setup "$work/build" "$source" --prefix=/usr --libdir=lib/x86_64-linux-gnu \
     --buildtype=plain '-Dc_args=-O2 -fstack-protector-strong -D_FORTIFY_SOURCE=2'
 ninja -C "$work/build" -j 4 "$cogl" "$clutter"
+meson install -C "$work/build" --no-rebuild --tags vos-graphics --destdir "$work/stage"
 for library in "$cogl" "$clutter"; do
-    patchelf --set-rpath /usr/lib/x86_64-linux-gnu/mutter-6 "$work/build/$library"
-    install -D -s -m 755 "$work/build/$library" "$libdir/${library##*/}"
+    install -D -s -m 755 "$work/stage/usr/lib/x86_64-linux-gnu/mutter-6/${library##*/}" "$libdir/${library##*/}"
 done
-bash "$sources/../cogl-addons/build.sh" "$libdir" "$work/source/cogl" "$work/build/cogl"
+bash "$sources/../cogl-addons/build.sh" "$libdir" "$source/cogl" "$work/build/cogl"
 bash "$sources/core-recovery/build.sh" "$libdir/../libmutter-6.so.0.0.0"

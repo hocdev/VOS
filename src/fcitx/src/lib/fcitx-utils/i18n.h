@@ -12,7 +12,7 @@
 #include <type_traits>
 #include <fcitx-utils/fcitxutils_export.h>
 #if __cplusplus >= 202002L
-#include <format>
+#include <fmt/format.h>
 #endif
 
 namespace fcitx {
@@ -37,34 +37,34 @@ FCITXUTILS_EXPORT void registerDomain(const char *domain,
 
 #if __cplusplus >= 202002L
 template <typename... Args>
-auto translate(std::format_string<Args...> s, Args &&...args)
+auto translate(fmt::format_string<Args...> s, Args &&...args)
     -> std::enable_if_t<(sizeof...(Args) >= 1), std::string> {
-    return std::vformat(translate(std::string(s.get())),
-                        std::make_format_args(args...));
+    return fmt::vformat(translate(fmt::to_string(static_cast<fmt::string_view>(s))),
+                        fmt::make_format_args(args...));
 }
 
 template <typename... Args>
-auto translateCtx(const char *ctx, std::format_string<Args...> s,
+auto translateCtx(const char *ctx, fmt::format_string<Args...> s,
                   Args &&...args)
     -> std::enable_if_t<(sizeof...(Args) >= 1), std::string> {
-    return std::vformat(translateCtx(ctx, std::string(s.get())),
-                        std::make_format_args(args...));
+    return fmt::vformat(translateCtx(ctx, fmt::to_string(static_cast<fmt::string_view>(s))),
+                        fmt::make_format_args(args...));
 }
 
 template <typename... Args>
-auto translateDomain(const char *domain, std::format_string<Args...> s,
+auto translateDomain(const char *domain, fmt::format_string<Args...> s,
                      Args &&...args)
     -> std::enable_if_t<(sizeof...(Args) >= 1), std::string> {
-    return std::vformat(translateDomain(domain, std::string(s.get())),
-                        std::make_format_args(args...));
+    return fmt::vformat(translateDomain(domain, fmt::to_string(static_cast<fmt::string_view>(s))),
+                        fmt::make_format_args(args...));
 }
 
 template <typename... Args>
 auto translateDomainCtx(const char *domain, const char *ctx,
-                        std::format_string<Args...> s, Args &&...args)
+                        fmt::format_string<Args...> s, Args &&...args)
     -> std::enable_if_t<(sizeof...(Args) >= 1), std::string> {
-    return std::vformat(translateDomainCtx(domain, ctx, std::string(s.get())),
-                        std::make_format_args(args...));
+    return fmt::vformat(translateDomainCtx(domain, ctx, fmt::to_string(static_cast<fmt::string_view>(s))),
+                        fmt::make_format_args(args...));
 }
 #endif
 

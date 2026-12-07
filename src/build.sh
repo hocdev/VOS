@@ -184,19 +184,9 @@ build_pkg_archive() (
       bash "$src_dir/src/build.sh" "$stage" || return 1
       ;;
     nemo)
-      local hover_lib="libvos-nemo-desktop-style.so.0"
       local nemo_libdir="$stage/usr/lib/x86_64-linux-gnu"
-      mkdir -p "$nemo_libdir" || return 1
       bash "$src_dir/src/dialogs/build.sh" "$stage/usr/bin" "$desktop_compat_libdir" \
         nemo nemo-desktop nemo-open-with nemo-connect-server || return 1
-      gcc -O2 -Wall -Wextra -fPIC -shared -Wl,-z,defs -Wl,-soname,"$hover_lib" \
-        $(pkg-config --cflags gtk+-3.0) "$src_dir/src/nemo-desktop-hover.c" "$src_dir/src/nemo-desktop-menu.c" \
-        $(pkg-config --libs gtk+-3.0) -ldl -o "$nemo_libdir/$hover_lib" || return 1
-      patchelf --add-needed "$hover_lib" "$stage/usr/bin/nemo-desktop" || return 1
-      if [ "$(patchelf --print-needed "$stage/usr/bin/nemo-desktop" | head -n 1)" != "$hover_lib" ]; then
-        echo "ERROR: $hover_lib must be loaded before GTK" >&2
-        return 1
-      fi
       bash "$src_dir/src/autorun/build.sh" "$stage/usr/bin/nemo-autorun-software" || return 1
       bash "$src_dir/src/extensions-list/build.sh" \
         "$nemo_libdir/nemo/nemo-extensions-list" "$SRC_ROOT/libnemo-extension1/src" || return 1
@@ -232,7 +222,6 @@ build_pkg_archive() (
         $(pkg-config --cflags gio-2.0) "$src_dir/src/cdos-user-verify.c" \
         "$found_desktop_libdir/libfound-desktop-4.so.0.0.0" \
         $(pkg-config --libs gio-2.0) -lpam -o "$stage/usr/libexec/cdos-user-verify" || return 1
-      local launcher_lib="libcdos-panel-launchers.so.0"
       local desktop_libdir="$stage/usr/lib/x86_64-linux-gnu/found-desktop"
       bash "$src_dir/src/gvc/build.sh" "$desktop_libdir/libgvc.so" || return 1
       bash "$src_dir/src/st/build.sh" "$desktop_libdir/libst-1.0.so" \
@@ -241,24 +230,12 @@ build_pkg_archive() (
       gcc -std=gnu11 -O2 -Wall -Wextra -Wno-unused-parameter -fstack-protector-strong \
         -D_FORTIFY_SOURCE=2 -rdynamic -Wl,--allow-shlib-undefined \
         -Wl,-rpath,/usr/lib/x86_64-linux-gnu/mutter-6:/usr/lib/x86_64-linux-gnu/found-desktop \
-        $(pkg-config --cflags gio-2.0 atk-bridge-2.0) "$src_dir/src/cdos-desktop.c" \
-        "$desktop_libdir/libcdos-desktop.so" "$mutter_libdir/libmutter-6.so.0.0.0" \
-        "$mutter_libdir/mutter-6/libmutter-clutter-6.so.0.0.0" \
-        $(pkg-config --libs gio-2.0 atk-bridge-2.0) -o "$stage/usr/bin/cdos-desktop" || return 1
-      # Put the source implementation first in the shell's ELF lookup order.
-      gcc -O2 -fPIC -shared -Wl,-z,defs -Wl,-soname,"$launcher_lib" \
-        $(pkg-config --cflags gio-unix-2.0 gtk+-3.0) \
+        $(pkg-config --cflags gio-2.0 atk-bridge-2.0 gtk+-3.0) "$src_dir/src/cdos-desktop.c" \
         "$TASKBAR_DIR/panel-launchers-directory.c" "$TASKBAR_DIR/app-button-style.c" \
         "$TASKBAR_DIR/calendar-labels.c" \
-        $(pkg-config --libs gtk+-3.0) -ldl -o "$desktop_libdir/$launcher_lib"
-      chmod 0644 "$desktop_libdir/$launcher_lib"
-      patchelf --add-needed "$launcher_lib" "$stage/usr/bin/cdos-desktop"
-      local first_needed
-      first_needed=$(patchelf --print-needed "$stage/usr/bin/cdos-desktop")
-      if [ "${first_needed%%$'\n'*}" != "$launcher_lib" ]; then
-        echo "ERROR: $launcher_lib must be the first dependency of cdos-desktop" >&2
-        return 1
-      fi
+        "$desktop_libdir/libcdos-desktop.so" "$mutter_libdir/libmutter-6.so.0.0.0" \
+        "$mutter_libdir/mutter-6/libmutter-clutter-6.so.0.0.0" \
+        $(pkg-config --libs gio-2.0 atk-bridge-2.0 gtk+-3.0) -ldl -o "$stage/usr/bin/cdos-desktop" || return 1
       ;;
     libfound-desktop-4)
       bash "$src_dir/src/build.sh" "$stage/usr/lib/x86_64-linux-gnu/libfound-desktop-4.so.0.0.0" || return 1
@@ -407,7 +384,7 @@ build_pkg_from_src "nemo"                       "nemo_4.8.6-m262+1vos5_amd64.deb
 build_pkg_from_src "found-icon-theme-dark"      "found-icon-theme-dark_4.0.6-m10+1vos5_all.deb"
 build_pkg_from_src "vos-installer"              "vos-installer_1.0.0+1vos5_amd64.deb"
 build_cached_debs fcitx5 bash "$SRC_ROOT/build-fcitx5.sh" -- \
-  fcitx fcitx-patches build-fcitx5.sh package-fcitx5.sh
+  fcitx fcitx-components build-fcitx5.sh
 
 echo "=== 3. Built packages in $OUT_DIR ==="
 ls -lh "$OUT_DIR"

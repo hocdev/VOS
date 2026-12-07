@@ -26,7 +26,7 @@ for archive in ./*.deb; do
 
     stage="$work/$package"
     dpkg-deb --raw-extract "$archive" "$stage"
-    patch --batch --fuzz=0 -d "$stage" -p1 < "$sources/$package.patch"
+    install -m 0755 "$sources/maintainer-scripts/$package.postinst" "$stage/DEBIAN/postinst"
     # Keep newer Debian revisions eligible for normal updates.
     version="$version+~vos1"
     awk -v version="$version" '/^Version: / { $0 = "Version: " version } { print }' \

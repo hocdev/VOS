@@ -122,15 +122,17 @@ nemo = executable('nemo',
   c_args: nemo_definitions,
   dependencies: nemo_deps,
   export_dynamic: true,
+  install_tag: 'vos-nemo',
   install: true
 )
 
 nemoDesktop = executable('nemo-desktop',
-  nemoCommon_sources + nemoDesktop_sources,
+  nemoCommon_sources + nemoDesktop_sources + ['nemo-desktop-hover.c', 'nemo-desktop-menu.c'],
   include_directories: [ rootInclude],
   c_args: nemo_definitions,
-  dependencies: nemo_deps,
+  dependencies: nemo_deps + [cc.find_library('dl')],
   export_dynamic: true,
+  install_tag: 'vos-nemo-desktop',
   install: true
 )
 
@@ -154,6 +156,7 @@ nemo_connect_server = executable('nemo-connect-server',
   c_args: nemo_definitions + ['-DG_LOG_DOMAIN="Nemo"'],
   dependencies: nemo_deps,
   export_dynamic: true,
+  install_tag: 'vos-nemo-connect-server',
   install: true
 )
 
@@ -163,6 +166,7 @@ nemo_open_with = executable('nemo-open-with',
   c_args: nemo_definitions + ['-DG_LOG_DOMAIN="Nemo"'],
   dependencies: nemo_deps,
   export_dynamic: true,
+  install_tag: 'vos-nemo-open-with',
   install: true
 )
 

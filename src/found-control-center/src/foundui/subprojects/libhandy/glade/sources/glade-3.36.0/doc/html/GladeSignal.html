@@ -1,0 +1,920 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>GladeSignal: Glade User Interface Designer Reference Manual</title>
+<meta name="generator" content="DocBook XSL Stylesheets Vsnapshot">
+<link rel="home" href="index.html" title="Glade User Interface Designer Reference Manual">
+<link rel="up" href="core.html" title="Part II. Glade Core">
+<link rel="prev" href="GladePlaceholder.html" title="GladePlaceholder">
+<link rel="next" href="gladeui-GladeSignalDef.html" title="GladeSignalDef">
+<meta name="generator" content="GTK-Doc V1.32.1 (XML mode)">
+<link rel="stylesheet" href="style.css" type="text/css">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table class="navigation" id="top" width="100%" summary="Navigation header" cellpadding="2" cellspacing="5"><tr valign="middle">
+<td width="100%" align="left" class="shortcuts">
+<a href="#" class="shortcut">Top</a><span id="nav_description">  <span class="dim">|</span> 
+                  <a href="#GladeSignal.description" class="shortcut">Description</a></span><span id="nav_hierarchy">  <span class="dim">|</span> 
+                  <a href="#GladeSignal.object-hierarchy" class="shortcut">Object Hierarchy</a></span><span id="nav_properties">  <span class="dim">|</span> 
+                  <a href="#GladeSignal.properties" class="shortcut">Properties</a></span>
+</td>
+<td><a accesskey="h" href="index.html"><img src="home.png" width="16" height="16" border="0" alt="Home"></a></td>
+<td><a accesskey="u" href="core.html"><img src="up.png" width="16" height="16" border="0" alt="Up"></a></td>
+<td><a accesskey="p" href="GladePlaceholder.html"><img src="left.png" width="16" height="16" border="0" alt="Prev"></a></td>
+<td><a accesskey="n" href="gladeui-GladeSignalDef.html"><img src="right.png" width="16" height="16" border="0" alt="Next"></a></td>
+</tr></table>
+<div class="refentry">
+<a name="GladeSignal"></a><div class="titlepage"></div>
+<div class="refnamediv"><table width="100%"><tr>
+<td valign="top">
+<h2><span class="refentrytitle"><a name="GladeSignal.top_of_page"></a>GladeSignal</span></h2>
+<p>GladeSignal</p>
+</td>
+<td class="gallery_image" valign="top" align="right"></td>
+</tr></table></div>
+<div class="refsect1">
+<a name="GladeSignal.functions"></a><h2>Functions</h2>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="functions_proto_type">
+<col class="functions_proto_name">
+</colgroup>
+<tbody>
+<tr>
+<td class="function_type">
+<a class="link" href="GladeSignal.html" title="GladeSignal"><span class="returnvalue">GladeSignal</span></a> *
+</td>
+<td class="function_name">
+<a class="link" href="GladeSignal.html#glade-signal-new" title="glade_signal_new ()">glade_signal_new</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<a class="link" href="GladeSignal.html" title="GladeSignal"><span class="returnvalue">GladeSignal</span></a> *
+</td>
+<td class="function_name">
+<a class="link" href="GladeSignal.html#glade-signal-clone" title="glade_signal_clone ()">glade_signal_clone</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="returnvalue">gboolean</span></a>
+</td>
+<td class="function_name">
+<a class="link" href="GladeSignal.html#glade-signal-equal" title="glade_signal_equal ()">glade_signal_equal</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<a class="link" href="GladeSignal.html" title="GladeSignal"><span class="returnvalue">GladeSignal</span></a> *
+</td>
+<td class="function_name">
+<a class="link" href="GladeSignal.html#glade-signal-read" title="glade_signal_read ()">glade_signal_read</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<span class="returnvalue">void</span>
+</td>
+<td class="function_name">
+<a class="link" href="GladeSignal.html#glade-signal-write" title="glade_signal_write ()">glade_signal_write</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<span class="returnvalue">void</span>
+</td>
+<td class="function_name">
+<a class="link" href="GladeSignal.html#glade-signal-editor-enable-dnd" title="glade_signal_editor_enable_dnd ()">glade_signal_editor_enable_dnd</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="returnvalue">gboolean</span></a>
+</td>
+<td class="function_name">
+<a class="link" href="GladeSignal.html#glade-signal-get-after" title="glade_signal_get_after ()">glade_signal_get_after</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">const <a class="link" href="gladeui-GladeSignalDef.html#GladeSignalDef" title="GladeSignalDef"><span class="returnvalue">GladeSignalDef</span></a> *
+</td>
+<td class="function_name">
+<a class="link" href="GladeSignal.html#glade-signal-get-def" title="glade_signal_get_def ()">glade_signal_get_def</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">const <a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gchar"><span class="returnvalue">gchar</span></a> *
+</td>
+<td class="function_name">
+<a class="link" href="GladeSignal.html#glade-signal-get-detail" title="glade_signal_get_detail ()">glade_signal_get_detail</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">const <a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gchar"><span class="returnvalue">gchar</span></a> *
+</td>
+<td class="function_name">
+<a class="link" href="GladeSignal.html#glade-signal-get-handler" title="glade_signal_get_handler ()">glade_signal_get_handler</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">const <a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gchar"><span class="returnvalue">gchar</span></a> *
+</td>
+<td class="function_name">
+<a class="link" href="GladeSignal.html#glade-signal-get-name" title="glade_signal_get_name ()">glade_signal_get_name</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">const <a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gchar"><span class="returnvalue">gchar</span></a> *
+</td>
+<td class="function_name">
+<a class="link" href="GladeSignal.html#glade-signal-get-support-warning" title="glade_signal_get_support_warning ()">glade_signal_get_support_warning</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="returnvalue">gboolean</span></a>
+</td>
+<td class="function_name">
+<a class="link" href="GladeSignal.html#glade-signal-get-swapped" title="glade_signal_get_swapped ()">glade_signal_get_swapped</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">const <a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gchar"><span class="returnvalue">gchar</span></a> *
+</td>
+<td class="function_name">
+<a class="link" href="GladeSignal.html#glade-signal-get-userdata" title="glade_signal_get_userdata ()">glade_signal_get_userdata</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<span class="returnvalue">void</span>
+</td>
+<td class="function_name">
+<a class="link" href="GladeSignal.html#glade-signal-set-after" title="glade_signal_set_after ()">glade_signal_set_after</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<span class="returnvalue">void</span>
+</td>
+<td class="function_name">
+<a class="link" href="GladeSignal.html#glade-signal-set-detail" title="glade_signal_set_detail ()">glade_signal_set_detail</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<span class="returnvalue">void</span>
+</td>
+<td class="function_name">
+<a class="link" href="GladeSignal.html#glade-signal-set-handler" title="glade_signal_set_handler ()">glade_signal_set_handler</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<span class="returnvalue">void</span>
+</td>
+<td class="function_name">
+<a class="link" href="GladeSignal.html#glade-signal-set-support-warning" title="glade_signal_set_support_warning ()">glade_signal_set_support_warning</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<span class="returnvalue">void</span>
+</td>
+<td class="function_name">
+<a class="link" href="GladeSignal.html#glade-signal-set-swapped" title="glade_signal_set_swapped ()">glade_signal_set_swapped</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<span class="returnvalue">void</span>
+</td>
+<td class="function_name">
+<a class="link" href="GladeSignal.html#glade-signal-set-userdata" title="glade_signal_set_userdata ()">glade_signal_set_userdata</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="refsect1">
+<a name="GladeSignal.properties"></a><h2>Properties</h2>
+<div class="informaltable"><table class="informaltable" border="0">
+<colgroup>
+<col width="150px" class="properties_type">
+<col width="300px" class="properties_name">
+<col width="200px" class="properties_flags">
+</colgroup>
+<tbody>
+<tr>
+<td class="property_type"><a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="type">gboolean</span></a></td>
+<td class="property_name"><a class="link" href="GladeSignal.html#GladeSignal--after" title="The “after” property">after</a></td>
+<td class="property_flags">Read / Write</td>
+</tr>
+<tr>
+<td class="property_type"><a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gpointer"><span class="type">gpointer</span></a></td>
+<td class="property_name"><a class="link" href="GladeSignal.html#GladeSignal--class" title="The “class” property">class</a></td>
+<td class="property_flags">Read / Write / Construct Only</td>
+</tr>
+<tr>
+<td class="property_type">
+<a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gchar"><span class="type">gchar</span></a> *</td>
+<td class="property_name"><a class="link" href="GladeSignal.html#GladeSignal--detail" title="The “detail” property">detail</a></td>
+<td class="property_flags">Read / Write</td>
+</tr>
+<tr>
+<td class="property_type">
+<a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gchar"><span class="type">gchar</span></a> *</td>
+<td class="property_name"><a class="link" href="GladeSignal.html#GladeSignal--handler" title="The “handler” property">handler</a></td>
+<td class="property_flags">Read / Write</td>
+</tr>
+<tr>
+<td class="property_type">
+<a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gchar"><span class="type">gchar</span></a> *</td>
+<td class="property_name"><a class="link" href="GladeSignal.html#GladeSignal--support-warning" title="The “support-warning” property">support-warning</a></td>
+<td class="property_flags">Read / Write</td>
+</tr>
+<tr>
+<td class="property_type"><a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="type">gboolean</span></a></td>
+<td class="property_name"><a class="link" href="GladeSignal.html#GladeSignal--swapped" title="The “swapped” property">swapped</a></td>
+<td class="property_flags">Read / Write</td>
+</tr>
+<tr>
+<td class="property_type">
+<a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gchar"><span class="type">gchar</span></a> *</td>
+<td class="property_name"><a class="link" href="GladeSignal.html#GladeSignal--userdata" title="The “userdata” property">userdata</a></td>
+<td class="property_flags">Read / Write</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="refsect1">
+<a name="GladeSignal.other"></a><h2>Types and Values</h2>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="other_proto_type">
+<col class="other_proto_name">
+</colgroup>
+<tbody><tr>
+<td class="datatype_keyword">struct</td>
+<td class="function_name"><a class="link" href="GladeSignal.html#GladeSignal-struct" title="struct GladeSignal">GladeSignal</a></td>
+</tr></tbody>
+</table></div>
+</div>
+<div class="refsect1">
+<a name="GladeSignal.object-hierarchy"></a><h2>Object Hierarchy</h2>
+<pre class="screen">    <a href="https://developer.gnome.org/gobject/unstable/gobject-The-Base-Object-Type.html#GObject-struct">GObject</a>
+    <span class="lineart">╰──</span> GladeSignal
+</pre>
+</div>
+<div class="refsect1">
+<a name="GladeSignal.description"></a><h2>Description</h2>
+</div>
+<div class="refsect1">
+<a name="GladeSignal.functions_details"></a><h2>Functions</h2>
+<div class="refsect2">
+<a name="glade-signal-new"></a><h3>glade_signal_new ()</h3>
+<pre class="programlisting"><a class="link" href="GladeSignal.html" title="GladeSignal"><span class="returnvalue">GladeSignal</span></a> *
+glade_signal_new (<em class="parameter"><code>const <a class="link" href="gladeui-GladeSignalDef.html#GladeSignalDef" title="GladeSignalDef"><span class="type">GladeSignalDef</span></a> *sig_def</code></em>,
+                  <em class="parameter"><code>const <a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gchar"><span class="type">gchar</span></a> *handler</code></em>,
+                  <em class="parameter"><code>const <a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gchar"><span class="type">gchar</span></a> *userdata</code></em>,
+                  <em class="parameter"><code><a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="type">gboolean</span></a> after</code></em>,
+                  <em class="parameter"><code><a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="type">gboolean</span></a> swapped</code></em>);</pre>
+<p>Creates a new <a class="link" href="GladeSignal.html" title="GladeSignal"><span class="type">GladeSignal</span></a> with the given parameters.</p>
+<div class="refsect3">
+<a name="glade-signal-new.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody>
+<tr>
+<td class="parameter_name"><p>sig_def</p></td>
+<td class="parameter_description"><p>a <a class="link" href="gladeui-GladeSignalDef.html#GladeSignalDef" title="GladeSignalDef"><span class="type">GladeSignalDef</span></a></p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+<tr>
+<td class="parameter_name"><p>handler</p></td>
+<td class="parameter_description"><p>a handler function for the signal</p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+<tr>
+<td class="parameter_name"><p>userdata</p></td>
+<td class="parameter_description"><p>the userdata for this signal</p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+<tr>
+<td class="parameter_name"><p>after</p></td>
+<td class="parameter_description"><p>whether this handler should be called after the default emission phase</p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+<tr>
+<td class="parameter_name"><p>swapped</p></td>
+<td class="parameter_description"><p>whether the handler's user data should be swapped with the emitter instance.</p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="refsect3">
+<a name="glade-signal-new.returns"></a><h4>Returns</h4>
+<p> the new <a class="link" href="GladeSignal.html" title="GladeSignal"><span class="type">GladeSignal</span></a></p>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-signal-clone"></a><h3>glade_signal_clone ()</h3>
+<pre class="programlisting"><a class="link" href="GladeSignal.html" title="GladeSignal"><span class="returnvalue">GladeSignal</span></a> *
+glade_signal_clone (<em class="parameter"><code>const <a class="link" href="GladeSignal.html" title="GladeSignal"><span class="type">GladeSignal</span></a> *signal</code></em>);</pre>
+<div class="refsect3">
+<a name="glade-signal-clone.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody><tr>
+<td class="parameter_name"><p>signal</p></td>
+<td class="parameter_description"><p>a <a class="link" href="GladeSignal.html" title="GladeSignal"><span class="type">GladeSignal</span></a></p></td>
+<td class="parameter_annotations"> </td>
+</tr></tbody>
+</table></div>
+</div>
+<div class="refsect3">
+<a name="glade-signal-clone.returns"></a><h4>Returns</h4>
+<p>a new <a class="link" href="GladeSignal.html" title="GladeSignal"><span class="type">GladeSignal</span></a> with the same attributes as <em class="parameter"><code>signal</code></em>
+. </p>
+<p><span class="annotation">[<acronym title="Free data after the code is done."><span class="acronym">transfer full</span></acronym>]</span></p>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-signal-equal"></a><h3>glade_signal_equal ()</h3>
+<pre class="programlisting"><a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="returnvalue">gboolean</span></a>
+glade_signal_equal (<em class="parameter"><code>const <a class="link" href="GladeSignal.html" title="GladeSignal"><span class="type">GladeSignal</span></a> *sig1</code></em>,
+                    <em class="parameter"><code>const <a class="link" href="GladeSignal.html" title="GladeSignal"><span class="type">GladeSignal</span></a> *sig2</code></em>);</pre>
+<div class="refsect3">
+<a name="glade-signal-equal.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody>
+<tr>
+<td class="parameter_name"><p>sig1</p></td>
+<td class="parameter_description"><p>a <a class="link" href="GladeSignal.html" title="GladeSignal"><span class="type">GladeSignal</span></a></p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+<tr>
+<td class="parameter_name"><p>sig2</p></td>
+<td class="parameter_description"><p>a <a class="link" href="GladeSignal.html" title="GladeSignal"><span class="type">GladeSignal</span></a></p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="refsect3">
+<a name="glade-signal-equal.returns"></a><h4>Returns</h4>
+<p> <a href="https://developer.gnome.org/glib/unstable/glib-Standard-Macros.html#TRUE:CAPS"><code class="literal">TRUE</code></a> if <em class="parameter"><code>sig1</code></em>
+and <em class="parameter"><code>sig2</code></em>
+have identical attributes, <a href="https://developer.gnome.org/glib/unstable/glib-Standard-Macros.html#FALSE:CAPS"><code class="literal">FALSE</code></a> otherwise</p>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-signal-read"></a><h3>glade_signal_read ()</h3>
+<pre class="programlisting"><a class="link" href="GladeSignal.html" title="GladeSignal"><span class="returnvalue">GladeSignal</span></a> *
+glade_signal_read (<em class="parameter"><code><a class="link" href="gladeui-Xml-Utils.html#GladeXmlNode" title="GladeXmlNode"><span class="type">GladeXmlNode</span></a> *node</code></em>,
+                   <em class="parameter"><code><a class="link" href="GladeWidgetAdaptor.html" title="GladeWidgetAdaptor"><span class="type">GladeWidgetAdaptor</span></a> *adaptor</code></em>);</pre>
+<p>Reads and creates a ner <a class="link" href="GladeSignal.html" title="GladeSignal"><span class="type">GladeSignal</span></a> based on <em class="parameter"><code>node</code></em>
+</p>
+<div class="refsect3">
+<a name="glade-signal-read.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody>
+<tr>
+<td class="parameter_name"><p>node</p></td>
+<td class="parameter_description"><p>The <a class="link" href="gladeui-Xml-Utils.html#GladeXmlNode" title="GladeXmlNode"><span class="type">GladeXmlNode</span></a> to read</p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+<tr>
+<td class="parameter_name"><p>adaptor</p></td>
+<td class="parameter_description"><p>The <a class="link" href="GladeWidgetAdaptor.html" title="GladeWidgetAdaptor"><span class="type">GladeWidgetAdaptor</span></a> for the widget</p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="refsect3">
+<a name="glade-signal-read.returns"></a><h4>Returns</h4>
+<p>A newly created <a class="link" href="GladeSignal.html" title="GladeSignal"><span class="type">GladeSignal</span></a>. </p>
+<p><span class="annotation">[<acronym title="Free data after the code is done."><span class="acronym">transfer full</span></acronym>]</span></p>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-signal-write"></a><h3>glade_signal_write ()</h3>
+<pre class="programlisting"><span class="returnvalue">void</span>
+glade_signal_write (<em class="parameter"><code><a class="link" href="GladeSignal.html" title="GladeSignal"><span class="type">GladeSignal</span></a> *signal</code></em>,
+                    <em class="parameter"><code><a class="link" href="gladeui-Xml-Utils.html#GladeXmlContext" title="GladeXmlContext"><span class="type">GladeXmlContext</span></a> *context</code></em>,
+                    <em class="parameter"><code><a class="link" href="gladeui-Xml-Utils.html#GladeXmlNode" title="GladeXmlNode"><span class="type">GladeXmlNode</span></a> *node</code></em>);</pre>
+<p>Writes <em class="parameter"><code>signal</code></em>
+ to <em class="parameter"><code>node</code></em>
+</p>
+<div class="refsect3">
+<a name="glade-signal-write.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody>
+<tr>
+<td class="parameter_name"><p>signal</p></td>
+<td class="parameter_description"><p>The <a class="link" href="GladeSignal.html" title="GladeSignal"><span class="type">GladeSignal</span></a></p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+<tr>
+<td class="parameter_name"><p>context</p></td>
+<td class="parameter_description"><p>A <a class="link" href="gladeui-Xml-Utils.html#GladeXmlContext" title="GladeXmlContext"><span class="type">GladeXmlContext</span></a></p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+<tr>
+<td class="parameter_name"><p>node</p></td>
+<td class="parameter_description"><p>A <a class="link" href="gladeui-Xml-Utils.html#GladeXmlNode" title="GladeXmlNode"><span class="type">GladeXmlNode</span></a></p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-signal-editor-enable-dnd"></a><h3>glade_signal_editor_enable_dnd ()</h3>
+<pre class="programlisting"><span class="returnvalue">void</span>
+glade_signal_editor_enable_dnd (<em class="parameter"><code><a class="link" href="GladeSignalEditor.html" title="GladeSignalEditor"><span class="type">GladeSignalEditor</span></a> *editor</code></em>,
+                                <em class="parameter"><code><a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="type">gboolean</span></a> enabled</code></em>);</pre>
+<p>If drag and drop support is enabled, the user will be able to drag signal handler
+from the tree to some editor. The type of the dnd data will be "application/x-glade-signal"
+and it will be in the form of "widget:signal:handler" so for example 
+"GtkToggleButton:toggled:on_toggle_button_toggled".</p>
+<div class="refsect3">
+<a name="glade-signal-editor-enable-dnd.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody>
+<tr>
+<td class="parameter_name"><p>editor</p></td>
+<td class="parameter_description"><p>a <a class="link" href="GladeSignalEditor.html" title="GladeSignalEditor"><span class="type">GladeSignalEditor</span></a></p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+<tr>
+<td class="parameter_name"><p>enabled</p></td>
+<td class="parameter_description"><p>whether the drag and drop support should be enabled</p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-signal-get-after"></a><h3>glade_signal_get_after ()</h3>
+<pre class="programlisting"><a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="returnvalue">gboolean</span></a>
+glade_signal_get_after (<em class="parameter"><code>const <a class="link" href="GladeSignal.html" title="GladeSignal"><span class="type">GladeSignal</span></a> *signal</code></em>);</pre>
+<p>Get whether the handler should be called before or after the default handler
+of the signal.</p>
+<div class="refsect3">
+<a name="glade-signal-get-after.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody><tr>
+<td class="parameter_name"><p>signal</p></td>
+<td class="parameter_description"><p>a <a class="link" href="GladeSignal.html" title="GladeSignal"><span class="type">GladeSignal</span></a></p></td>
+<td class="parameter_annotations"> </td>
+</tr></tbody>
+</table></div>
+</div>
+<div class="refsect3">
+<a name="glade-signal-get-after.returns"></a><h4>Returns</h4>
+<p> Whether the signal handler should be called after the default handler</p>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-signal-get-def"></a><h3>glade_signal_get_def ()</h3>
+<pre class="programlisting">const <a class="link" href="gladeui-GladeSignalDef.html#GladeSignalDef" title="GladeSignalDef"><span class="returnvalue">GladeSignalDef</span></a> *
+glade_signal_get_def (<em class="parameter"><code>const <a class="link" href="GladeSignal.html" title="GladeSignal"><span class="type">GladeSignal</span></a> *signal</code></em>);</pre>
+<p>Get the signal definition.</p>
+<div class="refsect3">
+<a name="glade-signal-get-def.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody><tr>
+<td class="parameter_name"><p>signal</p></td>
+<td class="parameter_description"><p>a <a class="link" href="GladeSignal.html" title="GladeSignal"><span class="type">GladeSignal</span></a></p></td>
+<td class="parameter_annotations"> </td>
+</tr></tbody>
+</table></div>
+</div>
+<div class="refsect3">
+<a name="glade-signal-get-def.returns"></a><h4>Returns</h4>
+<p>the <a class="link" href="gladeui-GladeSignalDef.html#GladeSignalDef" title="GladeSignalDef"><span class="type">GladeSignalDef</span></a>. </p>
+<p><span class="annotation">[<acronym title="Don't free data after the code is done."><span class="acronym">transfer none</span></acronym>]</span></p>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-signal-get-detail"></a><h3>glade_signal_get_detail ()</h3>
+<pre class="programlisting">const <a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gchar"><span class="returnvalue">gchar</span></a> *
+glade_signal_get_detail (<em class="parameter"><code>const <a class="link" href="GladeSignal.html" title="GladeSignal"><span class="type">GladeSignal</span></a> *signal</code></em>);</pre>
+<p>Get the signal detail.</p>
+<div class="refsect3">
+<a name="glade-signal-get-detail.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody><tr>
+<td class="parameter_name"><p>signal</p></td>
+<td class="parameter_description"><p>a <a class="link" href="GladeSignal.html" title="GladeSignal"><span class="type">GladeSignal</span></a></p></td>
+<td class="parameter_annotations"> </td>
+</tr></tbody>
+</table></div>
+</div>
+<div class="refsect3">
+<a name="glade-signal-get-detail.returns"></a><h4>Returns</h4>
+<p> the detail of the signal</p>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-signal-get-handler"></a><h3>glade_signal_get_handler ()</h3>
+<pre class="programlisting">const <a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gchar"><span class="returnvalue">gchar</span></a> *
+glade_signal_get_handler (<em class="parameter"><code>const <a class="link" href="GladeSignal.html" title="GladeSignal"><span class="type">GladeSignal</span></a> *signal</code></em>);</pre>
+<p>Get the signal handler.</p>
+<div class="refsect3">
+<a name="glade-signal-get-handler.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody><tr>
+<td class="parameter_name"><p>signal</p></td>
+<td class="parameter_description"><p>a <a class="link" href="GladeSignal.html" title="GladeSignal"><span class="type">GladeSignal</span></a></p></td>
+<td class="parameter_annotations"> </td>
+</tr></tbody>
+</table></div>
+</div>
+<div class="refsect3">
+<a name="glade-signal-get-handler.returns"></a><h4>Returns</h4>
+<p> the handler of the signal</p>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-signal-get-name"></a><h3>glade_signal_get_name ()</h3>
+<pre class="programlisting">const <a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gchar"><span class="returnvalue">gchar</span></a> *
+glade_signal_get_name (<em class="parameter"><code>const <a class="link" href="GladeSignal.html" title="GladeSignal"><span class="type">GladeSignal</span></a> *signal</code></em>);</pre>
+<p>Get the name of the signal from the signal definition.</p>
+<div class="refsect3">
+<a name="glade-signal-get-name.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody><tr>
+<td class="parameter_name"><p>signal</p></td>
+<td class="parameter_description"><p>a <a class="link" href="GladeSignal.html" title="GladeSignal"><span class="type">GladeSignal</span></a></p></td>
+<td class="parameter_annotations"> </td>
+</tr></tbody>
+</table></div>
+</div>
+<div class="refsect3">
+<a name="glade-signal-get-name.returns"></a><h4>Returns</h4>
+<p> The name of the signal</p>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-signal-get-support-warning"></a><h3>glade_signal_get_support_warning ()</h3>
+<pre class="programlisting">const <a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gchar"><span class="returnvalue">gchar</span></a> *
+glade_signal_get_support_warning (<em class="parameter"><code>const <a class="link" href="GladeSignal.html" title="GladeSignal"><span class="type">GladeSignal</span></a> *signal</code></em>);</pre>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-signal-get-swapped"></a><h3>glade_signal_get_swapped ()</h3>
+<pre class="programlisting"><a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="returnvalue">gboolean</span></a>
+glade_signal_get_swapped (<em class="parameter"><code>const <a class="link" href="GladeSignal.html" title="GladeSignal"><span class="type">GladeSignal</span></a> *signal</code></em>);</pre>
+<p>Get whether the instance and userdata arguments should be swapped.</p>
+<div class="refsect3">
+<a name="glade-signal-get-swapped.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody><tr>
+<td class="parameter_name"><p>signal</p></td>
+<td class="parameter_description"><p>a <a class="link" href="GladeSignal.html" title="GladeSignal"><span class="type">GladeSignal</span></a></p></td>
+<td class="parameter_annotations"> </td>
+</tr></tbody>
+</table></div>
+</div>
+<div class="refsect3">
+<a name="glade-signal-get-swapped.returns"></a><h4>Returns</h4>
+<p> whether the instance and userdata arguments should be swapped</p>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-signal-get-userdata"></a><h3>glade_signal_get_userdata ()</h3>
+<pre class="programlisting">const <a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gchar"><span class="returnvalue">gchar</span></a> *
+glade_signal_get_userdata (<em class="parameter"><code>const <a class="link" href="GladeSignal.html" title="GladeSignal"><span class="type">GladeSignal</span></a> *signal</code></em>);</pre>
+<p>Get the userdata handler.</p>
+<div class="refsect3">
+<a name="glade-signal-get-userdata.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody><tr>
+<td class="parameter_name"><p>signal</p></td>
+<td class="parameter_description"><p>a <a class="link" href="GladeSignal.html" title="GladeSignal"><span class="type">GladeSignal</span></a></p></td>
+<td class="parameter_annotations"> </td>
+</tr></tbody>
+</table></div>
+</div>
+<div class="refsect3">
+<a name="glade-signal-get-userdata.returns"></a><h4>Returns</h4>
+<p> the userdata of the signal</p>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-signal-set-after"></a><h3>glade_signal_set_after ()</h3>
+<pre class="programlisting"><span class="returnvalue">void</span>
+glade_signal_set_after (<em class="parameter"><code><a class="link" href="GladeSignal.html" title="GladeSignal"><span class="type">GladeSignal</span></a> *signal</code></em>,
+                        <em class="parameter"><code><a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="type">gboolean</span></a> after</code></em>);</pre>
+<p>Set whether the handler should be called before or after the default handler
+of the signal.</p>
+<div class="refsect3">
+<a name="glade-signal-set-after.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody>
+<tr>
+<td class="parameter_name"><p>signal</p></td>
+<td class="parameter_description"><p>a <a class="link" href="GladeSignal.html" title="GladeSignal"><span class="type">GladeSignal</span></a></p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+<tr>
+<td class="parameter_name"><p>after</p></td>
+<td class="parameter_description"><p>if the signal handler should be called after the default handler</p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-signal-set-detail"></a><h3>glade_signal_set_detail ()</h3>
+<pre class="programlisting"><span class="returnvalue">void</span>
+glade_signal_set_detail (<em class="parameter"><code><a class="link" href="GladeSignal.html" title="GladeSignal"><span class="type">GladeSignal</span></a> *signal</code></em>,
+                         <em class="parameter"><code>const <a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gchar"><span class="type">gchar</span></a> *detail</code></em>);</pre>
+<p>Set the detail of the signal.</p>
+<div class="refsect3">
+<a name="glade-signal-set-detail.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody>
+<tr>
+<td class="parameter_name"><p>signal</p></td>
+<td class="parameter_description"><p>a <a class="link" href="GladeSignal.html" title="GladeSignal"><span class="type">GladeSignal</span></a></p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+<tr>
+<td class="parameter_name"><p>detail</p></td>
+<td class="parameter_description"><p>the detail of the signal</p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-signal-set-handler"></a><h3>glade_signal_set_handler ()</h3>
+<pre class="programlisting"><span class="returnvalue">void</span>
+glade_signal_set_handler (<em class="parameter"><code><a class="link" href="GladeSignal.html" title="GladeSignal"><span class="type">GladeSignal</span></a> *signal</code></em>,
+                          <em class="parameter"><code>const <a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gchar"><span class="type">gchar</span></a> *handler</code></em>);</pre>
+<p>Set the handler of the signal.</p>
+<div class="refsect3">
+<a name="glade-signal-set-handler.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody>
+<tr>
+<td class="parameter_name"><p>signal</p></td>
+<td class="parameter_description"><p>a <a class="link" href="GladeSignal.html" title="GladeSignal"><span class="type">GladeSignal</span></a></p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+<tr>
+<td class="parameter_name"><p>handler</p></td>
+<td class="parameter_description"><p>the handler of the signal</p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-signal-set-support-warning"></a><h3>glade_signal_set_support_warning ()</h3>
+<pre class="programlisting"><span class="returnvalue">void</span>
+glade_signal_set_support_warning (<em class="parameter"><code><a class="link" href="GladeSignal.html" title="GladeSignal"><span class="type">GladeSignal</span></a> *signal</code></em>,
+                                  <em class="parameter"><code>const <a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gchar"><span class="type">gchar</span></a> *support_warning</code></em>);</pre>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-signal-set-swapped"></a><h3>glade_signal_set_swapped ()</h3>
+<pre class="programlisting"><span class="returnvalue">void</span>
+glade_signal_set_swapped (<em class="parameter"><code><a class="link" href="GladeSignal.html" title="GladeSignal"><span class="type">GladeSignal</span></a> *signal</code></em>,
+                          <em class="parameter"><code><a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="type">gboolean</span></a> swapped</code></em>);</pre>
+<p>Set whether the instance and userdata arguments should be swapped.</p>
+<div class="refsect3">
+<a name="glade-signal-set-swapped.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody>
+<tr>
+<td class="parameter_name"><p>signal</p></td>
+<td class="parameter_description"><p>a <a class="link" href="GladeSignal.html" title="GladeSignal"><span class="type">GladeSignal</span></a></p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+<tr>
+<td class="parameter_name"><p>swapped</p></td>
+<td class="parameter_description"><p>if the instance and userdata arguments should be swapped</p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-signal-set-userdata"></a><h3>glade_signal_set_userdata ()</h3>
+<pre class="programlisting"><span class="returnvalue">void</span>
+glade_signal_set_userdata (<em class="parameter"><code><a class="link" href="GladeSignal.html" title="GladeSignal"><span class="type">GladeSignal</span></a> *signal</code></em>,
+                           <em class="parameter"><code>const <a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gchar"><span class="type">gchar</span></a> *userdata</code></em>);</pre>
+<p>Set the userdata of the signal.</p>
+<div class="refsect3">
+<a name="glade-signal-set-userdata.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody>
+<tr>
+<td class="parameter_name"><p>signal</p></td>
+<td class="parameter_description"><p>a <a class="link" href="GladeSignal.html" title="GladeSignal"><span class="type">GladeSignal</span></a></p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+<tr>
+<td class="parameter_name"><p>userdata</p></td>
+<td class="parameter_description"><p>the userdata of the signal</p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+</div>
+<div class="refsect1">
+<a name="GladeSignal.other_details"></a><h2>Types and Values</h2>
+<div class="refsect2">
+<a name="GladeSignal-struct"></a><h3>struct GladeSignal</h3>
+<pre class="programlisting">struct GladeSignal;</pre>
+</div>
+</div>
+<div class="refsect1">
+<a name="GladeSignal.property-details"></a><h2>Property Details</h2>
+<div class="refsect2">
+<a name="GladeSignal--after"></a><h3>The <code class="literal">“after”</code> property</h3>
+<pre class="programlisting">  “after”                    <a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="type">gboolean</span></a></pre>
+<p>Whether this signal is run after default handlers.</p>
+<p>Owner: GladeSignal</p>
+<p>Flags: Read / Write</p>
+<p>Default value: FALSE</p>
+</div>
+<hr>
+<div class="refsect2">
+<a name="GladeSignal--class"></a><h3>The <code class="literal">“class”</code> property</h3>
+<pre class="programlisting">  “class”                    <a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gpointer"><span class="type">gpointer</span></a></pre>
+<p>The signal class of this signal.</p>
+<p>Owner: GladeSignal</p>
+<p>Flags: Read / Write / Construct Only</p>
+</div>
+<hr>
+<div class="refsect2">
+<a name="GladeSignal--detail"></a><h3>The <code class="literal">“detail”</code> property</h3>
+<pre class="programlisting">  “detail”                   <a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gchar"><span class="type">gchar</span></a> *</pre>
+<p>The detail for this signal.</p>
+<p>Owner: GladeSignal</p>
+<p>Flags: Read / Write</p>
+<p>Default value: NULL</p>
+</div>
+<hr>
+<div class="refsect2">
+<a name="GladeSignal--handler"></a><h3>The <code class="literal">“handler”</code> property</h3>
+<pre class="programlisting">  “handler”                  <a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gchar"><span class="type">gchar</span></a> *</pre>
+<p>The handler for this signal.</p>
+<p>Owner: GladeSignal</p>
+<p>Flags: Read / Write</p>
+<p>Default value: NULL</p>
+</div>
+<hr>
+<div class="refsect2">
+<a name="GladeSignal--support-warning"></a><h3>The <code class="literal">“support-warning”</code> property</h3>
+<pre class="programlisting">  “support-warning”          <a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gchar"><span class="type">gchar</span></a> *</pre>
+<p>The versioning support warning for this signal.</p>
+<p>Owner: GladeSignal</p>
+<p>Flags: Read / Write</p>
+<p>Default value: NULL</p>
+</div>
+<hr>
+<div class="refsect2">
+<a name="GladeSignal--swapped"></a><h3>The <code class="literal">“swapped”</code> property</h3>
+<pre class="programlisting">  “swapped”                  <a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="type">gboolean</span></a></pre>
+<p>Whether the user data is swapped with the instance for the handler.</p>
+<p>Owner: GladeSignal</p>
+<p>Flags: Read / Write</p>
+<p>Default value: FALSE</p>
+</div>
+<hr>
+<div class="refsect2">
+<a name="GladeSignal--userdata"></a><h3>The <code class="literal">“userdata”</code> property</h3>
+<pre class="programlisting">  “userdata”                 <a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gchar"><span class="type">gchar</span></a> *</pre>
+<p>The user data for this signal.</p>
+<p>Owner: GladeSignal</p>
+<p>Flags: Read / Write</p>
+<p>Default value: NULL</p>
+</div>
+</div>
+</div>
+<div class="footer">
+<hr>Generated by GTK-Doc V1.32.1</div>
+</body>
+</html>

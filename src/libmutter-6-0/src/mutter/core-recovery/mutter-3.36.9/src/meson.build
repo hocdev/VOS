@@ -913,6 +913,7 @@ libmutter = shared_library(libmutter_name,
   ],
   install_rpath: pkglibdir,
   install_dir: libdir,
+  install_tag: 'vos-mutter',
   install: true,
 )
 

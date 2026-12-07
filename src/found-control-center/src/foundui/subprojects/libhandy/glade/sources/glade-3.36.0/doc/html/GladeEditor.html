@@ -1,0 +1,517 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>GladeEditor: Glade User Interface Designer Reference Manual</title>
+<meta name="generator" content="DocBook XSL Stylesheets Vsnapshot">
+<link rel="home" href="index.html" title="Glade User Interface Designer Reference Manual">
+<link rel="up" href="dockables.html" title="Part III. Dockable Glade UI Widgets">
+<link rel="prev" href="GladeEditable.html" title="GladeEditable">
+<link rel="next" href="GladeEditorProperty.html" title="GladeEditorProperty">
+<meta name="generator" content="GTK-Doc V1.32.1 (XML mode)">
+<link rel="stylesheet" href="style.css" type="text/css">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table class="navigation" id="top" width="100%" summary="Navigation header" cellpadding="2" cellspacing="5"><tr valign="middle">
+<td width="100%" align="left" class="shortcuts">
+<a href="#" class="shortcut">Top</a><span id="nav_description">  <span class="dim">|</span> 
+                  <a href="#GladeEditor.description" class="shortcut">Description</a></span><span id="nav_hierarchy">  <span class="dim">|</span> 
+                  <a href="#GladeEditor.object-hierarchy" class="shortcut">Object Hierarchy</a></span><span id="nav_interfaces">  <span class="dim">|</span> 
+                  <a href="#GladeEditor.implemented-interfaces" class="shortcut">Implemented Interfaces</a></span><span id="nav_properties">  <span class="dim">|</span> 
+                  <a href="#GladeEditor.properties" class="shortcut">Properties</a></span>
+</td>
+<td><a accesskey="h" href="index.html"><img src="home.png" width="16" height="16" border="0" alt="Home"></a></td>
+<td><a accesskey="u" href="dockables.html"><img src="up.png" width="16" height="16" border="0" alt="Up"></a></td>
+<td><a accesskey="p" href="GladeEditable.html"><img src="left.png" width="16" height="16" border="0" alt="Prev"></a></td>
+<td><a accesskey="n" href="GladeEditorProperty.html"><img src="right.png" width="16" height="16" border="0" alt="Next"></a></td>
+</tr></table>
+<div class="refentry">
+<a name="GladeEditor"></a><div class="titlepage"></div>
+<div class="refnamediv"><table width="100%"><tr>
+<td valign="top">
+<h2><span class="refentrytitle"><a name="GladeEditor.top_of_page"></a>GladeEditor</span></h2>
+<p>GladeEditor — A Widget to edit a <a class="link" href="GladeWidget.html" title="GladeWidget"><span class="type">GladeWidget</span></a>.</p>
+</td>
+<td class="gallery_image" valign="top" align="right"></td>
+</tr></table></div>
+<div class="refsect1">
+<a name="GladeEditor.functions"></a><h2>Functions</h2>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="functions_proto_type">
+<col class="functions_proto_name">
+</colgroup>
+<tbody>
+<tr>
+<td class="function_type">
+<a class="link" href="GladeEditor.html" title="GladeEditor"><span class="returnvalue">GladeEditor</span></a> *
+</td>
+<td class="function_name">
+<a class="link" href="GladeEditor.html#glade-editor-new" title="glade_editor_new ()">glade_editor_new</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<span class="returnvalue">void</span>
+</td>
+<td class="function_name">
+<a class="link" href="GladeEditor.html#glade-editor-load-widget" title="glade_editor_load_widget ()">glade_editor_load_widget</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="returnvalue">gboolean</span></a>
+</td>
+<td class="function_name">
+<a class="link" href="GladeEditor.html#glade-editor-query-dialog" title="glade_editor_query_dialog ()">glade_editor_query_dialog</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<span class="returnvalue">void</span>
+</td>
+<td class="function_name">
+<a class="link" href="GladeEditor.html#glade-editor-show-info" title="glade_editor_show_info ()">glade_editor_show_info</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<span class="returnvalue">void</span>
+</td>
+<td class="function_name">
+<a class="link" href="GladeEditor.html#glade-editor-hide-info" title="glade_editor_hide_info ()">glade_editor_hide_info</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<a href="https://developer.gnome.org/gtk3/GtkWidget.html#GtkWidget-struct"><span class="returnvalue">GtkWidget</span></a> *
+</td>
+<td class="function_name">
+<a class="link" href="GladeEditor.html#glade-editor-dialog-for-widget" title="glade_editor_dialog_for_widget ()">glade_editor_dialog_for_widget</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<span class="returnvalue">void</span>
+</td>
+<td class="function_name">
+<a class="link" href="GladeEditor.html#glade-editor-hide-class-field" title="glade_editor_hide_class_field ()">glade_editor_hide_class_field</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<span class="returnvalue">void</span>
+</td>
+<td class="function_name">
+<a class="link" href="GladeEditor.html#glade-editor-reset-dialog-run" title="glade_editor_reset_dialog_run ()">glade_editor_reset_dialog_run</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<span class="returnvalue">void</span>
+</td>
+<td class="function_name">
+<a class="link" href="GladeEditor.html#glade-editor-show-class-field" title="glade_editor_show_class_field ()">glade_editor_show_class_field</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<a href="https://developer.gnome.org/gtk3/GtkWidget.html#GtkWidget-struct"><span class="returnvalue">GtkWidget</span></a> *
+</td>
+<td class="function_name">
+<a class="link" href="GladeEditor.html#glade-editor-skeleton-new" title="glade_editor_skeleton_new ()">glade_editor_skeleton_new</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<span class="returnvalue">void</span>
+</td>
+<td class="function_name">
+<a class="link" href="GladeEditor.html#glade-editor-skeleton-add-editor" title="glade_editor_skeleton_add_editor ()">glade_editor_skeleton_add_editor</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+<tr>
+<td class="function_type">
+<a href="https://developer.gnome.org/gtk3/GtkWidget.html#GtkWidget-struct"><span class="returnvalue">GtkWidget</span></a> *
+</td>
+<td class="function_name">
+<a class="link" href="GladeEditor.html#glade-editor-table-new" title="glade_editor_table_new ()">glade_editor_table_new</a> <span class="c_punctuation">()</span>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="refsect1">
+<a name="GladeEditor.properties"></a><h2>Properties</h2>
+<div class="informaltable"><table class="informaltable" border="0">
+<colgroup>
+<col width="150px" class="properties_type">
+<col width="300px" class="properties_name">
+<col width="200px" class="properties_flags">
+</colgroup>
+<tbody>
+<tr>
+<td class="property_type">
+<a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gchar"><span class="type">gchar</span></a> *</td>
+<td class="property_name"><a class="link" href="GladeEditor.html#GladeEditor--class-field" title="The “class-field” property">class-field</a></td>
+<td class="property_flags">Read</td>
+</tr>
+<tr>
+<td class="property_type"><a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="type">gboolean</span></a></td>
+<td class="property_name"><a class="link" href="GladeEditor.html#GladeEditor--show-boder" title="The “show-boder” property">show-boder</a></td>
+<td class="property_flags">Read / Write</td>
+</tr>
+<tr>
+<td class="property_type"><a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="type">gboolean</span></a></td>
+<td class="property_name"><a class="link" href="GladeEditor.html#GladeEditor--show-class-field" title="The “show-class-field” property">show-class-field</a></td>
+<td class="property_flags">Read / Write</td>
+</tr>
+<tr>
+<td class="property_type"><a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="type">gboolean</span></a></td>
+<td class="property_name"><a class="link" href="GladeEditor.html#GladeEditor--show-info" title="The “show-info” property">show-info</a></td>
+<td class="property_flags">Read</td>
+</tr>
+<tr>
+<td class="property_type">
+<a class="link" href="GladeSignalEditor.html" title="GladeSignalEditor"><span class="type">GladeSignalEditor</span></a> *</td>
+<td class="property_name"><a class="link" href="GladeEditor.html#GladeEditor--signal-editor" title="The “signal-editor” property">signal-editor</a></td>
+<td class="property_flags">Read</td>
+</tr>
+<tr>
+<td class="property_type">
+<a class="link" href="GladeWidget.html" title="GladeWidget"><span class="type">GladeWidget</span></a> *</td>
+<td class="property_name"><a class="link" href="GladeEditor.html#GladeEditor--widget" title="The “widget” property">widget</a></td>
+<td class="property_flags">Read / Write</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="refsect1">
+<a name="GladeEditor.other"></a><h2>Types and Values</h2>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="other_proto_type">
+<col class="other_proto_name">
+</colgroup>
+<tbody>
+<tr>
+<td class="datatype_keyword"> </td>
+<td class="function_name"><a class="link" href="GladeEditor.html#GladeEditor-struct" title="GladeEditor">GladeEditor</a></td>
+</tr>
+<tr>
+<td class="datatype_keyword"> </td>
+<td class="function_name"><a class="link" href="GladeEditor.html#GladeEditorTable" title="GladeEditorTable">GladeEditorTable</a></td>
+</tr>
+<tr>
+<td class="datatype_keyword">enum</td>
+<td class="function_name"><a class="link" href="GladeEditor.html#GladeEditorPageType" title="enum GladeEditorPageType">GladeEditorPageType</a></td>
+</tr>
+<tr>
+<td class="datatype_keyword"> </td>
+<td class="function_name"><a class="link" href="GladeEditor.html#GladeEditorSkeleton" title="GladeEditorSkeleton">GladeEditorSkeleton</a></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="refsect1">
+<a name="GladeEditor.object-hierarchy"></a><h2>Object Hierarchy</h2>
+<pre class="screen">    <a href="https://developer.gnome.org/gobject/unstable/gobject-The-Base-Object-Type.html#GObject-struct">GObject</a>
+    <span class="lineart">╰──</span> <a href="https://developer.gnome.org/gobject/unstable/gobject-The-Base-Object-Type.html#GInitiallyUnowned">GInitiallyUnowned</a>
+        <span class="lineart">╰──</span> <a href="https://developer.gnome.org/gtk3/GtkWidget.html#GtkWidget-struct">GtkWidget</a>
+            <span class="lineart">╰──</span> <a href="https://developer.gnome.org/gtk3/GtkContainer.html#GtkContainer-struct">GtkContainer</a>
+                <span class="lineart">╰──</span> <a href="https://developer.gnome.org/gtk3/GtkBox.html#GtkBox-struct">GtkBox</a>
+                    <span class="lineart">╰──</span> GladeEditor
+</pre>
+</div>
+<div class="refsect1">
+<a name="GladeEditor.implemented-interfaces"></a><h2>Implemented Interfaces</h2>
+<p>
+GladeEditor implements
+ AtkImplementorIface,  <a href="https://developer.gnome.org/gtk3/GtkBuildable.html#GtkBuildable-struct">GtkBuildable</a> and  <a href="https://developer.gnome.org/gtk3/gtk3-Orientable.html#GtkOrientable-struct">GtkOrientable</a>.</p>
+</div>
+<div class="refsect1">
+<a name="GladeEditor.description"></a><h2>Description</h2>
+<p>This is the Glade Notebook containing all the controls needed to configure a <a class="link" href="GladeWidget.html" title="GladeWidget"><span class="type">GladeWidget</span></a>.</p>
+</div>
+<div class="refsect1">
+<a name="GladeEditor.functions_details"></a><h2>Functions</h2>
+<div class="refsect2">
+<a name="glade-editor-new"></a><h3>glade_editor_new ()</h3>
+<pre class="programlisting"><a class="link" href="GladeEditor.html" title="GladeEditor"><span class="returnvalue">GladeEditor</span></a> *
+glade_editor_new (<em class="parameter"><code><span class="type">void</span></code></em>);</pre>
+<div class="refsect3">
+<a name="glade-editor-new.returns"></a><h4>Returns</h4>
+<p> a new <a class="link" href="GladeEditor.html" title="GladeEditor"><span class="type">GladeEditor</span></a></p>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-editor-load-widget"></a><h3>glade_editor_load_widget ()</h3>
+<pre class="programlisting"><span class="returnvalue">void</span>
+glade_editor_load_widget (<em class="parameter"><code><a class="link" href="GladeEditor.html" title="GladeEditor"><span class="type">GladeEditor</span></a> *editor</code></em>,
+                          <em class="parameter"><code><a class="link" href="GladeWidget.html" title="GladeWidget"><span class="type">GladeWidget</span></a> *widget</code></em>);</pre>
+<p>Load <em class="parameter"><code>widget</code></em>
+ into <em class="parameter"><code>editor</code></em>
+. If <em class="parameter"><code>widget</code></em>
+ is <a href="https://developer.gnome.org/glib/unstable/glib-Standard-Macros.html#NULL:CAPS"><code class="literal">NULL</code></a>, clear the editor.</p>
+<div class="refsect3">
+<a name="glade-editor-load-widget.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody>
+<tr>
+<td class="parameter_name"><p>editor</p></td>
+<td class="parameter_description"><p>a <a class="link" href="GladeEditor.html" title="GladeEditor"><span class="type">GladeEditor</span></a></p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+<tr>
+<td class="parameter_name"><p>widget</p></td>
+<td class="parameter_description"><p>a <a class="link" href="GladeWidget.html" title="GladeWidget"><span class="type">GladeWidget</span></a></p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-editor-query-dialog"></a><h3>glade_editor_query_dialog ()</h3>
+<pre class="programlisting"><a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="returnvalue">gboolean</span></a>
+glade_editor_query_dialog (<em class="parameter"><code><a class="link" href="GladeWidget.html" title="GladeWidget"><span class="type">GladeWidget</span></a> *widget</code></em>);</pre>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-editor-show-info"></a><h3>glade_editor_show_info ()</h3>
+<pre class="programlisting"><span class="returnvalue">void</span>
+glade_editor_show_info (<em class="parameter"><code><a class="link" href="GladeEditor.html" title="GladeEditor"><span class="type">GladeEditor</span></a> *editor</code></em>);</pre>
+<div class="warning"><p><code class="literal">glade_editor_show_info</code> is deprecated and should not be used in newly-written code.</p></div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-editor-hide-info"></a><h3>glade_editor_hide_info ()</h3>
+<pre class="programlisting"><span class="returnvalue">void</span>
+glade_editor_hide_info (<em class="parameter"><code><a class="link" href="GladeEditor.html" title="GladeEditor"><span class="type">GladeEditor</span></a> *editor</code></em>);</pre>
+<div class="warning"><p><code class="literal">glade_editor_hide_info</code> is deprecated and should not be used in newly-written code.</p></div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-editor-dialog-for-widget"></a><h3>glade_editor_dialog_for_widget ()</h3>
+<pre class="programlisting"><a href="https://developer.gnome.org/gtk3/GtkWidget.html#GtkWidget-struct"><span class="returnvalue">GtkWidget</span></a> *
+glade_editor_dialog_for_widget (<em class="parameter"><code><a class="link" href="GladeWidget.html" title="GladeWidget"><span class="type">GladeWidget</span></a> *widget</code></em>);</pre>
+<p>This convenience function creates a new dialog window to edit <em class="parameter"><code>widget</code></em>
+
+specifically.</p>
+<div class="refsect3">
+<a name="glade-editor-dialog-for-widget.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody><tr>
+<td class="parameter_name"><p>widget</p></td>
+<td class="parameter_description"><p>a <a class="link" href="GladeWidget.html" title="GladeWidget"><span class="type">GladeWidget</span></a></p></td>
+<td class="parameter_annotations"> </td>
+</tr></tbody>
+</table></div>
+</div>
+<div class="refsect3">
+<a name="glade-editor-dialog-for-widget.returns"></a><h4>Returns</h4>
+<p>the newly created dialog window. </p>
+<p><span class="annotation">[<acronym title="Free data after the code is done."><span class="acronym">transfer full</span></acronym>]</span></p>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-editor-hide-class-field"></a><h3>glade_editor_hide_class_field ()</h3>
+<pre class="programlisting"><span class="returnvalue">void</span>
+glade_editor_hide_class_field (<em class="parameter"><code><a class="link" href="GladeEditor.html" title="GladeEditor"><span class="type">GladeEditor</span></a> *editor</code></em>);</pre>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-editor-reset-dialog-run"></a><h3>glade_editor_reset_dialog_run ()</h3>
+<pre class="programlisting"><span class="returnvalue">void</span>
+glade_editor_reset_dialog_run (<em class="parameter"><code><a href="https://developer.gnome.org/gtk3/GtkWidget.html#GtkWidget-struct"><span class="type">GtkWidget</span></a> *parent</code></em>,
+                               <em class="parameter"><code><a class="link" href="GladeWidget.html" title="GladeWidget"><span class="type">GladeWidget</span></a> *gwidget</code></em>);</pre>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-editor-show-class-field"></a><h3>glade_editor_show_class_field ()</h3>
+<pre class="programlisting"><span class="returnvalue">void</span>
+glade_editor_show_class_field (<em class="parameter"><code><a class="link" href="GladeEditor.html" title="GladeEditor"><span class="type">GladeEditor</span></a> *editor</code></em>);</pre>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-editor-skeleton-new"></a><h3>glade_editor_skeleton_new ()</h3>
+<pre class="programlisting"><a href="https://developer.gnome.org/gtk3/GtkWidget.html#GtkWidget-struct"><span class="returnvalue">GtkWidget</span></a> *
+glade_editor_skeleton_new (<em class="parameter"><code><span class="type">void</span></code></em>);</pre>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-editor-skeleton-add-editor"></a><h3>glade_editor_skeleton_add_editor ()</h3>
+<pre class="programlisting"><span class="returnvalue">void</span>
+glade_editor_skeleton_add_editor (<em class="parameter"><code><a class="link" href="GladeEditor.html#GladeEditorSkeleton" title="GladeEditorSkeleton"><span class="type">GladeEditorSkeleton</span></a> *skeleton</code></em>,
+                                  <em class="parameter"><code><a class="link" href="GladeEditable.html" title="GladeEditable"><span class="type">GladeEditable</span></a> *editor</code></em>);</pre>
+</div>
+<hr>
+<div class="refsect2">
+<a name="glade-editor-table-new"></a><h3>glade_editor_table_new ()</h3>
+<pre class="programlisting"><a href="https://developer.gnome.org/gtk3/GtkWidget.html#GtkWidget-struct"><span class="returnvalue">GtkWidget</span></a> *
+glade_editor_table_new (<em class="parameter"><code><a class="link" href="GladeWidgetAdaptor.html" title="GladeWidgetAdaptor"><span class="type">GladeWidgetAdaptor</span></a> *adaptor</code></em>,
+                        <em class="parameter"><code><a class="link" href="GladeEditor.html#GladeEditorPageType" title="enum GladeEditorPageType"><span class="type">GladeEditorPageType</span></a> type</code></em>);</pre>
+<p>Creates a new <a class="link" href="GladeEditor.html#GladeEditorTable" title="GladeEditorTable"><span class="type">GladeEditorTable</span></a>.</p>
+<div class="refsect3">
+<a name="glade-editor-table-new.parameters"></a><h4>Parameters</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="150px" class="parameters_name">
+<col class="parameters_description">
+<col width="200px" class="parameters_annotations">
+</colgroup>
+<tbody>
+<tr>
+<td class="parameter_name"><p>adaptor</p></td>
+<td class="parameter_description"><p>A <a class="link" href="GladeWidgetAdaptor.html" title="GladeWidgetAdaptor"><span class="type">GladeWidgetAdaptor</span></a></p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+<tr>
+<td class="parameter_name"><p>type</p></td>
+<td class="parameter_description"><p>The <a class="link" href="GladeEditor.html#GladeEditorPageType" title="enum GladeEditorPageType"><span class="type">GladeEditorPageType</span></a></p></td>
+<td class="parameter_annotations"> </td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="refsect3">
+<a name="glade-editor-table-new.returns"></a><h4>Returns</h4>
+<p> a new <a class="link" href="GladeEditor.html#GladeEditorTable" title="GladeEditorTable"><span class="type">GladeEditorTable</span></a></p>
+</div>
+</div>
+</div>
+<div class="refsect1">
+<a name="GladeEditor.other_details"></a><h2>Types and Values</h2>
+<div class="refsect2">
+<a name="GladeEditor-struct"></a><h3>GladeEditor</h3>
+<pre class="programlisting">typedef struct _GladeEditor GladeEditor;</pre>
+</div>
+<hr>
+<div class="refsect2">
+<a name="GladeEditorTable"></a><h3>GladeEditorTable</h3>
+<pre class="programlisting">typedef struct _GladeEditorTable GladeEditorTable;</pre>
+</div>
+<hr>
+<div class="refsect2">
+<a name="GladeEditorPageType"></a><h3>enum GladeEditorPageType</h3>
+<div class="refsect3">
+<a name="GladeEditorPageType.members"></a><h4>Members</h4>
+<div class="informaltable"><table class="informaltable" width="100%" border="0">
+<colgroup>
+<col width="300px" class="enum_members_name">
+<col class="enum_members_description">
+<col width="200px" class="enum_members_annotations">
+</colgroup>
+<tbody>
+<tr>
+<td class="enum_member_name"><p><a name="GLADE-PAGE-GENERAL:CAPS"></a>GLADE_PAGE_GENERAL</p></td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td class="enum_member_name"><p><a name="GLADE-PAGE-COMMON:CAPS"></a>GLADE_PAGE_COMMON</p></td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td class="enum_member_name"><p><a name="GLADE-PAGE-PACKING:CAPS"></a>GLADE_PAGE_PACKING</p></td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td class="enum_member_name"><p><a name="GLADE-PAGE-ATK:CAPS"></a>GLADE_PAGE_ATK</p></td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td class="enum_member_name"><p><a name="GLADE-PAGE-QUERY:CAPS"></a>GLADE_PAGE_QUERY</p></td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td class="enum_member_name"><p><a name="GLADE-PAGE-SIGNAL:CAPS"></a>GLADE_PAGE_SIGNAL</p></td>
+<td> </td>
+<td> </td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<hr>
+<div class="refsect2">
+<a name="GladeEditorSkeleton"></a><h3>GladeEditorSkeleton</h3>
+<pre class="programlisting">typedef struct _GladeEditorSkeleton GladeEditorSkeleton;</pre>
+</div>
+</div>
+<div class="refsect1">
+<a name="GladeEditor.property-details"></a><h2>Property Details</h2>
+<div class="refsect2">
+<a name="GladeEditor--class-field"></a><h3>The <code class="literal">“class-field”</code> property</h3>
+<pre class="programlisting">  “class-field”              <a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gchar"><span class="type">gchar</span></a> *</pre>
+<p>The class field string.</p>
+<p>Owner: GladeEditor</p>
+<p>Flags: Read</p>
+<p>Default value: NULL</p>
+</div>
+<hr>
+<div class="refsect2">
+<a name="GladeEditor--show-boder"></a><h3>The <code class="literal">“show-boder”</code> property</h3>
+<pre class="programlisting">  “show-boder”               <a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="type">gboolean</span></a></pre>
+<p>Whether the border should be shown.</p>
+<p>Owner: GladeEditor</p>
+<p>Flags: Read / Write</p>
+<p>Default value: TRUE</p>
+</div>
+<hr>
+<div class="refsect2">
+<a name="GladeEditor--show-class-field"></a><h3>The <code class="literal">“show-class-field”</code> property</h3>
+<pre class="programlisting">  “show-class-field”         <a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="type">gboolean</span></a></pre>
+<p>Whether to show the class field at the top.</p>
+<p>Owner: GladeEditor</p>
+<p>Flags: Read / Write</p>
+<p>Default value: TRUE</p>
+</div>
+<hr>
+<div class="refsect2">
+<a name="GladeEditor--show-info"></a><h3>The <code class="literal">“show-info”</code> property</h3>
+<pre class="programlisting">  “show-info”                <a href="https://developer.gnome.org/glib/unstable/glib-Basic-Types.html#gboolean"><span class="type">gboolean</span></a></pre>
+<p>Whether to show an informational button for the loaded widget.</p>
+<p>Owner: GladeEditor</p>
+<p>Flags: Read</p>
+<p>Default value: FALSE</p>
+</div>
+<hr>
+<div class="refsect2">
+<a name="GladeEditor--signal-editor"></a><h3>The <code class="literal">“signal-editor”</code> property</h3>
+<pre class="programlisting">  “signal-editor”            <a class="link" href="GladeSignalEditor.html" title="GladeSignalEditor"><span class="type">GladeSignalEditor</span></a> *</pre>
+<p>The signal editor used to edit signals.</p>
+<p>Owner: GladeEditor</p>
+<p>Flags: Read</p>
+</div>
+<hr>
+<div class="refsect2">
+<a name="GladeEditor--widget"></a><h3>The <code class="literal">“widget”</code> property</h3>
+<pre class="programlisting">  “widget”                   <a class="link" href="GladeWidget.html" title="GladeWidget"><span class="type">GladeWidget</span></a> *</pre>
+<p>The currently loaded widget in this editor.</p>
+<p>Owner: GladeEditor</p>
+<p>Flags: Read / Write</p>
+</div>
+</div>
+</div>
+<div class="footer">
+<hr>Generated by GTK-Doc V1.32.1</div>
+</body>
+</html>

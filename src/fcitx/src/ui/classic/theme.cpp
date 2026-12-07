@@ -22,7 +22,7 @@
 #include <utility>
 #include <vector>
 #include <cairo.h>
-#include <format>
+#include <fmt/format.h>
 #include <gdk-pixbuf/gdk-pixbuf.h>
 #include <gio/gio.h>
 #include <gio/gunixinputstream.h>
@@ -420,7 +420,7 @@ createImage(ThemeImage::Pixmap pixmap, int marginLeft = 0, int marginTop = 0,
 
 std::filesystem::path scaledImagePath(const std::filesystem::path &path,
                                       int scale) {
-    return path.parent_path() / std::format("{}@{}x{}", path.stem().string(),
+    return path.parent_path() / fmt::format("{}@{}x{}", path.stem().string(),
                                             scale, path.extension().string());
 }
 

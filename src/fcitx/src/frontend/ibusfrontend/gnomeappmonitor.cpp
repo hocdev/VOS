@@ -86,12 +86,13 @@ Coroutine<void> GnomeAppMonitor::initShell() {
 
         // This needs to be after init monitor bus, otherwise message might mess
         // the connection state.
+        const std::vector<std::string> monitorRules{replyRule_.rule(),
+                                                    getRunningAppRule_.rule()};
         co_await dbus::AsyncCall(
             std::move(monitorBus_->createMethodCall(
                           "org.freedesktop.DBus", "/org/freedesktop/DBus",
                           "org.freedesktop.DBus.Monitoring", "BecomeMonitor")
-                      << std::vector<std::string>{replyRule_.rule(),
-                                                  getRunningAppRule_.rule()}
+                      << monitorRules
                       << static_cast<uint32_t>(0U)));
 
         auto value = co_await dbus::AsyncReturn<dbus::Variant>(std::move(

@@ -1,0 +1,1033 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<book xmlns="http://www.devhelp.net/book" title="Glade User Interface Designer Reference Manual" link="index.html" author="" name="gladeui" version="2" language="c" online="https://developer.gnome.org/gladeui/stable/">
+  <chapters>
+    <sub name="Adding your custom widgets" link="catalog.html">
+      <sub name="Introducing the Glade Catalog" link="catalogintro.html"/>
+      <sub name="Widget Adaptor Definitions" link="widgetclasses.html"/>
+      <sub name="Property Definitions" link="properties.html"/>
+      <sub name="Python Gtk widgets support" link="pythonsupport.html"/>
+    </sub>
+    <sub name="Glade Core" link="core.html">
+      <sub name="Initializing the library" link="gladeui-Initializing-the-library.html"/>
+      <sub name="GladeCatalog" link="gladeui-GladeCatalog.html"/>
+      <sub name="GladeApp" link="GladeApp.html"/>
+      <sub name="GladeProject" link="GladeProject.html"/>
+      <sub name="GladeWidget" link="GladeWidget.html"/>
+      <sub name="GladeWidgetAdaptor" link="GladeWidgetAdaptor.html"/>
+      <sub name="GladeWidgetAction" link="GladeWidgetAction.html"/>
+      <sub name="GladeWidgetActionDef" link="gladeui-GladeWidgetActionDef.html"/>
+      <sub name="GladeFixed" link="gladeui-GladeFixed.html"/>
+      <sub name="GladeProperty" link="GladeProperty.html"/>
+      <sub name="GladePropertyDef" link="gladeui-GladePropertyDef.html"/>
+      <sub name="GladeCommand" link="GladeCommand.html"/>
+      <sub name="GladeClipboard" link="GladeClipboard.html"/>
+      <sub name="GladeBaseEditor" link="GladeBaseEditor.html"/>
+      <sub name="GladePlaceholder" link="GladePlaceholder.html"/>
+      <sub name="GladeSignal" link="GladeSignal.html"/>
+      <sub name="GladeSignalDef" link="gladeui-GladeSignalDef.html"/>
+      <sub name="GladeNameContext" link="gladeui-GladeNameContext.html"/>
+      <sub name="Xml Utils" link="gladeui-Xml-Utils.html"/>
+    </sub>
+    <sub name="Dockable Glade UI Widgets" link="dockables.html">
+      <sub name="GladeEditable" link="GladeEditable.html"/>
+      <sub name="GladeEditor" link="GladeEditor.html"/>
+      <sub name="GladeEditorProperty" link="GladeEditorProperty.html"/>
+      <sub name="GladePalette" link="GladePalette.html"/>
+      <sub name="GladeInspector" link="GladeInspector.html"/>
+      <sub name="GladeSignalEditor" link="GladeSignalEditor.html"/>
+      <sub name="GladePreviewer" link="gladeui-GladePreviewer.html"/>
+      <sub name="GladeDesignView" link="GladeDesignView.html"/>
+      <sub name="GladePreview" link="gladeui-GladePreview.html"/>
+      <sub name="GladeAdaptorChooser" link="gladeui-GladeAdaptorChooser.html"/>
+      <sub name="GladePropertyLabel" link="gladeui-GladePropertyLabel.html"/>
+      <sub name="GladePropertyShell" link="gladeui-GladePropertyShell.html"/>
+    </sub>
+    <sub name="Miscellaneous utilities" link="misc.html">
+      <sub name="GladeCellRendererIcon" link="gladeui-GladeCellRendererIcon.html"/>
+      <sub name="GladeObjectStub" link="gladeui-GladeObjectStub.html"/>
+      <sub name="GladeSignalModel" link="gladeui-GladeSignalModel.html"/>
+      <sub name="Glade Utils" link="gladeui-Glade-Utils.html"/>
+    </sub>
+    <sub name="Index" link="api-index-full.html"/>
+    <sub name="Index of deprecated symbols" link="api-index-deprecated.html"/>
+    <sub name="Annotation Glossary" link="annotation-glossary.html"/>
+  </chapters>
+  <functions>
+    <keyword type="function" name="glade_init ()" link="gladeui-Initializing-the-library.html#glade-init"/>
+    <keyword type="function" name="GladeCatalogInitFunc ()" link="gladeui-GladeCatalog.html#GladeCatalogInitFunc"/>
+    <keyword type="function" name="glade_catalog_load_all ()" link="gladeui-GladeCatalog.html#glade-catalog-load-all"/>
+    <keyword type="function" name="glade_catalog_destroy_all ()" link="gladeui-GladeCatalog.html#glade-catalog-destroy-all"/>
+    <keyword type="function" name="glade_catalog_add_path ()" link="gladeui-GladeCatalog.html#glade-catalog-add-path"/>
+    <keyword type="function" name="glade_catalog_remove_path ()" link="gladeui-GladeCatalog.html#glade-catalog-remove-path"/>
+    <keyword type="function" name="glade_catalog_get_adaptors ()" link="gladeui-GladeCatalog.html#glade-catalog-get-adaptors"/>
+    <keyword type="function" name="glade_catalog_is_loaded ()" link="gladeui-GladeCatalog.html#glade-catalog-is-loaded"/>
+    <keyword type="function" name="glade_catalog_get_book ()" link="gladeui-GladeCatalog.html#glade-catalog-get-book"/>
+    <keyword type="function" name="glade_catalog_get_domain ()" link="gladeui-GladeCatalog.html#glade-catalog-get-domain"/>
+    <keyword type="function" name="glade_catalog_get_extra_paths ()" link="gladeui-GladeCatalog.html#glade-catalog-get-extra-paths"/>
+    <keyword type="function" name="glade_catalog_get_icon_prefix ()" link="gladeui-GladeCatalog.html#glade-catalog-get-icon-prefix"/>
+    <keyword type="function" name="glade_catalog_get_major_version ()" link="gladeui-GladeCatalog.html#glade-catalog-get-major-version"/>
+    <keyword type="function" name="glade_catalog_get_minor_version ()" link="gladeui-GladeCatalog.html#glade-catalog-get-minor-version"/>
+    <keyword type="function" name="glade_catalog_get_name ()" link="gladeui-GladeCatalog.html#glade-catalog-get-name"/>
+    <keyword type="function" name="glade_catalog_get_prefix ()" link="gladeui-GladeCatalog.html#glade-catalog-get-prefix"/>
+    <keyword type="function" name="glade_catalog_get_targets ()" link="gladeui-GladeCatalog.html#glade-catalog-get-targets"/>
+    <keyword type="function" name="glade_catalog_get_widget_groups ()" link="gladeui-GladeCatalog.html#glade-catalog-get-widget-groups"/>
+    <keyword type="function" name="glade_widget_group_get_adaptors ()" link="gladeui-GladeCatalog.html#glade-widget-group-get-adaptors"/>
+    <keyword type="function" name="glade_widget_group_get_expanded ()" link="gladeui-GladeCatalog.html#glade-widget-group-get-expanded"/>
+    <keyword type="function" name="glade_widget_group_get_name ()" link="gladeui-GladeCatalog.html#glade-widget-group-get-name"/>
+    <keyword type="function" name="glade_widget_group_get_title ()" link="gladeui-GladeCatalog.html#glade-widget-group-get-title"/>
+    <keyword type="struct" name="GladeCatalog" link="gladeui-GladeCatalog.html#GladeCatalog"/>
+    <keyword type="struct" name="GladeTargetableVersion" link="gladeui-GladeCatalog.html#GladeTargetableVersion"/>
+    <keyword type="struct" name="GladeWidgetGroup" link="gladeui-GladeCatalog.html#GladeWidgetGroup"/>
+    <keyword type="function" name="glade_app_new ()" link="GladeApp.html#glade-app-new"/>
+    <keyword type="function" name="glade_pointer_mode_get_type ()" link="GladeApp.html#glade-pointer-mode-get-type"/>
+    <keyword type="function" name="glade_app_get ()" link="GladeApp.html#glade-app-get"/>
+    <keyword type="function" name="glade_app_set_window ()" link="GladeApp.html#glade-app-set-window"/>
+    <keyword type="function" name="glade_app_get_window ()" link="GladeApp.html#glade-app-get-window"/>
+    <keyword type="function" name="glade_app_get_clipboard ()" link="GladeApp.html#glade-app-get-clipboard"/>
+    <keyword type="function" name="glade_app_add_project ()" link="GladeApp.html#glade-app-add-project"/>
+    <keyword type="function" name="glade_app_remove_project ()" link="GladeApp.html#glade-app-remove-project"/>
+    <keyword type="function" name="glade_app_get_projects ()" link="GladeApp.html#glade-app-get-projects"/>
+    <keyword type="function" name="glade_app_get_config ()" link="GladeApp.html#glade-app-get-config"/>
+    <keyword type="function" name="glade_app_is_project_loaded ()" link="GladeApp.html#glade-app-is-project-loaded"/>
+    <keyword type="function" name="glade_app_get_project_by_path ()" link="GladeApp.html#glade-app-get-project-by-path"/>
+    <keyword type="function" name="glade_app_config_save ()" link="GladeApp.html#glade-app-config-save"/>
+    <keyword type="function" name="glade_app_set_accel_group ()" link="GladeApp.html#glade-app-set-accel-group"/>
+    <keyword type="function" name="glade_app_get_catalogs_dir ()" link="GladeApp.html#glade-app-get-catalogs-dir"/>
+    <keyword type="function" name="glade_app_get_modules_dir ()" link="GladeApp.html#glade-app-get-modules-dir"/>
+    <keyword type="function" name="glade_app_get_pixmaps_dir ()" link="GladeApp.html#glade-app-get-pixmaps-dir"/>
+    <keyword type="function" name="glade_app_get_locale_dir ()" link="GladeApp.html#glade-app-get-locale-dir"/>
+    <keyword type="function" name="glade_app_do_event ()" link="GladeApp.html#glade-app-do-event"/>
+    <keyword type="function" name="glade_app_get_accel_group ()" link="GladeApp.html#glade-app-get-accel-group"/>
+    <keyword type="function" name="glade_app_get_bin_dir ()" link="GladeApp.html#glade-app-get-bin-dir"/>
+    <keyword type="function" name="glade_app_get_catalog ()" link="GladeApp.html#glade-app-get-catalog"/>
+    <keyword type="function" name="glade_app_get_catalog_version ()" link="GladeApp.html#glade-app-get-catalog-version"/>
+    <keyword type="function" name="glade_app_get_catalogs ()" link="GladeApp.html#glade-app-get-catalogs"/>
+    <keyword type="function" name="glade_app_get_lib_dir ()" link="GladeApp.html#glade-app-get-lib-dir"/>
+    <keyword type="function" name="glade_app_search_docs ()" link="GladeApp.html#glade-app-search-docs"/>
+    <keyword type="struct" name="GladeApp" link="GladeApp.html#GladeApp-struct"/>
+    <keyword type="signal" name="The “doc-search” signal" link="GladeApp.html#GladeApp-doc-search"/>
+    <keyword type="signal" name="The “signal-editor-created” signal" link="GladeApp.html#GladeApp-signal-editor-created"/>
+    <keyword type="signal" name="The “widget-adaptor-registered” signal" link="GladeApp.html#GladeApp-widget-adaptor-registered"/>
+    <keyword type="function" name="glade_project_new ()" link="GladeProject.html#glade-project-new"/>
+    <keyword type="function" name="glade_project_load_from_file ()" link="GladeProject.html#glade-project-load-from-file"/>
+    <keyword type="function" name="glade_project_load ()" link="GladeProject.html#glade-project-load"/>
+    <keyword type="function" name="glade_project_save ()" link="GladeProject.html#glade-project-save"/>
+    <keyword type="function" name="glade_project_get_path ()" link="GladeProject.html#glade-project-get-path"/>
+    <keyword type="function" name="glade_project_get_name ()" link="GladeProject.html#glade-project-get-name"/>
+    <keyword type="function" name="glade_project_undo ()" link="GladeProject.html#glade-project-undo"/>
+    <keyword type="function" name="glade_project_redo ()" link="GladeProject.html#glade-project-redo"/>
+    <keyword type="function" name="glade_project_next_undo_item ()" link="GladeProject.html#glade-project-next-undo-item"/>
+    <keyword type="function" name="glade_project_next_redo_item ()" link="GladeProject.html#glade-project-next-redo-item"/>
+    <keyword type="function" name="glade_project_push_undo ()" link="GladeProject.html#glade-project-push-undo"/>
+    <keyword type="function" name="glade_project_undo_items ()" link="GladeProject.html#glade-project-undo-items"/>
+    <keyword type="function" name="glade_project_redo_items ()" link="GladeProject.html#glade-project-redo-items"/>
+    <keyword type="function" name="glade_project_reset_path ()" link="GladeProject.html#glade-project-reset-path"/>
+    <keyword type="function" name="glade_project_get_readonly ()" link="GladeProject.html#glade-project-get-readonly"/>
+    <keyword type="function" name="glade_project_get_objects ()" link="GladeProject.html#glade-project-get-objects"/>
+    <keyword type="function" name="glade_project_add_object ()" link="GladeProject.html#glade-project-add-object"/>
+    <keyword type="function" name="glade_project_remove_object ()" link="GladeProject.html#glade-project-remove-object"/>
+    <keyword type="function" name="glade_project_has_object ()" link="GladeProject.html#glade-project-has-object"/>
+    <keyword type="function" name="glade_project_get_widget_by_name ()" link="GladeProject.html#glade-project-get-widget-by-name"/>
+    <keyword type="function" name="glade_project_new_widget_name ()" link="GladeProject.html#glade-project-new-widget-name"/>
+    <keyword type="function" name="glade_project_is_selected ()" link="GladeProject.html#glade-project-is-selected"/>
+    <keyword type="function" name="glade_project_selection_set ()" link="GladeProject.html#glade-project-selection-set"/>
+    <keyword type="function" name="glade_project_selection_add ()" link="GladeProject.html#glade-project-selection-add"/>
+    <keyword type="function" name="glade_project_selection_remove ()" link="GladeProject.html#glade-project-selection-remove"/>
+    <keyword type="function" name="glade_project_selection_clear ()" link="GladeProject.html#glade-project-selection-clear"/>
+    <keyword type="function" name="glade_project_selection_changed ()" link="GladeProject.html#glade-project-selection-changed"/>
+    <keyword type="function" name="glade_project_selection_get ()" link="GladeProject.html#glade-project-selection-get"/>
+    <keyword type="function" name="glade_project_get_has_selection ()" link="GladeProject.html#glade-project-get-has-selection"/>
+    <keyword type="function" name="glade_project_resource_fullpath ()" link="GladeProject.html#glade-project-resource-fullpath"/>
+    <keyword type="function" name="glade_project_is_loading ()" link="GladeProject.html#glade-project-is-loading"/>
+    <keyword type="function" name="glade_project_get_file_mtime ()" link="GladeProject.html#glade-project-get-file-mtime"/>
+    <keyword type="function" name="glade_project_get_modified ()" link="GladeProject.html#glade-project-get-modified"/>
+    <keyword type="function" name="glade_project_autosave ()" link="GladeProject.html#glade-project-autosave"/>
+    <keyword type="function" name="glade_project_available_widget_name ()" link="GladeProject.html#glade-project-available-widget-name"/>
+    <keyword type="function" name="glade_project_backup ()" link="GladeProject.html#glade-project-backup"/>
+    <keyword type="function" name="glade_project_cancel_load ()" link="GladeProject.html#glade-project-cancel-load"/>
+    <keyword type="function" name="glade_project_check_reordered ()" link="GladeProject.html#glade-project-check-reordered"/>
+    <keyword type="function" name="glade_project_command_cut ()" link="GladeProject.html#glade-project-command-cut"/>
+    <keyword type="function" name="glade_project_command_delete ()" link="GladeProject.html#glade-project-command-delete"/>
+    <keyword type="function" name="glade_project_command_paste ()" link="GladeProject.html#glade-project-command-paste"/>
+    <keyword type="function" name="glade_project_copy_selection ()" link="GladeProject.html#glade-project-copy-selection"/>
+    <keyword type="function" name="glade_project_display_dependencies ()" link="GladeProject.html#glade-project-display-dependencies"/>
+    <keyword type="function" name="glade_project_get_add_item ()" link="GladeProject.html#glade-project-get-add-item"/>
+    <keyword type="function" name="glade_project_get_css_provider_path ()" link="GladeProject.html#glade-project-get-css-provider-path"/>
+    <keyword type="function" name="glade_project_get_license ()" link="GladeProject.html#glade-project-get-license"/>
+    <keyword type="function" name="glade_project_get_pointer_mode ()" link="GladeProject.html#glade-project-get-pointer-mode"/>
+    <keyword type="function" name="glade_project_get_resource_path ()" link="GladeProject.html#glade-project-get-resource-path"/>
+    <keyword type="function" name="glade_project_get_target_version ()" link="GladeProject.html#glade-project-get-target-version"/>
+    <keyword type="function" name="glade_project_get_template ()" link="GladeProject.html#glade-project-get-template"/>
+    <keyword type="function" name="glade_project_get_translation_domain ()" link="GladeProject.html#glade-project-get-translation-domain"/>
+    <keyword type="function" name="glade_project_load_cancelled ()" link="GladeProject.html#glade-project-load-cancelled"/>
+    <keyword type="function" name="glade_project_preview ()" link="GladeProject.html#glade-project-preview"/>
+    <keyword type="function" name="glade_project_properties ()" link="GladeProject.html#glade-project-properties"/>
+    <keyword type="function" name="glade_project_push_progress ()" link="GladeProject.html#glade-project-push-progress"/>
+    <keyword type="function" name="glade_project_queue_selection_changed ()" link="GladeProject.html#glade-project-queue-selection-changed"/>
+    <keyword type="function" name="glade_project_required_libs ()" link="GladeProject.html#glade-project-required-libs"/>
+    <keyword type="function" name="glade_project_save_verify ()" link="GladeProject.html#glade-project-save-verify"/>
+    <keyword type="function" name="glade_project_set_add_item ()" link="GladeProject.html#glade-project-set-add-item"/>
+    <keyword type="function" name="glade_project_set_css_provider_path ()" link="GladeProject.html#glade-project-set-css-provider-path"/>
+    <keyword type="function" name="glade_project_set_license ()" link="GladeProject.html#glade-project-set-license"/>
+    <keyword type="function" name="glade_project_set_pointer_mode ()" link="GladeProject.html#glade-project-set-pointer-mode"/>
+    <keyword type="function" name="glade_project_set_resource_path ()" link="GladeProject.html#glade-project-set-resource-path"/>
+    <keyword type="function" name="glade_project_set_target_version ()" link="GladeProject.html#glade-project-set-target-version"/>
+    <keyword type="function" name="glade_project_set_template ()" link="GladeProject.html#glade-project-set-template"/>
+    <keyword type="function" name="glade_project_set_translation_domain ()" link="GladeProject.html#glade-project-set-translation-domain"/>
+    <keyword type="function" name="glade_project_set_widget_name ()" link="GladeProject.html#glade-project-set-widget-name"/>
+    <keyword type="function" name="glade_project_toplevels ()" link="GladeProject.html#glade-project-toplevels"/>
+    <keyword type="function" name="glade_project_verify ()" link="GladeProject.html#glade-project-verify"/>
+    <keyword type="function" name="glade_project_verify_property ()" link="GladeProject.html#glade-project-verify-property"/>
+    <keyword type="function" name="glade_project_verify_signal ()" link="GladeProject.html#glade-project-verify-signal"/>
+    <keyword type="function" name="glade_project_verify_widget_adaptor ()" link="GladeProject.html#glade-project-verify-widget-adaptor"/>
+    <keyword type="function" name="glade_project_widget_changed ()" link="GladeProject.html#glade-project-widget-changed"/>
+    <keyword type="function" name="glade_project_widget_visibility_changed ()" link="GladeProject.html#glade-project-widget-visibility-changed"/>
+    <keyword type="function" name="glade_project_writing_preview ()" link="GladeProject.html#glade-project-writing-preview"/>
+    <keyword type="function" name="glade_project_properties_new ()" link="GladeProject.html#glade-project-properties-new"/>
+    <keyword type="struct" name="GladeProject" link="GladeProject.html#GladeProject-struct"/>
+    <keyword type="enum" name="enum GladeProjectModelColumns" link="GladeProject.html#GladeProjectModelColumns"/>
+    <keyword type="struct" name="struct GladeProjectProperties" link="GladeProject.html#GladeProjectProperties"/>
+    <keyword type="enum" name="enum GladeSupportMask" link="GladeProject.html#GladeSupportMask"/>
+    <keyword type="enum" name="enum GladePointerMode" link="GladeProject.html#GladePointerMode"/>
+    <keyword type="enum" name="enum GladeVerifyFlags" link="GladeProject.html#GladeVerifyFlags"/>
+    <keyword type="property" name="The “add-item” property" link="GladeProject.html#GladeProject--add-item"/>
+    <keyword type="property" name="The “css-provider-path” property" link="GladeProject.html#GladeProject--css-provider-path"/>
+    <keyword type="property" name="The “has-selection” property" link="GladeProject.html#GladeProject--has-selection"/>
+    <keyword type="property" name="The “license” property" link="GladeProject.html#GladeProject--license"/>
+    <keyword type="property" name="The “modified” property" link="GladeProject.html#GladeProject--modified"/>
+    <keyword type="property" name="The “path” property" link="GladeProject.html#GladeProject--path"/>
+    <keyword type="property" name="The “pointer-mode” property" link="GladeProject.html#GladeProject--pointer-mode"/>
+    <keyword type="property" name="The “read-only” property" link="GladeProject.html#GladeProject--read-only"/>
+    <keyword type="property" name="The “resource-path” property" link="GladeProject.html#GladeProject--resource-path"/>
+    <keyword type="property" name="The “template” property" link="GladeProject.html#GladeProject--template"/>
+    <keyword type="property" name="The “translation-domain” property" link="GladeProject.html#GladeProject--translation-domain"/>
+    <keyword type="signal" name="The “activate-signal-handler” signal" link="GladeProject.html#GladeProject-activate-signal-handler"/>
+    <keyword type="signal" name="The “add-signal-handler” signal" link="GladeProject.html#GladeProject-add-signal-handler"/>
+    <keyword type="signal" name="The “add-widget” signal" link="GladeProject.html#GladeProject-add-widget"/>
+    <keyword type="signal" name="The “change-signal-handler” signal" link="GladeProject.html#GladeProject-change-signal-handler"/>
+    <keyword type="signal" name="The “changed” signal" link="GladeProject.html#GladeProject-changed"/>
+    <keyword type="signal" name="The “close” signal" link="GladeProject.html#GladeProject-close"/>
+    <keyword type="signal" name="The “load-progress” signal" link="GladeProject.html#GladeProject-load-progress"/>
+    <keyword type="signal" name="The “parse-began” signal" link="GladeProject.html#GladeProject-parse-began"/>
+    <keyword type="signal" name="The “parse-finished” signal" link="GladeProject.html#GladeProject-parse-finished"/>
+    <keyword type="signal" name="The “remove-signal-handler” signal" link="GladeProject.html#GladeProject-remove-signal-handler"/>
+    <keyword type="signal" name="The “remove-widget” signal" link="GladeProject.html#GladeProject-remove-widget"/>
+    <keyword type="signal" name="The “selection-changed” signal" link="GladeProject.html#GladeProject-selection-changed"/>
+    <keyword type="signal" name="The “targets-changed” signal" link="GladeProject.html#GladeProject-targets-changed"/>
+    <keyword type="signal" name="The “widget-name-changed” signal" link="GladeProject.html#GladeProject-widget-name-changed"/>
+    <keyword type="signal" name="The “widget-visibility-changed” signal" link="GladeProject.html#GladeProject-widget-visibility-changed"/>
+    <keyword type="function" name="glade_widget_get_from_gobject ()" link="GladeWidget.html#glade-widget-get-from-gobject"/>
+    <keyword type="function" name="glade_widget_add_child ()" link="GladeWidget.html#glade-widget-add-child"/>
+    <keyword type="function" name="glade_widget_remove_child ()" link="GladeWidget.html#glade-widget-remove-child"/>
+    <keyword type="function" name="glade_widget_replace ()" link="GladeWidget.html#glade-widget-replace"/>
+    <keyword type="function" name="glade_widget_rebuild ()" link="GladeWidget.html#glade-widget-rebuild"/>
+    <keyword type="function" name="glade_widget_read ()" link="GladeWidget.html#glade-widget-read"/>
+    <keyword type="function" name="glade_widget_write ()" link="GladeWidget.html#glade-widget-write"/>
+    <keyword type="function" name="glade_widget_read_child ()" link="GladeWidget.html#glade-widget-read-child"/>
+    <keyword type="function" name="glade_widget_write_child ()" link="GladeWidget.html#glade-widget-write-child"/>
+    <keyword type="function" name="glade_widget_write_placeholder ()" link="GladeWidget.html#glade-widget-write-placeholder"/>
+    <keyword type="function" name="glade_widget_write_special_child_prop ()" link="GladeWidget.html#glade-widget-write-special-child-prop"/>
+    <keyword type="function" name="glade_widget_create_editor_property ()" link="GladeWidget.html#glade-widget-create-editor-property"/>
+    <keyword type="function" name="glade_widget_set_child_type_from_node ()" link="GladeWidget.html#glade-widget-set-child-type-from-node"/>
+    <keyword type="function" name="glade_widget_dup ()" link="GladeWidget.html#glade-widget-dup"/>
+    <keyword type="function" name="glade_widget_copy_signals ()" link="GladeWidget.html#glade-widget-copy-signals"/>
+    <keyword type="function" name="glade_widget_copy_properties ()" link="GladeWidget.html#glade-widget-copy-properties"/>
+    <keyword type="function" name="glade_widget_set_packing_properties ()" link="GladeWidget.html#glade-widget-set-packing-properties"/>
+    <keyword type="function" name="glade_widget_get_property ()" link="GladeWidget.html#glade-widget-get-property"/>
+    <keyword type="function" name="glade_widget_get_pack_property ()" link="GladeWidget.html#glade-widget-get-pack-property"/>
+    <keyword type="function" name="glade_widget_dup_properties ()" link="GladeWidget.html#glade-widget-dup-properties"/>
+    <keyword type="function" name="glade_widget_remove_property ()" link="GladeWidget.html#glade-widget-remove-property"/>
+    <keyword type="function" name="glade_widget_show ()" link="GladeWidget.html#glade-widget-show"/>
+    <keyword type="function" name="glade_widget_hide ()" link="GladeWidget.html#glade-widget-hide"/>
+    <keyword type="function" name="glade_widget_add_signal_handler ()" link="GladeWidget.html#glade-widget-add-signal-handler"/>
+    <keyword type="function" name="glade_widget_remove_signal_handler ()" link="GladeWidget.html#glade-widget-remove-signal-handler"/>
+    <keyword type="function" name="glade_widget_change_signal_handler ()" link="GladeWidget.html#glade-widget-change-signal-handler"/>
+    <keyword type="function" name="glade_widget_list_signal_handlers ()" link="GladeWidget.html#glade-widget-list-signal-handlers"/>
+    <keyword type="function" name="glade_widget_has_decendant ()" link="GladeWidget.html#glade-widget-has-decendant"/>
+    <keyword type="function" name="glade_widget_event ()" link="GladeWidget.html#glade-widget-event"/>
+    <keyword type="function" name="glade_widget_placeholder_relation ()" link="GladeWidget.html#glade-widget-placeholder-relation"/>
+    <keyword type="function" name="glade_widget_get_action ()" link="GladeWidget.html#glade-widget-get-action"/>
+    <keyword type="function" name="glade_widget_get_pack_action ()" link="GladeWidget.html#glade-widget-get-pack-action"/>
+    <keyword type="function" name="glade_widget_set_action_visible ()" link="GladeWidget.html#glade-widget-set-action-visible"/>
+    <keyword type="function" name="glade_widget_set_action_sensitive ()" link="GladeWidget.html#glade-widget-set-action-sensitive"/>
+    <keyword type="function" name="glade_widget_set_pack_action_sensitive ()" link="GladeWidget.html#glade-widget-set-pack-action-sensitive"/>
+    <keyword type="function" name="glade_widget_add_prop_ref ()" link="GladeWidget.html#glade-widget-add-prop-ref"/>
+    <keyword type="function" name="glade_widget_remove_prop_ref ()" link="GladeWidget.html#glade-widget-remove-prop-ref"/>
+    <keyword type="function" name="glade_widget_object_set_property ()" link="GladeWidget.html#glade-widget-object-set-property"/>
+    <keyword type="function" name="glade_widget_object_get_property ()" link="GladeWidget.html#glade-widget-object-get-property"/>
+    <keyword type="function" name="glade_widget_child_set_property ()" link="GladeWidget.html#glade-widget-child-set-property"/>
+    <keyword type="function" name="glade_widget_child_get_property ()" link="GladeWidget.html#glade-widget-child-get-property"/>
+    <keyword type="function" name="glade_widget_property_get ()" link="GladeWidget.html#glade-widget-property-get"/>
+    <keyword type="function" name="glade_widget_property_set ()" link="GladeWidget.html#glade-widget-property-set"/>
+    <keyword type="function" name="glade_widget_pack_property_get ()" link="GladeWidget.html#glade-widget-pack-property-get"/>
+    <keyword type="function" name="glade_widget_pack_property_set ()" link="GladeWidget.html#glade-widget-pack-property-set"/>
+    <keyword type="function" name="glade_widget_property_reset ()" link="GladeWidget.html#glade-widget-property-reset"/>
+    <keyword type="function" name="glade_widget_pack_property_reset ()" link="GladeWidget.html#glade-widget-pack-property-reset"/>
+    <keyword type="function" name="glade_widget_property_default ()" link="GladeWidget.html#glade-widget-property-default"/>
+    <keyword type="function" name="glade_widget_property_original_default ()" link="GladeWidget.html#glade-widget-property-original-default"/>
+    <keyword type="function" name="glade_widget_pack_property_default ()" link="GladeWidget.html#glade-widget-pack-property-default"/>
+    <keyword type="function" name="glade_widget_property_set_sensitive ()" link="GladeWidget.html#glade-widget-property-set-sensitive"/>
+    <keyword type="function" name="glade_widget_pack_property_set_sensitive ()" link="GladeWidget.html#glade-widget-pack-property-set-sensitive"/>
+    <keyword type="function" name="glade_widget_property_set_enabled ()" link="GladeWidget.html#glade-widget-property-set-enabled"/>
+    <keyword type="function" name="glade_widget_pack_property_set_enabled ()" link="GladeWidget.html#glade-widget-pack-property-set-enabled"/>
+    <keyword type="function" name="glade_widget_property_set_save_always ()" link="GladeWidget.html#glade-widget-property-set-save-always"/>
+    <keyword type="function" name="glade_widget_pack_property_set_save_always ()" link="GladeWidget.html#glade-widget-pack-property-set-save-always"/>
+    <keyword type="function" name="glade_widget_property_string ()" link="GladeWidget.html#glade-widget-property-string"/>
+    <keyword type="function" name="glade_widget_pack_property_string ()" link="GladeWidget.html#glade-widget-pack-property-string"/>
+    <keyword type="function" name="glade_widget_set_name ()" link="GladeWidget.html#glade-widget-set-name"/>
+    <keyword type="function" name="glade_widget_get_name ()" link="GladeWidget.html#glade-widget-get-name"/>
+    <keyword type="function" name="glade_widget_set_internal ()" link="GladeWidget.html#glade-widget-set-internal"/>
+    <keyword type="function" name="glade_widget_get_internal ()" link="GladeWidget.html#glade-widget-get-internal"/>
+    <keyword type="function" name="glade_widget_get_object ()" link="GladeWidget.html#glade-widget-get-object"/>
+    <keyword type="function" name="glade_widget_set_project ()" link="GladeWidget.html#glade-widget-set-project"/>
+    <keyword type="function" name="glade_widget_get_project ()" link="GladeWidget.html#glade-widget-get-project"/>
+    <keyword type="function" name="glade_widget_get_adaptor ()" link="GladeWidget.html#glade-widget-get-adaptor"/>
+    <keyword type="function" name="glade_widget_get_parent ()" link="GladeWidget.html#glade-widget-get-parent"/>
+    <keyword type="function" name="glade_widget_set_parent ()" link="GladeWidget.html#glade-widget-set-parent"/>
+    <keyword type="function" name="glade_widget_superuser ()" link="GladeWidget.html#glade-widget-superuser"/>
+    <keyword type="function" name="glade_widget_push_superuser ()" link="GladeWidget.html#glade-widget-push-superuser"/>
+    <keyword type="function" name="glade_widget_pop_superuser ()" link="GladeWidget.html#glade-widget-pop-superuser"/>
+    <keyword type="function" name="glade_widget_add_verify ()" link="GladeWidget.html#glade-widget-add-verify"/>
+    <keyword type="function" name="glade_widget_depends ()" link="GladeWidget.html#glade-widget-depends" deprecated="3.18"/>
+    <keyword type="function" name="glade_widget_ensure_name ()" link="GladeWidget.html#glade-widget-ensure-name"/>
+    <keyword type="function" name="glade_widget_find_child ()" link="GladeWidget.html#glade-widget-find-child"/>
+    <keyword type="function" name="glade_widget_generate_path_name ()" link="GladeWidget.html#glade-widget-generate-path-name"/>
+    <keyword type="function" name="glade_widget_get_actions ()" link="GladeWidget.html#glade-widget-get-actions"/>
+    <keyword type="function" name="glade_widget_get_children ()" link="GladeWidget.html#glade-widget-get-children"/>
+    <keyword type="function" name="glade_widget_get_device_from_event ()" link="GladeWidget.html#glade-widget-get-device-from-event" deprecated="use gdk_event_get_device() instead."/>
+    <keyword type="function" name="glade_widget_get_display_name ()" link="GladeWidget.html#glade-widget-get-display-name"/>
+    <keyword type="function" name="glade_widget_set_is_composite ()" link="GladeWidget.html#glade-widget-set-is-composite"/>
+    <keyword type="function" name="glade_widget_get_is_composite ()" link="GladeWidget.html#glade-widget-get-is-composite"/>
+    <keyword type="function" name="glade_widget_get_locker ()" link="GladeWidget.html#glade-widget-get-locker"/>
+    <keyword type="function" name="glade_widget_get_pack_actions ()" link="GladeWidget.html#glade-widget-get-pack-actions"/>
+    <keyword type="function" name="glade_widget_get_packing_properties ()" link="GladeWidget.html#glade-widget-get-packing-properties"/>
+    <keyword type="function" name="glade_widget_get_parentless_reffed_widgets ()" link="GladeWidget.html#glade-widget-get-parentless-reffed-widgets"/>
+    <keyword type="function" name="glade_widget_get_parentless_widget_ref ()" link="GladeWidget.html#glade-widget-get-parentless-widget-ref"/>
+    <keyword type="function" name="glade_widget_get_properties ()" link="GladeWidget.html#glade-widget-get-properties"/>
+    <keyword type="function" name="glade_widget_get_signal_list ()" link="GladeWidget.html#glade-widget-get-signal-list"/>
+    <keyword type="function" name="glade_widget_get_signal_model ()" link="GladeWidget.html#glade-widget-get-signal-model"/>
+    <keyword type="function" name="glade_widget_get_toplevel ()" link="GladeWidget.html#glade-widget-get-toplevel"/>
+    <keyword type="function" name="glade_widget_has_name ()" link="GladeWidget.html#glade-widget-has-name"/>
+    <keyword type="function" name="glade_widget_has_prop_refs ()" link="GladeWidget.html#glade-widget-has-prop-refs"/>
+    <keyword type="function" name="glade_widget_set_in_project ()" link="GladeWidget.html#glade-widget-set-in-project"/>
+    <keyword type="function" name="glade_widget_in_project ()" link="GladeWidget.html#glade-widget-in-project"/>
+    <keyword type="function" name="glade_widget_is_ancestor ()" link="GladeWidget.html#glade-widget-is-ancestor"/>
+    <keyword type="function" name="glade_widget_list_locked_widgets ()" link="GladeWidget.html#glade-widget-list-locked-widgets"/>
+    <keyword type="function" name="glade_widget_list_prop_refs ()" link="GladeWidget.html#glade-widget-list-prop-refs"/>
+    <keyword type="function" name="glade_widget_lock ()" link="GladeWidget.html#glade-widget-lock"/>
+    <keyword type="function" name="glade_widget_unlock ()" link="GladeWidget.html#glade-widget-unlock"/>
+    <keyword type="function" name="glade_widget_set_pack_action_visible ()" link="GladeWidget.html#glade-widget-set-pack-action-visible"/>
+    <keyword type="function" name="glade_widget_set_support_warning ()" link="GladeWidget.html#glade-widget-set-support-warning"/>
+    <keyword type="function" name="glade_widget_support_changed ()" link="GladeWidget.html#glade-widget-support-changed"/>
+    <keyword type="function" name="glade_widget_support_warning ()" link="GladeWidget.html#glade-widget-support-warning"/>
+    <keyword type="function" name="glade_widget_verify ()" link="GladeWidget.html#glade-widget-verify"/>
+    <keyword type="function" name="glade_widget_write_signals ()" link="GladeWidget.html#glade-widget-write-signals"/>
+    <keyword type="macro" name="IS_GLADE_WIDGET_EVENT()" link="GladeWidget.html#IS-GLADE-WIDGET-EVENT:CAPS"/>
+    <keyword type="struct" name="GladeWidget" link="GladeWidget.html#GladeWidget-struct"/>
+    <keyword type="macro" name="GLADE_UNNAMED_PREFIX" link="GladeWidget.html#GLADE-UNNAMED-PREFIX:CAPS"/>
+    <keyword type="property" name="The “adaptor” property" link="GladeWidget.html#GladeWidget--adaptor"/>
+    <keyword type="property" name="The “anarchist” property" link="GladeWidget.html#GladeWidget--anarchist"/>
+    <keyword type="property" name="The “composite” property" link="GladeWidget.html#GladeWidget--composite"/>
+    <keyword type="property" name="The “internal” property" link="GladeWidget.html#GladeWidget--internal"/>
+    <keyword type="property" name="The “internal-name” property" link="GladeWidget.html#GladeWidget--internal-name"/>
+    <keyword type="property" name="The “name” property" link="GladeWidget.html#GladeWidget--name"/>
+    <keyword type="property" name="The “object” property" link="GladeWidget.html#GladeWidget--object"/>
+    <keyword type="property" name="The “parent” property" link="GladeWidget.html#GladeWidget--parent"/>
+    <keyword type="property" name="The “project” property" link="GladeWidget.html#GladeWidget--project"/>
+    <keyword type="property" name="The “properties” property" link="GladeWidget.html#GladeWidget--properties"/>
+    <keyword type="property" name="The “reason” property" link="GladeWidget.html#GladeWidget--reason"/>
+    <keyword type="property" name="The “support-warning” property" link="GladeWidget.html#GladeWidget--support-warning"/>
+    <keyword type="property" name="The “template” property" link="GladeWidget.html#GladeWidget--template"/>
+    <keyword type="property" name="The “template-exact” property" link="GladeWidget.html#GladeWidget--template-exact"/>
+    <keyword type="property" name="The “toplevel-height” property" link="GladeWidget.html#GladeWidget--toplevel-height"/>
+    <keyword type="property" name="The “toplevel-width” property" link="GladeWidget.html#GladeWidget--toplevel-width"/>
+    <keyword type="property" name="The “visible” property" link="GladeWidget.html#GladeWidget--visible"/>
+    <keyword type="signal" name="The “add-signal-handler” signal" link="GladeWidget.html#GladeWidget-add-signal-handler"/>
+    <keyword type="signal" name="The “button-press-event” signal" link="GladeWidget.html#GladeWidget-button-press-event"/>
+    <keyword type="signal" name="The “button-release-event” signal" link="GladeWidget.html#GladeWidget-button-release-event"/>
+    <keyword type="signal" name="The “change-signal-handler” signal" link="GladeWidget.html#GladeWidget-change-signal-handler"/>
+    <keyword type="signal" name="The “motion-notify-event” signal" link="GladeWidget.html#GladeWidget-motion-notify-event"/>
+    <keyword type="signal" name="The “remove-signal-handler” signal" link="GladeWidget.html#GladeWidget-remove-signal-handler"/>
+    <keyword type="signal" name="The “support-changed” signal" link="GladeWidget.html#GladeWidget-support-changed"/>
+    <keyword type="macro" name="GWA_IS_TOPLEVEL()" link="GladeWidgetAdaptor.html#GWA-IS-TOPLEVEL:CAPS"/>
+    <keyword type="macro" name="GWA_USE_PLACEHOLDERS()" link="GladeWidgetAdaptor.html#GWA-USE-PLACEHOLDERS:CAPS"/>
+    <keyword type="macro" name="GWA_DEFAULT_WIDTH()" link="GladeWidgetAdaptor.html#GWA-DEFAULT-WIDTH:CAPS"/>
+    <keyword type="macro" name="GWA_DEFAULT_HEIGHT()" link="GladeWidgetAdaptor.html#GWA-DEFAULT-HEIGHT:CAPS"/>
+    <keyword type="macro" name="GWA_GET_CLASS()" link="GladeWidgetAdaptor.html#GWA-GET-CLASS:CAPS"/>
+    <keyword type="macro" name="GWA_GET_OCLASS()" link="GladeWidgetAdaptor.html#GWA-GET-OCLASS:CAPS"/>
+    <keyword type="macro" name="GWA_SCROLLABLE_WIDGET()" link="GladeWidgetAdaptor.html#GWA-SCROLLABLE-WIDGET:CAPS"/>
+    <keyword type="macro" name="GLADE_VALID_CREATE_REASON()" link="GladeWidgetAdaptor.html#GLADE-VALID-CREATE-REASON:CAPS"/>
+    <keyword type="function" name="GladeActionActivateFunc ()" link="GladeWidgetAdaptor.html#GladeActionActivateFunc"/>
+    <keyword type="function" name="GladeActionSubmenuFunc ()" link="GladeWidgetAdaptor.html#GladeActionSubmenuFunc"/>
+    <keyword type="function" name="GladeAddChildFunc ()" link="GladeWidgetAdaptor.html#GladeAddChildFunc"/>
+    <keyword type="function" name="GladeAddChildVerifyFunc ()" link="GladeWidgetAdaptor.html#GladeAddChildVerifyFunc"/>
+    <keyword type="function" name="GladeChildActionActivateFunc ()" link="GladeWidgetAdaptor.html#GladeChildActionActivateFunc"/>
+    <keyword type="function" name="GladeChildGetPropertyFunc ()" link="GladeWidgetAdaptor.html#GladeChildGetPropertyFunc"/>
+    <keyword type="function" name="GladeChildSetPropertyFunc ()" link="GladeWidgetAdaptor.html#GladeChildSetPropertyFunc"/>
+    <keyword type="function" name="GladeChildVerifyPropertyFunc ()" link="GladeWidgetAdaptor.html#GladeChildVerifyPropertyFunc"/>
+    <keyword type="function" name="GladeConstructObjectFunc ()" link="GladeWidgetAdaptor.html#GladeConstructObjectFunc"/>
+    <keyword type="function" name="GladeCreateEditableFunc ()" link="GladeWidgetAdaptor.html#GladeCreateEditableFunc"/>
+    <keyword type="function" name="GladeCreateEPropFunc ()" link="GladeWidgetAdaptor.html#GladeCreateEPropFunc"/>
+    <keyword type="function" name="GladeCreateWidgetFunc ()" link="GladeWidgetAdaptor.html#GladeCreateWidgetFunc"/>
+    <keyword type="function" name="GladeDependsFunc ()" link="GladeWidgetAdaptor.html#GladeDependsFunc"/>
+    <keyword type="function" name="GladeDestroyObjectFunc ()" link="GladeWidgetAdaptor.html#GladeDestroyObjectFunc"/>
+    <keyword type="function" name="GladeGetChildrenFunc ()" link="GladeWidgetAdaptor.html#GladeGetChildrenFunc"/>
+    <keyword type="function" name="GladeGetInternalFunc ()" link="GladeWidgetAdaptor.html#GladeGetInternalFunc"/>
+    <keyword type="function" name="GladeGetPropertyFunc ()" link="GladeWidgetAdaptor.html#GladeGetPropertyFunc"/>
+    <keyword type="function" name="GladePostCreateFunc ()" link="GladeWidgetAdaptor.html#GladePostCreateFunc"/>
+    <keyword type="function" name="GladeReadWidgetFunc ()" link="GladeWidgetAdaptor.html#GladeReadWidgetFunc"/>
+    <keyword type="function" name="GladeRemoveChildFunc ()" link="GladeWidgetAdaptor.html#GladeRemoveChildFunc"/>
+    <keyword type="function" name="GladeReplaceChildFunc ()" link="GladeWidgetAdaptor.html#GladeReplaceChildFunc"/>
+    <keyword type="function" name="GladeSetPropertyFunc ()" link="GladeWidgetAdaptor.html#GladeSetPropertyFunc"/>
+    <keyword type="function" name="GladeStringFromValueFunc ()" link="GladeWidgetAdaptor.html#GladeStringFromValueFunc"/>
+    <keyword type="function" name="GladeVerifyPropertyFunc ()" link="GladeWidgetAdaptor.html#GladeVerifyPropertyFunc"/>
+    <keyword type="function" name="GladeWriteWidgetFunc ()" link="GladeWidgetAdaptor.html#GladeWriteWidgetFunc"/>
+    <keyword type="macro" name="glade_widget_adaptor_create_widget()" link="GladeWidgetAdaptor.html#glade-widget-adaptor-create-widget"/>
+    <keyword type="function" name="glade_widget_adaptor_create_eprop ()" link="GladeWidgetAdaptor.html#glade-widget-adaptor-create-eprop"/>
+    <keyword type="function" name="glade_widget_adaptor_from_pspec ()" link="GladeWidgetAdaptor.html#glade-widget-adaptor-from-pspec"/>
+    <keyword type="function" name="glade_widget_adaptor_from_catalog ()" link="GladeWidgetAdaptor.html#glade-widget-adaptor-from-catalog"/>
+    <keyword type="function" name="glade_widget_adaptor_register ()" link="GladeWidgetAdaptor.html#glade-widget-adaptor-register"/>
+    <keyword type="function" name="glade_widget_adaptor_create_internal ()" link="GladeWidgetAdaptor.html#glade-widget-adaptor-create-internal"/>
+    <keyword type="function" name="glade_widget_adaptor_create_widget_real ()" link="GladeWidgetAdaptor.html#glade-widget-adaptor-create-widget-real"/>
+    <keyword type="function" name="glade_widget_adaptor_get_by_name ()" link="GladeWidgetAdaptor.html#glade-widget-adaptor-get-by-name"/>
+    <keyword type="function" name="glade_widget_adaptor_get_by_type ()" link="GladeWidgetAdaptor.html#glade-widget-adaptor-get-by-type"/>
+    <keyword type="function" name="glade_widget_adaptor_get_property_def ()" link="GladeWidgetAdaptor.html#glade-widget-adaptor-get-property-def"/>
+    <keyword type="function" name="glade_widget_adaptor_get_pack_property_def ()" link="GladeWidgetAdaptor.html#glade-widget-adaptor-get-pack-property-def"/>
+    <keyword type="function" name="glade_widget_adaptor_default_params ()" link="GladeWidgetAdaptor.html#glade-widget-adaptor-default-params"/>
+    <keyword type="function" name="glade_widget_adaptor_post_create ()" link="GladeWidgetAdaptor.html#glade-widget-adaptor-post-create"/>
+    <keyword type="function" name="glade_widget_adaptor_get_internal_child ()" link="GladeWidgetAdaptor.html#glade-widget-adaptor-get-internal-child"/>
+    <keyword type="function" name="glade_widget_adaptor_set_property ()" link="GladeWidgetAdaptor.html#glade-widget-adaptor-set-property"/>
+    <keyword type="function" name="glade_widget_adaptor_get_property ()" link="GladeWidgetAdaptor.html#glade-widget-adaptor-get-property"/>
+    <keyword type="function" name="glade_widget_adaptor_verify_property ()" link="GladeWidgetAdaptor.html#glade-widget-adaptor-verify-property"/>
+    <keyword type="function" name="glade_widget_adaptor_add ()" link="GladeWidgetAdaptor.html#glade-widget-adaptor-add"/>
+    <keyword type="function" name="glade_widget_adaptor_remove ()" link="GladeWidgetAdaptor.html#glade-widget-adaptor-remove"/>
+    <keyword type="function" name="glade_widget_adaptor_get_children ()" link="GladeWidgetAdaptor.html#glade-widget-adaptor-get-children"/>
+    <keyword type="function" name="glade_widget_adaptor_has_child ()" link="GladeWidgetAdaptor.html#glade-widget-adaptor-has-child"/>
+    <keyword type="function" name="glade_widget_adaptor_child_set_property ()" link="GladeWidgetAdaptor.html#glade-widget-adaptor-child-set-property"/>
+    <keyword type="function" name="glade_widget_adaptor_child_get_property ()" link="GladeWidgetAdaptor.html#glade-widget-adaptor-child-get-property"/>
+    <keyword type="function" name="glade_widget_adaptor_child_verify_property ()" link="GladeWidgetAdaptor.html#glade-widget-adaptor-child-verify-property"/>
+    <keyword type="function" name="glade_widget_adaptor_replace_child ()" link="GladeWidgetAdaptor.html#glade-widget-adaptor-replace-child"/>
+    <keyword type="function" name="glade_widget_adaptor_read_child ()" link="GladeWidgetAdaptor.html#glade-widget-adaptor-read-child"/>
+    <keyword type="function" name="glade_widget_adaptor_read_widget ()" link="GladeWidgetAdaptor.html#glade-widget-adaptor-read-widget"/>
+    <keyword type="function" name="glade_widget_adaptor_write_child ()" link="GladeWidgetAdaptor.html#glade-widget-adaptor-write-child"/>
+    <keyword type="function" name="glade_widget_adaptor_write_widget ()" link="GladeWidgetAdaptor.html#glade-widget-adaptor-write-widget"/>
+    <keyword type="function" name="glade_widget_adaptor_query ()" link="GladeWidgetAdaptor.html#glade-widget-adaptor-query"/>
+    <keyword type="function" name="glade_widget_adaptor_get_packing_default ()" link="GladeWidgetAdaptor.html#glade-widget-adaptor-get-packing-default"/>
+    <keyword type="function" name="glade_widget_adaptor_is_container ()" link="GladeWidgetAdaptor.html#glade-widget-adaptor-is-container"/>
+    <keyword type="function" name="glade_widget_adaptor_action_add ()" link="GladeWidgetAdaptor.html#glade-widget-adaptor-action-add"/>
+    <keyword type="function" name="glade_widget_adaptor_pack_action_add ()" link="GladeWidgetAdaptor.html#glade-widget-adaptor-pack-action-add"/>
+    <keyword type="function" name="glade_widget_adaptor_action_remove ()" link="GladeWidgetAdaptor.html#glade-widget-adaptor-action-remove"/>
+    <keyword type="function" name="glade_widget_adaptor_pack_action_remove ()" link="GladeWidgetAdaptor.html#glade-widget-adaptor-pack-action-remove"/>
+    <keyword type="function" name="glade_widget_adaptor_pack_actions_new ()" link="GladeWidgetAdaptor.html#glade-widget-adaptor-pack-actions-new"/>
+    <keyword type="function" name="glade_widget_adaptor_action_activate ()" link="GladeWidgetAdaptor.html#glade-widget-adaptor-action-activate"/>
+    <keyword type="function" name="glade_widget_adaptor_child_action_activate ()" link="GladeWidgetAdaptor.html#glade-widget-adaptor-child-action-activate"/>
+    <keyword type="function" name="glade_widget_adaptor_string_from_value ()" link="GladeWidgetAdaptor.html#glade-widget-adaptor-string-from-value"/>
+    <keyword type="function" name="glade_widget_adaptor_action_submenu ()" link="GladeWidgetAdaptor.html#glade-widget-adaptor-action-submenu"/>
+    <keyword type="function" name="glade_widget_adaptor_actions_new ()" link="GladeWidgetAdaptor.html#glade-widget-adaptor-actions-new"/>
+    <keyword type="function" name="glade_widget_adaptor_add_verify ()" link="GladeWidgetAdaptor.html#glade-widget-adaptor-add-verify"/>
+    <keyword type="function" name="glade_widget_adaptor_construct_object ()" link="GladeWidgetAdaptor.html#glade-widget-adaptor-construct-object"/>
+    <keyword type="function" name="glade_widget_adaptor_create_editable ()" link="GladeWidgetAdaptor.html#glade-widget-adaptor-create-editable"/>
+    <keyword type="function" name="glade_widget_adaptor_create_eprop_by_name ()" link="GladeWidgetAdaptor.html#glade-widget-adaptor-create-eprop-by-name"/>
+    <keyword type="function" name="glade_widget_adaptor_depends ()" link="GladeWidgetAdaptor.html#glade-widget-adaptor-depends" deprecated="3.18"/>
+    <keyword type="function" name="glade_widget_adaptor_destroy_object ()" link="GladeWidgetAdaptor.html#glade-widget-adaptor-destroy-object"/>
+    <keyword type="function" name="glade_widget_adaptor_get_book ()" link="GladeWidgetAdaptor.html#glade-widget-adaptor-get-book"/>
+    <keyword type="function" name="glade_widget_adaptor_get_catalog ()" link="GladeWidgetAdaptor.html#glade-widget-adaptor-get-catalog"/>
+    <keyword type="function" name="glade_widget_adaptor_get_display_name ()" link="GladeWidgetAdaptor.html#glade-widget-adaptor-get-display-name"/>
+    <keyword type="function" name="glade_widget_adaptor_get_generic_name ()" link="GladeWidgetAdaptor.html#glade-widget-adaptor-get-generic-name"/>
+    <keyword type="function" name="glade_widget_adaptor_get_icon_name ()" link="GladeWidgetAdaptor.html#glade-widget-adaptor-get-icon-name"/>
+    <keyword type="function" name="glade_widget_adaptor_get_missing_icon ()" link="GladeWidgetAdaptor.html#glade-widget-adaptor-get-missing-icon"/>
+    <keyword type="function" name="glade_widget_adaptor_get_name ()" link="GladeWidgetAdaptor.html#glade-widget-adaptor-get-name"/>
+    <keyword type="function" name="glade_widget_adaptor_get_object_type ()" link="GladeWidgetAdaptor.html#glade-widget-adaptor-get-object-type"/>
+    <keyword type="function" name="glade_widget_adaptor_get_packing_props ()" link="GladeWidgetAdaptor.html#glade-widget-adaptor-get-packing-props"/>
+    <keyword type="function" name="glade_widget_adaptor_get_parent_adaptor ()" link="GladeWidgetAdaptor.html#glade-widget-adaptor-get-parent-adaptor"/>
+    <keyword type="function" name="glade_widget_adaptor_get_properties ()" link="GladeWidgetAdaptor.html#glade-widget-adaptor-get-properties"/>
+    <keyword type="function" name="glade_widget_adaptor_get_signal_def ()" link="GladeWidgetAdaptor.html#glade-widget-adaptor-get-signal-def"/>
+    <keyword type="function" name="glade_widget_adaptor_get_signals ()" link="GladeWidgetAdaptor.html#glade-widget-adaptor-get-signals"/>
+    <keyword type="function" name="glade_widget_adaptor_get_title ()" link="GladeWidgetAdaptor.html#glade-widget-adaptor-get-title"/>
+    <keyword type="function" name="glade_widget_adaptor_has_internal_children ()" link="GladeWidgetAdaptor.html#glade-widget-adaptor-has-internal-children"/>
+    <keyword type="function" name="glade_widget_adaptor_list_adaptors ()" link="GladeWidgetAdaptor.html#glade-widget-adaptor-list-adaptors"/>
+    <keyword type="function" name="glade_widget_adaptor_write_widget_after ()" link="GladeWidgetAdaptor.html#glade-widget-adaptor-write-widget-after"/>
+    <keyword type="enum" name="enum GladeCreateReason" link="GladeWidgetAdaptor.html#GladeCreateReason"/>
+    <keyword type="macro" name="GLADE_TYPE_CREATE_REASON" link="GladeWidgetAdaptor.html#GLADE-TYPE-CREATE-REASON:CAPS"/>
+    <keyword type="macro" name="GLADE_WIDGET_ADAPTOR_INSTANTIABLE_PREFIX" link="GladeWidgetAdaptor.html#GLADE-WIDGET-ADAPTOR-INSTANTIABLE-PREFIX:CAPS"/>
+    <keyword type="struct" name="GladeWidgetAdaptor" link="GladeWidgetAdaptor.html#GladeWidgetAdaptor-struct"/>
+    <keyword type="property" name="The “book” property" link="GladeWidgetAdaptor.html#GladeWidgetAdaptor--book"/>
+    <keyword type="property" name="The “catalog” property" link="GladeWidgetAdaptor.html#GladeWidgetAdaptor--catalog"/>
+    <keyword type="property" name="The “cursor” property" link="GladeWidgetAdaptor.html#GladeWidgetAdaptor--cursor"/>
+    <keyword type="property" name="The “generic-name” property" link="GladeWidgetAdaptor.html#GladeWidgetAdaptor--generic-name"/>
+    <keyword type="property" name="The “icon-name” property" link="GladeWidgetAdaptor.html#GladeWidgetAdaptor--icon-name"/>
+    <keyword type="property" name="The “name” property" link="GladeWidgetAdaptor.html#GladeWidgetAdaptor--name"/>
+    <keyword type="property" name="The “query” property" link="GladeWidgetAdaptor.html#GladeWidgetAdaptor--query"/>
+    <keyword type="property" name="The “special-child-type” property" link="GladeWidgetAdaptor.html#GladeWidgetAdaptor--special-child-type"/>
+    <keyword type="property" name="The “title” property" link="GladeWidgetAdaptor.html#GladeWidgetAdaptor--title"/>
+    <keyword type="property" name="The “type” property" link="GladeWidgetAdaptor.html#GladeWidgetAdaptor--type"/>
+    <keyword type="function" name="glade_widget_action_get_children ()" link="GladeWidgetAction.html#glade-widget-action-get-children"/>
+    <keyword type="function" name="glade_widget_action_get_def ()" link="GladeWidgetAction.html#glade-widget-action-get-def"/>
+    <keyword type="function" name="glade_widget_action_set_sensitive ()" link="GladeWidgetAction.html#glade-widget-action-set-sensitive"/>
+    <keyword type="function" name="glade_widget_action_get_sensitive ()" link="GladeWidgetAction.html#glade-widget-action-get-sensitive"/>
+    <keyword type="function" name="glade_widget_action_get_visible ()" link="GladeWidgetAction.html#glade-widget-action-get-visible"/>
+    <keyword type="function" name="glade_widget_action_set_visible ()" link="GladeWidgetAction.html#glade-widget-action-set-visible"/>
+    <keyword type="struct" name="struct GladeWidgetAction" link="GladeWidgetAction.html#GladeWidgetAction-struct"/>
+    <keyword type="property" name="The “definition” property" link="GladeWidgetAction.html#GladeWidgetAction--definition"/>
+    <keyword type="property" name="The “sensitive” property" link="GladeWidgetAction.html#GladeWidgetAction--sensitive"/>
+    <keyword type="property" name="The “visible” property" link="GladeWidgetAction.html#GladeWidgetAction--visible"/>
+    <keyword type="function" name="glade_widget_action_def_new ()" link="gladeui-GladeWidgetActionDef.html#glade-widget-action-def-new"/>
+    <keyword type="function" name="glade_widget_action_def_free ()" link="gladeui-GladeWidgetActionDef.html#glade-widget-action-def-free"/>
+    <keyword type="function" name="glade_widget_action_def_clone ()" link="gladeui-GladeWidgetActionDef.html#glade-widget-action-def-clone"/>
+    <keyword type="function" name="glade_widget_action_def_set_important ()" link="gladeui-GladeWidgetActionDef.html#glade-widget-action-def-set-important"/>
+    <keyword type="function" name="glade_widget_action_def_set_label ()" link="gladeui-GladeWidgetActionDef.html#glade-widget-action-def-set-label"/>
+    <keyword type="function" name="glade_widget_action_def_set_stock ()" link="gladeui-GladeWidgetActionDef.html#glade-widget-action-def-set-stock"/>
+    <keyword type="struct" name="struct GladeWidgetActionDef" link="gladeui-GladeWidgetActionDef.html#GladeWidgetActionDef"/>
+    <keyword type="function" name="glade_property_new ()" link="GladeProperty.html#glade-property-new"/>
+    <keyword type="function" name="glade_property_dup ()" link="GladeProperty.html#glade-property-dup"/>
+    <keyword type="function" name="glade_property_reset ()" link="GladeProperty.html#glade-property-reset"/>
+    <keyword type="function" name="glade_property_original_reset ()" link="GladeProperty.html#glade-property-original-reset"/>
+    <keyword type="function" name="glade_property_default ()" link="GladeProperty.html#glade-property-default"/>
+    <keyword type="function" name="glade_property_original_default ()" link="GladeProperty.html#glade-property-original-default"/>
+    <keyword type="function" name="glade_property_equals_value ()" link="GladeProperty.html#glade-property-equals-value"/>
+    <keyword type="function" name="glade_property_equals ()" link="GladeProperty.html#glade-property-equals"/>
+    <keyword type="function" name="glade_property_set_value ()" link="GladeProperty.html#glade-property-set-value"/>
+    <keyword type="function" name="glade_property_set_va_list ()" link="GladeProperty.html#glade-property-set-va-list"/>
+    <keyword type="function" name="glade_property_set ()" link="GladeProperty.html#glade-property-set"/>
+    <keyword type="function" name="glade_property_get_value ()" link="GladeProperty.html#glade-property-get-value"/>
+    <keyword type="function" name="glade_property_get_default ()" link="GladeProperty.html#glade-property-get-default"/>
+    <keyword type="function" name="glade_property_get_va_list ()" link="GladeProperty.html#glade-property-get-va-list"/>
+    <keyword type="function" name="glade_property_get ()" link="GladeProperty.html#glade-property-get"/>
+    <keyword type="function" name="glade_property_add_object ()" link="GladeProperty.html#glade-property-add-object"/>
+    <keyword type="function" name="glade_property_remove_object ()" link="GladeProperty.html#glade-property-remove-object"/>
+    <keyword type="function" name="glade_property_sync ()" link="GladeProperty.html#glade-property-sync"/>
+    <keyword type="function" name="glade_property_load ()" link="GladeProperty.html#glade-property-load"/>
+    <keyword type="function" name="glade_property_read ()" link="GladeProperty.html#glade-property-read"/>
+    <keyword type="function" name="glade_property_write ()" link="GladeProperty.html#glade-property-write"/>
+    <keyword type="function" name="glade_property_set_sensitive ()" link="GladeProperty.html#glade-property-set-sensitive"/>
+    <keyword type="function" name="glade_property_get_sensitive ()" link="GladeProperty.html#glade-property-get-sensitive"/>
+    <keyword type="function" name="glade_property_set_save_always ()" link="GladeProperty.html#glade-property-set-save-always"/>
+    <keyword type="function" name="glade_property_get_save_always ()" link="GladeProperty.html#glade-property-get-save-always"/>
+    <keyword type="function" name="glade_property_set_enabled ()" link="GladeProperty.html#glade-property-set-enabled"/>
+    <keyword type="function" name="glade_property_get_enabled ()" link="GladeProperty.html#glade-property-get-enabled"/>
+    <keyword type="function" name="glade_property_i18n_set_comment ()" link="GladeProperty.html#glade-property-i18n-set-comment"/>
+    <keyword type="function" name="glade_property_i18n_get_comment ()" link="GladeProperty.html#glade-property-i18n-get-comment"/>
+    <keyword type="function" name="glade_property_i18n_set_translatable ()" link="GladeProperty.html#glade-property-i18n-set-translatable"/>
+    <keyword type="function" name="glade_property_i18n_get_translatable ()" link="GladeProperty.html#glade-property-i18n-get-translatable"/>
+    <keyword type="function" name="glade_property_push_superuser ()" link="GladeProperty.html#glade-property-push-superuser"/>
+    <keyword type="function" name="glade_property_pop_superuser ()" link="GladeProperty.html#glade-property-pop-superuser"/>
+    <keyword type="function" name="glade_property_superuser ()" link="GladeProperty.html#glade-property-superuser"/>
+    <keyword type="function" name="glade_property_make_string ()" link="GladeProperty.html#glade-property-make-string"/>
+    <keyword type="function" name="glade_property_set_support_warning ()" link="GladeProperty.html#glade-property-set-support-warning"/>
+    <keyword type="function" name="glade_property_set_widget ()" link="GladeProperty.html#glade-property-set-widget"/>
+    <keyword type="function" name="glade_property_get_def ()" link="GladeProperty.html#glade-property-get-def"/>
+    <keyword type="function" name="glade_property_get_state ()" link="GladeProperty.html#glade-property-get-state"/>
+    <keyword type="function" name="glade_property_get_support_warning ()" link="GladeProperty.html#glade-property-get-support-warning"/>
+    <keyword type="function" name="glade_property_get_widget ()" link="GladeProperty.html#glade-property-get-widget"/>
+    <keyword type="function" name="glade_property_i18n_get_context ()" link="GladeProperty.html#glade-property-i18n-get-context"/>
+    <keyword type="function" name="glade_property_i18n_set_context ()" link="GladeProperty.html#glade-property-i18n-set-context"/>
+    <keyword type="function" name="glade_property_inline_value ()" link="GladeProperty.html#glade-property-inline-value"/>
+    <keyword type="function" name="glade_propert_get_insensitive_tooltip ()" link="GladeProperty.html#glade-propert-get-insensitive-tooltip"/>
+    <keyword type="function" name="glade_property_warn_usage ()" link="GladeProperty.html#glade-property-warn-usage"/>
+    <keyword type="struct" name="GladeProperty" link="GladeProperty.html#GladeProperty-struct"/>
+    <keyword type="enum" name="enum GladePropertyState" link="GladeProperty.html#GladePropertyState"/>
+    <keyword type="property" name="The “class” property" link="GladeProperty.html#GladeProperty--class"/>
+    <keyword type="property" name="The “enabled” property" link="GladeProperty.html#GladeProperty--enabled"/>
+    <keyword type="property" name="The “i18n-comment” property" link="GladeProperty.html#GladeProperty--i18n-comment"/>
+    <keyword type="property" name="The “i18n-context” property" link="GladeProperty.html#GladeProperty--i18n-context"/>
+    <keyword type="property" name="The “i18n-translatable” property" link="GladeProperty.html#GladeProperty--i18n-translatable"/>
+    <keyword type="property" name="The “precision” property" link="GladeProperty.html#GladeProperty--precision"/>
+    <keyword type="property" name="The “sensitive” property" link="GladeProperty.html#GladeProperty--sensitive"/>
+    <keyword type="property" name="The “state” property" link="GladeProperty.html#GladeProperty--state"/>
+    <keyword type="signal" name="The “tooltip-changed” signal" link="GladeProperty.html#GladeProperty-tooltip-changed"/>
+    <keyword type="signal" name="The “value-changed” signal" link="GladeProperty.html#GladeProperty-value-changed"/>
+    <keyword type="function" name="glade_property_def_new ()" link="gladeui-GladePropertyDef.html#glade-property-def-new"/>
+    <keyword type="function" name="glade_property_def_new_from_spec ()" link="gladeui-GladePropertyDef.html#glade-property-def-new-from-spec"/>
+    <keyword type="function" name="glade_property_def_clone ()" link="gladeui-GladePropertyDef.html#glade-property-def-clone"/>
+    <keyword type="function" name="glade_property_def_free ()" link="gladeui-GladePropertyDef.html#glade-property-def-free"/>
+    <keyword type="function" name="glade_property_def_is_visible ()" link="gladeui-GladePropertyDef.html#glade-property-def-is-visible"/>
+    <keyword type="function" name="glade_property_def_is_object ()" link="gladeui-GladePropertyDef.html#glade-property-def-is-object"/>
+    <keyword type="function" name="glade_property_def_make_flags_from_string ()" link="gladeui-GladePropertyDef.html#glade-property-def-make-flags-from-string"/>
+    <keyword type="function" name="glade_property_def_make_gvalue_from_string ()" link="gladeui-GladePropertyDef.html#glade-property-def-make-gvalue-from-string"/>
+    <keyword type="function" name="glade_property_def_make_string_from_gvalue ()" link="gladeui-GladePropertyDef.html#glade-property-def-make-string-from-gvalue"/>
+    <keyword type="function" name="glade_property_def_make_gvalue_from_vl ()" link="gladeui-GladePropertyDef.html#glade-property-def-make-gvalue-from-vl"/>
+    <keyword type="function" name="glade_property_def_set_vl_from_gvalue ()" link="gladeui-GladePropertyDef.html#glade-property-def-set-vl-from-gvalue"/>
+    <keyword type="function" name="glade_property_def_make_gvalue ()" link="gladeui-GladePropertyDef.html#glade-property-def-make-gvalue"/>
+    <keyword type="function" name="glade_property_def_get_from_gvalue ()" link="gladeui-GladePropertyDef.html#glade-property-def-get-from-gvalue"/>
+    <keyword type="function" name="glade_property_def_update_from_node ()" link="gladeui-GladePropertyDef.html#glade-property-def-update-from-node"/>
+    <keyword type="function" name="glade_property_def_make_adjustment ()" link="gladeui-GladePropertyDef.html#glade-property-def-make-adjustment"/>
+    <keyword type="function" name="glade_property_def_match ()" link="gladeui-GladePropertyDef.html#glade-property-def-match"/>
+    <keyword type="function" name="glade_property_def_void_value ()" link="gladeui-GladePropertyDef.html#glade-property-def-void-value"/>
+    <keyword type="function" name="glade_property_def_atk ()" link="gladeui-GladePropertyDef.html#glade-property-def-atk"/>
+    <keyword type="function" name="glade_property_def_common ()" link="gladeui-GladePropertyDef.html#glade-property-def-common"/>
+    <keyword type="function" name="glade_property_def_compare ()" link="gladeui-GladePropertyDef.html#glade-property-def-compare"/>
+    <keyword type="function" name="glade_property_def_create_type ()" link="gladeui-GladePropertyDef.html#glade-property-def-create-type"/>
+    <keyword type="function" name="glade_property_def_custom_layout ()" link="gladeui-GladePropertyDef.html#glade-property-def-custom-layout"/>
+    <keyword type="function" name="glade_property_def_deprecated ()" link="gladeui-GladePropertyDef.html#glade-property-def-deprecated"/>
+    <keyword type="function" name="glade_property_def_get_adaptor ()" link="gladeui-GladePropertyDef.html#glade-property-def-get-adaptor"/>
+    <keyword type="function" name="glade_property_def_get_construct_only ()" link="gladeui-GladePropertyDef.html#glade-property-def-get-construct-only"/>
+    <keyword type="function" name="glade_property_def_get_default ()" link="gladeui-GladePropertyDef.html#glade-property-def-get-default"/>
+    <keyword type="function" name="glade_property_def_get_default_from_spec ()" link="gladeui-GladePropertyDef.html#glade-property-def-get-default-from-spec"/>
+    <keyword type="function" name="glade_property_def_get_ignore ()" link="gladeui-GladePropertyDef.html#glade-property-def-get-ignore"/>
+    <keyword type="function" name="glade_property_def_get_is_packing ()" link="gladeui-GladePropertyDef.html#glade-property-def-get-is-packing"/>
+    <keyword type="function" name="glade_property_def_get_name ()" link="gladeui-GladePropertyDef.html#glade-property-def-get-name"/>
+    <keyword type="function" name="glade_property_def_get_original_default ()" link="gladeui-GladePropertyDef.html#glade-property-def-get-original-default"/>
+    <keyword type="function" name="glade_property_def_get_pspec ()" link="gladeui-GladePropertyDef.html#glade-property-def-get-pspec"/>
+    <keyword type="function" name="glade_property_def_get_tooltip ()" link="gladeui-GladePropertyDef.html#glade-property-def-get-tooltip"/>
+    <keyword type="function" name="glade_property_def_get_virtual ()" link="gladeui-GladePropertyDef.html#glade-property-def-get-virtual"/>
+    <keyword type="function" name="glade_property_def_id ()" link="gladeui-GladePropertyDef.html#glade-property-def-id"/>
+    <keyword type="function" name="glade_property_def_load_defaults_from_spec ()" link="gladeui-GladePropertyDef.html#glade-property-def-load-defaults-from-spec"/>
+    <keyword type="function" name="glade_property_def_multiline ()" link="gladeui-GladePropertyDef.html#glade-property-def-multiline"/>
+    <keyword type="function" name="glade_property_def_needs_sync ()" link="gladeui-GladePropertyDef.html#glade-property-def-needs-sync"/>
+    <keyword type="function" name="glade_property_def_new_from_spec_full ()" link="gladeui-GladePropertyDef.html#glade-property-def-new-from-spec-full"/>
+    <keyword type="function" name="glade_property_def_optional ()" link="gladeui-GladePropertyDef.html#glade-property-def-optional"/>
+    <keyword type="function" name="glade_property_def_optional_default ()" link="gladeui-GladePropertyDef.html#glade-property-def-optional-default"/>
+    <keyword type="function" name="glade_property_def_parentless_widget ()" link="gladeui-GladePropertyDef.html#glade-property-def-parentless-widget"/>
+    <keyword type="function" name="glade_property_def_query ()" link="gladeui-GladePropertyDef.html#glade-property-def-query"/>
+    <keyword type="function" name="glade_property_def_save ()" link="gladeui-GladePropertyDef.html#glade-property-def-save"/>
+    <keyword type="function" name="glade_property_def_save_always ()" link="gladeui-GladePropertyDef.html#glade-property-def-save-always"/>
+    <keyword type="function" name="glade_property_def_set_adaptor ()" link="gladeui-GladePropertyDef.html#glade-property-def-set-adaptor"/>
+    <keyword type="function" name="glade_property_def_set_construct_only ()" link="gladeui-GladePropertyDef.html#glade-property-def-set-construct-only"/>
+    <keyword type="function" name="glade_property_def_set_ignore ()" link="gladeui-GladePropertyDef.html#glade-property-def-set-ignore"/>
+    <keyword type="function" name="glade_property_def_set_is_packing ()" link="gladeui-GladePropertyDef.html#glade-property-def-set-is-packing"/>
+    <keyword type="function" name="glade_property_def_set_name ()" link="gladeui-GladePropertyDef.html#glade-property-def-set-name"/>
+    <keyword type="function" name="glade_property_def_set_pspec ()" link="gladeui-GladePropertyDef.html#glade-property-def-set-pspec"/>
+    <keyword type="function" name="glade_property_def_set_tooltip ()" link="gladeui-GladePropertyDef.html#glade-property-def-set-tooltip"/>
+    <keyword type="function" name="glade_property_def_set_virtual ()" link="gladeui-GladePropertyDef.html#glade-property-def-set-virtual"/>
+    <keyword type="function" name="glade_property_def_set_weights ()" link="gladeui-GladePropertyDef.html#glade-property-def-set-weights"/>
+    <keyword type="function" name="glade_property_def_since_major ()" link="gladeui-GladePropertyDef.html#glade-property-def-since-major"/>
+    <keyword type="function" name="glade_property_def_since_minor ()" link="gladeui-GladePropertyDef.html#glade-property-def-since-minor"/>
+    <keyword type="function" name="glade_property_def_stock ()" link="gladeui-GladePropertyDef.html#glade-property-def-stock"/>
+    <keyword type="function" name="glade_property_def_stock_icon ()" link="gladeui-GladePropertyDef.html#glade-property-def-stock-icon"/>
+    <keyword type="function" name="glade_property_def_themed_icon ()" link="gladeui-GladePropertyDef.html#glade-property-def-themed-icon"/>
+    <keyword type="function" name="glade_property_def_transfer_on_paste ()" link="gladeui-GladePropertyDef.html#glade-property-def-transfer-on-paste"/>
+    <keyword type="function" name="glade_property_def_translatable ()" link="gladeui-GladePropertyDef.html#glade-property-def-translatable"/>
+    <keyword type="function" name="glade_property_def_weight ()" link="gladeui-GladePropertyDef.html#glade-property-def-weight"/>
+    <keyword type="struct" name="GladePropertyDef" link="gladeui-GladePropertyDef.html#GladePropertyDef"/>
+    <keyword type="macro" name="GLADE_PROPERTY_DEF_OBJECT_DELIMITER" link="gladeui-GladePropertyDef.html#GLADE-PROPERTY-DEF-OBJECT-DELIMITER:CAPS"/>
+    <keyword type="function" name="glade_command_push_group ()" link="GladeCommand.html#glade-command-push-group"/>
+    <keyword type="function" name="glade_command_pop_group ()" link="GladeCommand.html#glade-command-pop-group"/>
+    <keyword type="function" name="glade_command_execute ()" link="GladeCommand.html#glade-command-execute"/>
+    <keyword type="function" name="glade_command_undo ()" link="GladeCommand.html#glade-command-undo"/>
+    <keyword type="function" name="glade_command_unifies ()" link="GladeCommand.html#glade-command-unifies"/>
+    <keyword type="function" name="glade_command_collapse ()" link="GladeCommand.html#glade-command-collapse"/>
+    <keyword type="function" name="glade_command_set_property ()" link="GladeCommand.html#glade-command-set-property"/>
+    <keyword type="function" name="glade_command_set_property_value ()" link="GladeCommand.html#glade-command-set-property-value"/>
+    <keyword type="function" name="glade_command_set_properties ()" link="GladeCommand.html#glade-command-set-properties"/>
+    <keyword type="function" name="glade_command_set_properties_list ()" link="GladeCommand.html#glade-command-set-properties-list"/>
+    <keyword type="function" name="glade_command_set_name ()" link="GladeCommand.html#glade-command-set-name"/>
+    <keyword type="function" name="glade_command_delete ()" link="GladeCommand.html#glade-command-delete"/>
+    <keyword type="function" name="glade_command_create ()" link="GladeCommand.html#glade-command-create"/>
+    <keyword type="function" name="glade_command_cut ()" link="GladeCommand.html#glade-command-cut"/>
+    <keyword type="function" name="glade_command_paste ()" link="GladeCommand.html#glade-command-paste"/>
+    <keyword type="function" name="glade_command_dnd ()" link="GladeCommand.html#glade-command-dnd"/>
+    <keyword type="function" name="glade_command_add_signal ()" link="GladeCommand.html#glade-command-add-signal"/>
+    <keyword type="function" name="glade_command_remove_signal ()" link="GladeCommand.html#glade-command-remove-signal"/>
+    <keyword type="function" name="glade_command_change_signal ()" link="GladeCommand.html#glade-command-change-signal"/>
+    <keyword type="function" name="glade_command_set_i18n ()" link="GladeCommand.html#glade-command-set-i18n"/>
+    <keyword type="function" name="glade_command_add ()" link="GladeCommand.html#glade-command-add"/>
+    <keyword type="function" name="glade_command_description ()" link="GladeCommand.html#glade-command-description"/>
+    <keyword type="function" name="glade_command_get_group_depth ()" link="GladeCommand.html#glade-command-get-group-depth"/>
+    <keyword type="function" name="glade_command_group_id ()" link="GladeCommand.html#glade-command-group-id"/>
+    <keyword type="function" name="glade_command_lock_widget ()" link="GladeCommand.html#glade-command-lock-widget"/>
+    <keyword type="function" name="glade_command_unlock_widget ()" link="GladeCommand.html#glade-command-unlock-widget"/>
+    <keyword type="function" name="glade_command_set_project_domain ()" link="GladeCommand.html#glade-command-set-project-domain"/>
+    <keyword type="function" name="glade_command_set_project_license ()" link="GladeCommand.html#glade-command-set-project-license"/>
+    <keyword type="function" name="glade_command_set_project_resource_path ()" link="GladeCommand.html#glade-command-set-project-resource-path"/>
+    <keyword type="function" name="glade_command_set_project_target ()" link="GladeCommand.html#glade-command-set-project-target"/>
+    <keyword type="function" name="glade_command_set_project_template ()" link="GladeCommand.html#glade-command-set-project-template"/>
+    <keyword type="function" name="glade_command_set_property_enabled ()" link="GladeCommand.html#glade-command-set-property-enabled"/>
+    <keyword type="struct" name="struct GladeCommandSetPropData" link="GladeCommand.html#GladeCommandSetPropData"/>
+    <keyword type="struct" name="GladeCommand" link="GladeCommand.html#GladeCommand-struct"/>
+    <keyword type="function" name="glade_clipboard_new ()" link="GladeClipboard.html#glade-clipboard-new"/>
+    <keyword type="function" name="glade_clipboard_add ()" link="GladeClipboard.html#glade-clipboard-add"/>
+    <keyword type="function" name="glade_clipboard_clear ()" link="GladeClipboard.html#glade-clipboard-clear"/>
+    <keyword type="function" name="glade_clipboard_widgets ()" link="GladeClipboard.html#glade-clipboard-widgets"/>
+    <keyword type="function" name="glade_clipboard_get_has_selection ()" link="GladeClipboard.html#glade-clipboard-get-has-selection"/>
+    <keyword type="struct" name="GladeClipboard" link="GladeClipboard.html#GladeClipboard-struct"/>
+    <keyword type="property" name="The “has-selection” property" link="GladeClipboard.html#GladeClipboard--has-selection"/>
+    <keyword type="function" name="glade_base_editor_new ()" link="GladeBaseEditor.html#glade-base-editor-new"/>
+    <keyword type="function" name="glade_base_editor_add_default_properties ()" link="GladeBaseEditor.html#glade-base-editor-add-default-properties"/>
+    <keyword type="function" name="glade_base_editor_add_properties ()" link="GladeBaseEditor.html#glade-base-editor-add-properties"/>
+    <keyword type="function" name="glade_base_editor_add_label ()" link="GladeBaseEditor.html#glade-base-editor-add-label"/>
+    <keyword type="function" name="glade_base_editor_set_show_signal_editor ()" link="GladeBaseEditor.html#glade-base-editor-set-show-signal-editor"/>
+    <keyword type="function" name="glade_base_editor_pack_new_window ()" link="GladeBaseEditor.html#glade-base-editor-pack-new-window"/>
+    <keyword type="function" name="glade_base_editor_add_editable ()" link="GladeBaseEditor.html#glade-base-editor-add-editable"/>
+    <keyword type="function" name="glade_base_editor_append_types ()" link="GladeBaseEditor.html#glade-base-editor-append-types"/>
+    <keyword type="struct" name="GladeBaseEditor" link="GladeBaseEditor.html#GladeBaseEditor-struct"/>
+    <keyword type="property" name="The “container” property" link="GladeBaseEditor.html#GladeBaseEditor--container"/>
+    <keyword type="signal" name="The “build-child” signal" link="GladeBaseEditor.html#GladeBaseEditor-build-child"/>
+    <keyword type="signal" name="The “change-type” signal" link="GladeBaseEditor.html#GladeBaseEditor-change-type"/>
+    <keyword type="signal" name="The “child-selected” signal" link="GladeBaseEditor.html#GladeBaseEditor-child-selected"/>
+    <keyword type="signal" name="The “delete-child” signal" link="GladeBaseEditor.html#GladeBaseEditor-delete-child"/>
+    <keyword type="signal" name="The “get-display-name” signal" link="GladeBaseEditor.html#GladeBaseEditor-get-display-name"/>
+    <keyword type="signal" name="The “move-child” signal" link="GladeBaseEditor.html#GladeBaseEditor-move-child"/>
+    <keyword type="function" name="glade_placeholder_new ()" link="GladePlaceholder.html#glade-placeholder-new"/>
+    <keyword type="function" name="glade_placeholder_get_parent ()" link="GladePlaceholder.html#glade-placeholder-get-parent"/>
+    <keyword type="function" name="glade_placeholder_get_project ()" link="GladePlaceholder.html#glade-placeholder-get-project"/>
+    <keyword type="function" name="glade_placeholder_packing_actions ()" link="GladePlaceholder.html#glade-placeholder-packing-actions"/>
+    <keyword type="struct" name="struct GladePlaceholder" link="GladePlaceholder.html#GladePlaceholder-struct"/>
+    <keyword type="function" name="glade_signal_new ()" link="GladeSignal.html#glade-signal-new"/>
+    <keyword type="function" name="glade_signal_clone ()" link="GladeSignal.html#glade-signal-clone"/>
+    <keyword type="function" name="glade_signal_equal ()" link="GladeSignal.html#glade-signal-equal"/>
+    <keyword type="function" name="glade_signal_read ()" link="GladeSignal.html#glade-signal-read"/>
+    <keyword type="function" name="glade_signal_write ()" link="GladeSignal.html#glade-signal-write"/>
+    <keyword type="function" name="glade_signal_editor_enable_dnd ()" link="GladeSignal.html#glade-signal-editor-enable-dnd"/>
+    <keyword type="function" name="glade_signal_get_after ()" link="GladeSignal.html#glade-signal-get-after"/>
+    <keyword type="function" name="glade_signal_get_def ()" link="GladeSignal.html#glade-signal-get-def"/>
+    <keyword type="function" name="glade_signal_get_detail ()" link="GladeSignal.html#glade-signal-get-detail"/>
+    <keyword type="function" name="glade_signal_get_handler ()" link="GladeSignal.html#glade-signal-get-handler"/>
+    <keyword type="function" name="glade_signal_get_name ()" link="GladeSignal.html#glade-signal-get-name"/>
+    <keyword type="function" name="glade_signal_get_support_warning ()" link="GladeSignal.html#glade-signal-get-support-warning"/>
+    <keyword type="function" name="glade_signal_get_swapped ()" link="GladeSignal.html#glade-signal-get-swapped"/>
+    <keyword type="function" name="glade_signal_get_userdata ()" link="GladeSignal.html#glade-signal-get-userdata"/>
+    <keyword type="function" name="glade_signal_set_after ()" link="GladeSignal.html#glade-signal-set-after"/>
+    <keyword type="function" name="glade_signal_set_detail ()" link="GladeSignal.html#glade-signal-set-detail"/>
+    <keyword type="function" name="glade_signal_set_handler ()" link="GladeSignal.html#glade-signal-set-handler"/>
+    <keyword type="function" name="glade_signal_set_support_warning ()" link="GladeSignal.html#glade-signal-set-support-warning"/>
+    <keyword type="function" name="glade_signal_set_swapped ()" link="GladeSignal.html#glade-signal-set-swapped"/>
+    <keyword type="function" name="glade_signal_set_userdata ()" link="GladeSignal.html#glade-signal-set-userdata"/>
+    <keyword type="struct" name="struct GladeSignal" link="GladeSignal.html#GladeSignal-struct"/>
+    <keyword type="property" name="The “after” property" link="GladeSignal.html#GladeSignal--after"/>
+    <keyword type="property" name="The “class” property" link="GladeSignal.html#GladeSignal--class"/>
+    <keyword type="property" name="The “detail” property" link="GladeSignal.html#GladeSignal--detail"/>
+    <keyword type="property" name="The “handler” property" link="GladeSignal.html#GladeSignal--handler"/>
+    <keyword type="property" name="The “support-warning” property" link="GladeSignal.html#GladeSignal--support-warning"/>
+    <keyword type="property" name="The “swapped” property" link="GladeSignal.html#GladeSignal--swapped"/>
+    <keyword type="property" name="The “userdata” property" link="GladeSignal.html#GladeSignal--userdata"/>
+    <keyword type="function" name="glade_signal_def_new ()" link="gladeui-GladeSignalDef.html#glade-signal-def-new"/>
+    <keyword type="function" name="glade_signal_def_clone ()" link="gladeui-GladeSignalDef.html#glade-signal-def-clone"/>
+    <keyword type="function" name="glade_signal_def_free ()" link="gladeui-GladeSignalDef.html#glade-signal-def-free"/>
+    <keyword type="function" name="glade_signal_def_update_from_node ()" link="gladeui-GladeSignalDef.html#glade-signal-def-update-from-node"/>
+    <keyword type="function" name="glade_signal_def_get_adaptor ()" link="gladeui-GladeSignalDef.html#glade-signal-def-get-adaptor"/>
+    <keyword type="function" name="glade_signal_def_get_flags ()" link="gladeui-GladeSignalDef.html#glade-signal-def-get-flags"/>
+    <keyword type="function" name="glade_signal_def_get_name ()" link="gladeui-GladeSignalDef.html#glade-signal-def-get-name"/>
+    <keyword type="function" name="glade_signal_def_get_object_type_name ()" link="gladeui-GladeSignalDef.html#glade-signal-def-get-object-type-name"/>
+    <keyword type="function" name="glade_signal_def_set_deprecated ()" link="gladeui-GladeSignalDef.html#glade-signal-def-set-deprecated"/>
+    <keyword type="function" name="glade_signal_def_deprecated ()" link="gladeui-GladeSignalDef.html#glade-signal-def-deprecated"/>
+    <keyword type="function" name="glade_signal_def_set_since ()" link="gladeui-GladeSignalDef.html#glade-signal-def-set-since"/>
+    <keyword type="function" name="glade_signal_def_since_major ()" link="gladeui-GladeSignalDef.html#glade-signal-def-since-major"/>
+    <keyword type="function" name="glade_signal_def_since_minor ()" link="gladeui-GladeSignalDef.html#glade-signal-def-since-minor"/>
+    <keyword type="struct" name="GladeSignalDef" link="gladeui-GladeSignalDef.html#GladeSignalDef"/>
+    <keyword type="function" name="glade_name_context_add_name ()" link="gladeui-GladeNameContext.html#glade-name-context-add-name"/>
+    <keyword type="function" name="glade_name_context_destroy ()" link="gladeui-GladeNameContext.html#glade-name-context-destroy"/>
+    <keyword type="function" name="glade_name_context_has_name ()" link="gladeui-GladeNameContext.html#glade-name-context-has-name"/>
+    <keyword type="function" name="glade_name_context_n_names ()" link="gladeui-GladeNameContext.html#glade-name-context-n-names"/>
+    <keyword type="function" name="glade_name_context_new ()" link="gladeui-GladeNameContext.html#glade-name-context-new"/>
+    <keyword type="function" name="glade_name_context_new_name ()" link="gladeui-GladeNameContext.html#glade-name-context-new-name"/>
+    <keyword type="function" name="glade_name_context_release_name ()" link="gladeui-GladeNameContext.html#glade-name-context-release-name"/>
+    <keyword type="struct" name="GladeNameContext" link="gladeui-GladeNameContext.html#GladeNameContext"/>
+    <keyword type="function" name="glade_xml_load_sym_from_node ()" link="gladeui-Xml-Utils.html#glade-xml-load-sym-from-node"/>
+    <keyword type="function" name="glade_xml_dump_from_context ()" link="gladeui-Xml-Utils.html#glade-xml-dump-from-context"/>
+    <keyword type="function" name="glade_xml_get_property_targetable_versions ()" link="gladeui-Xml-Utils.html#glade-xml-get-property-targetable-versions"/>
+    <keyword type="function" name="glade_xml_get_property_version ()" link="gladeui-Xml-Utils.html#glade-xml-get-property-version"/>
+    <keyword type="function" name="glade_xml_search_child ()" link="gladeui-Xml-Utils.html#glade-xml-search-child"/>
+    <keyword type="function" name="glade_xml_search_child_required ()" link="gladeui-Xml-Utils.html#glade-xml-search-child-required"/>
+    <keyword type="function" name="glade_xml_get_content ()" link="gladeui-Xml-Utils.html#glade-xml-get-content"/>
+    <keyword type="function" name="glade_xml_set_content ()" link="gladeui-Xml-Utils.html#glade-xml-set-content"/>
+    <keyword type="function" name="glade_xml_get_value_int ()" link="gladeui-Xml-Utils.html#glade-xml-get-value-int"/>
+    <keyword type="function" name="glade_xml_get_value_int_required ()" link="gladeui-Xml-Utils.html#glade-xml-get-value-int-required"/>
+    <keyword type="function" name="glade_xml_get_value_string ()" link="gladeui-Xml-Utils.html#glade-xml-get-value-string"/>
+    <keyword type="function" name="glade_xml_get_value_string_required ()" link="gladeui-Xml-Utils.html#glade-xml-get-value-string-required"/>
+    <keyword type="function" name="glade_xml_get_boolean ()" link="gladeui-Xml-Utils.html#glade-xml-get-boolean"/>
+    <keyword type="function" name="glade_xml_set_value ()" link="gladeui-Xml-Utils.html#glade-xml-set-value"/>
+    <keyword type="function" name="glade_xml_get_property_string_required ()" link="gladeui-Xml-Utils.html#glade-xml-get-property-string-required"/>
+    <keyword type="function" name="glade_xml_get_property_string ()" link="gladeui-Xml-Utils.html#glade-xml-get-property-string"/>
+    <keyword type="function" name="glade_xml_get_property_boolean ()" link="gladeui-Xml-Utils.html#glade-xml-get-property-boolean"/>
+    <keyword type="function" name="glade_xml_get_property_double ()" link="gladeui-Xml-Utils.html#glade-xml-get-property-double"/>
+    <keyword type="function" name="glade_xml_get_property_int ()" link="gladeui-Xml-Utils.html#glade-xml-get-property-int"/>
+    <keyword type="function" name="glade_xml_node_set_property_string ()" link="gladeui-Xml-Utils.html#glade-xml-node-set-property-string"/>
+    <keyword type="function" name="glade_xml_node_set_property_boolean ()" link="gladeui-Xml-Utils.html#glade-xml-node-set-property-boolean"/>
+    <keyword type="function" name="glade_xml_node_new ()" link="gladeui-Xml-Utils.html#glade-xml-node-new"/>
+    <keyword type="function" name="glade_xml_node_new_comment ()" link="gladeui-Xml-Utils.html#glade-xml-node-new-comment"/>
+    <keyword type="function" name="glade_xml_node_copy ()" link="gladeui-Xml-Utils.html#glade-xml-node-copy"/>
+    <keyword type="function" name="glade_xml_node_delete ()" link="gladeui-Xml-Utils.html#glade-xml-node-delete"/>
+    <keyword type="function" name="glade_xml_node_get_children ()" link="gladeui-Xml-Utils.html#glade-xml-node-get-children"/>
+    <keyword type="function" name="glade_xml_node_next ()" link="gladeui-Xml-Utils.html#glade-xml-node-next"/>
+    <keyword type="function" name="glade_xml_node_verify ()" link="gladeui-Xml-Utils.html#glade-xml-node-verify"/>
+    <keyword type="function" name="glade_xml_node_verify_silent ()" link="gladeui-Xml-Utils.html#glade-xml-node-verify-silent"/>
+    <keyword type="function" name="glade_xml_node_get_name ()" link="gladeui-Xml-Utils.html#glade-xml-node-get-name"/>
+    <keyword type="function" name="glade_xml_node_get_parent ()" link="gladeui-Xml-Utils.html#glade-xml-node-get-parent"/>
+    <keyword type="function" name="glade_xml_node_append_child ()" link="gladeui-Xml-Utils.html#glade-xml-node-append-child"/>
+    <keyword type="function" name="glade_xml_node_remove ()" link="gladeui-Xml-Utils.html#glade-xml-node-remove"/>
+    <keyword type="function" name="glade_xml_node_is_comment ()" link="gladeui-Xml-Utils.html#glade-xml-node-is-comment"/>
+    <keyword type="function" name="glade_xml_node_next_with_comments ()" link="gladeui-Xml-Utils.html#glade-xml-node-next-with-comments"/>
+    <keyword type="function" name="glade_xml_node_get_children_with_comments ()" link="gladeui-Xml-Utils.html#glade-xml-node-get-children-with-comments"/>
+    <keyword type="function" name="glade_xml_node_add_next_sibling ()" link="gladeui-Xml-Utils.html#glade-xml-node-add-next-sibling"/>
+    <keyword type="function" name="glade_xml_node_add_prev_sibling ()" link="gladeui-Xml-Utils.html#glade-xml-node-add-prev-sibling"/>
+    <keyword type="function" name="glade_xml_node_prev_with_comments ()" link="gladeui-Xml-Utils.html#glade-xml-node-prev-with-comments"/>
+    <keyword type="function" name="glade_xml_doc_new ()" link="gladeui-Xml-Utils.html#glade-xml-doc-new"/>
+    <keyword type="function" name="glade_xml_doc_new_comment ()" link="gladeui-Xml-Utils.html#glade-xml-doc-new-comment"/>
+    <keyword type="function" name="glade_xml_doc_ref ()" link="gladeui-Xml-Utils.html#glade-xml-doc-ref"/>
+    <keyword type="function" name="glade_xml_doc_unref ()" link="gladeui-Xml-Utils.html#glade-xml-doc-unref"/>
+    <keyword type="function" name="glade_xml_doc_get_root ()" link="gladeui-Xml-Utils.html#glade-xml-doc-get-root"/>
+    <keyword type="function" name="glade_xml_doc_set_root ()" link="gladeui-Xml-Utils.html#glade-xml-doc-set-root"/>
+    <keyword type="function" name="glade_xml_doc_save ()" link="gladeui-Xml-Utils.html#glade-xml-doc-save"/>
+    <keyword type="function" name="glade_xml_context_new ()" link="gladeui-Xml-Utils.html#glade-xml-context-new"/>
+    <keyword type="function" name="glade_xml_context_copy ()" link="gladeui-Xml-Utils.html#glade-xml-context-copy"/>
+    <keyword type="function" name="glade_xml_context_free ()" link="gladeui-Xml-Utils.html#glade-xml-context-free"/>
+    <keyword type="function" name="glade_xml_context_new_from_path ()" link="gladeui-Xml-Utils.html#glade-xml-context-new-from-path"/>
+    <keyword type="function" name="glade_xml_context_get_doc ()" link="gladeui-Xml-Utils.html#glade-xml-context-get-doc"/>
+    <keyword type="struct" name="GladeXmlContext" link="gladeui-Xml-Utils.html#GladeXmlContext"/>
+    <keyword type="struct" name="GladeXmlNode" link="gladeui-Xml-Utils.html#GladeXmlNode"/>
+    <keyword type="struct" name="GladeXmlDoc" link="gladeui-Xml-Utils.html#GladeXmlDoc"/>
+    <keyword type="function" name="glade_editable_block ()" link="GladeEditable.html#glade-editable-block"/>
+    <keyword type="function" name="glade_editable_load ()" link="GladeEditable.html#glade-editable-load"/>
+    <keyword type="function" name="glade_editable_loaded_widget ()" link="GladeEditable.html#glade-editable-loaded-widget"/>
+    <keyword type="function" name="glade_editable_loading ()" link="GladeEditable.html#glade-editable-loading"/>
+    <keyword type="function" name="glade_editable_set_show_name ()" link="GladeEditable.html#glade-editable-set-show-name"/>
+    <keyword type="function" name="glade_editable_unblock ()" link="GladeEditable.html#glade-editable-unblock"/>
+    <keyword type="struct" name="GladeEditable" link="GladeEditable.html#GladeEditable-struct"/>
+    <keyword type="struct" name="struct GladeEditableInterface" link="GladeEditable.html#GladeEditableInterface"/>
+    <keyword type="function" name="glade_editor_new ()" link="GladeEditor.html#glade-editor-new"/>
+    <keyword type="function" name="glade_editor_load_widget ()" link="GladeEditor.html#glade-editor-load-widget"/>
+    <keyword type="function" name="glade_editor_query_dialog ()" link="GladeEditor.html#glade-editor-query-dialog"/>
+    <keyword type="function" name="glade_editor_show_info ()" link="GladeEditor.html#glade-editor-show-info" deprecated=""/>
+    <keyword type="function" name="glade_editor_hide_info ()" link="GladeEditor.html#glade-editor-hide-info" deprecated=""/>
+    <keyword type="function" name="glade_editor_dialog_for_widget ()" link="GladeEditor.html#glade-editor-dialog-for-widget"/>
+    <keyword type="function" name="glade_editor_hide_class_field ()" link="GladeEditor.html#glade-editor-hide-class-field"/>
+    <keyword type="function" name="glade_editor_reset_dialog_run ()" link="GladeEditor.html#glade-editor-reset-dialog-run"/>
+    <keyword type="function" name="glade_editor_show_class_field ()" link="GladeEditor.html#glade-editor-show-class-field"/>
+    <keyword type="function" name="glade_editor_skeleton_new ()" link="GladeEditor.html#glade-editor-skeleton-new"/>
+    <keyword type="function" name="glade_editor_skeleton_add_editor ()" link="GladeEditor.html#glade-editor-skeleton-add-editor"/>
+    <keyword type="function" name="glade_editor_table_new ()" link="GladeEditor.html#glade-editor-table-new"/>
+    <keyword type="struct" name="GladeEditor" link="GladeEditor.html#GladeEditor-struct"/>
+    <keyword type="struct" name="GladeEditorTable" link="GladeEditor.html#GladeEditorTable"/>
+    <keyword type="enum" name="enum GladeEditorPageType" link="GladeEditor.html#GladeEditorPageType"/>
+    <keyword type="struct" name="GladeEditorSkeleton" link="GladeEditor.html#GladeEditorSkeleton"/>
+    <keyword type="property" name="The “class-field” property" link="GladeEditor.html#GladeEditor--class-field"/>
+    <keyword type="property" name="The “show-boder” property" link="GladeEditor.html#GladeEditor--show-boder"/>
+    <keyword type="property" name="The “show-class-field” property" link="GladeEditor.html#GladeEditor--show-class-field"/>
+    <keyword type="property" name="The “show-info” property" link="GladeEditor.html#GladeEditor--show-info"/>
+    <keyword type="property" name="The “signal-editor” property" link="GladeEditor.html#GladeEditor--signal-editor"/>
+    <keyword type="property" name="The “widget” property" link="GladeEditor.html#GladeEditor--widget"/>
+    <keyword type="function" name="glade_editor_property_load ()" link="GladeEditorProperty.html#glade-editor-property-load"/>
+    <keyword type="function" name="glade_editor_property_load_by_widget ()" link="GladeEditorProperty.html#glade-editor-property-load-by-widget"/>
+    <keyword type="function" name="glade_editor_property_commit ()" link="GladeEditorProperty.html#glade-editor-property-commit"/>
+    <keyword type="function" name="glade_editor_property_commit_no_callback ()" link="GladeEditorProperty.html#glade-editor-property-commit-no-callback"/>
+    <keyword type="function" name="glade_editor_property_get_custom_text ()" link="GladeEditorProperty.html#glade-editor-property-get-custom-text"/>
+    <keyword type="function" name="glade_editor_property_get_disable_check ()" link="GladeEditorProperty.html#glade-editor-property-get-disable-check"/>
+    <keyword type="function" name="glade_editor_property_get_item_label ()" link="GladeEditorProperty.html#glade-editor-property-get-item-label"/>
+    <keyword type="function" name="glade_editor_property_get_property_def ()" link="GladeEditorProperty.html#glade-editor-property-get-property-def"/>
+    <keyword type="function" name="glade_editor_property_get_property ()" link="GladeEditorProperty.html#glade-editor-property-get-property"/>
+    <keyword type="function" name="glade_editor_property_loading ()" link="GladeEditorProperty.html#glade-editor-property-loading"/>
+    <keyword type="function" name="glade_editor_property_set_custom_text ()" link="GladeEditorProperty.html#glade-editor-property-set-custom-text"/>
+    <keyword type="function" name="glade_editor_property_set_disable_check ()" link="GladeEditorProperty.html#glade-editor-property-set-disable-check"/>
+    <keyword type="function" name="glade_editor_property_show_i18n_dialog ()" link="GladeEditorProperty.html#glade-editor-property-show-i18n-dialog"/>
+    <keyword type="function" name="glade_editor_property_show_object_dialog ()" link="GladeEditorProperty.html#glade-editor-property-show-object-dialog"/>
+    <keyword type="function" name="glade_editor_property_show_resource_dialog ()" link="GladeEditorProperty.html#glade-editor-property-show-resource-dialog"/>
+    <keyword type="struct" name="GladeEditorProperty" link="GladeEditorProperty.html#GladeEditorProperty-struct"/>
+    <keyword type="property" name="The “custom-text” property" link="GladeEditorProperty.html#GladeEditorProperty--custom-text"/>
+    <keyword type="property" name="The “disable-check” property" link="GladeEditorProperty.html#GladeEditorProperty--disable-check"/>
+    <keyword type="property" name="The “property-def” property" link="GladeEditorProperty.html#GladeEditorProperty--property-def"/>
+    <keyword type="property" name="The “use-command” property" link="GladeEditorProperty.html#GladeEditorProperty--use-command"/>
+    <keyword type="signal" name="The “commit” signal" link="GladeEditorProperty.html#GladeEditorProperty-commit"/>
+    <keyword type="signal" name="The “value-changed” signal" link="GladeEditorProperty.html#GladeEditorProperty-value-changed"/>
+    <keyword type="function" name="glade_palette_new ()" link="GladePalette.html#glade-palette-new"/>
+    <keyword type="function" name="glade_palette_get_item_appearance ()" link="GladePalette.html#glade-palette-get-item-appearance"/>
+    <keyword type="function" name="glade_palette_set_item_appearance ()" link="GladePalette.html#glade-palette-set-item-appearance"/>
+    <keyword type="function" name="glade_palette_get_use_small_item_icons ()" link="GladePalette.html#glade-palette-get-use-small-item-icons"/>
+    <keyword type="function" name="glade_palette_set_use_small_item_icons ()" link="GladePalette.html#glade-palette-set-use-small-item-icons"/>
+    <keyword type="function" name="glade_palette_set_show_selector_button ()" link="GladePalette.html#glade-palette-set-show-selector-button"/>
+    <keyword type="function" name="glade_palette_get_show_selector_button ()" link="GladePalette.html#glade-palette-get-show-selector-button"/>
+    <keyword type="function" name="glade_palette_set_project ()" link="GladePalette.html#glade-palette-set-project"/>
+    <keyword type="function" name="glade_palette_get_project ()" link="GladePalette.html#glade-palette-get-project"/>
+    <keyword type="function" name="glade_palette_get_tool_palette ()" link="GladePalette.html#glade-palette-get-tool-palette"/>
+    <keyword type="struct" name="struct GladePalette" link="GladePalette.html#GladePalette-struct"/>
+    <keyword type="enum" name="enum GladeItemAppearance" link="GladePalette.html#GladeItemAppearance"/>
+    <keyword type="property" name="The “item-appearance” property" link="GladePalette.html#GladePalette--item-appearance"/>
+    <keyword type="property" name="The “project” property" link="GladePalette.html#GladePalette--project"/>
+    <keyword type="property" name="The “show-selector-button” property" link="GladePalette.html#GladePalette--show-selector-button"/>
+    <keyword type="property" name="The “use-small-item-icons” property" link="GladePalette.html#GladePalette--use-small-item-icons"/>
+    <keyword type="signal" name="The “refresh” signal" link="GladePalette.html#GladePalette-refresh"/>
+    <keyword type="function" name="glade_inspector_new ()" link="GladeInspector.html#glade-inspector-new"/>
+    <keyword type="function" name="glade_inspector_new_with_project ()" link="GladeInspector.html#glade-inspector-new-with-project"/>
+    <keyword type="function" name="glade_inspector_set_project ()" link="GladeInspector.html#glade-inspector-set-project"/>
+    <keyword type="function" name="glade_inspector_get_project ()" link="GladeInspector.html#glade-inspector-get-project"/>
+    <keyword type="function" name="glade_inspector_get_selected_items ()" link="GladeInspector.html#glade-inspector-get-selected-items"/>
+    <keyword type="struct" name="GladeInspector" link="GladeInspector.html#GladeInspector-struct"/>
+    <keyword type="property" name="The “project” property" link="GladeInspector.html#GladeInspector--project"/>
+    <keyword type="signal" name="The “item-activated” signal" link="GladeInspector.html#GladeInspector-item-activated"/>
+    <keyword type="signal" name="The “selection-changed” signal" link="GladeInspector.html#GladeInspector-selection-changed"/>
+    <keyword type="function" name="glade_signal_editor_get_widget ()" link="GladeSignalEditor.html#glade-signal-editor-get-widget"/>
+    <keyword type="function" name="glade_signal_editor_new ()" link="GladeSignalEditor.html#glade-signal-editor-new"/>
+    <keyword type="function" name="glade_signal_editor_load_widget ()" link="GladeSignalEditor.html#glade-signal-editor-load-widget"/>
+    <keyword type="struct" name="GladeSignalEditor" link="GladeSignalEditor.html#GladeSignalEditor-struct"/>
+    <keyword type="function" name="glade_previewer_connect_function ()" link="gladeui-GladePreviewer.html#glade-previewer-connect-function"/>
+    <keyword type="function" name="glade_previewer_new ()" link="gladeui-GladePreviewer.html#glade-previewer-new"/>
+    <keyword type="function" name="glade_previewer_present ()" link="gladeui-GladePreviewer.html#glade-previewer-present"/>
+    <keyword type="function" name="glade_previewer_screenshot ()" link="gladeui-GladePreviewer.html#glade-previewer-screenshot"/>
+    <keyword type="function" name="glade_previewer_set_css_file ()" link="gladeui-GladePreviewer.html#glade-previewer-set-css-file"/>
+    <keyword type="function" name="glade_previewer_set_message ()" link="gladeui-GladePreviewer.html#glade-previewer-set-message"/>
+    <keyword type="function" name="glade_previewer_set_print_handlers ()" link="gladeui-GladePreviewer.html#glade-previewer-set-print-handlers"/>
+    <keyword type="function" name="glade_previewer_set_screenshot_extension ()" link="gladeui-GladePreviewer.html#glade-previewer-set-screenshot-extension"/>
+    <keyword type="function" name="glade_previewer_set_slideshow_widgets ()" link="gladeui-GladePreviewer.html#glade-previewer-set-slideshow-widgets"/>
+    <keyword type="function" name="glade_previewer_set_widget ()" link="gladeui-GladePreviewer.html#glade-previewer-set-widget"/>
+    <keyword type="function" name="glade_previewer_slideshow_save ()" link="gladeui-GladePreviewer.html#glade-previewer-slideshow-save"/>
+    <keyword type="struct" name="struct GladePreviewer" link="gladeui-GladePreviewer.html#GladePreviewer"/>
+    <keyword type="function" name="glade_design_view_new ()" link="GladeDesignView.html#glade-design-view-new"/>
+    <keyword type="function" name="glade_design_view_get_project ()" link="GladeDesignView.html#glade-design-view-get-project"/>
+    <keyword type="function" name="glade_design_view_get_from_project ()" link="GladeDesignView.html#glade-design-view-get-from-project"/>
+    <keyword type="struct" name="GladeDesignView" link="GladeDesignView.html#GladeDesignView-struct"/>
+    <keyword type="property" name="The “project” property" link="GladeDesignView.html#GladeDesignView--project"/>
+    <keyword type="function" name="glade_preview_get_pid ()" link="gladeui-GladePreview.html#glade-preview-get-pid"/>
+    <keyword type="function" name="glade_preview_get_widget ()" link="gladeui-GladePreview.html#glade-preview-get-widget"/>
+    <keyword type="function" name="glade_preview_launch ()" link="gladeui-GladePreview.html#glade-preview-launch"/>
+    <keyword type="function" name="glade_preview_template_object_new ()" link="gladeui-GladePreview.html#glade-preview-template-object-new"/>
+    <keyword type="function" name="glade_preview_update ()" link="gladeui-GladePreview.html#glade-preview-update"/>
+    <keyword type="struct" name="struct GladePreview" link="gladeui-GladePreview.html#GladePreview"/>
+    <keyword type="macro" name="QUIT_TOKEN" link="gladeui-GladePreview.html#QUIT-TOKEN:CAPS"/>
+    <keyword type="macro" name="QUIT_TOKEN_SIZE" link="gladeui-GladePreview.html#QUIT-TOKEN-SIZE:CAPS"/>
+    <keyword type="macro" name="UPDATE_TOKEN" link="gladeui-GladePreview.html#UPDATE-TOKEN:CAPS"/>
+    <keyword type="macro" name="UPDATE_TOKEN_SIZE" link="gladeui-GladePreview.html#UPDATE-TOKEN-SIZE:CAPS"/>
+    <keyword type="function" name="glade_adaptor_chooser_new ()" link="gladeui-GladeAdaptorChooser.html#glade-adaptor-chooser-new"/>
+    <keyword type="function" name="glade_adaptor_chooser_get_project ()" link="gladeui-GladeAdaptorChooser.html#glade-adaptor-chooser-get-project"/>
+    <keyword type="function" name="glade_adaptor_chooser_set_project ()" link="gladeui-GladeAdaptorChooser.html#glade-adaptor-chooser-set-project"/>
+    <keyword type="struct" name="GladeAdaptorChooser" link="gladeui-GladeAdaptorChooser.html#GladeAdaptorChooser"/>
+    <keyword type="function" name="glade_property_label_new ()" link="gladeui-GladePropertyLabel.html#glade-property-label-new"/>
+    <keyword type="function" name="glade_property_label_set_append_colon ()" link="gladeui-GladePropertyLabel.html#glade-property-label-set-append-colon"/>
+    <keyword type="function" name="glade_property_label_get_append_colon ()" link="gladeui-GladePropertyLabel.html#glade-property-label-get-append-colon"/>
+    <keyword type="function" name="glade_property_label_set_custom_text ()" link="gladeui-GladePropertyLabel.html#glade-property-label-set-custom-text"/>
+    <keyword type="function" name="glade_property_label_get_custom_text ()" link="gladeui-GladePropertyLabel.html#glade-property-label-get-custom-text"/>
+    <keyword type="function" name="glade_property_label_set_custom_tooltip ()" link="gladeui-GladePropertyLabel.html#glade-property-label-set-custom-tooltip"/>
+    <keyword type="function" name="glade_property_label_get_custom_tooltip ()" link="gladeui-GladePropertyLabel.html#glade-property-label-get-custom-tooltip"/>
+    <keyword type="function" name="glade_property_label_set_packing ()" link="gladeui-GladePropertyLabel.html#glade-property-label-set-packing"/>
+    <keyword type="function" name="glade_property_label_get_packing ()" link="gladeui-GladePropertyLabel.html#glade-property-label-get-packing"/>
+    <keyword type="function" name="glade_property_label_set_property ()" link="gladeui-GladePropertyLabel.html#glade-property-label-set-property"/>
+    <keyword type="function" name="glade_property_label_get_property ()" link="gladeui-GladePropertyLabel.html#glade-property-label-get-property"/>
+    <keyword type="function" name="glade_property_label_set_property_name ()" link="gladeui-GladePropertyLabel.html#glade-property-label-set-property-name"/>
+    <keyword type="function" name="glade_property_label_get_property_name ()" link="gladeui-GladePropertyLabel.html#glade-property-label-get-property-name"/>
+    <keyword type="struct" name="struct GladePropertyLabel" link="gladeui-GladePropertyLabel.html#GladePropertyLabel"/>
+    <keyword type="function" name="glade_property_shell_new ()" link="gladeui-GladePropertyShell.html#glade-property-shell-new"/>
+    <keyword type="function" name="glade_property_shell_get_custom_text ()" link="gladeui-GladePropertyShell.html#glade-property-shell-get-custom-text"/>
+    <keyword type="function" name="glade_property_shell_get_disable_check ()" link="gladeui-GladePropertyShell.html#glade-property-shell-get-disable-check"/>
+    <keyword type="function" name="glade_property_shell_get_packing ()" link="gladeui-GladePropertyShell.html#glade-property-shell-get-packing"/>
+    <keyword type="function" name="glade_property_shell_get_property_name ()" link="gladeui-GladePropertyShell.html#glade-property-shell-get-property-name"/>
+    <keyword type="function" name="glade_property_shell_get_use_command ()" link="gladeui-GladePropertyShell.html#glade-property-shell-get-use-command"/>
+    <keyword type="function" name="glade_property_shell_set_custom_text ()" link="gladeui-GladePropertyShell.html#glade-property-shell-set-custom-text"/>
+    <keyword type="function" name="glade_property_shell_set_disable_check ()" link="gladeui-GladePropertyShell.html#glade-property-shell-set-disable-check"/>
+    <keyword type="function" name="glade_property_shell_set_packing ()" link="gladeui-GladePropertyShell.html#glade-property-shell-set-packing"/>
+    <keyword type="function" name="glade_property_shell_set_property_name ()" link="gladeui-GladePropertyShell.html#glade-property-shell-set-property-name"/>
+    <keyword type="function" name="glade_property_shell_set_use_command ()" link="gladeui-GladePropertyShell.html#glade-property-shell-set-use-command"/>
+    <keyword type="struct" name="struct GladePropertyShell" link="gladeui-GladePropertyShell.html#GladePropertyShell"/>
+    <keyword type="function" name="glade_cell_renderer_icon_get_activatable ()" link="gladeui-GladeCellRendererIcon.html#glade-cell-renderer-icon-get-activatable"/>
+    <keyword type="function" name="glade_cell_renderer_icon_get_active ()" link="gladeui-GladeCellRendererIcon.html#glade-cell-renderer-icon-get-active"/>
+    <keyword type="function" name="glade_cell_renderer_icon_new ()" link="gladeui-GladeCellRendererIcon.html#glade-cell-renderer-icon-new"/>
+    <keyword type="function" name="glade_cell_renderer_icon_set_activatable ()" link="gladeui-GladeCellRendererIcon.html#glade-cell-renderer-icon-set-activatable"/>
+    <keyword type="function" name="glade_cell_renderer_icon_set_active ()" link="gladeui-GladeCellRendererIcon.html#glade-cell-renderer-icon-set-active"/>
+    <keyword type="struct" name="GladeCellRendererIcon" link="gladeui-GladeCellRendererIcon.html#GladeCellRendererIcon"/>
+    <keyword type="struct" name="GladeObjectStub" link="gladeui-GladeObjectStub.html#GladeObjectStub"/>
+    <keyword type="function" name="glade_signal_model_new ()" link="gladeui-GladeSignalModel.html#glade-signal-model-new"/>
+    <keyword type="struct" name="struct GladeSignalModel" link="gladeui-GladeSignalModel.html#GladeSignalModel"/>
+    <keyword type="enum" name="enum GladeSignalModelColumns" link="gladeui-GladeSignalModel.html#GladeSignalModelColumns"/>
+    <keyword type="function" name="glade_util_get_type_from_name ()" link="gladeui-Glade-Utils.html#glade-util-get-type-from-name"/>
+    <keyword type="function" name="glade_utils_get_pspec_from_funcname ()" link="gladeui-Glade-Utils.html#glade-utils-get-pspec-from-funcname"/>
+    <keyword type="function" name="glade_util_ui_message ()" link="gladeui-Glade-Utils.html#glade-util-ui-message"/>
+    <keyword type="function" name="glade_util_flash_message ()" link="gladeui-Glade-Utils.html#glade-util-flash-message"/>
+    <keyword type="function" name="glade_util_compare_stock_labels ()" link="gladeui-Glade-Utils.html#glade-util-compare-stock-labels"/>
+    <keyword type="function" name="glade_util_file_dialog_new ()" link="gladeui-Glade-Utils.html#glade-util-file-dialog-new"/>
+    <keyword type="function" name="glade_util_replace ()" link="gladeui-Glade-Utils.html#glade-util-replace"/>
+    <keyword type="function" name="glade_util_read_prop_name ()" link="gladeui-Glade-Utils.html#glade-util-read-prop-name"/>
+    <keyword type="function" name="glade_util_duplicate_underscores ()" link="gladeui-Glade-Utils.html#glade-util-duplicate-underscores"/>
+    <keyword type="function" name="glade_util_container_get_all_children ()" link="gladeui-Glade-Utils.html#glade-util-container-get-all-children"/>
+    <keyword type="function" name="glade_util_count_placeholders ()" link="gladeui-Glade-Utils.html#glade-util-count-placeholders"/>
+    <keyword type="function" name="glade_util_find_iter_by_widget ()" link="gladeui-Glade-Utils.html#glade-util-find-iter-by-widget"/>
+    <keyword type="function" name="glade_util_purify_list ()" link="gladeui-Glade-Utils.html#glade-util-purify-list"/>
+    <keyword type="function" name="glade_util_added_in_list ()" link="gladeui-Glade-Utils.html#glade-util-added-in-list"/>
+    <keyword type="function" name="glade_util_removed_from_list ()" link="gladeui-Glade-Utils.html#glade-util-removed-from-list"/>
+    <keyword type="function" name="glade_util_canonical_path ()" link="gladeui-Glade-Utils.html#glade-util-canonical-path"/>
+    <keyword type="function" name="glade_util_load_library ()" link="gladeui-Glade-Utils.html#glade-util-load-library"/>
+    <keyword type="function" name="glade_util_file_is_writeable ()" link="gladeui-Glade-Utils.html#glade-util-file-is-writeable"/>
+    <keyword type="function" name="glade_util_have_devhelp ()" link="gladeui-Glade-Utils.html#glade-util-have-devhelp"/>
+    <keyword type="function" name="glade_util_get_devhelp_icon ()" link="gladeui-Glade-Utils.html#glade-util-get-devhelp-icon"/>
+    <keyword type="function" name="glade_util_search_devhelp ()" link="gladeui-Glade-Utils.html#glade-util-search-devhelp"/>
+    <keyword type="function" name="glade_util_get_placeholder_from_pointer ()" link="gladeui-Glade-Utils.html#glade-util-get-placeholder-from-pointer"/>
+    <keyword type="function" name="glade_util_object_is_loading ()" link="gladeui-Glade-Utils.html#glade-util-object-is-loading"/>
+    <keyword type="function" name="glade_util_url_show ()" link="gladeui-Glade-Utils.html#glade-util-url-show"/>
+    <keyword type="function" name="glade_util_get_file_mtime ()" link="gladeui-Glade-Utils.html#glade-util-get-file-mtime"/>
+    <keyword type="function" name="glade_util_check_and_warn_scrollable ()" link="gladeui-Glade-Utils.html#glade-util-check-and-warn-scrollable"/>
+    <keyword type="function" name="glade_util_filename_to_icon_name ()" link="gladeui-Glade-Utils.html#glade-util-filename-to-icon-name"/>
+    <keyword type="function" name="glade_util_icon_name_to_filename ()" link="gladeui-Glade-Utils.html#glade-util-icon-name-to-filename"/>
+    <keyword type="function" name="glade_util_remove_scroll_events ()" link="gladeui-Glade-Utils.html#glade-util-remove-scroll-events"/>
+    <keyword type="function" name="glade_utils_boolean_from_string ()" link="gladeui-Glade-Utils.html#glade-utils-boolean-from-string"/>
+    <keyword type="function" name="glade_utils_cairo_draw_line ()" link="gladeui-Glade-Utils.html#glade-utils-cairo-draw-line"/>
+    <keyword type="function" name="glade_utils_cairo_draw_rectangle ()" link="gladeui-Glade-Utils.html#glade-utils-cairo-draw-rectangle"/>
+    <keyword type="function" name="glade_utils_enum_string_from_value ()" link="gladeui-Glade-Utils.html#glade-utils-enum-string-from-value"/>
+    <keyword type="function" name="glade_utils_enum_string_from_value_displayable ()" link="gladeui-Glade-Utils.html#glade-utils-enum-string-from-value-displayable"/>
+    <keyword type="function" name="glade_utils_enum_value_from_string ()" link="gladeui-Glade-Utils.html#glade-utils-enum-value-from-string"/>
+    <keyword type="function" name="glade_utils_flags_string_from_value ()" link="gladeui-Glade-Utils.html#glade-utils-flags-string-from-value"/>
+    <keyword type="function" name="glade_utils_flags_string_from_value_displayable ()" link="gladeui-Glade-Utils.html#glade-utils-flags-string-from-value-displayable"/>
+    <keyword type="function" name="glade_utils_flags_value_from_string ()" link="gladeui-Glade-Utils.html#glade-utils-flags-value-from-string"/>
+    <keyword type="function" name="glade_utils_get_pointer ()" link="gladeui-Glade-Utils.html#glade-utils-get-pointer"/>
+    <keyword type="function" name="glade_utils_hijack_key_press ()" link="gladeui-Glade-Utils.html#glade-utils-hijack-key-press"/>
+    <keyword type="function" name="glade_utils_liststore_from_enum_type ()" link="gladeui-Glade-Utils.html#glade-utils-liststore-from-enum-type"/>
+    <keyword type="function" name="glade_utils_pointer_mode_render_icon ()" link="gladeui-Glade-Utils.html#glade-utils-pointer-mode-render-icon"/>
+    <keyword type="function" name="glade_utils_replace_home_dir_with_tilde ()" link="gladeui-Glade-Utils.html#glade-utils-replace-home-dir-with-tilde"/>
+    <keyword type="function" name="glade_utils_string_from_value ()" link="gladeui-Glade-Utils.html#glade-utils-string-from-value"/>
+    <keyword type="function" name="glade_utils_value_from_string ()" link="gladeui-Glade-Utils.html#glade-utils-value-from-string"/>
+    <keyword type="function" name="glade_get_displayable_value ()" link="gladeui-Glade-Utils.html#glade-get-displayable-value"/>
+    <keyword type="function" name="glade_get_value_from_displayable ()" link="gladeui-Glade-Utils.html#glade-get-value-from-displayable"/>
+    <keyword type="function" name="glade_type_has_displayable_values ()" link="gladeui-Glade-Utils.html#glade-type-has-displayable-values"/>
+    <keyword type="function" name="glade_register_displayable_value ()" link="gladeui-Glade-Utils.html#glade-register-displayable-value"/>
+    <keyword type="function" name="glade_register_translated_value ()" link="gladeui-Glade-Utils.html#glade-register-translated-value"/>
+    <keyword type="function" name="glade_displayable_value_is_disabled ()" link="gladeui-Glade-Utils.html#glade-displayable-value-is-disabled"/>
+    <keyword type="function" name="glade_displayable_value_set_disabled ()" link="gladeui-Glade-Utils.html#glade-displayable-value-set-disabled"/>
+    <keyword type="enum" name="enum GladeUIMessageType" link="gladeui-Glade-Utils.html#GladeUIMessageType"/>
+    <keyword type="enum" name="enum GladeUtilFileDialogType" link="gladeui-Glade-Utils.html#GladeUtilFileDialogType"/>
+    <keyword type="variable" name="glade_path" link="gladeui-Glade-Utils.html#glade-path"/>
+    <keyword type="macro" name="glade_path_HEIGHT" link="gladeui-Glade-Utils.html#glade-path-HEIGHT"/>
+    <keyword type="macro" name="glade_path_WIDTH" link="gladeui-Glade-Utils.html#glade-path-WIDTH"/>
+    <keyword type="constant" name="GLADE_PROJECT_MODEL_COLUMN_ICON_NAME" link="GladeProject.html#GLADE-PROJECT-MODEL-COLUMN-ICON-NAME:CAPS"/>
+    <keyword type="constant" name="GLADE_PROJECT_MODEL_COLUMN_NAME" link="GladeProject.html#GLADE-PROJECT-MODEL-COLUMN-NAME:CAPS"/>
+    <keyword type="constant" name="GLADE_PROJECT_MODEL_COLUMN_TYPE_NAME" link="GladeProject.html#GLADE-PROJECT-MODEL-COLUMN-TYPE-NAME:CAPS"/>
+    <keyword type="constant" name="GLADE_PROJECT_MODEL_COLUMN_OBJECT" link="GladeProject.html#GLADE-PROJECT-MODEL-COLUMN-OBJECT:CAPS"/>
+    <keyword type="constant" name="GLADE_PROJECT_MODEL_COLUMN_MISC" link="GladeProject.html#GLADE-PROJECT-MODEL-COLUMN-MISC:CAPS"/>
+    <keyword type="constant" name="GLADE_PROJECT_MODEL_COLUMN_WARNING" link="GladeProject.html#GLADE-PROJECT-MODEL-COLUMN-WARNING:CAPS"/>
+    <keyword type="constant" name="GLADE_PROJECT_MODEL_N_COLUMNS" link="GladeProject.html#GLADE-PROJECT-MODEL-N-COLUMNS:CAPS"/>
+    <keyword type="constant" name="GLADE_SUPPORT_OK" link="GladeProject.html#GLADE-SUPPORT-OK:CAPS"/>
+    <keyword type="constant" name="GLADE_SUPPORT_DEPRECATED" link="GladeProject.html#GLADE-SUPPORT-DEPRECATED:CAPS"/>
+    <keyword type="constant" name="GLADE_SUPPORT_MISMATCH" link="GladeProject.html#GLADE-SUPPORT-MISMATCH:CAPS"/>
+    <keyword type="constant" name="GLADE_POINTER_SELECT" link="GladeProject.html#GLADE-POINTER-SELECT:CAPS"/>
+    <keyword type="constant" name="GLADE_POINTER_ADD_WIDGET" link="GladeProject.html#GLADE-POINTER-ADD-WIDGET:CAPS"/>
+    <keyword type="constant" name="GLADE_POINTER_DRAG_RESIZE" link="GladeProject.html#GLADE-POINTER-DRAG-RESIZE:CAPS"/>
+    <keyword type="constant" name="GLADE_POINTER_MARGIN_EDIT" link="GladeProject.html#GLADE-POINTER-MARGIN-EDIT:CAPS"/>
+    <keyword type="constant" name="GLADE_POINTER_ALIGN_EDIT" link="GladeProject.html#GLADE-POINTER-ALIGN-EDIT:CAPS"/>
+    <keyword type="constant" name="GLADE_VERIFY_NONE" link="GladeProject.html#GLADE-VERIFY-NONE:CAPS"/>
+    <keyword type="constant" name="GLADE_VERIFY_VERSIONS" link="GladeProject.html#GLADE-VERIFY-VERSIONS:CAPS"/>
+    <keyword type="constant" name="GLADE_VERIFY_DEPRECATIONS" link="GladeProject.html#GLADE-VERIFY-DEPRECATIONS:CAPS"/>
+    <keyword type="constant" name="GLADE_VERIFY_UNRECOGNIZED" link="GladeProject.html#GLADE-VERIFY-UNRECOGNIZED:CAPS"/>
+    <keyword type="constant" name="GLADE_CREATE_USER" link="GladeWidgetAdaptor.html#GLADE-CREATE-USER:CAPS"/>
+    <keyword type="constant" name="GLADE_CREATE_COPY" link="GladeWidgetAdaptor.html#GLADE-CREATE-COPY:CAPS"/>
+    <keyword type="constant" name="GLADE_CREATE_LOAD" link="GladeWidgetAdaptor.html#GLADE-CREATE-LOAD:CAPS"/>
+    <keyword type="constant" name="GLADE_CREATE_REBUILD" link="GladeWidgetAdaptor.html#GLADE-CREATE-REBUILD:CAPS"/>
+    <keyword type="constant" name="GLADE_CREATE_REASONS" link="GladeWidgetAdaptor.html#GLADE-CREATE-REASONS:CAPS"/>
+    <keyword type="constant" name="GLADE_STATE_NORMAL" link="GladeProperty.html#GLADE-STATE-NORMAL:CAPS"/>
+    <keyword type="constant" name="GLADE_STATE_CHANGED" link="GladeProperty.html#GLADE-STATE-CHANGED:CAPS"/>
+    <keyword type="constant" name="GLADE_STATE_UNSUPPORTED" link="GladeProperty.html#GLADE-STATE-UNSUPPORTED:CAPS"/>
+    <keyword type="constant" name="GLADE_STATE_SUPPORT_DISABLED" link="GladeProperty.html#GLADE-STATE-SUPPORT-DISABLED:CAPS"/>
+    <keyword type="constant" name="GLADE_PAGE_GENERAL" link="GladeEditor.html#GLADE-PAGE-GENERAL:CAPS"/>
+    <keyword type="constant" name="GLADE_PAGE_COMMON" link="GladeEditor.html#GLADE-PAGE-COMMON:CAPS"/>
+    <keyword type="constant" name="GLADE_PAGE_PACKING" link="GladeEditor.html#GLADE-PAGE-PACKING:CAPS"/>
+    <keyword type="constant" name="GLADE_PAGE_ATK" link="GladeEditor.html#GLADE-PAGE-ATK:CAPS"/>
+    <keyword type="constant" name="GLADE_PAGE_QUERY" link="GladeEditor.html#GLADE-PAGE-QUERY:CAPS"/>
+    <keyword type="constant" name="GLADE_PAGE_SIGNAL" link="GladeEditor.html#GLADE-PAGE-SIGNAL:CAPS"/>
+    <keyword type="constant" name="GLADE_ITEM_ICON_AND_LABEL" link="GladePalette.html#GLADE-ITEM-ICON-AND-LABEL:CAPS"/>
+    <keyword type="constant" name="GLADE_ITEM_ICON_ONLY" link="GladePalette.html#GLADE-ITEM-ICON-ONLY:CAPS"/>
+    <keyword type="constant" name="GLADE_ITEM_LABEL_ONLY" link="GladePalette.html#GLADE-ITEM-LABEL-ONLY:CAPS"/>
+    <keyword type="constant" name="GLADE_SIGNAL_COLUMN_NAME" link="gladeui-GladeSignalModel.html#GLADE-SIGNAL-COLUMN-NAME:CAPS"/>
+    <keyword type="constant" name="GLADE_SIGNAL_COLUMN_SHOW_NAME" link="gladeui-GladeSignalModel.html#GLADE-SIGNAL-COLUMN-SHOW-NAME:CAPS"/>
+    <keyword type="constant" name="GLADE_SIGNAL_COLUMN_HANDLER" link="gladeui-GladeSignalModel.html#GLADE-SIGNAL-COLUMN-HANDLER:CAPS"/>
+    <keyword type="constant" name="GLADE_SIGNAL_COLUMN_OBJECT" link="gladeui-GladeSignalModel.html#GLADE-SIGNAL-COLUMN-OBJECT:CAPS"/>
+    <keyword type="constant" name="GLADE_SIGNAL_COLUMN_SWAP" link="gladeui-GladeSignalModel.html#GLADE-SIGNAL-COLUMN-SWAP:CAPS"/>
+    <keyword type="constant" name="GLADE_SIGNAL_COLUMN_AFTER" link="gladeui-GladeSignalModel.html#GLADE-SIGNAL-COLUMN-AFTER:CAPS"/>
+    <keyword type="constant" name="GLADE_SIGNAL_COLUMN_TOOLTIP" link="gladeui-GladeSignalModel.html#GLADE-SIGNAL-COLUMN-TOOLTIP:CAPS"/>
+    <keyword type="constant" name="GLADE_SIGNAL_COLUMN_SIGNAL" link="gladeui-GladeSignalModel.html#GLADE-SIGNAL-COLUMN-SIGNAL:CAPS"/>
+    <keyword type="constant" name="GLADE_SIGNAL_COLUMN_DETAIL" link="gladeui-GladeSignalModel.html#GLADE-SIGNAL-COLUMN-DETAIL:CAPS"/>
+    <keyword type="constant" name="GLADE_SIGNAL_N_COLUMNS" link="gladeui-GladeSignalModel.html#GLADE-SIGNAL-N-COLUMNS:CAPS"/>
+    <keyword type="constant" name="GLADE_UI_INFO" link="gladeui-Glade-Utils.html#GLADE-UI-INFO:CAPS"/>
+    <keyword type="constant" name="GLADE_UI_WARN" link="gladeui-Glade-Utils.html#GLADE-UI-WARN:CAPS"/>
+    <keyword type="constant" name="GLADE_UI_ERROR" link="gladeui-Glade-Utils.html#GLADE-UI-ERROR:CAPS"/>
+    <keyword type="constant" name="GLADE_UI_ARE_YOU_SURE" link="gladeui-Glade-Utils.html#GLADE-UI-ARE-YOU-SURE:CAPS"/>
+    <keyword type="constant" name="GLADE_UI_YES_OR_NO" link="gladeui-Glade-Utils.html#GLADE-UI-YES-OR-NO:CAPS"/>
+    <keyword type="constant" name="GLADE_FILE_DIALOG_ACTION_OPEN" link="gladeui-Glade-Utils.html#GLADE-FILE-DIALOG-ACTION-OPEN:CAPS"/>
+    <keyword type="constant" name="GLADE_FILE_DIALOG_ACTION_SAVE" link="gladeui-Glade-Utils.html#GLADE-FILE-DIALOG-ACTION-SAVE:CAPS"/>
+    <keyword type="member" name="GladeCommandSetPropData.property" link="GladeCommand.html#GladeCommandSetPropData.property"/>
+    <keyword type="member" name="GladeCommandSetPropData.new-value" link="GladeCommand.html#GladeCommandSetPropData.new-value"/>
+    <keyword type="member" name="GladeCommandSetPropData.old-value" link="GladeCommand.html#GladeCommandSetPropData.old-value"/>
+  </functions>
+</book>

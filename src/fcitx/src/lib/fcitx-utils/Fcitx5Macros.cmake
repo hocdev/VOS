@@ -120,12 +120,20 @@ macro(fcitx5_export_module EXPORTNAME)
     add_library(${FEM_TARGET}-interface INTERFACE)
     add_library(Fcitx5::Module::${EXPORTNAME} ALIAS ${FEM_TARGET}-interface)
     set_target_properties(${FEM_TARGET}-interface PROPERTIES INTERFACE_INCLUDE_DIRECTORIES "${FEM_BUILD_INCLUDE_DIRECTORIES}")
+    set(PACKAGE__MODULE_HEADER_DIR "${FEM_BUILD_INCLUDE_DIRECTORIES}")
     configure_file(
         "${_Fcitx5Macro_SELF_DIR}/Fcitx5ModuleTemplate.cmake.in"
         "${CMAKE_CURRENT_BINARY_DIR}/Fcitx5Module${EXPORTNAME}.cmake" @ONLY)
-    configure_file(
+    unset(PACKAGE__MODULE_HEADER_DIR)
+    include(CMakePackageConfigHelpers)
+    set(_module_config_dir "${FEM_LIB_INSTALL_DIR}/cmake/Fcitx5Module${EXPORTNAME}")
+    configure_package_config_file(
         "${_Fcitx5Macro_SELF_DIR}/Fcitx5ModuleTemplate.cmake.in"
-        "${CMAKE_CURRENT_BINARY_DIR}/Fcitx5Module${EXPORTNAME}Config.cmake" @ONLY)
+        "${CMAKE_CURRENT_BINARY_DIR}/Fcitx5Module${EXPORTNAME}Config.cmake"
+        INSTALL_DESTINATION "${_module_config_dir}"
+        PATH_VARS _MODULE_HEADER_DIR
+        NO_SET_AND_CHECK_MACRO
+        NO_CHECK_REQUIRED_COMPONENTS_MACRO)
 
     if (NOT FEM_VERSION)
         set(FEM_VERSION ${PROJECT_VERSION})
@@ -133,7 +141,7 @@ macro(fcitx5_export_module EXPORTNAME)
     write_basic_package_version_file("${CMAKE_CURRENT_BINARY_DIR}/Fcitx5Module${EXPORTNAME}ConfigVersion.cmake" VERSION "${FEM_VERSION}" COMPATIBILITY AnyNewerVersion)
     if(FEM_INSTALL)
         install(FILES "${CMAKE_CURRENT_BINARY_DIR}/Fcitx5Module${EXPORTNAME}Config.cmake"
-                      "${CMAKE_CURRENT_BINARY_DIR}/Fcitx5Module${EXPORTNAME}ConfigVersion.cmake" DESTINATION "${FEM_LIB_INSTALL_DIR}/cmake/Fcitx5Module${EXPORTNAME}")
+                      "${CMAKE_CURRENT_BINARY_DIR}/Fcitx5Module${EXPORTNAME}ConfigVersion.cmake" DESTINATION "${_module_config_dir}")
         install(FILES ${FEM_HEADERS} DESTINATION "${_MODULE_HEADER_DIR}" COMPONENT header)
     endif()
 endmacro()

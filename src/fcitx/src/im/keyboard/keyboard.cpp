@@ -20,7 +20,7 @@
 #include <tuple>
 #include <utility>
 #include <vector>
-#include <format>
+#include <fmt/format.h>
 #include <span>
 #include <xkbcommon/xkbcommon.h>
 #include "fcitx-config/iniparser.h"
@@ -296,7 +296,7 @@ std::vector<InputMethodEntry> KeyboardEngine::listInputMethods() {
             // chr. So "chr (chr)" would be redundant in this case.
             if (variantLabel != variantInfo.name) {
                 variantLabel =
-                    std::format("{0} ({1})", variantLabel, variantInfo.name);
+                    fmt::format("{0} ({1})", variantLabel, variantInfo.name);
             }
             result.push_back(std::move(
                 InputMethodEntry(uniqueName, name, language, "keyboard")

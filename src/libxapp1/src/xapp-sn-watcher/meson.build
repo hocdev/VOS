@@ -47,5 +47,7 @@ watcher = executable('xapp-sn-watcher',
   include_directories: [ top_inc ],
   dependencies: [libxapp_dep, dbusmenu, cairo],
   install_dir: libexec_path,
+  install_rpath: '$ORIGIN/../..',
+  install_tag: 'vos-xapp-watcher',
   install: true
 )

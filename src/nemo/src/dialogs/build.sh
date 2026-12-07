@@ -39,7 +39,8 @@ for program in "$@"; do
     targets+=("src/$program")
 done
 ninja -C "$work/build" -j 6 "${targets[@]}"
+tags=$(printf ',vos-%s' "$@")
+meson install -C "$work/build" --no-rebuild --tags "${tags:1}" --destdir "$work/stage"
 for program in "$@"; do
-    patchelf --remove-rpath "$work/build/src/$program"
-    install -D -s -m 755 "$work/build/src/$program" "$bin_dir/$program"
+    install -D -s -m 755 "$work/stage/usr/bin/$program" "$bin_dir/$program"
 done

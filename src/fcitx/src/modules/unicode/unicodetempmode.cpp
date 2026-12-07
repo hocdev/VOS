@@ -14,7 +14,7 @@
 #include <unordered_set>
 #include <utility>
 #include <vector>
-#include <format>
+#include <fmt/format.h>
 #include "fcitx-utils/capabilityflags.h"
 #include "fcitx-utils/charutils.h"
 #include "fcitx-utils/i18n.h"
@@ -379,9 +379,9 @@ void UnicodeTempMode::updateUI(InputContext *inputContext, bool trigger) {
                     auto name = unicode_->data().name(chr);
                     std::string comment;
                     if (!name.empty()) {
-                        comment = std::format("U+{0:04X} {1}", chr, name);
+                        comment = fmt::format("U+{0:04X} {1}", chr, name);
                     } else {
-                        comment = std::format("U+{0:04X}", chr);
+                        comment = fmt::format("U+{0:04X}", chr);
                     }
                     candidateList->append<DisplayOnlyCandidateWord>(
                         Text(utf8::UCS4ToUTF8(chr)), Text(std::move(comment)));

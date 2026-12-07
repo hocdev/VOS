@@ -10,7 +10,7 @@
 #include <ctime>
 #include <stdexcept>
 #include <string>
-#include <format>
+#include <fmt/format.h>
 
 namespace fcitx {
 
@@ -24,7 +24,7 @@ std::string getErrorMessage(int error) {
     if (error < 0) {
         error = -error;
     }
-    return std::format("EventLoopException: {0}", std::strerror(error));
+    return fmt::format("EventLoopException: {0}", std::strerror(error));
 }
 
 } // namespace
