@@ -89,10 +89,14 @@ if [ -d "${CACHE_DIR}" ] && [ "$(ls -A "${CACHE_DIR}" 2>/dev/null || true)" ]; t
         -o -name "google-chrome-stable*" \
     \) -delete || true
     mv "${CACHE_DIR}" "${WORK_DIR}/cache"
+    echo "Restored $(find "${WORK_DIR}/cache" -type f -name '*.deb' | wc -l) live-build APT archives."
     if [ -f "${WORK_DIR}/cache/bootstrap.tar.zst" ]; then
         rm -rf "${WORK_DIR}/cache/bootstrap"
-        tar --numeric-owner --zstd -xpf "${WORK_DIR}/cache/bootstrap.tar.zst" -C "${WORK_DIR}/cache" \
-          || rm -rf "${WORK_DIR}/cache/bootstrap"
+        if tar --numeric-owner --zstd -xpf "${WORK_DIR}/cache/bootstrap.tar.zst" -C "${WORK_DIR}/cache"; then
+            echo "Restored live-build bootstrap rootfs."
+        else
+            rm -rf "${WORK_DIR}/cache/bootstrap"
+        fi
         rm -f "${WORK_DIR}/cache/bootstrap.tar.zst"
     fi
 fi

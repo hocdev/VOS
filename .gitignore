@@ -1,6 +1,7 @@
 /build/
 /out/
 /.lb-cache/
+/.apt-cache/
 /.lb-repo/
 /repo/Packages
 /repo/Packages.gz
