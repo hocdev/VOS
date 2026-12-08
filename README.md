@@ -9,7 +9,7 @@ ISO **VOS** (amd64) hỗ trợ chạy Live và cài đặt. VOS dùng nền Book
 - **Settings & Control Center**: `found-settings-daemon`, `found-control-center`, `found-control-center-data`, `found-gsettings-schemas`, `found-tools`, `found-ui-scaling`, `found-livecd-customization`
 - **File Manager & Desktop Icons**: `nemo`, `nemo-data`, `libnemo-extension1`, `gir1.2-nemo-3.0`, `nemo-print` (`nemo-desktop`)
 - **Themes, Icons, Backgrounds, Boot Splash & Branding**: `found-themes`, `found-icon-theme`, `found-icon-theme-dark`, `found-backgrounds`, `cdos-plymouth-theme-voslogo`, `vos-custom-jjw`, cùng ảnh nền, logo và watermark VOS.
-- **Tương thích Bullseye và Bookworm**: `vos-compat-libs` bổ sung các thư viện SONAME cũ (`libcroco-0.6.so.3`, `libgnome-desktop-3.so.19`, `libtracker-sparql-2.0.so.0` + `tracker-2.0`, `libwacom.so.2`, `libssl.so.1.1`/`libcrypto.so.1.1`, `libbfd-2.35.2-system.so`, `libicudata/icui18n/icuuc.so.67`, `libgeocode-glib.so.0`, `libsm_devctl.so.1`) để chạy các thành phần VOS trên Bookworm.
+- **Tương thích Bullseye và Bookworm**: `vos-compat-libs` bổ sung các thư viện SONAME cũ (`libcroco-0.6.so.3`, `libgnome-desktop-3.so.19`, `libtracker-sparql-2.0.so.0` + `tracker-2.0`, `libwacom.so.2`, `libbfd-2.35.2-system.so`, `libicudata/icui18n/icuuc.so.67`, `libgeocode-glib.so.0`, `libsm_devctl.so.1`) để chạy các thành phần VOS trên Bookworm.
 
 ## Cấu trúc thư mục
 
@@ -32,6 +32,8 @@ ISO **VOS** (amd64) hỗ trợ chạy Live và cài đặt. VOS dùng nền Book
 ## Cập nhật hệ thống
 
 `apt update` tải danh mục từ các kho Bookworm chính thức, gồm kho bảo mật. ISO tự tạo quy tắc APT từ danh sách gói VOS đã đóng gói. Khi chạy `apt upgrade`, APT bỏ qua bản Debian của các gói đó và cập nhật các gói hệ thống còn lại.
+
+ISO dùng kernel 6.12 đã ký của Debian để nhận bản sửa CVE-2026-139281. Cấu hình APT chỉ cho phép các gói kernel 6.12, `linux-image-amd64` và `linux-base` đến từ Trixie và kho bảo mật Trixie. Các gói hệ thống khác tiếp tục dùng Bookworm.
 
 ## Bộ gõ
 

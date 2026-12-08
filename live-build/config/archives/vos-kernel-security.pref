@@ -1,0 +1,16 @@
+# Retain Debian's signed kernel packages and their update path.
+Package: linux-image-amd64 linux-image-6.12* linux-base
+Pin: release n=trixie-security
+Pin-Priority: 700
+
+Package: linux-image-amd64 linux-image-6.12* linux-base
+Pin: release n=trixie
+Pin-Priority: 650
+
+Package: *
+Pin: release n=trixie-security
+Pin-Priority: -1
+
+Package: *
+Pin: release n=trixie
+Pin-Priority: -1

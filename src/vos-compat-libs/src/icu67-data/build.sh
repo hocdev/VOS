@@ -3,6 +3,7 @@ set -euo pipefail
 
 source_dir=$(cd "$(dirname "$0")" && pwd)
 output=$1
+mkdir -p "$(dirname "$output")"
 work=$(mktemp -d)
 trap 'rm -rf -- "$work"' EXIT
 

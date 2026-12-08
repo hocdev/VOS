@@ -158,11 +158,6 @@ build_pkg_archive() (
       ;;
     vos-compat-libs)
       local compat_libdir="$stage/usr/lib/x86_64-linux-gnu"
-      bash "$src_dir/src/openssl-1.1/build.sh" "$compat_libdir" || return 1
-      bash "$src_dir/src/openssl-padlock/build.sh" "$compat_libdir/engines-1.1/padlock.so" \
-        "$compat_libdir/libcrypto.so.1.1" || return 1
-      bash "$src_dir/src/openssl-afalg/build.sh" "$compat_libdir/engines-1.1/afalg.so" \
-        "$compat_libdir/libcrypto.so.1.1" || return 1
       bash "$src_dir/src/icu67-data/build.sh" "$compat_libdir/libicudata.so.67.1" || return 1
       bash "$src_dir/src/icu67/build.sh" "$compat_libdir" || return 1
       bash "$src_dir/src/tracker/build.sh" "$compat_libdir" || return 1

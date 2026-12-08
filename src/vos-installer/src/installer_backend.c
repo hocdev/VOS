@@ -197,6 +197,14 @@ gboolean vos_installer_run(const InstallConfig *cfg,
         *error_out = g_strdup("Live image not found at " SQUASHFS_PATH);
         return FALSE;
     }
+    struct stat disk_stat;
+    if (!cfg->disk_device ||
+        !g_regex_match_simple("\\A/dev/[A-Za-z0-9_][A-Za-z0-9_.-]*\\z", cfg->disk_device, 0, 0) ||
+        lstat(cfg->disk_device, &disk_stat) != 0 ||
+        !S_ISBLK(disk_stat.st_mode)) {
+        *error_out = g_strdup("Select a valid local block device.");
+        return FALSE;
+    }
     if (disk_contains_live_image(cfg->disk_device)) {
         *error_out = g_strdup("The target disk contains the running Live system. Select a different disk.");
         return FALSE;
@@ -352,7 +360,9 @@ gboolean vos_installer_run(const InstallConfig *cfg,
 
     if (cfg->timezone && *cfg->timezone) {
         g_file_set_contents(TARGET_MOUNT "/etc/timezone", cfg->timezone, -1, NULL);
-        cmd = g_strdup_printf("chroot " TARGET_MOUNT " ln -sf '/usr/share/zoneinfo/%s' /etc/localtime", cfg->timezone);
+        g_autofree char *zoneinfo = g_build_filename("/usr/share/zoneinfo", cfg->timezone, NULL);
+        g_autofree char *quoted_zoneinfo = g_shell_quote(zoneinfo);
+        cmd = g_strdup_printf("chroot " TARGET_MOUNT " ln -sf -- %s /etc/localtime", quoted_zoneinfo);
         run_cmd(cmd, cb, cb_data, 0.78, "Configuring timezone...");
         g_free(cmd);
     }

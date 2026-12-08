@@ -20,7 +20,7 @@ jobs:
   build-iso:
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: read
       actions: write
 
     steps:
@@ -30,11 +30,13 @@ jobs:
           df -h
 
       - name: Checkout repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
 
       - name: Restore Debian bootstrap
         id: bootstrap
-        uses: actions/cache/restore@v5
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
         with:
           path: .lb-cache/bootstrap.tar.zst
           key: vos-bookworm-bootstrap-v2-${{ runner.arch }}
@@ -43,7 +45,7 @@ jobs:
 
       - name: Restore built VOS packages
         id: vos-debs
-        uses: actions/cache/restore@v5
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
         with:
           path: .deb-cache
           key: vos-bookworm-debs-v1-${{ runner.arch }}-${{ hashFiles('src/**', '.github/workflows/build-iso.yml') }}-${{ github.run_id }}-${{ github.run_attempt }}
@@ -86,7 +88,7 @@ jobs:
       - name: Save built VOS packages
         id: save-debs
         if: ${{ github.event_name != 'pull_request' && startsWith(github.ref, 'refs/heads/') && hashFiles('build/debs/.cache-updated') != '' }}
-        uses: actions/cache/save@v5
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5
         with:
           path: .deb-cache
           key: ${{ steps.vos-debs.outputs.cache-primary-key }}
@@ -133,7 +135,7 @@ jobs:
 
       - name: Save Debian bootstrap
         if: ${{ github.event_name != 'pull_request' && startsWith(github.ref, 'refs/heads/') && steps.bootstrap.outputs.cache-hit != 'true' && hashFiles('.lb-cache/bootstrap.tar.zst') != '' }}
-        uses: actions/cache/save@v5
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5
         with:
           path: .lb-cache/bootstrap.tar.zst
           key: ${{ steps.bootstrap.outputs.cache-primary-key }}
@@ -172,29 +174,46 @@ jobs:
 
       - name: Upload build log
         if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: build-log
           path: out/build.log
           retention-days: 7
 
       - name: Upload ISO artifact
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: vos-desktop-amd64-iso
           path: out/*.iso
           retention-days: 14
 
       - name: Upload SHA256 artifact
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: vos-desktop-amd64-sha256
           path: out/*.sha256
           retention-days: 14
 
-      - name: Publish GitHub Release (when release_tag provided)
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.release_tag != '' }}
-        uses: softprops/action-gh-release@v2
+  publish-release:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.release_tag != '' }}
+    needs: build-iso
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download verified build artifacts
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          pattern: vos-desktop-amd64-*
+          path: out
+          merge-multiple: true
+
+      - name: Check ISO checksum
+        working-directory: out
+        run: sha256sum --check vos-desktop-amd64.iso.sha256
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
         with:
           tag_name: ${{ inputs.release_tag }}
           name: "VOS (${{ inputs.release_tag }})"
