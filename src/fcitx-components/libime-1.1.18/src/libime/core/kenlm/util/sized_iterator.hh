@@ -155,8 +155,12 @@ template <unsigned Size> class JustPOD {
   unsigned char data[Size];
 };
 
-template <class Delegate, unsigned Size> class JustPODDelegate : std::binary_function<const JustPOD<Size> &, const JustPOD<Size> &, bool> {
+template <class Delegate, unsigned Size> class JustPODDelegate {
   public:
+    using first_argument_type = const JustPOD<Size> &;
+    using second_argument_type = const JustPOD<Size> &;
+    using result_type = bool;
+
     explicit JustPODDelegate(const Delegate &compare) : delegate_(compare) {}
     bool operator()(const JustPOD<Size> &first, const JustPOD<Size> &second) const {
       return delegate_(&first, &second);

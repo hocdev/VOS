@@ -7,7 +7,7 @@ VOS_LIVE_BUILD_DIR=$(cd "$(dirname "$0")" && pwd)
 exec unshare --mount --propagation private bash -eu -c '
     scripts=/usr/lib/live/build
     staged=$(mktemp -d)
-    names=(chroot_dpkg chroot_hostname chroot_prep binary_grub-efi)
+    names=(bootstrap chroot_dpkg chroot_hostname chroot_prep binary_grub-efi)
     mounted=()
     cleanup() {
         for name in "${mounted[@]}"; do

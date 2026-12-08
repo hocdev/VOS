@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
+export LC_ALL=C.UTF-8
 
 source_dir=$(cd "$(dirname "$0")" && pwd)
 output_dir=$(realpath -m "$1")
