@@ -103,6 +103,9 @@ fi
 
 cp -a "${ROOT_DIR}/live-build/config" "${WORK_DIR}/config"
 chmod +x "${WORK_DIR}/config/hooks/live/"*.hook.chroot
+gcc -Wall -Wextra -O2 "${ROOT_DIR}/live-build/vos-x11-splash.c" \
+    -o "${WORK_DIR}/config/includes.chroot/usr/libexec/vos-x11-splash" \
+    $(pkg-config --cflags --libs cairo-xlib)
 
 # Protect only the packages supplied by VOS from replacement by Debian updates.
 APT_PREFS_DIR="${WORK_DIR}/config/includes.chroot/etc/apt/preferences.d"
@@ -154,6 +157,8 @@ lb config \
   --debian-installer none \
   --architectures amd64 \
   --linux-flavours amd64 \
+  --chroot-squashfs-compression-type zstd \
+  --chroot-squashfs-compression-level 12 \
   --cache true \
   --cache-indices true \
   --cache-packages true \

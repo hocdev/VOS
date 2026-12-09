@@ -14,8 +14,6 @@ int main(int argc, char* argv[])
 {
     char engine[] = "/usr/bin/chromium";
     char window_class[] = "--class=vos-browser";
-    char live_password_store[] = "--password-store=basic";
-    char live_incognito[] = "--incognito";
     char live_first_run[] = "--no-first-run";
     char live_maximized[] = "--start-maximized";
     char end_of_options[] = "--";
@@ -43,8 +41,6 @@ int main(int argc, char* argv[])
 
         profile_option = "--user-data-dir=" + profile;
         arguments.push_back(profile_option.data());
-        arguments.push_back(live_password_store);
-        arguments.push_back(live_incognito);
         arguments.push_back(live_first_run);
         arguments.push_back(live_maximized);
     }
