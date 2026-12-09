@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 
+export LANGUAGE=vi LC_MESSAGES=vi_VN.UTF-8
+
 shopt -s extglob nullglob globstar
 export TEXTDOMAIN=fcitx5
 

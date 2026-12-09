@@ -1,11 +1,11 @@
 Package: vos-browser
-Version: 1.0.0
+Version: 1.0.1
 Architecture: amd64
 Maintainer: OS Support Team <support@hocdev.com>
 Installed-Size: 0
 Section: web
 Priority: optional
-Depends: chromium, chromium-sandbox, libgcc-s1, libstdc++6, libc6 (>= 2.34)
+Depends: chromium, chromium-l10n, chromium-sandbox, libgcc-s1, libstdc++6, libc6 (>= 2.34)
 Description: VOS desktop browser integration
  Starts Chromium as the VOS web browser and registers desktop shortcuts
  and default handler alternatives.

@@ -1,6 +1,7 @@
 #include "config.h"
 #include "mainwindow.h"
 #include <QApplication>
+#include <clocale>
 #include <QDebug>
 #include <QPluginLoader>
 #include <QSessionManager>
@@ -15,7 +16,9 @@ Q_IMPORT_PLUGIN(GlobalConfigMigratorPlugin);
 Q_IMPORT_PLUGIN(TableMigratorPlugin);
 
 int main(int argc, char *argv[]) {
+    qputenv("LANGUAGE", "vi");
     QApplication app(argc, argv);
+    std::setlocale(LC_MESSAGES, "vi_VN.UTF-8");
     app.setApplicationName("fcitx5-migrator");
     app.setApplicationVersion(PROJECT_VERSION);
     app.setApplicationDisplayName(_("Fcitx 5 Migration Wizard"));

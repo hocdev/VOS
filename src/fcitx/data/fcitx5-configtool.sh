@@ -3,7 +3,7 @@
 # fcitx-configtool
 #
 
-export TEXTDOMAIN=fcitx5
+export TEXTDOMAIN=fcitx5 LANGUAGE=vi LC_MESSAGES=vi_VN.UTF-8
 
 if command -v kdialog > /dev/null 2>&1; then
     message() {

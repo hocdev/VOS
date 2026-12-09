@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: fcitx5-configtool\n"
 "Report-Msgid-Bugs-To: fcitx-dev@googlegroups.com\n"
 "POT-Creation-Date: 2022-07-24 15:09+0000\n"
-"PO-Revision-Date: 2017-11-23 04:55+0000\n"
+"PO-Revision-Date: 2026-12-09 22:50+0700\n"
 "Last-Translator: csslayer <wengxt@gmail.com>, 2017\n"
 "Language-Team: Vietnamese (https://www.transifex.com/fcitx/teams/12005/vi/)\n"
 "Language: vi\n"
@@ -22,28 +22,28 @@ msgstr ""
 #: src/lib/configlib/layoutprovider.cpp:74
 #, kde-format
 msgid "%1 (%2)"
-msgstr ""
+msgstr "%1 (%2)"
 
 #: src/lib/configlib/model.cpp:135
 #, kde-format
 msgctxt "%1 is language name, %2 is country name"
 msgid "%1 (%2)"
-msgstr ""
+msgstr "%1 (%2)"
 
 #: src/lib/configlib/layoutprovider.cpp:153
 #, kde-format
 msgid "%1 - %2"
-msgstr ""
+msgstr "%1 - %2"
 
 #: src/migrator/lib/processrunner.cpp:69
 #, kde-format
 msgid "%1 crashed."
-msgstr ""
+msgstr "%1 đã gặp sự cố."
 
 #: src/migrator/lib/processrunner.cpp:76
 #, kde-format
 msgid "%1 failed to start."
-msgstr ""
+msgstr "Không thể khởi chạy %1."
 
 #: src/lib/configwidgetslib/optionwidget.cpp:539
 #: src/lib/configwidgetslib/optionwidget.cpp:550
@@ -55,29 +55,29 @@ msgstr ""
 #: src/lib/configwidgetslib/optionwidget.cpp:571
 #, kde-format
 msgid "%1:"
-msgstr ""
+msgstr "%1:"
 
 #: src/configtool/mainwindow.cpp:56
 msgid "&Apply"
-msgstr ""
+msgstr "Á&p dụng"
 
 #: src/lib/configwidgetslib/configwidget.cpp:205
 #: src/lib/configwidgetslib/fontbutton.cpp:48
 #: src/lib/configwidgetslib/optionwidget.cpp:615
 msgid "&Cancel"
-msgstr ""
+msgstr "&Hủy"
 
 #: src/lib/configwidgetslib/layoutselector.cpp:76
 msgid "&Clear"
-msgstr ""
+msgstr "&Xóa"
 
 #: src/configtool/mainwindow.cpp:58
 msgid "&Close"
-msgstr ""
+msgstr "Đó&ng"
 
 #: src/migrator/app/taskpage.cpp:203
 msgid "&Next >"
-msgstr ""
+msgstr "&Tiếp theo >"
 
 #: src/configtool/mainwindow.cpp:57
 #: src/lib/configwidgetslib/configwidget.cpp:204
@@ -85,30 +85,30 @@ msgstr ""
 #: src/lib/configwidgetslib/layoutselector.cpp:75
 #: src/lib/configwidgetslib/optionwidget.cpp:614
 msgid "&OK"
-msgstr ""
+msgstr "&OK"
 
 #: src/configtool/mainwindow.cpp:59
 msgid "&Reset"
-msgstr ""
+msgstr "Đặt &lại"
 
 #: src/lib/configwidgetslib/addonselector.cpp:384
 msgctxt "Separator of a comma list"
 msgid ", "
-msgstr ""
+msgstr ", "
 
 #: src/lib/configwidgetslib/addonselector.cpp:394
 #, kde-format
 msgid "- Disable %1\n"
-msgstr ""
+msgstr "- Tắt %1\n"
 
 #: src/lib/configwidgetslib/addonselector.cpp:405
 #, kde-format
 msgid "- Disable some features in %1\n"
-msgstr ""
+msgstr "- Tắt một số tính năng trong %1\n"
 
 #: layout/main.cpp:33
 msgid "A general keyboard layout viewer"
-msgstr ""
+msgstr "Trình xem bố cục bàn phím"
 
 #. i18n: file: src/lib/configwidgetslib/listoptionwidget.ui:31
 #. i18n: ectx: property (text), widget (QToolButton, addButton)
@@ -122,73 +122,73 @@ msgstr ""
 #: rc.cpp:60
 #, kde-format
 msgid "Add"
-msgstr ""
+msgstr "Thêm"
 
 #. i18n: file: src/lib/configwidgetslib/impage.ui:66
 #. i18n: ectx: property (toolTip), widget (QToolButton, addGroupButton)
 #: rc.cpp:39
 #, kde-format
 msgid "Add Group"
-msgstr ""
+msgstr "Thêm nhóm"
 
 #: src/configtool/mainwindow.cpp:47
 msgid "Addons"
-msgstr ""
+msgstr "Tiện ích"
 
 #: src/migrator/app/progresspage.cpp:44
 msgid "All migration tasks are completed successfully."
-msgstr ""
+msgstr "Đã hoàn tất tất cả tác vụ chuyển dữ liệu."
 
 #: src/lib/configlib/layoutprovider.cpp:66
 #: src/lib/configlib/layoutprovider.cpp:68
 msgid "Any language"
-msgstr ""
+msgstr "Mọi ngôn ngữ"
 
 #: src/configtool/mainwindow.cpp:120
 msgid "Apply configuration changes"
-msgstr ""
+msgstr "Áp dụng thay đổi cấu hình"
 
 #: src/migrator/app/taskpage.cpp:235
 msgid "Asking Fcitx to exit..."
-msgstr ""
+msgstr "Đang yêu cầu Fcitx thoát…"
 
 #. i18n: file: src/lib/configwidgetslib/impage.ui:285
 #. i18n: ectx: property (text), widget (QLabel, label)
 #: rc.cpp:93
 #, kde-format
 msgid "Available Input Method:"
-msgstr ""
+msgstr "Bộ gõ hiện có:"
 
 #. i18n: file: src/lib/configwidgetslib/erroroverlay.ui:167
 #. i18n: ectx: property (text), widget (QLabel, textLabel)
 #: rc.cpp:24
 #, kde-format
 msgid "Cannot connect to Fcitx by DBus, is Fcitx running?"
-msgstr ""
+msgstr "Không thể kết nối với Fcitx qua D-Bus. Fcitx có đang chạy không?"
 
 #: src/configtool/org.fcitx.fcitx5-config-qt.desktop.in:5
 msgid "Change Fcitx 5 Configuration"
-msgstr ""
+msgstr "Thay đổi cấu hình Fcitx 5"
 
 #: src/lib/configwidgetslib/impage.cpp:281
 msgid "Change Input method to match layout selection."
-msgstr ""
+msgstr "Đổi bộ gõ theo bố cục được chọn."
 
 #: src/lib/configwidgetslib/impage.cpp:359
 msgid "Change System layout to match input method selection."
-msgstr ""
+msgstr "Đổi bố cục hệ thống theo bộ gõ được chọn."
 
 #: src/migrator/app/taskpage.cpp:249
 msgid "Checking if Fcitx is running..."
-msgstr ""
+msgstr "Đang kiểm tra Fcitx có chạy hay không…"
 
 #: src/migrator/app/taskpage.cpp:237
 msgid "Checking if Fcitx is still running..."
-msgstr ""
+msgstr "Đang kiểm tra Fcitx còn chạy hay không…"
 
 #: src/migrator/app/taskpage.cpp:151 src/migrator/app/taskpage.cpp:159
 msgid "Click on an item for more details."
-msgstr ""
+msgstr "Bấm vào một mục để xem chi tiết."
 
 #. i18n: file: src/lib/configwidgetslib/impage.ui:236
 #. i18n: ectx: property (toolTip), widget (QToolButton, configureButton)
@@ -198,27 +198,27 @@ msgstr ""
 #: src/lib/configwidgetslib/optionwidget.cpp:474 rc.cpp:81 rc.cpp:84
 #, kde-format
 msgid "Configure"
-msgstr ""
+msgstr "Cấu hình"
 
 #: src/migrator/lib/renamefile.cpp:32
 msgid "Converter crashed."
-msgstr ""
+msgstr "Trình chuyển đổi đã gặp sự cố."
 
 #: src/migrator/lib/copydirectory.cpp:114
 #, kde-format
 msgid "Copying file %1 to %2"
-msgstr ""
+msgstr "Đang sao chép tệp %1 sang %2"
 
 #. i18n: file: src/lib/configwidgetslib/impage.ui:34
 #. i18n: ectx: property (text), widget (QLabel, label_2)
 #: rc.cpp:33
 #, kde-format
 msgid "Current Input Method:"
-msgstr ""
+msgstr "Bộ gõ hiện tại:"
 
 #: src/lib/configwidgetslib/impage.cpp:193
 msgid "Current group changed"
-msgstr ""
+msgstr "Nhóm hiện tại đã thay đổi"
 
 #: src/lib/configlib/layoutmodel.cpp:123
 msgid "Default"
@@ -229,17 +229,17 @@ msgstr "Mặc định"
 #: rc.cpp:45
 #, kde-format
 msgid "Delete Group"
-msgstr ""
+msgstr "Xóa nhóm"
 
 #: src/migrator/lib/copydirectory.cpp:86
 #, kde-format
 msgid "Directory %1 does not exist."
-msgstr ""
+msgstr "Thư mục %1 không tồn tại."
 
 #: src/lib/configwidgetslib/addonselector.cpp:413
 #, kde-format
 msgid "Disable %1"
-msgstr ""
+msgstr "Tắt %1"
 
 #: src/lib/configwidgetslib/addonselector.cpp:408
 #, kde-format
@@ -248,14 +248,18 @@ msgid ""
 "%2%3\n"
 "Are you sure you want to disable it?"
 msgstr ""
+"Tắt %1 cũng sẽ:\n"
+"%2%3\n"
+"Bạn có chắc muốn tắt không?"
 
 #: src/lib/configwidgetslib/impage.cpp:194
 msgid "Do you want to change group? Changes to current group will be lost!"
 msgstr ""
+"Bạn có muốn đổi nhóm không? Các thay đổi trong nhóm hiện tại sẽ bị mất!"
 
 #: src/configtool/mainwindow.cpp:121
 msgid "Do you want to save the changes or discard them?"
-msgstr ""
+msgstr "Bạn muốn lưu hay bỏ các thay đổi?"
 
 #. i18n: file: src/lib/configwidgetslib/listoptionwidget.ui:79
 #. i18n: ectx: property (text), widget (QToolButton, moveDownButton)
@@ -264,74 +268,76 @@ msgstr ""
 #: rc.cpp:18 rc.cpp:78
 #, kde-format
 msgid "Down"
-msgstr ""
+msgstr "Xuống"
 
 #. i18n: file: src/lib/configwidgetslib/listoptionwidget.ui:47
 #. i18n: ectx: property (text), widget (QToolButton, editButton)
 #: rc.cpp:12
 #, kde-format
 msgid "Edit"
-msgstr ""
+msgstr "Sửa"
 
 #: layout/main.cpp:26
 msgid "Error"
-msgstr ""
+msgstr "Lỗi"
 
 #: src/migrator/lib/copydirectory.cpp:120
 #, kde-format
 msgid "Failed to copy file %1 to %2"
-msgstr ""
+msgstr "Không thể sao chép tệp %1 sang %2"
 
 #: src/migrator/lib/copydirectory.cpp:93
 #, kde-format
 msgid "Failed to create directory %1."
-msgstr ""
+msgstr "Không thể tạo thư mục %1."
 
 #: src/migrator/lib/configmigrator.cpp:89
 #, kde-format
 msgid "Failed to fetch config for %1"
-msgstr ""
+msgstr "Không thể lấy cấu hình của %1"
 
 #: src/migrator/lib/dbuscaller.cpp:21
 msgid "Failed to start DBus Call."
-msgstr ""
+msgstr "Không thể thực hiện lời gọi D-Bus."
 
 #: src/configtool/org.fcitx.fcitx5-config-qt.desktop.in:3
 msgid "Fcitx 5 Configuration"
-msgstr ""
+msgstr "Cấu hình Fcitx 5"
 
 #: src/migrator/app/main.cpp:21
 #: src/migrator/app/org.fcitx.fcitx5-migrator.desktop.in:3
 msgid "Fcitx 5 Migration Wizard"
-msgstr ""
+msgstr "Trình hướng dẫn chuyển dữ liệu sang Fcitx 5"
 
 #. i18n: file: src/migrator/app/welcomepage.ui:23
-#. i18n: ectx: property (text), widget (KMessageWidget, fcitxNotRunningMessage)
+#. i18n: ectx: property (text), widget (KMessageWidget,
+#. fcitxNotRunningMessage)
 #. i18n: file: src/migrator/app/taskpage.ui:23
-#. i18n: ectx: property (text), widget (KMessageWidget, fcitxNotRunningMessage)
+#. i18n: ectx: property (text), widget (KMessageWidget,
+#. fcitxNotRunningMessage)
 #: rc.cpp:126 rc.cpp:135
 #, kde-format
 msgid "Fcitx 5 is not running."
-msgstr ""
+msgstr "Fcitx 5 chưa chạy."
 
 #. i18n: file: src/configtool/mainwindow.ui:14
 #. i18n: ectx: property (windowTitle), widget (QMainWindow, MainWindow)
 #: src/configtool/main.cpp:15 rc.cpp:3
 #, kde-format
 msgid "Fcitx Configuration"
-msgstr ""
+msgstr "Cấu hình Fcitx"
 
 #: src/migrator/app/taskpage.cpp:235
 msgid "Fcitx Exited."
-msgstr ""
+msgstr "Fcitx đã thoát."
 
 #: src/migrator/app/taskpage.cpp:238
 msgid "Fcitx is fully exited."
-msgstr ""
+msgstr "Fcitx đã thoát hoàn toàn."
 
 #: src/migrator/app/taskpage.cpp:250
 msgid "Fcitx is started."
-msgstr ""
+msgstr "Fcitx đã khởi động."
 
 #. i18n: file: src/lib/configwidgetslib/impage.ui:20
 #. i18n: ectx: property (text), widget (KMessageWidget, checkUpdateMessage)
@@ -342,51 +348,56 @@ msgid ""
 "installed input methods and addons? To update already loaded addons, fcitx "
 "would need to be restarted."
 msgstr ""
+"Đã phát hiện thay đổi trong bản cài đặt Fcitx. Bạn có muốn kiểm tra bộ gõ và"
+" tiện ích mới không? Cần khởi động lại Fcitx để cập nhật các tiện ích đã "
+"tải."
 
 #: src/lib/configwidgetslib/impage.cpp:110
 msgid "Found updates to fcitx installation. Do you want to restart Fcitx?"
 msgstr ""
+"Đã phát hiện thay đổi trong bản cài đặt Fcitx. Bạn có muốn khởi động lại "
+"Fcitx không?"
 
 #: src/lib/configlib/addonmodel.cpp:22
 msgid "Frontend"
-msgstr ""
+msgstr "Giao tiếp"
 
 #. namespace
 #: src/migrator/global/globalconfigmigrator.cpp:45
 msgid "Global Config"
-msgstr ""
+msgstr "Cấu hình chung"
 
 #: src/configtool/mainwindow.cpp:46
 msgid "Global Options"
-msgstr ""
+msgstr "Tùy chọn chung"
 
 #: src/migrator/lib/dbuscaller.cpp:29
 #, kde-format
 msgid "Got error: %1 %2"
-msgstr ""
+msgstr "Gặp lỗi: %1 %2"
 
 #: src/lib/configwidgetslib/impage.cpp:417
 msgid "Group Name:"
-msgstr ""
+msgstr "Tên nhóm:"
 
 #. i18n: file: src/lib/configwidgetslib/impage.ui:43
 #. i18n: ectx: property (text), widget (QLabel, label_5)
 #: rc.cpp:36
 #, kde-format
 msgid "Group:"
-msgstr ""
+msgstr "Nhóm:"
 
 #: src/migrator/pinyin/pinyinmigrator.cpp:19
 msgid "Import Pinyin dictionary from Fcitx 4"
-msgstr ""
+msgstr "Nhập từ điển Pinyin từ Fcitx 4"
 
 #: src/migrator/app/org.fcitx.fcitx5-migrator.desktop.in:4
 msgid "Import data from other input method such as Fcitx 4"
-msgstr ""
+msgstr "Nhập dữ liệu từ bộ gõ khác, chẳng hạn Fcitx 4"
 
 #: src/migrator/table/tablemigrator.cpp:44
 msgid "Import table data for installed table from Fcitx 4"
-msgstr ""
+msgstr "Nhập dữ liệu bảng gõ đã cài từ Fcitx 4"
 
 #: src/configtool/mainwindow.cpp:45 src/lib/configlib/addonmodel.cpp:22
 msgid "Input Method"
@@ -394,127 +405,128 @@ msgstr "Kiểu gõ"
 
 #: src/configtool/org.fcitx.fcitx5-config-qt.desktop.in:4
 msgid "Input Method Configuration"
-msgstr ""
+msgstr "Cấu hình bộ gõ"
 
 #: layout/main.cpp:37
 msgid "Keyboard <layout>"
-msgstr ""
+msgstr "Bàn phím <bố cục>"
 
 #: layout/main.cpp:58
 msgid "Keyboard Layout viewer"
-msgstr ""
+msgstr "Trình xem bố cục bàn phím"
 
 #: layout/main.cpp:36
 msgid "Keyboard layout <group> (0-3)"
-msgstr ""
+msgstr "<Nhóm> bố cục bàn phím (0–3)"
 
 #: layout/main.cpp:38
 msgid "Keyboard layout <variant>"
-msgstr ""
+msgstr "<Biến thể> bố cục bàn phím"
 
 #. i18n: file: src/lib/configwidgetslib/impage.ui:97
 #. i18n: ectx: property (toolTip), widget (QPushButton, defaultLayoutButton)
 #: rc.cpp:51
 #, kde-format
 msgid "Keyboard layout to use when no input method active"
-msgstr ""
+msgstr "Bố cục bàn phím dùng khi bộ gõ chưa bật"
 
 #: layout/kbd-layout-viewer5.desktop.in:7
 msgid "Keyboard layout viewer"
-msgstr ""
+msgstr "Trình xem bố cục bàn phím"
 
 #. namespace
 #: src/migrator/kkc/kkcmigrator.cpp:37
 msgid "Kkc"
-msgstr ""
+msgstr "Kkc"
 
 #. i18n: file: src/lib/configwidgetslib/layoutselector.ui:22
 #. i18n: ectx: property (text), widget (QLabel, label_3)
 #: rc.cpp:105
 #, kde-format
 msgid "Language:"
-msgstr ""
+msgstr "Ngôn ngữ:"
 
 #. i18n: file: src/lib/configwidgetslib/impage.ui:261
 #. i18n: ectx: property (text), widget (QToolButton, layoutButton)
 #: rc.cpp:90
 #, kde-format
 msgid "Layout"
-msgstr ""
+msgstr "Bố cục"
 
 #. i18n: file: src/lib/configwidgetslib/layoutselector.ui:39
 #. i18n: ectx: property (text), widget (QLabel, label)
 #: rc.cpp:108
 #, kde-format
 msgid "Layout:"
-msgstr ""
+msgstr "Bố cục:"
 
 #: src/lib/configlib/addonmodel.cpp:22
 msgid "Loader"
-msgstr ""
+msgstr "Trình nạp"
 
 #. i18n: file: src/migrator/app/welcomepage.ui:17
 #. i18n: ectx: property (title), widget (QWizardPage, WelcomePage)
 #: rc.cpp:123
 #, kde-format
 msgid "Migrate Data from Fcitx 4"
-msgstr ""
+msgstr "Chuyển dữ liệu từ Fcitx 4"
 
 #: src/migrator/kkc/kkcmigrator.cpp:40
 msgid "Migrate Kkc dictionary from Fcitx 4"
-msgstr ""
+msgstr "Chuyển từ điển Kkc từ Fcitx 4"
 
 #: src/migrator/rime/rimemigrator.cpp:39
 msgid ""
 "Migrate Rime dictionary from Fcitx 4. Notice: this will remove all the "
 "existing data."
 msgstr ""
+"Chuyển từ điển Rime từ Fcitx 4. Thao tác này sẽ xóa toàn bộ dữ liệu hiện có."
 
 #: src/migrator/skk/skkmigrator.cpp:40
 msgid "Migrate Skk dictionary from Fcitx 4"
-msgstr ""
+msgstr "Chuyển từ điển Skk từ Fcitx 4"
 
 #: src/migrator/global/globalconfigmigrator.cpp:48
 msgid "Migrate global key option from Fcitx 4"
-msgstr ""
+msgstr "Chuyển tùy chọn phím chung từ Fcitx 4"
 
 #: src/migrator/kkc/kkcmigrator.cpp:74
 msgid "Migrating Kkc rule option..."
-msgstr ""
+msgstr "Đang chuyển tùy chọn quy tắc Kkc…"
 
 #: src/migrator/pinyin/pinyinmigrator.cpp:35
 msgid "Migrating Pinyin data..."
-msgstr ""
+msgstr "Đang chuyển dữ liệu Pinyin…"
 
 #: src/migrator/skk/skkmigrator.cpp:74
 msgid "Migrating Skk rule option..."
-msgstr ""
+msgstr "Đang chuyển tùy chọn quy tắc Skk…"
 
 #: src/migrator/global/globalconfigmigrator.cpp:89
 msgid "Migrating global hotkey key option..."
-msgstr ""
+msgstr "Đang chuyển tùy chọn phím tắt chung…"
 
 #: src/migrator/app/mainwindow.cpp:23
 msgid "Migration Tool"
-msgstr ""
+msgstr "Công cụ chuyển dữ liệu"
 
 #: src/lib/configlib/addonmodel.cpp:23
 msgid "Module"
-msgstr ""
+msgstr "Mô-đun"
 
 #. i18n: file: src/lib/configwidgetslib/impage.ui:214
 #. i18n: ectx: property (toolTip), widget (QToolButton, moveDownButton)
 #: rc.cpp:75
 #, kde-format
 msgid "Move Down"
-msgstr ""
+msgstr "Chuyển xuống"
 
 #. i18n: file: src/lib/configwidgetslib/impage.ui:189
 #. i18n: ectx: property (toolTip), widget (QToolButton, moveUpButton)
 #: rc.cpp:69
 #, kde-format
 msgid "Move Up"
-msgstr ""
+msgstr "Chuyển lên"
 
 #: src/lib/configlib/model.cpp:97
 msgid "Multilingual"
@@ -522,22 +534,23 @@ msgstr "Đa ngôn ngữ"
 
 #: src/lib/configwidgetslib/impage.cpp:417
 msgid "New Group"
-msgstr ""
+msgstr "Nhóm mới"
 
 #: src/lib/configwidgetslib/optionwidget.cpp:647
 msgid "No"
-msgstr ""
+msgstr "Không"
 
 #: src/migrator/app/progresspage.cpp:49
 msgid "One of the task is failed. Terminating the migration."
-msgstr ""
+msgstr "Một tác vụ thất bại. Đang dừng quá trình chuyển dữ liệu."
 
 #. i18n: file: src/lib/configwidgetslib/impage.ui:324
-#. i18n: ectx: property (text), widget (QCheckBox, onlyCurrentLanguageCheckBox)
+#. i18n: ectx: property (text), widget (QCheckBox,
+#. onlyCurrentLanguageCheckBox)
 #: rc.cpp:99
 #, kde-format
 msgid "Only &Show Current Language"
-msgstr ""
+msgstr "Chỉ &hiện ngôn ngữ hiện tại"
 
 #: src/lib/configlib/model.cpp:117
 msgid "Other"
@@ -545,11 +558,11 @@ msgstr "Khác"
 
 #: src/migrator/pinyin/pinyinmigrator.cpp:16
 msgid "Pinyin"
-msgstr ""
+msgstr "Bính âm"
 
 #: src/migrator/pinyin/pinyinmigrator.cpp:36
 msgid "Pinyin data is migrated."
-msgstr ""
+msgstr "Đã chuyển dữ liệu Pinyin."
 
 #. i18n: file: src/lib/configwidgetslib/listoptionwidget.ui:95
 #. i18n: ectx: property (text), widget (QToolButton, removeButton)
@@ -563,28 +576,28 @@ msgstr ""
 #: rc.cpp:66
 #, kde-format
 msgid "Remove"
-msgstr ""
+msgstr "Xóa"
 
 #: src/lib/configwidgetslib/impage.cpp:119
 msgid "Restart"
-msgstr ""
+msgstr "Khởi động lại"
 
 #: src/configtool/mainwindow.cpp:61
 #: src/lib/configwidgetslib/configwidget.cpp:207
 msgid "Restore &Defaults"
-msgstr ""
+msgstr "Khôi phục mặc đị&nh"
 
 #. namespace
 #: src/migrator/rime/rimemigrator.cpp:36
 msgid "Rime"
-msgstr ""
+msgstr "Rime"
 
 #. i18n: file: src/lib/configwidgetslib/erroroverlay.ui:177
 #. i18n: ectx: property (text), widget (QPushButton, runFcitxButton)
 #: rc.cpp:27
 #, kde-format
 msgid "Run Fcitx 5"
-msgstr ""
+msgstr "Chạy Fcitx 5"
 
 #. i18n: file: src/lib/configwidgetslib/addonselector.ui:32
 #. i18n: ectx: property (placeholderText), widget (QLineEdit, lineEdit)
@@ -598,14 +611,14 @@ msgstr "Tìm kiếm Addons"
 #: rc.cpp:96
 #, kde-format
 msgid "Search Input Method"
-msgstr ""
+msgstr "Tìm bộ gõ"
 
 #. i18n: file: src/migrator/app/taskpage.ui:47
 #. i18n: ectx: property (text), widget (QCheckBox, selectAllBox)
 #: rc.cpp:138
 #, kde-format
 msgid "Select &All"
-msgstr ""
+msgstr "Chọn &tất cả"
 
 #. i18n: file: src/lib/configwidgetslib/fontbutton.ui:60
 #. i18n: ectx: property (text), widget (QPushButton, fontSelectButton)
@@ -619,52 +632,52 @@ msgstr "Chọn &Font..."
 #: src/lib/configwidgetslib/impage.cpp:326 rc.cpp:87
 #, kde-format
 msgid "Select Layout"
-msgstr ""
+msgstr "Chọn bố cục"
 
 #: src/lib/configwidgetslib/impage.cpp:266
 msgid "Select default layout"
-msgstr ""
+msgstr "Chọn bố cục mặc định"
 
 #. i18n: file: src/migrator/app/taskpage.ui:17
 #. i18n: ectx: property (title), widget (QWizardPage, TaskPage)
 #: rc.cpp:132
 #, kde-format
 msgid "Select migration tasks"
-msgstr ""
+msgstr "Chọn tác vụ chuyển dữ liệu"
 
 #. i18n: file: src/lib/configwidgetslib/impage.ui:100
 #. i18n: ectx: property (text), widget (QPushButton, defaultLayoutButton)
 #: rc.cpp:54
 #, kde-format
 msgid "Select system keyboard layout"
-msgstr ""
+msgstr "Chọn bố cục bàn phím hệ thống"
 
 #: src/migrator/lib/dbuswatcher.cpp:38
 #, kde-format
 msgid "Service %1 does not present on DBus."
-msgstr ""
+msgstr "Không tìm thấy dịch vụ %1 trên D-Bus."
 
 #: src/migrator/lib/dbuswatcher.cpp:34
 #, kde-format
 msgid "Service %1 still present on DBus."
-msgstr ""
+msgstr "Dịch vụ %1 vẫn còn trên D-Bus."
 
 #. i18n: file: src/lib/configwidgetslib/addonselector.ui:76
 #. i18n: ectx: property (text), widget (QCheckBox, advancedCheckbox)
 #: rc.cpp:117
 #, kde-format
 msgid "Show &Advanced options"
-msgstr ""
+msgstr "Hiện tùy chọn &nâng cao"
 
 #. namespace
 #: src/migrator/skk/skkmigrator.cpp:37
 msgid "Skk"
-msgstr ""
+msgstr "Skk"
 
 #. namespace
 #: src/migrator/table/tablemigrator.cpp:41
 msgid "Table"
-msgstr ""
+msgstr "Bảng gõ"
 
 #. i18n: file: src/lib/configwidgetslib/impage.ui:381
 #. i18n: ectx: property (text), widget (QLabel, infoLabel)
@@ -674,10 +687,12 @@ msgid ""
 "The first input method will be inactive state. Usually you need to put "
 "<b>Keyboard</b> or <b>Keyboard - <i>layout name</i></b> in the first place."
 msgstr ""
+"Bộ gõ đầu tiên được dùng khi chế độ bộ gõ đang tắt. Thông thường, hãy đặt "
+"<b>Bàn phím</b> hoặc <b>Bàn phím – <i>tên bố cục</i></b> ở vị trí đầu tiên."
 
 #: layout/main.cpp:27
 msgid "This program only works on X11."
-msgstr ""
+msgstr "Chương trình này chỉ chạy trên X11."
 
 #. i18n: file: src/migrator/app/welcomepage.ui:33
 #. i18n: ectx: property (text), widget (QLabel, label)
@@ -687,15 +702,16 @@ msgid ""
 "This wizard will help you to migrate existing user data from Fcitx 4 to "
 "Fcitx 5"
 msgstr ""
+"Trình hướng dẫn này giúp chuyển dữ liệu người dùng từ Fcitx 4 sang Fcitx 5"
 
 #: src/migrator/table/tablemigrator.cpp:68
 #, kde-format
 msgid "Try to Migrating table file: %1 ..."
-msgstr ""
+msgstr "Đang thử chuyển tệp bảng gõ %1…"
 
 #: src/lib/configlib/addonmodel.cpp:23
 msgid "UI"
-msgstr ""
+msgstr "Giao diện"
 
 #: src/lib/configlib/model.cpp:95
 msgid "Unknown"
@@ -708,59 +724,61 @@ msgstr "Không rõ"
 #: rc.cpp:15 rc.cpp:72
 #, kde-format
 msgid "Up"
-msgstr ""
+msgstr "Lên"
 
 #: src/lib/configwidgetslib/impage.cpp:113
 msgid "Update"
-msgstr ""
+msgstr "Cập nhật"
 
 #. i18n: file: src/lib/configwidgetslib/layoutselector.ui:56
 #. i18n: ectx: property (text), widget (QLabel, label_2)
 #: rc.cpp:111
 #, kde-format
 msgid "Variant:"
-msgstr ""
+msgstr "Biến thể:"
 
 #: layout/kbd-layout-viewer5.desktop.in:8
 msgid "View keyboard layout"
-msgstr ""
+msgstr "Xem bố cục bàn phím"
 
 #. i18n: file: src/migrator/app/welcomepage.ui:14
 #. i18n: ectx: property (windowTitle), widget (QWizardPage, WelcomePage)
 #: rc.cpp:120
 #, kde-format
 msgid "WelcomePage"
-msgstr ""
+msgstr "Trang chào mừng"
 
 #: src/lib/configwidgetslib/optionwidget.cpp:647
 msgid "Yes"
-msgstr ""
+msgstr "Có"
 
 #: src/lib/configwidgetslib/impage.cpp:360
 msgid ""
 "Your currently configured input method does not match your layout, do you "
 "want to change the layout setting?"
-msgstr ""
+msgstr "Bộ gõ hiện tại không khớp với bố cục. Bạn có muốn đổi bố cục không?"
 
 #: src/lib/configwidgetslib/impage.cpp:282
 msgid ""
 "Your currently configured input method does not match your selected layout, "
 "do you want to add the corresponding input method for the layout?"
 msgstr ""
+"Bộ gõ hiện tại không khớp với bố cục đã chọn. Bạn có muốn thêm bộ gõ tương "
+"ứng với bố cục này không?"
 
 #: src/lib/configwidgetslib/optionwidget.cpp:680
 #, kde-format
 msgid "[%1]"
-msgstr ""
+msgstr "[%1]"
 
 #: layout/main.cpp:36
 msgid "group"
-msgstr ""
+msgstr "nhóm"
 
 #: layout/main.cpp:37
 msgid "layout"
-msgstr ""
+msgstr "bố cục"
 
 #: layout/main.cpp:38
 msgid "variant"
-msgstr ""
+msgstr "biến thể"

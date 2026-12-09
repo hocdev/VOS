@@ -53,6 +53,8 @@ int main(int argc, char *argv[]) {
     SetMyExceptionHandler(selfPipe[1]);
 
     setlocale(LC_ALL, "");
+    setEnvironment("LANGUAGE", "vi");
+    setlocale(LC_MESSAGES, "vi_VN.UTF-8");
 
     // Log::setLogRule("wayland=5");
     int ret = 0;

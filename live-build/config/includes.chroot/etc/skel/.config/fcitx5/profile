@@ -1,15 +1,15 @@
 [Groups/0]
-Name=Default
-Default Layout=us
-DefaultIM=pinyin
+Name=Tiếng Việt
+Default Layout=vn
+DefaultIM=keyboard-vn
 
 [Groups/0/Items/0]
-Name=keyboard-us
+Name=keyboard-vn
 Layout=
 
 [Groups/0/Items/1]
-Name=pinyin
+Name=keyboard-us
 Layout=
 
 [GroupOrder]
-0=Default
+0=Tiếng Việt

@@ -12,7 +12,9 @@
 int main(int argc, char *argv[]) {
     setlocale(LC_ALL, "");
     QGuiApplication::setAttribute(Qt::AA_ShareOpenGLContexts);
+    qputenv("LANGUAGE", "vi");
     fcitx::WrapperApp app(argc, argv);
+    setlocale(LC_MESSAGES, "vi_VN.UTF-8");
     app.init();
     return app.exec();
 }
