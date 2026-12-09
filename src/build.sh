@@ -103,6 +103,7 @@ build_pkg_archive() (
     libfound-gtk3) built_path=usr/lib/x86_64-linux-gnu/libfound-gtk3.so.0.0.0 ;;
     nemo-share) built_path=usr/lib/x86_64-linux-gnu/nemo/extensions-3.0/libnemo-share.so ;;
     vos-installer) built_path=usr/bin/vos-installer ;;
+    vos-browser) built_path=usr/bin/vos-browser ;;
   esac
   if [[ -n "$built_path" ]]; then
     make -C "$stage/src" clean || return 1
@@ -345,7 +346,7 @@ build_pkg_from_src "found-desktop-environment"  "found-desktop-environment_4.0.6
 build_pkg_from_src "found-ui-scaling"           "found-ui-scaling_1.0.0-m1+1vos5_all.deb"
 build_pkg_from_src "found-livecd-customization" "found-livecd-customization_1.0.0-1+0vos5_amd64.deb"
 build_pkg_from_src "vos-custom-jjw"             "vos-custom-jjw_1.0.1-m5+1vos5_all.deb"
-build_pkg_from_src "cdos-plymouth-theme-voslogo" "cdos-plymouth-theme-voslogo_2.11-m13+1vos5_all.deb"
+build_pkg_from_src "cdos-plymouth-theme-voslogo" "cdos-plymouth-theme-voslogo_2.11-m13+2vos5_all.deb"
 build_pkg_from_src "found-gsettings-schemas"    "found-gsettings-schemas_4.0.1-m5+1vos5_all.deb"
 build_pkg_from_src "libfound-desktop-data"      "libfound-desktop-data_4.0.10-m1+2vos5_all.deb"
 build_pkg_from_src "libfound-gtk-data"          "libfound-gtk-data_4.0.0-m3+1vos5_all.deb"
@@ -378,6 +379,7 @@ build_pkg_from_src "found-control-center"       "found-control-center_1_3.38.5-m
 build_pkg_from_src "nemo"                       "nemo_4.8.6-m262+1vos5_amd64.deb"
 build_pkg_from_src "found-icon-theme-dark"      "found-icon-theme-dark_4.0.6-m10+1vos5_all.deb"
 build_pkg_from_src "vos-installer"              "vos-installer_1.0.0+1vos5_amd64.deb"
+build_pkg_from_src "vos-browser"                "vos-browser_1.0.0_amd64.deb"
 build_cached_debs fcitx5 bash "$SRC_ROOT/build-fcitx5.sh" -- \
   fcitx fcitx-components build-fcitx5.sh
 

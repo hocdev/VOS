@@ -59,10 +59,6 @@ if [ -x /usr/bin/cdos-desktop ]; then
     update-alternatives --set x-window-manager /usr/bin/cdos-desktop || true
 fi
 
-if [ -x /usr/bin/google-chrome-stable ]; then
-    update-alternatives --set x-www-browser /usr/bin/google-chrome-stable || true
-    update-alternatives --set gnome-www-browser /usr/bin/google-chrome-stable || true
-fi
 
 # Ensure LightDM is the sole DM and defaults to cdos-xorg
 echo "/usr/sbin/lightdm" > /etc/X11/default-display-manager
@@ -155,7 +151,7 @@ if [ -L /etc/os-release ]; then
     rm /etc/os-release
 fi
 cat > /etc/os-release <<'EOF'
-PRETTY_NAME="VOS"
+PRETTY_NAME="VOS Desktop"
 NAME="VOS"
 NAME_EN="VOS"
 VERSION_ID="12"
@@ -164,6 +160,12 @@ VERSION_CODENAME=bookworm
 ID=vos
 ID_LIKE=debian
 HOME_URL="https://linux.hocdev.com/"
+EOF
+cat > /etc/lsb-release <<'EOF'
+DISTRIB_ID=VOS
+DISTRIB_RELEASE=12
+DISTRIB_CODENAME=bookworm
+DISTRIB_DESCRIPTION="VOS Desktop"
 EOF
 printf '%s\n' 'VOS \n \l' '' > /etc/issue
 printf '%s\n' 'VOS' > /etc/issue.net

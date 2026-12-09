@@ -1,6 +1,6 @@
 [Plymouth Theme]
-Name=VOS voslogo theme
-Description=VOS voslogo plymounth theme
+Name=VOS
+Description=VOS boot splash
 ModuleName=script
 
 [script]

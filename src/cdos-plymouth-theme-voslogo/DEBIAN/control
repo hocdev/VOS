@@ -5,8 +5,8 @@ Installed-Size: 676
 Maintainer: CDOS Support Team <support_os@sari.ac.cn>
 Architecture: all
 Source: cdos-plymouth-themes
-Version: 2.11-m13+1vos5
-Depends: plymouth, fonts-droid-fallback
+Version: 2.11-m13+2vos5
+Depends: plymouth
 Conflicts: mint-artwork-common (<< 1.8.1+2cdos1)
-Description: VOS logo plymouth theme
-Homepage: http://cpu-os.ac.cn
+Description: VOS boot splash theme
+Homepage: https://linux.hocdev.com/

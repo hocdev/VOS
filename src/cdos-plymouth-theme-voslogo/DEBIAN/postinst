@@ -2,8 +2,6 @@
 set -e
 case "$1" in
     configure|upgrade|update|reconfigure)
-        mkdir -p /usr/share/initramfs-tools/hooks
-        cp -f /usr/share/plymouth/themes/voslogo/chinese /usr/share/initramfs-tools/hooks/ || true
         if command -v plymouth-set-default-theme >/dev/null 2>&1; then
             plymouth-set-default-theme voslogo || true
         fi
@@ -11,6 +9,13 @@ case "$1" in
             /usr/share/desktop-base/active-theme \
             desktop-theme \
             /usr/share/plymouth/themes/voslogo 60 || true
+        # Earlier releases copied this hook outside the package's file list.
+        old_hook=/usr/share/initramfs-tools/hooks/chinese
+        if [ -n "${2:-}" ] && [ -f "$old_hook" ] &&
+            grep -Fq 'DroidSansFallbackFull.ttf' "$old_hook"; then
+            rm -f -- "$old_hook"
+            update-initramfs -u -k all
+        fi
     ;;
 esac
 exit 0

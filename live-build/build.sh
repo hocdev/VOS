@@ -19,13 +19,12 @@ if compgen -G "${ROOT_DIR}/build/debs/*.deb" > /dev/null; then
         cp -f "$deb" "${REPO_DIR}/pool/main/"
     done
 fi
+rm -f -- "${REPO_DIR}"/pool/main/google-chrome-stable_*.deb
 if ! compgen -G "${REPO_DIR}/pool/main/*.deb" > /dev/null; then
     echo "ERROR: No .deb packages found in repo/pool/main or build/debs" >&2
     exit 1
 fi
 
-# Fetch the vendor browser for this build without committing its binary package.
-bash "${ROOT_DIR}/live-build/download-chrome.sh" "${REPO_DIR}/pool/main"
 bash "${ROOT_DIR}/live-build/bookworm/packages/build.sh" "${REPO_DIR}/pool/main"
 
 # Build APT repository metadata for local VOS packages
@@ -108,7 +107,7 @@ chmod +x "${WORK_DIR}/config/hooks/live/"*.hook.chroot
 # Protect only the packages supplied by VOS from replacement by Debian updates.
 APT_PREFS_DIR="${WORK_DIR}/config/includes.chroot/etc/apt/preferences.d"
 mkdir -p "${APT_PREFS_DIR}"
-VOS_PACKAGES="$(awk '/^Package: / && $2 !~ /^(google-chrome-stable|cpufrequtils|live-tools|usbmuxd)$/ { print $2 }' "${REPO_DIR}/Packages" | sort -u | paste -sd ' ' -)"
+VOS_PACKAGES="$(awk '/^Package: / && $2 !~ /^(cpufrequtils|live-tools|usbmuxd)$/ { print $2 }' "${REPO_DIR}/Packages" | sort -u | paste -sd ' ' -)"
 printf 'Package: %s\nPin: release o=Debian\nPin-Priority: -1\n' "${VOS_PACKAGES}" \
     > "${APT_PREFS_DIR}/vos-protected-packages.pref"
 
