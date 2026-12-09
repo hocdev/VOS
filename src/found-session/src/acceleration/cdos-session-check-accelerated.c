@@ -137,6 +137,8 @@ main (int argc, char **argv)
         glong is_accelerated, is_software_rendering;
         GError *gl_error = NULL, *gles_error = NULL;
 
+        /* This non-interactive GL probe must not wait for the AT-SPI bus. */
+        g_setenv ("NO_AT_BRIDGE", "1", TRUE);
         gtk_init (NULL, NULL);
 
         /* gnome-session-check-accelerated gets run before X is started in the wayland

@@ -171,6 +171,8 @@ main (int argc,
 
         setlocale (LC_ALL, "");
 
+        /* This non-interactive GL probe must not wait for the AT-SPI bus. */
+        g_setenv ("NO_AT_BRIDGE", "1", TRUE);
         context = g_option_context_new (NULL);
         g_option_context_add_group (context, gtk_get_option_group (TRUE));
         g_option_context_add_main_entries (context, entries, NULL);

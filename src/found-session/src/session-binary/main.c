@@ -67,7 +67,8 @@ gsm_quit (void)
         if (getpgrp () == getpid ())
                 kill (0, SIGTERM);
         g_print ("Session quit now.\n");
-        gtk_main_quit ();
+        if (loop != NULL)
+                g_main_loop_quit (loop);
 }
 
 static void
@@ -77,6 +78,7 @@ gsm_main (void)
                 loop = g_main_loop_new (NULL, TRUE);
 
         g_main_loop_run (loop);
+        g_clear_pointer (&loop, g_main_loop_unref);
 }
 
 static void
@@ -96,7 +98,7 @@ on_name_lost (GDBusConnection *connection,
                  * When the signal handler gets a shutdown signal, it calls
                  * this function to inform GsmManager to not restart
                  * applications in the off chance a handler is already queued
-                 * to dispatch following the below call to gtk_main_quit.
+                 * to dispatch following the call to gsm_quit.
                  */
                 gsm_manager_set_phase (manager, GSM_MANAGER_PHASE_EXIT);
 
@@ -421,23 +423,23 @@ main (int argc, char **argv)
                 exit (0);
         }
 
-	// main loop vs gtk main
-	gtk_init_with_args (&argc, &argv,
-			    (char *) _("Cdos session manager"),
-			    entries, GETTEXT_PACKAGE,
-			    NULL);
-	// end
+        /* The session only needs the display connection until it shows a
+         * dialog. Initializing GTK here would wait for the AT-SPI service
+         * before the window manager can start.
+         */
+        if (!gdk_init_check (NULL, NULL)) {
+                g_warning ("Could not open the display for the session");
+                return 1;
+        }
         if (gl_failed) {
                 gsm_fail_whale_dialog_we_failed (FALSE, TRUE);
-               // gsm_main ();
-	        gtk_main ();
+                gsm_main ();
                 exit (1);
         }
 
         if (please_fail) {
                 gsm_fail_whale_dialog_we_failed (TRUE, TRUE);
-               // gsm_main ();
-	        gtk_main ();
+                gsm_main ();
                 exit (1);
         }
 
@@ -511,8 +513,7 @@ main (int argc, char **argv)
 
         name_owner_id  = acquire_name ();
 
-        //gsm_main ();
-        gtk_main ();
+        gsm_main ();
 
         g_clear_object (&manager);
         g_free (gl_renderer);

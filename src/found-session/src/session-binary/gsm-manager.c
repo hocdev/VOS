@@ -3722,6 +3722,7 @@ show_inhibitor_dialog (GsmManager                   *manager,
         if (priv->inhibitor_dialog != NULL)
                 return;
 
+        gtk_init (NULL, NULL);
         priv->inhibitor_dialog = gsm_inhibit_dialog_new (priv->inhibitors, priv->clients, action);
         g_signal_connect (priv->inhibitor_dialog, "response", G_CALLBACK (inhibitor_dialog_response), manager);
         gtk_widget_show (priv->inhibitor_dialog);
@@ -3740,6 +3741,7 @@ show_shell_end_session_dialog (GsmManager                   *manager,
 	manager->priv->logout_mode = GSM_MANAGER_LOGOUT_MODE_NORMAL;
         manager->priv->logout_from_shell = FALSE;
 	GtkWidget *dialog;
+	gtk_init (NULL, NULL);
 	dialog = gsm_get_logout_dialog (gdk_screen_get_default (),
 					gtk_get_current_event_time ());
 //	dialog = gtk_message_dialog_new (NULL, GTK_DIALOG_MODAL, GTK_MESSAGE_QUESTION,
@@ -3771,6 +3773,7 @@ show_reboot_or_shutdown_dialog (GsmManager                   *manager,
 	manager->priv->logout_mode = GSM_MANAGER_LOGOUT_MODE_NORMAL;
         manager->priv->logout_from_shell = FALSE;
 	GtkWidget *dialog;
+	gtk_init (NULL, NULL);
 	dialog = gsm_get_shutdown_dialog (gdk_screen_get_default (),
 					gtk_get_current_event_time (),
 					is_reboot ?
