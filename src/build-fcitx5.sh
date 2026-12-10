@@ -8,7 +8,7 @@ trap 'rm -rf -- "$work"' EXIT
 cd "$work"
 
 cp -a "$sources/fcitx" fcitx5-5.1.25
-for component in xcb-imdkit-1.0.9 libime-1.1.18 fcitx5-gtk-5.1.8 fcitx5-qt-5.1.17 fcitx5-chinese-addons-5.1.16 fcitx5-configtool-5.0.16; do
+for component in xcb-imdkit-1.0.9 libime-1.1.18 fcitx5-gtk-5.1.8 fcitx5-qt-5.1.17 fcitx5-chinese-addons-5.1.16 fcitx5-vietnamese fcitx5-configtool-5.0.16; do
     cp -a "$sources/fcitx-components/$component" .
 done
 
@@ -33,10 +33,11 @@ build libime-1.1.18 -DENABLE_TEST=OFF
 build fcitx5-gtk-5.1.8 -DENABLE_GTK4_IM_MODULE=OFF -DENABLE_GIR=OFF
 build fcitx5-qt-5.1.17 -DENABLE_QT6=OFF
 build fcitx5-chinese-addons-5.1.16 -DENABLE_TEST=OFF -DENABLE_GUI=OFF -DENABLE_CLOUDPINYIN=OFF
+build fcitx5-vietnamese -DENABLE_TEST=OFF
 build fcitx5-configtool-5.0.16 -DENABLE_KCM=OFF -DCMAKE_CXX_STANDARD=20
 test -x "$stage/usr/bin/fcitx5-config-qt"
 
-for component in fcitx5-5.1.25 xcb-imdkit-1.0.9 libime-1.1.18 fcitx5-gtk-5.1.8 fcitx5-qt-5.1.17 fcitx5-chinese-addons-5.1.16 fcitx5-configtool-5.0.16; do
+for component in fcitx5-5.1.25 xcb-imdkit-1.0.9 libime-1.1.18 fcitx5-gtk-5.1.8 fcitx5-qt-5.1.17 fcitx5-chinese-addons-5.1.16 fcitx5-vietnamese fcitx5-configtool-5.0.16; do
     doc="$stage/usr/share/doc/fcitx5/$component"
     mkdir -p "$doc"
     find "$component" -maxdepth 1 \( -name 'COPYING*' -o -name 'LICENSE*' \) \
@@ -107,9 +108,9 @@ Depends: $depends
 Provides: fcitx5-pinyin (= 5.1.16), fcitx5-config-qt (= 5.0.16), fcitx5-modules, fcitx5-data, fcitx5-frontend-gtk2, fcitx5-frontend-gtk3, fcitx5-frontend-qt5, libxcb-imdkit1 (= 1.0.9)
 Conflicts: fcitx, fcitx-bin, fcitx5-pinyin, fcitx5-config-qt, fcitx5-modules, fcitx5-data, fcitx5-frontend-gtk2, fcitx5-frontend-gtk3, fcitx5-frontend-qt5, libxcb-imdkit1
 Replaces: fcitx5-pinyin, fcitx5-config-qt, fcitx5-modules, fcitx5-data, fcitx5-frontend-gtk2, fcitx5-frontend-gtk3, fcitx5-frontend-qt5, libxcb-imdkit1
-Description: Fcitx 5 input framework with offline Pinyin for VOS
- Includes the X11 input framework, LibIME, Pinyin, GTK and Qt frontends,
- and the Qt configuration tool.
+Description: Fcitx 5 input framework with Vietnamese and Chinese Pinyin for VOS
+ Includes the X11 input framework, Vietnamese Pinyin, LibIME, Chinese Pinyin,
+ GTK and Qt frontends, and the Qt configuration tool.
 EOF
 
 dpkg-deb --root-owner-group --build "$stage" "$output/fcitx5_5.1.25-1+vos4_$(dpkg-architecture -qDEB_HOST_ARCH).deb"

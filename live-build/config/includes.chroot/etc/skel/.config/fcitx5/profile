@@ -1,19 +1,19 @@
 [Groups/0]
-Name=Tiếng Việt
-Default Layout=vn
-DefaultIM=pinyin
+Name=Mặc định
+Default Layout=us
+DefaultIM=vietnamese
 
 [Groups/0/Items/0]
-Name=keyboard-vn
-Layout=
-
-[Groups/0/Items/1]
-Name=pinyin
-Layout=
-
-[Groups/0/Items/2]
 Name=keyboard-us
 Layout=
 
+[Groups/0/Items/1]
+Name=vietnamese
+Layout=
+
+[Groups/0/Items/2]
+Name=pinyin
+Layout=
+
 [GroupOrder]
-0=Tiếng Việt
+0=Mặc định
