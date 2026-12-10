@@ -892,9 +892,13 @@ meta_frame_layout_draw_with_style (MetaFrameLayout         *layout,
 
           if (surface)
             {
-              double x, y;
-              x = button_rect.x + (button_rect.width - layout->icon_size) / 2.0;
-              y = button_rect.y + (button_rect.height - layout->icon_size) / 2.0;
+              int icon_size = layout->icon_size;
+              int x, y;
+
+              /* Match GTK's integer allocations to avoid filtering the
+               * icon surface at half-pixel offsets in odd-sized buttons. */
+              x = button_rect.x + (button_rect.width - icon_size) / 2;
+              y = button_rect.y + (button_rect.height - icon_size) / 2;
 
               gtk_render_icon_surface (style, cr, surface, x, y);
               cairo_surface_destroy (surface);
