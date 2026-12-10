@@ -1,5 +1,5 @@
 [Addon]
-Name=Pinyin Tiếng Việt
+Name=Bính âm
 Category=InputMethod
 Version=@PROJECT_VERSION@
 Library=libvietnamese

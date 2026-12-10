@@ -449,11 +449,14 @@ VietnamesePinyinEngine::segment(const std::string &lowerInput) const {
             int score = kNegInf;
             auto it = dict_.find(piece);
             if (it != dict_.end()) {
-                // Strongly prefer known dictionary phrases/syllables.
-                score = static_cast<int>((j - i) * 10) +
-                        (piece.size() > 5 ? 15 : 5);
+                // Penalize extra splits so full syllables/phrases beat fragmented
+                // 1-2 letter pieces, and reward multi-word dictionary phrases.
+                const bool isPhrase = !it->second.empty() &&
+                                      it->second[0].find(' ') != std::string::npos;
+                score = static_cast<int>((j - i) * 10) - 12 +
+                        (isPhrase ? 20 : 0);
             } else if (parseAsciiSyllable(piece).valid) {
-                score = static_cast<int>((j - i) * 4);
+                score = static_cast<int>((j - i) * 6) - 14;
             }
             if (score != kNegInf && dp[i] + score > dp[j]) {
                 dp[j] = dp[i] + score;
@@ -505,9 +508,11 @@ VietnamesePinyinEngine::lookup(const std::string &input) const {
         }
     }
 
-    // 2. Multi-syllable segmentation sentence candidate (like Chinese Pinyin).
+    // 2. Multi-syllable segmentation sentence candidate (like Chinese Pinyin),
+    // skipped if key is already a single valid syllable in the dictionary.
+    const bool isSingleSyllable = parseAsciiSyllable(key).valid;
     const auto segments = segment(key);
-    if (segments.size() >= 2) {
+    if (!isSingleSyllable && segments.size() >= 2) {
         std::string joined;
         for (size_t i = 0; i < segments.size(); ++i) {
             if (i > 0) {
