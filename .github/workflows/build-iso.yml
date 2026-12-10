@@ -124,6 +124,8 @@ jobs:
                 gcc \
                 libc6-dev \
                 libglib2.0-dev \
+                libcairo2-dev \
+                libx11-dev \
                 pkg-config \
                 python3 \
                 curl \

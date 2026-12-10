@@ -7,6 +7,12 @@ OUT_DIR="${ROOT_DIR}/out"
 REPO_DIR="${ROOT_DIR}/.lb-repo"
 CACHE_DIR="${ROOT_DIR}/.lb-cache"
 
+if ! splash_pkg_flags=$(pkg-config --cflags --libs cairo-xlib); then
+    echo "ERROR: Install libcairo2-dev and libx11-dev to build vos-x11-splash." >&2
+    exit 1
+fi
+read -r -a splash_flags <<< "$splash_pkg_flags"
+
 rm -rf "${REPO_DIR}"
 mkdir -p "${OUT_DIR}" "${CACHE_DIR}" "${REPO_DIR}/pool/main"
 
@@ -48,6 +54,7 @@ apt-ftparchive \
 python3 -m http.server 18123 --bind 127.0.0.1 --directory "${REPO_DIR}" >/tmp/vos-apt-http.log 2>&1 &
 HTTP_PID=$!
 cleanup() {
+    cd "${ROOT_DIR}"
     kill "${HTTP_PID}" >/dev/null 2>&1 || true
     rm -rf "${REPO_DIR}" >/dev/null 2>&1 || true
     if [ -d "${WORK_DIR}/cache" ]; then
@@ -105,7 +112,7 @@ cp -a "${ROOT_DIR}/live-build/config" "${WORK_DIR}/config"
 chmod +x "${WORK_DIR}/config/hooks/live/"*.hook.chroot
 gcc -Wall -Wextra -O2 "${ROOT_DIR}/live-build/vos-x11-splash.c" \
     -o "${WORK_DIR}/config/includes.chroot/usr/libexec/vos-x11-splash" \
-    $(pkg-config --cflags --libs cairo-xlib)
+    "${splash_flags[@]}"
 
 # Protect only the packages supplied by VOS from replacement by Debian updates.
 APT_PREFS_DIR="${WORK_DIR}/config/includes.chroot/etc/apt/preferences.d"
