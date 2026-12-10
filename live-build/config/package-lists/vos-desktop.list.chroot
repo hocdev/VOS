@@ -97,7 +97,7 @@ fonts-noto-cjk
 fonts-dejavu-core
 fonts-droid-fallback
 gnome-terminal
-vos-browser
+nfs-browser
 evince
 file-roller
 gnome-calculator

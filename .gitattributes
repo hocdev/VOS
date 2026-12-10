@@ -6,6 +6,7 @@
 *.list.chroot text eol=lf
 *.pref.chroot text eol=lf
 *.deb binary
+*.part* binary
 *.png binary
 *.svg binary
 *.rs text eol=lf

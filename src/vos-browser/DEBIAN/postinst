@@ -1,7 +1,0 @@
-#!/bin/sh
-set -eu
-
-if [ "$1" = configure ]; then
-    update-alternatives --install /usr/bin/x-www-browser x-www-browser /usr/bin/vos-browser 70
-    update-alternatives --install /usr/bin/gnome-www-browser gnome-www-browser /usr/bin/vos-browser 70
-fi

@@ -1,7 +1,0 @@
-#!/bin/sh
-set -eu
-
-if [ "$1" = remove ]; then
-    update-alternatives --remove x-www-browser /usr/bin/vos-browser
-    update-alternatives --remove gnome-www-browser /usr/bin/vos-browser
-fi

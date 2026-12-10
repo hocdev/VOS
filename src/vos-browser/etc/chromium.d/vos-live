@@ -1,5 +1,0 @@
-# Debian's Chromium launcher sources this file for every desktop entry.
-# The passwordless Live session must not request a persistent keyring.
-if [ -d /run/live/medium ]; then
-    CHROMIUM_FLAGS="${CHROMIUM_FLAGS:-} --password-store=basic --incognito"
-fi
