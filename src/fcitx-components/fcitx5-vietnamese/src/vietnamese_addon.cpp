@@ -17,7 +17,7 @@ namespace {
 
 class VietnameseCandidateWord : public CandidateWord {
 public:
-    VietnameseCandidateWord(VietnamesePinyinState *state, std::string text,
+    VietnameseCandidateWord(VietnameseState *state, std::string text,
                             size_t consumedLen)
         : CandidateWord(Text(text)), state_(state), text_(std::move(text)),
           consumedLen_(consumedLen) {}
@@ -27,7 +27,7 @@ public:
     }
 
 private:
-    VietnamesePinyinState *state_;
+    VietnameseState *state_;
     std::string text_;
     size_t consumedLen_;
 };
@@ -45,13 +45,34 @@ bool isAsciiLetterKey(const Key &key, char &outChar) {
     return false;
 }
 
+bool isAsciiDigitKey(const Key &key, char &outChar) {
+    const auto sym = key.sym();
+    if (sym >= FcitxKey_0 && sym <= FcitxKey_9) {
+        outChar = static_cast<char>('0' + (sym - FcitxKey_0));
+        return true;
+    }
+    return false;
+}
+
 } // namespace
 
-VietnamesePinyinState::VietnamesePinyinState(VietnamesePinyinAddon *addon,
-                                             InputContext *ic)
-    : addon_(addon), ic_(ic) {}
+VietnameseState::VietnameseState(VietnameseAddon *addon, InputContext *ic)
+    : addon_(addon), ic_(ic) {
+    syncOptions();
+}
 
-void VietnamesePinyinState::reset() {
+void VietnameseState::syncOptions() {
+    vos::vietnamese::TelexOptions opts;
+    opts.mode = (*addon_->config().inputMode == VietnameseInputMode::VNI)
+                    ? vos::vietnamese::DirectMode::VNI
+                    : vos::vietnamese::DirectMode::Telex;
+    opts.modernTonePlacement = *addon_->config().modernTone;
+    opts.autoRestoreNonVietnamese = *addon_->config().autoRestore;
+    telexEngine_.setOptions(opts);
+}
+
+void VietnameseState::reset() {
+    telexEngine_.reset();
     buffer_.clear();
     selectedParts_.clear();
     ic_->inputPanel().reset();
@@ -59,7 +80,83 @@ void VietnamesePinyinState::reset() {
     ic_->updateUserInterface(UserInterfaceComponent::InputPanel);
 }
 
-void VietnamesePinyinState::commitPendingAndClear(bool withTrailingSpace) {
+void VietnameseState::commitDirectAndClear() {
+    if (!telexEngine_.empty()) {
+        std::string text = telexEngine_.commit();
+        if (!text.empty()) {
+            ic_->commitString(text);
+        }
+    }
+    ic_->inputPanel().reset();
+    ic_->updatePreedit();
+    ic_->updateUserInterface(UserInterfaceComponent::InputPanel);
+}
+
+void VietnameseState::updateDirectUI() {
+    auto &panel = ic_->inputPanel();
+    panel.reset();
+
+    if (telexEngine_.empty()) {
+        ic_->updatePreedit();
+        ic_->updateUserInterface(UserInterfaceComponent::InputPanel);
+        return;
+    }
+
+    const std::string preeditStr = telexEngine_.preedit();
+    Text preedit(preeditStr, TextFormatFlag::Underline);
+    preedit.setCursor(static_cast<int>(preeditStr.size()));
+    if (ic_->capabilityFlags().test(CapabilityFlag::Preedit)) {
+        panel.setClientPreedit(preedit);
+    } else {
+        panel.setPreedit(preedit);
+    }
+    ic_->updatePreedit();
+    ic_->updateUserInterface(UserInterfaceComponent::InputPanel);
+}
+
+void VietnameseState::handleDirectKeyEvent(KeyEvent &event) {
+    const Key key = event.key();
+
+    if (key.states().testAny(KeyStates{KeyState::Ctrl, KeyState::Alt,
+                                       KeyState::Super})) {
+        commitDirectAndClear();
+        return;
+    }
+
+    if (key.check(FcitxKey_BackSpace)) {
+        if (telexEngine_.backspace()) {
+            updateDirectUI();
+            event.filterAndAccept();
+        }
+        return;
+    }
+
+    if (key.check(FcitxKey_Escape)) {
+        if (!telexEngine_.empty()) {
+            reset();
+            event.filterAndAccept();
+        }
+        return;
+    }
+
+    char ch = 0;
+    const bool isLetter = isAsciiLetterKey(key, ch);
+    const bool isVniDigit =
+        (*addon_->config().inputMode == VietnameseInputMode::VNI) &&
+        !telexEngine_.empty() && isAsciiDigitKey(key, ch);
+
+    if ((isLetter || isVniDigit) && telexEngine_.processChar(ch)) {
+        updateDirectUI();
+        event.filterAndAccept();
+        return;
+    }
+
+    if (!telexEngine_.empty() && !key.isModifier()) {
+        commitDirectAndClear();
+    }
+}
+
+void VietnameseState::commitBinhAmAndClear(bool withTrailingSpace) {
     std::string result;
     for (size_t i = 0; i < selectedParts_.size(); ++i) {
         if (i > 0) {
@@ -68,7 +165,7 @@ void VietnamesePinyinState::commitPendingAndClear(bool withTrailingSpace) {
         result += selectedParts_[i].second;
     }
     if (!buffer_.empty()) {
-        const auto candidates = addon_->engine().lookup(buffer_);
+        const auto candidates = addon_->binhAmEngine().lookup(buffer_);
         if (!result.empty()) {
             result.push_back(' ');
         }
@@ -83,9 +180,9 @@ void VietnamesePinyinState::commitPendingAndClear(bool withTrailingSpace) {
     reset();
 }
 
-void VietnamesePinyinState::selectCandidate(const std::string &text,
-                                            size_t consumedLen,
-                                            bool allowTrailingSpace) {
+void VietnameseState::selectCandidate(const std::string &text,
+                                      size_t consumedLen,
+                                      bool allowTrailingSpace) {
     if (consumedLen >= buffer_.size()) {
         std::string result;
         for (size_t i = 0; i < selectedParts_.size(); ++i) {
@@ -106,15 +203,13 @@ void VietnamesePinyinState::selectCandidate(const std::string &text,
         return;
     }
 
-    // Partial selection (just like Chinese Pinyin): keep remaining buffer and
-    // show candidates for the rest.
     std::string consumedRaw = buffer_.substr(0, consumedLen);
     buffer_.erase(0, consumedLen);
     selectedParts_.emplace_back(std::move(consumedRaw), text);
-    updateUI();
+    updateBinhAmUI();
 }
 
-void VietnamesePinyinState::updateUI() {
+void VietnameseState::updateBinhAmUI() {
     auto &panel = ic_->inputPanel();
     panel.reset();
 
@@ -124,7 +219,7 @@ void VietnamesePinyinState::updateUI() {
         return;
     }
 
-    const auto candidates = addon_->engine().lookup(buffer_);
+    const auto candidates = addon_->binhAmEngine().lookup(buffer_);
 
     std::string preeditStr;
     for (size_t i = 0; i < selectedParts_.size(); ++i) {
@@ -167,18 +262,13 @@ void VietnamesePinyinState::updateUI() {
     ic_->updateUserInterface(UserInterfaceComponent::InputPanel);
 }
 
-void VietnamesePinyinState::keyEvent(KeyEvent &event) {
-    if (event.isRelease()) {
-        return;
-    }
-
+void VietnameseState::handleBinhAmKeyEvent(KeyEvent &event) {
     const Key key = event.key();
 
-    // Never intercept shortcuts with Ctrl, Alt, or Super.
     if (key.states().testAny(KeyStates{KeyState::Ctrl, KeyState::Alt,
                                        KeyState::Super})) {
         if (!buffer_.empty() || !selectedParts_.empty()) {
-            commitPendingAndClear(false);
+            commitBinhAmAndClear(false);
         }
         return;
     }
@@ -188,7 +278,6 @@ void VietnamesePinyinState::keyEvent(KeyEvent &event) {
     if (composing) {
         auto candidateList = ic_->inputPanel().candidateList();
 
-        // Number keys 1..pageSize select candidates directly.
         if (candidateList && !candidateList->empty()) {
             const int idx = key.keyListIndex(addon_->selectionKeys());
             if (idx >= 0 && idx < candidateList->size()) {
@@ -198,22 +287,19 @@ void VietnamesePinyinState::keyEvent(KeyEvent &event) {
             }
         }
 
-        // Space selects highlighted candidate (default #1).
         if (key.check(FcitxKey_space)) {
             if (candidateList && !candidateList->empty()) {
-                const int cursor =
-                    candidateList->cursorIndex() >= 0
-                        ? candidateList->cursorIndex()
-                        : 0;
+                const int cursor = candidateList->cursorIndex() >= 0
+                                       ? candidateList->cursorIndex()
+                                       : 0;
                 candidateList->candidate(cursor).select(ic_);
             } else {
-                commitPendingAndClear(true);
+                commitBinhAmAndClear(true);
             }
             event.filterAndAccept();
             return;
         }
 
-        // Enter commits raw ASCII text (same as Chinese Pinyin).
         if (key.check(FcitxKey_Return) || key.check(FcitxKey_KP_Enter)) {
             std::string raw;
             for (const auto &part : selectedParts_) {
@@ -228,14 +314,12 @@ void VietnamesePinyinState::keyEvent(KeyEvent &event) {
             return;
         }
 
-        // Escape cancels composition.
         if (key.check(FcitxKey_Escape)) {
             reset();
             event.filterAndAccept();
             return;
         }
 
-        // Backspace deletes last char in buffer, or reverts last partial pick.
         if (key.check(FcitxKey_BackSpace)) {
             if (!buffer_.empty()) {
                 buffer_.pop_back();
@@ -243,12 +327,11 @@ void VietnamesePinyinState::keyEvent(KeyEvent &event) {
                 buffer_ = selectedParts_.back().first;
                 selectedParts_.pop_back();
             }
-            updateUI();
+            updateBinhAmUI();
             event.filterAndAccept();
             return;
         }
 
-        // Candidate paging: PageUp / PageDown / '-' / '='.
         if (candidateList) {
             if (auto *pageable = candidateList->toPageable()) {
                 if (key.check(FcitxKey_Page_Down) ||
@@ -291,78 +374,100 @@ void VietnamesePinyinState::keyEvent(KeyEvent &event) {
         }
     }
 
-    // Printable ASCII letters extend the Pinyin buffer.
     char ch = 0;
     if (isAsciiLetterKey(key, ch)) {
         buffer_.push_back(ch);
-        updateUI();
+        updateBinhAmUI();
         event.filterAndAccept();
         return;
     }
 
-    // Any other non-modifier key while composing commits the top candidate
-    // without trailing space, then lets the key (e.g. punctuation) pass through.
     if (composing && !key.isModifier()) {
-        commitPendingAndClear(false);
+        commitBinhAmAndClear(false);
     }
 }
 
-VietnamesePinyinAddon::VietnamesePinyinAddon(Instance *instance)
+void VietnameseState::keyEvent(KeyEvent &event) {
+    if (event.isRelease()) {
+        return;
+    }
+    syncOptions();
+    if (*addon_->config().inputMode == VietnameseInputMode::BinhAm) {
+        handleBinhAmKeyEvent(event);
+    } else {
+        handleDirectKeyEvent(event);
+    }
+}
+
+VietnameseAddon::VietnameseAddon(Instance *instance)
     : instance_(instance),
       factory_([this](InputContext &ic) {
-          return new VietnamesePinyinState(this, &ic);
+          return new VietnameseState(this, &ic);
       }) {
     for (int i = 1; i <= 9; ++i) {
         selectionKeys_.emplace_back(static_cast<KeySym>(FcitxKey_0 + i));
     }
-    instance_->inputContextManager().registerProperty("vietnamesePinyinState",
+    instance_->inputContextManager().registerProperty("vietnameseState",
                                                       &factory_);
 
     const auto dictPath = StandardPaths::global().locate(
         StandardPathsType::PkgData, "vietnamese/vi_pinyin.dict");
     if (!dictPath.empty()) {
-        engine_.loadDictionary(dictPath.string());
+        binhAmEngine_.loadDictionary(dictPath.string());
     }
     reloadConfig();
 }
 
-void VietnamesePinyinAddon::applyConfigToEngine() {
+void VietnameseAddon::applyConfigToEngines() {
     vos::vietnamese::EngineOptions opts;
     opts.modernTonePlacement = *config_.modernTone;
     opts.maxCandidates = 60;
-    engine_.setOptions(opts);
+    binhAmEngine_.setOptions(opts);
 }
 
-void VietnamesePinyinAddon::reloadConfig() {
+void VietnameseAddon::reloadConfig() {
     readAsIni(config_, "conf/vietnamese.conf");
-    applyConfigToEngine();
+    applyConfigToEngines();
 }
 
-void VietnamesePinyinAddon::setConfig(const RawConfig &config) {
+void VietnameseAddon::setConfig(const RawConfig &config) {
     config_.load(config, true);
     safeSaveAsIni(config_, "conf/vietnamese.conf");
-    applyConfigToEngine();
+    applyConfigToEngines();
 }
 
-void VietnamesePinyinAddon::keyEvent(const InputMethodEntry & /*entry*/,
-                                     KeyEvent &keyEvent) {
+std::string VietnameseAddon::subMode(const InputMethodEntry & /*entry*/,
+                                     InputContext & /*inputContext*/) {
+    switch (*config_.inputMode) {
+    case VietnameseInputMode::Telex:
+        return "Telex";
+    case VietnameseInputMode::VNI:
+        return "VNI";
+    case VietnameseInputMode::BinhAm:
+        return "Bính âm";
+    }
+    return "Telex";
+}
+
+void VietnameseAddon::keyEvent(const InputMethodEntry & /*entry*/,
+                               KeyEvent &keyEvent) {
     auto *ic = keyEvent.inputContext();
     auto *state = ic->propertyFor(&factory_);
     state->keyEvent(keyEvent);
 }
 
-void VietnamesePinyinAddon::activate(const InputMethodEntry & /*entry*/,
-                                     InputContextEvent & /*event*/) {}
+void VietnameseAddon::activate(const InputMethodEntry & /*entry*/,
+                               InputContextEvent & /*event*/) {}
 
-void VietnamesePinyinAddon::deactivate(const InputMethodEntry & /*entry*/,
-                                       InputContextEvent &event) {
+void VietnameseAddon::deactivate(const InputMethodEntry & /*entry*/,
+                                 InputContextEvent &event) {
     auto *ic = event.inputContext();
     auto *state = ic->propertyFor(&factory_);
     state->reset();
 }
 
-void VietnamesePinyinAddon::reset(const InputMethodEntry & /*entry*/,
-                                  InputContextEvent &event) {
+void VietnameseAddon::reset(const InputMethodEntry & /*entry*/,
+                            InputContextEvent &event) {
     auto *ic = event.inputContext();
     auto *state = ic->propertyFor(&factory_);
     state->reset();
@@ -370,4 +475,4 @@ void VietnamesePinyinAddon::reset(const InputMethodEntry & /*entry*/,
 
 } // namespace fcitx
 
-FCITX_ADDON_FACTORY_V2(vietnamese, fcitx::VietnamesePinyinFactory);
+FCITX_ADDON_FACTORY_V2(vietnamese, fcitx::VietnameseFactory);

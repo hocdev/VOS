@@ -10,6 +10,7 @@ include(GNUInstallDirs)
 option(ENABLE_TEST "Build unit tests" OFF)
 
 add_fcitx5_addon(vietnamese
+    src/telex_engine.cpp
     src/vietnamese_engine.cpp
     src/vietnamese_addon.cpp
 )
@@ -40,6 +41,7 @@ install(
 if (ENABLE_TEST)
     enable_testing()
     add_executable(test_vietnamese_engine
+        src/telex_engine.cpp
         src/vietnamese_engine.cpp
         test/test_vietnamese_engine.cpp
     )

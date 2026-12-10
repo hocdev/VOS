@@ -1,5 +1,5 @@
 [Addon]
-Name=Bính âm
+Name=Bộ gõ Tiếng Việt
 Category=InputMethod
 Version=@PROJECT_VERSION@
 Library=libvietnamese

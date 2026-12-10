@@ -4,9 +4,11 @@
 #ifndef FCITX5_VIETNAMESE_ADDON_H
 #define FCITX5_VIETNAMESE_ADDON_H
 
+#include "telex_engine.h"
 #include "vietnamese_engine.h"
 
 #include <fcitx-config/configuration.h>
+#include <fcitx-config/enum.h>
 #include <fcitx-config/iniparser.h>
 #include <fcitx-utils/i18n.h>
 #include <fcitx-utils/key.h>
@@ -21,40 +23,66 @@
 
 namespace fcitx {
 
+enum class VietnameseInputMode {
+    Telex = 0,
+    VNI = 1,
+    BinhAm = 2,
+};
+
+FCITX_CONFIG_ENUM_NAME_WITH_I18N(VietnameseInputMode, N_("Telex"), N_("VNI"),
+                                 N_("Bính âm"));
+
 FCITX_CONFIGURATION(
-    VietnamesePinyinConfig,
-    Option<int, IntConstrain> pageSize{
-        this, "PageSize", _("Số ứng viên mỗi trang"), 7, IntConstrain(3, 9)};
+    VietnameseConfig,
+    OptionWithAnnotation<VietnameseInputMode, VietnameseInputModeI18NAnnotation>
+        inputMode{this, "InputMode", _("Kiểu gõ"), VietnameseInputMode::Telex};
     Option<bool> modernTone{this, "ModernTone", _("Bỏ dấu kiểu mới (oà, uý)"),
                             true};
+    Option<bool> autoRestore{
+        this, "AutoRestore",
+        _("Tự khôi phục từ không phải tiếng Việt (Telex/VNI)"), true};
+    Option<int, IntConstrain> pageSize{
+        this, "PageSize", _("Số ứng viên mỗi trang (Bính âm)"), 7,
+        IntConstrain(3, 9)};
     Option<bool> appendSpace{
-        this, "AppendSpace", _("Tự động thêm dấu cách sau khi chọn từ"), true};
+        this, "AppendSpace",
+        _("Tự động thêm dấu cách sau khi chọn từ (Bính âm)"), true};
 );
 
-class VietnamesePinyinAddon;
+class VietnameseAddon;
 
-class VietnamesePinyinState : public InputContextProperty {
+class VietnameseState : public InputContextProperty {
 public:
-    VietnamesePinyinState(VietnamesePinyinAddon *addon, InputContext *ic);
+    VietnameseState(VietnameseAddon *addon, InputContext *ic);
 
     void keyEvent(KeyEvent &event);
     void reset();
+    void syncOptions();
     void selectCandidate(const std::string &text, size_t consumedLen,
                          bool allowTrailingSpace);
 
 private:
-    void updateUI();
-    void commitPendingAndClear(bool withTrailingSpace);
+    void handleDirectKeyEvent(KeyEvent &event);
+    void handleBinhAmKeyEvent(KeyEvent &event);
+    void updateDirectUI();
+    void updateBinhAmUI();
+    void commitDirectAndClear();
+    void commitBinhAmAndClear(bool withTrailingSpace);
 
-    VietnamesePinyinAddon *addon_;
+    VietnameseAddon *addon_;
     InputContext *ic_;
+
+    // Direct mode (Telex / VNI) state
+    vos::vietnamese::VietnameseTelexEngine telexEngine_;
+
+    // Candidate mode (Bính âm) state
     std::string buffer_;
     std::vector<std::pair<std::string, std::string>> selectedParts_;
 };
 
-class VietnamesePinyinAddon : public InputMethodEngine {
+class VietnameseAddon : public InputMethodEngine {
 public:
-    explicit VietnamesePinyinAddon(Instance *instance);
+    explicit VietnameseAddon(Instance *instance);
 
     void keyEvent(const InputMethodEntry &entry, KeyEvent &keyEvent) override;
     void activate(const InputMethodEntry &entry,
@@ -63,31 +91,33 @@ public:
                     InputContextEvent &event) override;
     void reset(const InputMethodEntry &entry,
                InputContextEvent &event) override;
+    std::string subMode(const InputMethodEntry &entry,
+                        InputContext &inputContext) override;
 
     const Configuration *getConfig() const override { return &config_; }
     void setConfig(const RawConfig &config) override;
     void reloadConfig() override;
 
-    const VietnamesePinyinConfig &config() const { return config_; }
-    const vos::vietnamese::VietnamesePinyinEngine &engine() const {
-        return engine_;
+    const VietnameseConfig &config() const { return config_; }
+    const vos::vietnamese::VietnamesePinyinEngine &binhAmEngine() const {
+        return binhAmEngine_;
     }
     const KeyList &selectionKeys() const { return selectionKeys_; }
 
 private:
-    void applyConfigToEngine();
+    void applyConfigToEngines();
 
     Instance *instance_;
-    VietnamesePinyinConfig config_;
-    vos::vietnamese::VietnamesePinyinEngine engine_;
-    FactoryFor<VietnamesePinyinState> factory_;
+    VietnameseConfig config_;
+    vos::vietnamese::VietnamesePinyinEngine binhAmEngine_;
+    FactoryFor<VietnameseState> factory_;
     KeyList selectionKeys_;
 };
 
-class VietnamesePinyinFactory : public AddonFactory {
+class VietnameseFactory : public AddonFactory {
 public:
     AddonInstance *create(AddonManager *manager) override {
-        return new VietnamesePinyinAddon(manager->instance());
+        return new VietnameseAddon(manager->instance());
     }
 };
 

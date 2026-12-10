@@ -37,4 +37,4 @@ ISO dùng kernel 6.12 đã ký của Debian để nhận bản sửa CVE-2026-13
 
 ## Bộ gõ
 
-VOS dùng Fcitx 5 với giao diện cấu hình tiếng Việt. Phiên Live mặc định khởi động ở bàn phím US (`keyboard-us`), nhấn **Ctrl+Space** để bật hoặc tắt bộ gõ **Bính âm** (gõ tiếng Việt không dấu hiện bảng gợi ý chọn bằng `Space` / `1–9`, lật trang `-`/`=` hoặc `PageUp`/`PageDown`). Mở **Cấu hình Fcitx 5** để tùy chỉnh hoặc thêm bộ gõ khác.
+VOS dùng Fcitx 5 với giao diện cấu hình tiếng Việt. Phiên Live mặc định khởi động ở bàn phím US (`keyboard-us`), nhấn **Ctrl+Space** để bật hoặc tắt bộ gõ **Tiếng Việt** (mặc định kiểu gõ **Telex**; có thể chuyển sang **VNI** hoặc **Bính âm** trong **Cấu hình Fcitx 5**).
