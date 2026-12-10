@@ -601,20 +601,16 @@ static void
 nemo_index_view_subview_setup (NemoIndexView *index_view, IndexViewCategory category, NemoView *view)
 {
     NemoIndexViewDetails *details = index_view->details;
-    GtkPolicyType hpolicy, vpolicy;
     GtkWidget *parent_box = nemo_index_view_get_parent_box (index_view, category);
     nemo_view_set_parent_view (view, NEMO_VIEW (index_view));
-    vpolicy = GTK_POLICY_NEVER;
-    hpolicy = GTK_POLICY_NEVER;
-    if (details->view_mode == INDEX_VIEW_ICON || details->view_mode == INDEX_VIEW_COMPACT)
-    {
-        hpolicy = GTK_POLICY_EXTERNAL;
-    }
-    gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (view), hpolicy, vpolicy);
+    /* Give each section the viewport width and let its icon layout wrap.
+     * Keep wider content reachable in compact and list views. */
+    gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (view),
+                                    GTK_POLICY_AUTOMATIC, GTK_POLICY_NEVER);
     gtk_container_add (GTK_CONTAINER (parent_box), GTK_WIDGET (view));
     gtk_widget_set_valign (GTK_WIDGET (view), GTK_ALIGN_START);
 
-    gtk_scrolled_window_set_propagate_natural_width (GTK_SCROLLED_WINDOW (view), TRUE);
+    gtk_scrolled_window_set_propagate_natural_width (GTK_SCROLLED_WINDOW (view), FALSE);
     gtk_scrolled_window_set_propagate_natural_height (GTK_SCROLLED_WINDOW (view), TRUE);
 
     if (details->view_mode == INDEX_VIEW_LIST && category != INDEX_VIEW_LIST_HEADER)

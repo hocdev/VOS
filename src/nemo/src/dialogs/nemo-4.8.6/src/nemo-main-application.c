@@ -165,6 +165,8 @@ nemo_main_application_create_window (NemoApplication *application,
 	NemoWindow *window;
 	char *geometry_string;
 	gboolean maximized;
+	GdkDisplay *display;
+	GdkMonitor *monitor;
 
 	g_return_val_if_fail (NEMO_IS_APPLICATION (application), NULL);
 
@@ -193,6 +195,22 @@ nemo_main_application_create_window (NemoApplication *application,
 			 NEMO_WINDOW_MIN_WIDTH,
 			 NEMO_WINDOW_MIN_HEIGHT,
 			 TRUE);
+	}
+
+	/* Reserve room for the panel and fit geometry saved on a larger screen. */
+	display = gtk_widget_get_display (GTK_WIDGET (window));
+	monitor = gdk_display_get_primary_monitor (display);
+	if (monitor == NULL)
+		monitor = gdk_display_get_monitor (display, 0);
+	if (monitor != NULL) {
+		GdkRectangle workarea;
+		gint width, height;
+
+		gdk_monitor_get_workarea (monitor, &workarea);
+		gtk_window_get_default_size (GTK_WINDOW (window), &width, &height);
+		gtk_window_set_default_size (GTK_WINDOW (window),
+		                             MIN (width, MAX (1, workarea.width * 9 / 10)),
+		                             MIN (height, MAX (1, workarea.height * 9 / 10)));
 	}
 
 	g_free (geometry_string);
