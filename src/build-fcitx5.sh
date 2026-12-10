@@ -43,6 +43,12 @@ for component in fcitx5-5.1.25 xcb-imdkit-1.0.9 fcitx5-gtk-5.1.8 fcitx5-qt-5.1.1
 done
 
 lib="$stage/usr/lib/$multiarch"
+# Remove CJK-oriented and non-X11 addons not needed for VOS Vietnamese input.
+for unused_addon in quickphrase unicode clipboard emoji imselector spell kimpanel virtualkeyboard; do
+    rm -f "$lib/fcitx5/lib${unused_addon}.so" "$stage/usr/share/fcitx5/addon/${unused_addon}.conf"
+done
+rm -rf "$stage/usr/share/fcitx5/emoji" "$stage/usr/share/fcitx5/unicode" \
+    "$stage/usr/share/fcitx5/spell" "$stage/usr/share/fcitx5/quickphrase"
 chmod 0755 "$stage"
 mkdir -p "$stage/DEBIAN"
 

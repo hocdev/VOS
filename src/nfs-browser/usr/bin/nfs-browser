@@ -1,8 +1,0 @@
-#!/bin/sh
-set -eu
-
-if [ -d /run/live/medium ]; then
-    exec /opt/nfs-browser/nfs-browser --password-store=basic --no-first-run "$@"
-fi
-
-exec /opt/nfs-browser/nfs-browser "$@"

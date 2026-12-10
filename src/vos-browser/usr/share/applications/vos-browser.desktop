@@ -1,8 +1,8 @@
 [Desktop Entry]
 Version=1.0
-Name=NFSBrowser
-Name[vi]=Trình duyệt NFS
-Name[zh_CN]=方德安全浏览器
+Name=VOS Browser
+Name[vi]=Trình duyệt VOS
+Name[zh_CN]=VOS 浏览器
 GenericName=Web Browser
 GenericName[en_GB]=Web Browser
 GenericName[vi]=Trình duyệt web
@@ -15,13 +15,13 @@ Comment[vi]=Truy cập Internet
 Comment[zh_CN]=访问互联网
 Comment[zh_HK]=連線到網際網路
 Comment[zh_TW]=連線到網際網路
-Exec=/usr/bin/nfs-browser %U
+Exec=/usr/bin/vos-browser %U
 Terminal=false
-Icon=nfs-browser
+Icon=vos-browser
 Type=Application
 Categories=Network;WebBrowser;
 StartupNotify=true
-StartupWMClass=nfs-browser
+StartupWMClass=vos-browser
 MimeType=text/html;text/xml;application/xhtml+xml;image/webp;x-scheme-handler/http;x-scheme-handler/https;x-scheme-handler/ftp;
 Actions=NewWindow;NewIncognito;
 
@@ -31,7 +31,7 @@ Name[en_GB]=New Window
 Name[vi]=Cửa sổ mới
 Name[zh_CN]=新建窗口
 Name[zh_TW]=開新視窗
-Exec=/usr/bin/nfs-browser --new-window
+Exec=/usr/bin/vos-browser --new-window
 
 [Desktop Action NewIncognito]
 Name=New Incognito Window
@@ -39,4 +39,4 @@ Name[en_GB]=New Incognito window
 Name[vi]=Cửa sổ ẩn danh mới
 Name[zh_CN]=新建隐身窗口
 Name[zh_TW]=新增無痕式視窗
-Exec=/usr/bin/nfs-browser --incognito
+Exec=/usr/bin/vos-browser --incognito

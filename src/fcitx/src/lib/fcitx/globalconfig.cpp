@@ -42,8 +42,7 @@ FCITX_CONFIGURATION(
         this,
         "TriggerKeys",
         _("Toggle Input Method"),
-        {isApple() ? Key("Control+Shift_L") : Key("Control+space"),
-         Key("Zenkaku_Hankaku"), Key("Hangul")},
+        {isApple() ? Key("Control+Shift_L") : Key("Control+space")},
         KeyListConstrain({KeyConstrainFlag::AllowModifierLess,
                           KeyConstrainFlag::AllowModifierOnly})};
     OptionWithAnnotation<bool, ToolTipAnnotation> enumerateWithTriggerKeys{{
@@ -56,51 +55,44 @@ FCITX_CONFIGURATION(
               "Control+Space for the first time, if Control is held, following "
               "key press of Space will enumerate the input method.")},
     }};
-    KeyListOption activateKeys{
+    ConditionalHidden<true, KeyListOption> activateKeys{
         this,
         "ActivateKeys",
         _("Activate Input Method"),
-        {
-            Key("Hangul_Hanja"),
-        },
+        {},
         KeyListConstrain({KeyConstrainFlag::AllowModifierLess,
                           KeyConstrainFlag::AllowModifierOnly})};
-    KeyListOption deactivateKeys{
+    ConditionalHidden<true, KeyListOption> deactivateKeys{
         this,
         "DeactivateKeys",
         _("Deactivate Input Method"),
-        {Key("Hangul_Romaja")},
+        {},
         KeyListConstrain({KeyConstrainFlag::AllowModifierLess,
                           KeyConstrainFlag::AllowModifierOnly})};
-    OptionWithAnnotation<bool, ToolTipAnnotation> consumeRedundantActivateKeys{{
-        .parent = this,
-        .path{"ConsumeRedundantActivateKeys"},
-        .description{_("Consume redundant Activate/Deactivate key")},
-        .defaultValue = false,
-        .annotation{
-            _("When the input method is already in the state the key "
-              "requests, pressing an Activate/Deactivate key changes "
-              "nothing; consume the key event in that case instead of "
-              "forwarding it to the application. Modifier only keys are "
-              "never consumed.")},
-    }};
-    KeyListOptionWithAnnotation<ToolTipAnnotation> altTriggerKeys{
-        {.parent = this,
-         .path{"AltTriggerKeys"},
-         .description{_("Temporarily Toggle Input Method")},
-         .defaultValue{{Key("Shift_L")}},
-         .constrain{KeyListConstrain({KeyConstrainFlag::AllowModifierLess,
-                                      KeyConstrainFlag::AllowModifierOnly})},
-         .annotation{_(
-             "This key can only be used if current state is active, or is "
-             "deactivated with this key. For example, you have two input "
-             "methods: English as the inactive state, Pinyin as the active "
-             "state. It can be used to switch from Pinyin back to English, and "
-             "switch back to Pinyin again afterwards. If the initial state is "
-             "English will do nothing. This key can be configured to be some "
-             "simple single modifier key like Shift, so it can be used with "
-             "just a single key press, but won't be triggered by accident if "
-             "you never activate input method.")}}};
+    ConditionalHidden<true, OptionWithAnnotation<bool, ToolTipAnnotation>>
+        consumeRedundantActivateKeys{{
+            .parent = this,
+            .path{"ConsumeRedundantActivateKeys"},
+            .description{_("Consume redundant Activate/Deactivate key")},
+            .defaultValue = false,
+            .annotation{
+                _("When the input method is already in the state the key "
+                  "requests, pressing an Activate/Deactivate key changes "
+                  "nothing; consume the key event in that case instead of "
+                  "forwarding it to the application. Modifier only keys are "
+                  "never consumed.")},
+        }};
+    ConditionalHidden<true, KeyListOptionWithAnnotation<ToolTipAnnotation>>
+        altTriggerKeys{
+            {.parent = this,
+             .path{"AltTriggerKeys"},
+             .description{_("Temporarily Toggle Input Method")},
+             .defaultValue{},
+             .constrain{KeyListConstrain({KeyConstrainFlag::AllowModifierLess,
+                                          KeyConstrainFlag::AllowModifierOnly})},
+             .annotation{_(
+                 "This key can only be used if current state is active, or is "
+                 "deactivated with this key.")}}};
     KeyListOption enumerateForwardKeys{
         this,
         "EnumerateForwardKeys",
@@ -132,8 +124,9 @@ FCITX_CONFIGURATION(
         {Key("Super+Shift+space")},
         KeyListConstrain({KeyConstrainFlag::AllowModifierLess,
                           KeyConstrainFlag::AllowModifierOnly})};
-    Option<KeyList, ListConstrain<KeyConstrain>, DefaultMarshaller<KeyList>,
-           ToolTipAnnotation>
+    ConditionalHidden<true,
+                      Option<KeyList, ListConstrain<KeyConstrain>,
+                             DefaultMarshaller<KeyList>, ToolTipAnnotation>>
         defaultPrevPage{{
             .parent = this,
             .path{"PrevPage"},
@@ -145,8 +138,9 @@ FCITX_CONFIGURATION(
                           "modules like clipboard or quickphrase.")},
         }};
 
-    Option<KeyList, ListConstrain<KeyConstrain>, DefaultMarshaller<KeyList>,
-           ToolTipAnnotation>
+    ConditionalHidden<true,
+                      Option<KeyList, ListConstrain<KeyConstrain>,
+                             DefaultMarshaller<KeyList>, ToolTipAnnotation>>
         defaultNextPage{this,
                         "NextPage",
                         _("Fallback Next page"),
@@ -156,13 +150,13 @@ FCITX_CONFIGURATION(
                         {_("Input methods may have different setup in their "
                            "own configuration. This is commonly used by "
                            "modules like clipboard or quickphrase.")}};
-    KeyListOption defaultPrevCandidate{
+    ConditionalHidden<true, KeyListOption> defaultPrevCandidate{
         this,
         "PrevCandidate",
         _("Fallback Previous Candidate"),
         {Key("Shift+Tab")},
         KeyListConstrain({KeyConstrainFlag::AllowModifierLess})};
-    KeyListOption defaultNextCandidate{
+    ConditionalHidden<true, KeyListOption> defaultNextCandidate{
         this,
         "NextCandidate",
         _("Fallback Next Candidate"),
@@ -216,11 +210,10 @@ FCITX_CONFIGURATION(
     Option<bool> showFirstInputMethodInformation{
         this, "ShowFirstInputMethodInformation",
         _("Show first input method information"), true};
-    Option<int, IntConstrain> defaultPageSize{this, "DefaultPageSize",
-                                              _("Default Candidates per page"),
-                                              5, IntConstrain(1, 10)};
-    ConditionalHidden<!hasKeyboard,
-                      OptionWithAnnotation<bool, ToolTipAnnotation>>
+    ConditionalHidden<true, Option<int, IntConstrain>> defaultPageSize{
+        this, "DefaultPageSize", _("Default Candidates per page"), 5,
+        IntConstrain(1, 10)};
+    ConditionalHidden<true, OptionWithAnnotation<bool, ToolTipAnnotation>>
         overrideXkbOption{
             this,
             "OverrideXkbOption",
@@ -228,12 +221,8 @@ FCITX_CONFIGURATION(
             false,
             {},
             {},
-            {_("Override the XKB option from display server. It "
-               "will not affect the XKB option send to display, but just the "
-               "XKB options for custom XKB layout. This is a workaround when "
-               "there is no way to get the current XKB option from Wayland "
-               "Compositor.")}};
-    ConditionalHidden<!hasKeyboard, Option<std::string>> customXkbOption{
+            {_("Override the XKB option from display server.")}};
+    ConditionalHidden<true, Option<std::string>> customXkbOption{
         this, "CustomXkbOption", _("Custom XKB Option"), ""};
     HiddenOption<std::vector<std::string>> enabledAddons{
         this, "EnabledAddons", "Force Enabled Addons"};

@@ -378,8 +378,8 @@ build_pkg_from_src "found-control-center"       "found-control-center_1_3.38.5-m
 build_pkg_from_src "nemo"                       "nemo_4.8.6-m262+1vos5_amd64.deb"
 build_pkg_from_src "found-icon-theme-dark"      "found-icon-theme-dark_4.0.6-m10+1vos5_all.deb"
 build_pkg_from_src "vos-installer"              "vos-installer_1.0.0+1vos5_amd64.deb"
-build_cached_debs nfs-browser bash "$SRC_ROOT/build-nfs-browser.sh" -- \
-  nfs-browser build-nfs-browser.sh
+build_cached_debs vos-browser bash "$SRC_ROOT/build-vos-browser.sh" -- \
+  vos-browser build-vos-browser.sh
 build_cached_debs fcitx5 bash "$SRC_ROOT/build-fcitx5.sh" -- \
   fcitx fcitx-components build-fcitx5.sh
 
