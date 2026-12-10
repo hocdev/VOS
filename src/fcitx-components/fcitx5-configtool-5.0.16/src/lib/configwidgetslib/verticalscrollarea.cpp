@@ -16,7 +16,7 @@ namespace kcm {
 VerticalScrollArea::VerticalScrollArea(QWidget *parent) : QScrollArea(parent) {
     setFrameStyle(QFrame::NoFrame);
     setWidgetResizable(true);
-    setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    setHorizontalScrollBarPolicy(Qt::ScrollBarAsNeeded);
     setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
 }
 
@@ -26,10 +26,8 @@ void VerticalScrollArea::setWidget(QWidget *widget) {
 }
 
 bool VerticalScrollArea::eventFilter(QObject *o, QEvent *e) {
-    if (o == widget() && e->type() == QEvent::Resize)
-        setMinimumWidth(widget()->minimumSizeHint().width() +
-                        verticalScrollBar()->width());
-
+    Q_UNUSED(o);
+    Q_UNUSED(e);
     return false;
 }
 

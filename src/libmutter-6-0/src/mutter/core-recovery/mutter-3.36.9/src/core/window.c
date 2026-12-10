@@ -5841,17 +5841,10 @@ meta_window_recalc_features (MetaWindow *window)
       window->has_maximize_func = FALSE;
     }
 
-  if (window->has_maximize_func && window->monitor)
-    {
-      MetaRectangle work_area, client_rect;
-
-      meta_window_get_work_area_current_monitor (window, &work_area);
-      meta_window_frame_rect_to_client_rect (window, &work_area, &client_rect);
-
-      if (window->size_hints.min_width >= client_rect.width ||
-          window->size_hints.min_height >= client_rect.height)
-        window->has_maximize_func = FALSE;
-    }
+  /* Keep maximize available even when an app's minimum size hint exceeds
+   * the current monitor work area, since constraints clamp minimum size to
+   * the work area so oversized windows can still fit on screen.
+   */
 
   meta_topic (META_DEBUG_WINDOW_OPS,
               "Window %s fullscreen = %d not resizable, maximizable = %d fullscreenable = %d min size %dx%d max size %dx%d\n",

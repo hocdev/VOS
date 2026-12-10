@@ -1,13 +1,17 @@
 [Groups/0]
 Name=Tiếng Việt
 Default Layout=vn
-DefaultIM=keyboard-vn
+DefaultIM=pinyin
 
 [Groups/0/Items/0]
 Name=keyboard-vn
 Layout=
 
 [Groups/0/Items/1]
+Name=pinyin
+Layout=
+
+[Groups/0/Items/2]
 Name=keyboard-us
 Layout=
 

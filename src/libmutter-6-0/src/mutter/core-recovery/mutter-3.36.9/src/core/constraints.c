@@ -687,9 +687,10 @@ update_onscreen_requirements (MetaWindow     *window,
 }
 
 static inline void
-get_size_limits (MetaWindow    *window,
-                 MetaRectangle *min_size,
-                 MetaRectangle *max_size)
+get_size_limits (MetaWindow           *window,
+                 const ConstraintInfo *info,
+                 MetaRectangle        *min_size,
+                 MetaRectangle        *max_size)
 {
   /* We pack the results into MetaRectangle structs just for convienience; we
    * don't actually use the position of those rects.
@@ -702,6 +703,33 @@ get_size_limits (MetaWindow    *window,
 
   meta_window_client_rect_to_frame_rect (window, min_size, min_size);
   meta_window_client_rect_to_frame_rect (window, max_size, max_size);
+
+  /* Never let a window's minimum size hint force it to overflow the usable
+   * monitor work area on startup or resize.
+   */
+  if (info != NULL &&
+      window->type != META_WINDOW_DESKTOP &&
+      window->type != META_WINDOW_DOCK &&
+      !window->fullscreen &&
+      info->work_area_monitor.width > 0 &&
+      info->work_area_monitor.height > 0)
+    {
+      if (min_size->width > info->work_area_monitor.width)
+        min_size->width = info->work_area_monitor.width;
+      if (min_size->height > info->work_area_monitor.height)
+        min_size->height = info->work_area_monitor.height;
+      if (!info->is_user_action)
+        {
+          if (max_size->width > info->work_area_monitor.width)
+            max_size->width = info->work_area_monitor.width;
+          if (max_size->height > info->work_area_monitor.height)
+            max_size->height = info->work_area_monitor.height;
+        }
+      if (max_size->width < min_size->width)
+        max_size->width = min_size->width;
+      if (max_size->height < min_size->height)
+        max_size->height = min_size->height;
+    }
 }
 
 static void
@@ -1197,7 +1225,7 @@ constrain_maximization (MetaWindow         *window,
   /* Check min size constraints; max size constraints are ignored for maximized
    * windows, as per bug 327543.
    */
-  get_size_limits (window, &min_size, &max_size);
+  get_size_limits (window, info, &min_size, &max_size);
   hminbad = target_size.width < min_size.width && window->maximized_horizontally;
   vminbad = target_size.height < min_size.height && window->maximized_vertically;
   if (hminbad || vminbad)
@@ -1255,7 +1283,7 @@ constrain_tiling (MetaWindow         *window,
   /* Check min size constraints; max size constraints are ignored as for
    * maximized windows.
    */
-  get_size_limits (window, &min_size, &max_size);
+  get_size_limits (window, info, &min_size, &max_size);
   hminbad = target_size.width < min_size.width;
   vminbad = target_size.height < min_size.height;
   if (hminbad || vminbad)
@@ -1298,7 +1326,7 @@ constrain_fullscreen (MetaWindow         *window,
 
   monitor = info->entire_monitor;
 
-  get_size_limits (window, &min_size, &max_size);
+  get_size_limits (window, info, &min_size, &max_size);
   too_big =   !meta_rectangle_could_fit_rect (&monitor, &min_size);
   too_small = !meta_rectangle_could_fit_rect (&max_size, &monitor);
   if (too_big || too_small)
@@ -1365,10 +1393,17 @@ constrain_size_increments (MetaWindow         *window,
    * violate minimum size constraints; fix the adjustment if this
    * happens.
    */
-  if (new_width  < window->size_hints.min_width)
-    new_width  += ((window->size_hints.min_width  - new_width)/wi  + 1)*wi;
-  if (new_height < window->size_hints.min_height)
-    new_height += ((window->size_hints.min_height - new_height)/hi + 1)*hi;
+  {
+    MetaRectangle min_size, max_size;
+
+    get_size_limits (window, info, &min_size, &max_size);
+    meta_window_frame_rect_to_client_rect (window, &min_size, &min_size);
+
+    if (new_width  < min_size.width)
+      new_width  += ((min_size.width  - new_width + wi - 1) / wi) * wi;
+    if (new_height < min_size.height)
+      new_height += ((min_size.height - new_height + hi - 1) / hi) * hi;
+  }
 
   {
     client_rect.width = new_width;
@@ -1412,7 +1447,7 @@ constrain_size_limits (MetaWindow         *window,
     return TRUE;
 
   /* Determine whether constraint is already satisfied; exit if it is */
-  get_size_limits (window, &min_size, &max_size);
+  get_size_limits (window, info, &min_size, &max_size);
   /* We ignore max-size limits for maximized windows; see #327543 */
   if (window->maximized_horizontally)
     max_size.width = MAX (max_size.width, info->current.width);
@@ -1604,7 +1639,7 @@ do_screen_and_monitor_relative_constraints (
 
   /* Determine whether constraint applies; exit if it doesn't */
   how_far_it_can_be_smushed = info->current;
-  get_size_limits (window, &min_size, &max_size);
+  get_size_limits (window, info, &min_size, &max_size);
 
   if (info->action_type != ACTION_MOVE)
     {
