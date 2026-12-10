@@ -7,8 +7,12 @@
 #include <fcitx-utils/standardpaths.h>
 #include <fcitx/candidatelist.h>
 #include <fcitx/inputcontext.h>
+#include <fcitx/inputcontextmanager.h>
+#include <fcitx/inputmethodmanager.h>
 #include <fcitx/inputpanel.h>
+#include <fcitx/userinterfacemanager.h>
 
+#include <algorithm>
 #include <memory>
 
 namespace fcitx {
@@ -78,6 +82,14 @@ void VietnameseState::reset() {
     ic_->inputPanel().reset();
     ic_->updatePreedit();
     ic_->updateUserInterface(UserInterfaceComponent::InputPanel);
+}
+
+void VietnameseState::finishComposition() {
+    if (!buffer_.empty() || !selectedParts_.empty()) {
+        commitBinhAmAndClear(false);
+    } else if (!telexEngine_.empty()) {
+        commitDirectAndClear();
+    }
 }
 
 void VietnameseState::commitDirectAndClear() {
@@ -415,7 +427,69 @@ VietnameseAddon::VietnameseAddon(Instance *instance)
     if (!dictPath.empty()) {
         binhAmEngine_.loadDictionary(dictPath.string());
     }
+
+    constexpr VietnameseInputMode modes[]{
+        VietnameseInputMode::Telex, VietnameseInputMode::VNI,
+        VietnameseInputMode::BinhAm};
+    const char *labels[]{_("Telex"), _("VNI"), _("Bính âm")};
+    for (size_t i = 0; i < modeActions_.size(); ++i) {
+        auto &action = modeActions_[i];
+        action.setShortText(labels[i]);
+        action.setCheckable(true);
+        action.connect<SimpleAction::Activated>(
+            [this, mode = modes[i]](InputContext *ic) {
+                if (*config_.inputMode != mode) {
+                    instance_->inputContextManager().foreach(
+                        [this](InputContext *context) {
+                            context->propertyFor(&factory_)->finishComposition();
+                            return true;
+                        });
+                    config_.inputMode.setValue(mode);
+                    safeSaveAsIni(config_, "conf/vietnamese.conf");
+                    applyConfigToEngines();
+                }
+                instance_->setCurrentInputMethod(ic, "vietnamese", false);
+            });
+        instance_->userInterfaceManager().registerAction(&action);
+        modeMenu_.addAction(&action);
+    }
+    modeMenuAction_.setShortText(_("Kiểu gõ"));
+    modeMenuAction_.setMenu(&modeMenu_);
+    instance_->userInterfaceManager().registerAction(&modeMenuAction_);
     reloadConfig();
+
+    contextCreated_ = instance_->watchEvent<EventType::InputContextCreated>(
+        EventWatcherPhase::Default,
+        [this](InputContextCreatedEvent &event) {
+            updateModeMenu(event.inputContext());
+        });
+    groupChanged_ = instance_->watchEvent<EventType::InputMethodGroupChanged>(
+        EventWatcherPhase::Default, [this](InputMethodGroupChangedEvent &) {
+            instance_->inputContextManager().foreach([this](InputContext *ic) {
+                updateModeMenu(ic);
+                return true;
+            });
+        });
+    instance_->inputContextManager().foreach([this](InputContext *ic) {
+        updateModeMenu(ic);
+        return true;
+    });
+}
+
+void VietnameseAddon::updateModeMenu(InputContext *ic) {
+    const auto &manager = instance_->inputMethodManager();
+    const bool hasVietnamese =
+        manager.groupCount() > 0 &&
+        std::ranges::any_of(manager.currentGroup().inputMethodList(),
+                            [](const InputMethodGroupItem &item) {
+                                return item.name() == "vietnamese";
+                            });
+    if (hasVietnamese) {
+        ic->statusArea().addAction(StatusGroup::AfterInputMethod,
+                                   &modeMenuAction_);
+    } else {
+        ic->statusArea().removeAction(&modeMenuAction_);
+    }
 }
 
 void VietnameseAddon::applyConfigToEngines() {
@@ -423,6 +497,13 @@ void VietnameseAddon::applyConfigToEngines() {
     opts.modernTonePlacement = *config_.modernTone;
     opts.maxCandidates = 60;
     binhAmEngine_.setOptions(opts);
+    for (size_t i = 0; i < modeActions_.size(); ++i) {
+        modeActions_[i].setChecked(i == static_cast<size_t>(*config_.inputMode));
+    }
+    instance_->inputContextManager().foreach([this](InputContext *ic) {
+        modeMenuAction_.update(ic);
+        return true;
+    });
 }
 
 void VietnameseAddon::reloadConfig() {

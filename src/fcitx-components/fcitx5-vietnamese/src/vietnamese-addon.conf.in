@@ -4,7 +4,7 @@ Category=InputMethod
 Version=@PROJECT_VERSION@
 Library=libvietnamese
 Type=@FCITX_ADDON_TYPE@
-OnDemand=True
+OnDemand=False
 Configurable=True
 
 [Addon/Dependencies]

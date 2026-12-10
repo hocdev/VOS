@@ -12,12 +12,16 @@
 #include <fcitx-config/iniparser.h>
 #include <fcitx-utils/i18n.h>
 #include <fcitx-utils/key.h>
+#include <fcitx/action.h>
 #include <fcitx/addonfactory.h>
 #include <fcitx/addonmanager.h>
 #include <fcitx/inputcontextproperty.h>
 #include <fcitx/inputmethodengine.h>
 #include <fcitx/instance.h>
+#include <fcitx/menu.h>
 
+#include <array>
+#include <memory>
 #include <string>
 #include <vector>
 
@@ -57,6 +61,7 @@ public:
 
     void keyEvent(KeyEvent &event);
     void reset();
+    void finishComposition();
     void syncOptions();
     void selectCandidate(const std::string &text, size_t consumedLen,
                          bool allowTrailingSpace);
@@ -106,12 +111,18 @@ public:
 
 private:
     void applyConfigToEngines();
+    void updateModeMenu(InputContext *ic);
 
     Instance *instance_;
     VietnameseConfig config_;
     vos::vietnamese::VietnamesePinyinEngine binhAmEngine_;
     FactoryFor<VietnameseState> factory_;
     KeyList selectionKeys_;
+    std::array<SimpleAction, 3> modeActions_;
+    Menu modeMenu_;
+    SimpleAction modeMenuAction_;
+    std::unique_ptr<HandlerTableEntry<EventHandler>> contextCreated_;
+    std::unique_ptr<HandlerTableEntry<EventHandler>> groupChanged_;
 };
 
 class VietnameseFactory : public AddonFactory {

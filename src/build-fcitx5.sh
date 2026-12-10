@@ -105,7 +105,7 @@ rm -rf "$stage/usr/include" "$lib/cmake" "$lib/pkgconfig" "$stage/usr/share/pkgc
 find "$lib" -maxdepth 1 -type l -name '*.so' -delete
 cat >"$stage/DEBIAN/control" <<EOF
 Package: fcitx5
-Version: 5.1.25-1+vos5
+Version: 5.1.25-1+vos7
 Architecture: $(dpkg-architecture -qDEB_HOST_ARCH)
 Maintainer: VOS Desktop
 Section: utils
@@ -119,4 +119,4 @@ Description: Fcitx 5 input framework with Vietnamese input method for VOS
  GTK and Qt frontends, and the Qt configuration tool.
 EOF
 
-dpkg-deb --root-owner-group --build "$stage" "$output/fcitx5_5.1.25-1+vos5_$(dpkg-architecture -qDEB_HOST_ARCH).deb"
+dpkg-deb --root-owner-group --build "$stage" "$output/fcitx5_5.1.25-1+vos7_$(dpkg-architecture -qDEB_HOST_ARCH).deb"

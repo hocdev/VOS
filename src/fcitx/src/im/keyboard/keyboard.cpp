@@ -263,7 +263,8 @@ std::vector<InputMethodEntry> KeyboardEngine::listInputMethods() {
                                : layoutInfo.name;
         auto name = _("Keyboard - {0}", description);
         auto uniqueName = imNamePrefix + layoutInfo.name;
-        if (uniqueName == "keyboard-us") {
+        const bool isUs = uniqueName == "keyboard-us";
+        if (isUs) {
             usExists = true;
         }
         result.push_back(
@@ -271,7 +272,7 @@ std::vector<InputMethodEntry> KeyboardEngine::listInputMethods() {
                           .setLabel(layoutInfo.shortDescription.empty()
                                         ? layoutInfo.name
                                         : layoutInfo.shortDescription)
-                          .setIcon("input-keyboard")
+                          .setIcon(isUs ? "vos-input-us" : "input-keyboard")
                           .setConfigurable(true)));
         for (const auto &variantInfo : layoutInfo.variantInfos) {
             auto language = findBestLanguage(isoCodes, variantInfo.description,
@@ -317,7 +318,8 @@ std::vector<InputMethodEntry> KeyboardEngine::listInputMethods() {
             const auto *label =
                 config.valueByPath(stringutils::joinPath(uniqueName, "Label"));
             if (desc && lang && label) {
-                if (uniqueName == "keyboard-us") {
+                const bool isUs = uniqueName == "keyboard-us";
+                if (isUs) {
                     usExists = true;
                 }
                 result.push_back(
@@ -325,7 +327,8 @@ std::vector<InputMethodEntry> KeyboardEngine::listInputMethods() {
                                                _("{0} (Not Available)", *desc),
                                                *lang, "keyboard")
                                   .setLabel(*label)
-                                  .setIcon("input-keyboard")));
+                                  .setIcon(isUs ? "vos-input-us"
+                                                : "input-keyboard")));
             }
         }
     } else {
@@ -347,7 +350,7 @@ std::vector<InputMethodEntry> KeyboardEngine::listInputMethods() {
         result.push_back(std::move(
             InputMethodEntry("keyboard-us", _("Keyboard"), "en", "keyboard")
                 .setLabel("en")
-                .setIcon("input-keyboard")
+                .setIcon("vos-input-us")
                 .setConfigurable(true)));
     }
     return result;
