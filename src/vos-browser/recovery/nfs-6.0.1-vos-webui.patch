@@ -23,24 +23,10 @@ diff --git a/resources/first-run-animation.js b/resources/first-run-animation.js
 index d90f54d..f0777f3 100644
 --- a/resources/first-run-animation.js
 +++ b/resources/first-run-animation.js
-@@ -1,29 +1,110 @@
+@@ -1,5 +1,68 @@
  var _timeout;
  var _delay = 3000;
- 
--var ani_list = [];
--for (var i = 0; i <= 6; i++) {
--  var div = document.createElement("div");
--  div.id = 'container_0' + i;
--  div.className = "section";
--  document.querySelector("#fp").appendChild(div);
--  var ani = bodymovin.loadAnimation({
--    container: div,
--    renderer: 'svg',
--    loop: false,
--    autoplay: false,
--    path: 'bm/0' + i + '/0' + i + '.json',
--  });
--  ani.addEventListener('complete', function () {
++
 +var _lang = ((document.documentElement && document.documentElement.lang) || navigator.language || 'en').toLowerCase();
 +var _locale = _lang.indexOf('vi') === 0 ? 'vi' : (_lang.indexOf('zh') === 0 ? 'zh' : 'en');
 +
@@ -97,96 +83,39 @@ index d90f54d..f0777f3 100644
 +  if (typeof node.t === 'string' && Object.prototype.hasOwnProperty.call(dict, node.t)) {
 +    node.t = dict[node.t];
 +  }
-+  if (_locale !== 'zh' && typeof node.f === 'string' && node.f.indexOf('MicrosoftYaHei') === 0) {
-+    node.f = 'Noto Sans';
-+  }
 +  for (var key in node) {
 +    if (Object.prototype.hasOwnProperty.call(node, key)) {
 +      _localizeLottie(node[key]);
 +    }
 +  }
 +}
-+
-+var ani_list = new Array(7);
-+var current_index = 0;
-+
-+function _playIndex(idx) {
-+  current_index = idx;
-+  if (ani_list[idx]) {
+ 
+ var ani_list = [];
+ for (var i = 0; i <= 6; i++) {
+@@ -14,6 +77,9 @@
+     autoplay: false,
+     path: 'bm/0' + i + '/0' + i + '.json',
+   });
++  ani.addEventListener('config_ready', function () {
++    _localizeLottie(this.animationData);
++  }.bind(ani));
+   ani.addEventListener('complete', function () {
      clearTimeout(_timeout);
--    _timeout = setTimeout(function () {
--      fullpage_api.moveSectionDown();
--    }, _delay);
--  });
--  // ani.addEventListener('error', function(error) {
--  //   console.log(error)
--  // });
--  ani_list.push(ani);
-+    ani_list[idx].goToAndPlay(0, true);
-+  }
-+}
-+
-+for (var i = 0; i <= 6; i++) {
-+  (function(idx) {
-+    var div = document.createElement('div');
-+    div.id = 'container_0' + idx;
-+    div.className = 'section';
-+    document.querySelector('#fp').appendChild(div);
-+    fetch('bm/0' + idx + '/0' + idx + '.json')
-+      .then(function(r) { return r.json(); })
-+      .then(function(json) {
-+        _localizeLottie(json);
-+        var ani = bodymovin.loadAnimation({
-+          container: div,
-+          renderer: 'svg',
-+          loop: false,
-+          autoplay: idx === current_index,
-+          animationData: json,
-+          assetsPath: 'bm/0' + idx + '/'
-+        });
-+        ani.addEventListener('complete', function() {
-+          clearTimeout(_timeout);
-+          _timeout = setTimeout(function() {
-+            fullpage_api.moveSectionDown();
-+          }, _delay);
-+        });
-+        ani_list[idx] = ani;
-+      });
-+  })(i);
- }
- 
- var ani_bg = bodymovin.loadAnimation({
-@@ -31,23 +112,23 @@ var ani_bg = bodymovin.loadAnimation({
-   renderer: 'svg',
-   loop: true,
-   autoplay: true,
--  path: 'bm/bg/bg.json',
-+  path: 'bm/bg/bg.json'
- });
- 
- var fp = new fullpage('#fp', {
-   navigation: true,
+     _timeout = setTimeout(function () {
+@@ -39,7 +105,7 @@
    navigationPosition: 'right',
    loopBottom: true,
--  onLeave: function (origin, destination, direction, trigger) {
+   onLeave: function (origin, destination, direction, trigger) {
 -    ani_list[destination.index].stop();
--  },
--  afterLoad: function (origin, destination, direction) {
--    clearTimeout(_timeout);
--    ani_list[destination.index].play();
-+  onLeave: function(origin, destination) {
-+    if (ani_list[destination.index]) {
-+      ani_list[destination.index].stop();
-+    }
++    ani_list[origin.index].stop();
    },
-+  afterLoad: function(origin, destination) {
-+    _playIndex(destination.index);
-+  }
+   afterLoad: function (origin, destination, direction) {
+     clearTimeout(_timeout);
+@@ -48,6 +114,5 @@
  });
  
--document.querySelector("#btn_go").addEventListener("click", function() {
+ document.querySelector("#btn_go").addEventListener("click", function() {
 -  // chrome.send('handleUserDecline');
 -  window.location.replace('chrome://newtab');
-+document.querySelector('#btn_go').addEventListener('click', function() {
 +  window.location.replace('vosbrowser://newtab');
  });

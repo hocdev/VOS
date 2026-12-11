@@ -18,6 +18,7 @@ archive="$work/vos-browser-opt.tar.xz"
 cat "$pkg_src/payload"/vos-browser-opt.tar.xz.part* > "$archive"
 (cd "$work" && sha256sum -c "$pkg_src/payload/SHA256SUMS")
 tar --exclude="locales/zh-*.pak" -xJf "$archive" -C "$stage/opt/vos-browser"
+python3 -B "$pkg_src/recovery/install_welcome_resource.py" "$stage/opt/vos-browser/resources.pak"
 
 for icon in "$stage/opt/vos-browser/icons/product_logo_"*.png; do
     [ -f "$icon" ] || continue
@@ -27,4 +28,5 @@ for icon in "$stage/opt/vos-browser/icons/product_logo_"*.png; do
 done
 
 chmod 0755 "$stage"
-dpkg-deb --root-owner-group --build "$stage" "$output/vos-browser_6.0.1-m3+16vos6_$(dpkg-architecture -qDEB_HOST_ARCH).deb"
+version=$(sed -n 's/^Version: //p' "$stage/DEBIAN/control")
+dpkg-deb --root-owner-group --build "$stage" "$output/vos-browser_${version}_$(dpkg-architecture -qDEB_HOST_ARCH).deb"

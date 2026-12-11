@@ -53,6 +53,10 @@ def patch_resources(data, reference):
             raise ValueError(f"Missing NFS resource {resource_id}")
         resources[resource_id] = reference_resources[resource_id]
 
+    return write_pack(header, alias_table, resources)
+
+
+def write_pack(header, alias_table, resources):
     offsets = bytearray()
     position = 12 + (len(resources) + 1) * 6 + len(alias_table)
     for resource_id, resource in resources.items():
