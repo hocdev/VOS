@@ -58,10 +58,9 @@ bản build có thể tạo bộ ID GRIT khác nhau.
   tệp gốc `.gn`. Ca kiểm thử WebCrypto trong Chromium và tương thích thiết
   bị SKF còn chờ xác minh.
 
-Để đối chiếu bản phát hành hiện tại, `replay_nfs_payload.py` tái tạo payload
-VOS từ thư mục trình duyệt trích từ ISO và dữ liệu tham chiếu trong repo.
-Kết quả đối chiếu khớp SHA-256 của cả 34 tệp trong payload, gồm binary,
-gói tài nguyên, icon và locale tiếng Việt.
+Danh sách gói của ISO vẫn yêu cầu `vos-browser`. Hiện bước build gói VOS
+không tạo `.deb` cho trình duyệt. Để tạo ISO có trình duyệt, cần cung cấp
+gói `vos-browser` từ quy trình build và đóng gói riêng.
 
 ## Kiểm tra bổ sung SM2, SM4, TLCP và SKF
 
