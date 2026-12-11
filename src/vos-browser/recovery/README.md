@@ -67,8 +67,8 @@ bản build có thể tạo bộ ID GRIT khác nhau.
   tệp gốc `.gn`. Ca kiểm thử WebCrypto trong Chromium và tương thích thiết
   bị SKF còn chờ xác minh.
 
-ISO tạm dùng Firefox ESR và gói tiếng Việt của Debian Bookworm trong lúc
-quy trình biên dịch và đóng gói VOS Browser từ source còn đang phục dựng.
+Danh sách gói ISO bỏ trống trình duyệt trong lúc quy trình biên dịch và
+đóng gói VOS Browser từ source còn đang phục dựng.
 
 ## Kiểm tra bổ sung SM2, SM4, TLCP và SKF
 
