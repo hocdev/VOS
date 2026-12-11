@@ -35,6 +35,7 @@ cc -I"$gmssl_source/include" "$recovery/test_gmssl_sm2_sm4.c" \
 
 patches=("$recovery/chromium-159-vos-branding.patch"
          "$recovery/chromium-159-gmssl-webcrypto.patch"
+         "$recovery/chromium-159-gmssl-sm2-sign.patch"
          "$recovery/chromium-159-vos-intro.patch")
 for patch in "${patches[@]}"; do
     if ! git apply --reverse --check "$patch" 2>/dev/null; then
@@ -45,4 +46,5 @@ cp -a "$recovery/branding-assets/chrome/." chrome/
 
 gn gen out/vos-recovery --args='target_os="linux" target_cpu="x64" is_debug=false symbol_level=0'
 autoninja -C out/vos-recovery chrome components_unittests
-out/vos-recovery/components_unittests --gtest_filter='WebCryptoShaTest.*'
+out/vos-recovery/components_unittests \
+    --gtest_filter='WebCryptoShaTest.*:WebCryptoSm2SignTest.*'

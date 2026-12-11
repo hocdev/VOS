@@ -35,8 +35,11 @@ Patch `chromium-159-vos-intro.patch` đưa bảy màn tiếng Việt và tiếng
 vào thành phần intro của Chromium 159. Nút Get Started dùng lại luồng
 tiếp tục của Chromium. Phiên bản này dùng nội dung HTML và CSS. Source
 `welcome.js` giữ bản sửa Lottie cũ để tham chiếu trong quá trình chuyển
-hoạt ảnh. TLCP, SKF và WebCrypto SM2 còn thiếu mã tích hợp trong Chromium
-159. Gói ISO chờ bản trình duyệt mới được biên dịch và kiểm chứng từ source.
+hoạt ảnh. Patch thử nghiệm `chromium-159-gmssl-sm2-sign.patch` thêm
+`SM2_SIGN` với khóa tạo trong trình duyệt, chữ ký DER và định danh mặc
+định của GmSSL. Cần đối chiếu API này với NFS và chạy kiểm thử Chromium.
+TLCP và SKF còn thiếu mã tích hợp trong Chromium 159. Gói ISO chờ bản
+trình duyệt mới được biên dịch và kiểm chứng từ source.
 
 ## Kết quả kiểm thử
 
