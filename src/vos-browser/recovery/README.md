@@ -14,48 +14,29 @@ ISO `NFSDesktop-5.0-G240-251209-amd64.iso` chứa NFS Browser
 | Cài đặt | Mục 17481 gắn công tắc vào `support_gmssl.enabled` và gọi `GetNfsLicenseStatus`. | Xác định điều kiện bật tương ứng với phản hồi gốc. |
 | WebCrypto | Binary có dấu vết khởi tạo cho `SM2`, `SM2_ECB`, `SM2_SIGN`, `SM3` và `SM4_CBC`. | Xác minh tên thuật toán qua JavaScript, tham số, định dạng khóa và thao tác cho từng thuật toán. |
 
-## Patch thử nghiệm
+## Nền Chromium Stable 159
 
-`chromium-105-gmssl-sm3.patch` nối thao tác băm `SM3` từ Blink đến hàm
-`sm3_digest` của GmSSL. API thử nghiệm là
-`crypto.subtle.digest("SM3", data)`. Patch giữ nguyên ID các thuật toán có
-sẵn và chỉ biên dịch mô-đun SM3 vào đích WebCrypto. Patch có ca kiểm thử cho
-`abc` và đầu vào rỗng.
-
-Trong checkout Chromium đầy đủ ở commit
-`86e3b2265a746d90ce9333eaadf697d90205a106`, sau khi đồng bộ phụ thuộc bằng
-`gclient`, chuẩn bị và áp dụng patch trên Linux như sau. Đặt
-`VOS_RECOVERY` thành đường dẫn tuyệt đối tới thư mục này.
+Script `build-chromium159-source.sh` ghim Chromium `159.0.8154.58`
+(`dddaafb376caed960222ec039fe068737c3bb2db`) và GmSSL 3.1.0. Trên
+Linux có `depot_tools` và các phụ thuộc Chromium, chạy từ workspace VOS:
 
 ```sh
-git clone https://github.com/guanzhi/GmSSL.git third_party/gmssl/src
-git -C third_party/gmssl/src checkout --detach f48e05164fe275d6b596e1248627871491ddcbbd
-git apply --check "$VOS_RECOVERY/chromium-105-gmssl-sm3.patch"
-git apply "$VOS_RECOVERY/chromium-105-gmssl-sm3.patch"
-git apply "$VOS_RECOVERY/chromium-105-vos-branding.patch"
-cp -a "$VOS_RECOVERY/branding-assets/chrome/." chrome/
-gn gen out/vos-recovery --args='is_debug=false target_cpu="x64"'
-autoninja -C out/vos-recovery chrome components_unittests
-out/vos-recovery/components_unittests --gtest_filter=WebCryptoShaTest.*
+bash src/vos-browser/recovery/build-chromium159-source.sh /path/to/linux/build
 ```
 
-Các lệnh trên dành cho bản thử nghiệm Chromium với nhận diện VOS và SM3.
-Các icon PNG là tài nguyên đầu vào của GRIT. Script
-`build-chromium105-source.sh` đồng bộ source, chạy hook và build cùng cấu
-hình thử nghiệm từ thư mục Linux có `depot_tools` trên PATH và các gói
-phụ thuộc Chromium đã được cài đặt.
+Script đồng bộ source, build GmSSL, chạy ca kiểm thử thư viện SM2/SM4,
+rồi áp dụng các patch branding và WebCrypto của Chromium 159 trước
+khi chạy GN/Ninja. Các icon PNG là tài nguyên đầu vào của GRIT. Patch
+WebCrypto đăng ký `SM3` cho thao tác digest và `SM4_CBC` cho tạo khóa
+128 bit, nhập/xuất khóa raw, mã hóa và giải mã CBC với IV 16 byte.
+Các patch mang số 105 được giữ làm tham chiếu phục dựng.
 
-Script cũng áp dụng `chromium-105-gmssl-sm4-cbc.patch` sau patch SM3.
-Patch thử nghiệm đăng ký tên `SM4_CBC` với Blink và nối WebCrypto với
-thư viện GmSSL được biên dịch trong cùng quy trình. Phạm vi hiện tại gồm
-tạo khóa 128 bit, nhập/xuất khóa `raw`, mã hóa và giải mã CBC với IV
-16 byte. Cần xác minh giao diện JavaScript và định dạng khóa với bản NFS.
-TLCP, SKF và WebCrypto SM2 còn cần phần tích hợp Chromium. Source
-`welcome.js` chứa bản sửa bảy màn, còn cây GRIT và đường dẫn WebUI
-tương ứng của NFS chưa được phục dựng trong checkout Chromium.
-Các tài nguyên WebUI NFS còn phụ thuộc vào mã xử lý native của NFS. Việc
-kiểm tra các tài nguyên chỉ áp dụng cho đúng binary đi kèm chúng, vì mỗi
-bản build có thể tạo bộ ID GRIT khác nhau.
+Patch `chromium-159-vos-intro.patch` đưa bảy màn tiếng Việt và tiếng Anh
+vào thành phần intro của Chromium 159. Nút Get Started dùng lại luồng
+tiếp tục của Chromium. Phiên bản này dùng nội dung HTML và CSS. Source
+`welcome.js` giữ bản sửa Lottie cũ để tham chiếu trong quá trình chuyển
+hoạt ảnh. TLCP, SKF và WebCrypto SM2 còn thiếu mã tích hợp trong Chromium
+159. Gói ISO chờ bản trình duyệt mới được biên dịch và kiểm chứng từ source.
 
 ## Kết quả kiểm thử
 
@@ -63,7 +44,7 @@ bản build có thể tạo bộ ID GRIT khác nhau.
   đủ một khối 64 byte. Mã SM3 cũng biên dịch cho Linux amd64.
 - GmSSL 3.1.0 truyền dữ liệu khứ hồi qua TLCP trên loopback với hai chứng
   thư ký và mã hóa. Máy khách từ chối chuỗi chứng thư khi dùng CA khác.
-- GN dừng ở bước tạo cấu hình build Chromium vì cây source hiện có thiếu
+- Trong lần thử trên Chromium 105, GN dừng vì checkout thử nghiệm thiếu
   tệp gốc `.gn`. Ca kiểm thử WebCrypto trong Chromium và tương thích thiết
   bị SKF còn chờ xác minh.
 

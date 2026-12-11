@@ -3,7 +3,7 @@ set -euo pipefail
 
 recovery=$(cd "$(dirname "$0")" && pwd)
 build_root=${1:?Đường dẫn tuyệt đối tới thư mục build trên Linux}
-chromium=86e3b2265a746d90ce9333eaadf697d90205a106
+chromium=dddaafb376caed960222ec039fe068737c3bb2db  # 159.0.8154.58
 gmssl=f48e05164fe275d6b596e1248627871491ddcbbd
 
 mkdir -p "$build_root"
@@ -33,9 +33,9 @@ cc -I"$gmssl_source/include" "$recovery/test_gmssl_sm2_sm4.c" \
     "$gmssl_build/bin/libgmssl.a" -ldl -o "$gmssl_build/test-gmssl-sm2-sm4"
 "$gmssl_build/test-gmssl-sm2-sm4"
 
-patches=("$recovery/chromium-105-vos-branding.patch"
-         "$recovery/chromium-105-gmssl-sm3.patch"
-         "$recovery/chromium-105-gmssl-sm4-cbc.patch")
+patches=("$recovery/chromium-159-vos-branding.patch"
+         "$recovery/chromium-159-gmssl-webcrypto.patch"
+         "$recovery/chromium-159-vos-intro.patch")
 for patch in "${patches[@]}"; do
     if ! git apply --reverse --check "$patch" 2>/dev/null; then
         git apply "$patch"

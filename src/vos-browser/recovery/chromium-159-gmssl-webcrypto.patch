@@ -1,0 +1,430 @@
+diff --git a/components/webcrypto/BUILD.gn b/components/webcrypto/BUILD.gn
+index 78f99a9..76a29c8 100644
+--- a/components/webcrypto/BUILD.gn
++++ b/components/webcrypto/BUILD.gn
+@@ -49,6 +49,7 @@ static_library("webcrypto") {
+     "algorithms/secret_key_util.cc",
+     "algorithms/secret_key_util.h",
+     "algorithms/sha.cc",
++    "algorithms/sm4_cbc.cc",
+     "algorithms/util.cc",
+     "algorithms/util.h",
+     "algorithms/x25519.cc",
+@@ -72,6 +73,7 @@ static_library("webcrypto") {
+     "//crypto",
+     "//third_party/blink/public:blink_headers",
+     "//third_party/boringssl",
++    "//third_party/gmssl:sm3",
+   ]
+ }
+ 
+diff --git a/components/webcrypto/algorithm_registry.cc b/components/webcrypto/algorithm_registry.cc
+index 25b0abc..48d7be2 100644
+--- a/components/webcrypto/algorithm_registry.cc
++++ b/components/webcrypto/algorithm_registry.cc
+@@ -11,6 +11,8 @@
+ 
+ namespace webcrypto {
+ 
++std::unique_ptr<AlgorithmImplementation> CreateSm4CbcImplementation();
++
+ namespace {
+ 
+ // This class is used as a singleton. All methods must be threadsafe.
+@@ -18,6 +20,7 @@ class AlgorithmRegistry {
+  public:
+   AlgorithmRegistry()
+       : sha_(CreateShaImplementation()),
++        sm4_cbc_(CreateSm4CbcImplementation()),
+         aes_gcm_(CreateAesGcmImplementation()),
+         aes_cbc_(CreateAesCbcImplementation()),
+         aes_ctr_(CreateAesCtrImplementation()),
+@@ -44,7 +47,10 @@ class AlgorithmRegistry {
+       case blink::kWebCryptoAlgorithmIdSha256:
+       case blink::kWebCryptoAlgorithmIdSha384:
+       case blink::kWebCryptoAlgorithmIdSha512:
++      case blink::kWebCryptoAlgorithmIdSm3:
+         return sha_.get();
++      case blink::kWebCryptoAlgorithmIdSm4Cbc:
++        return sm4_cbc_.get();
+       case blink::kWebCryptoAlgorithmIdAesGcm:
+         return aes_gcm_.get();
+       case blink::kWebCryptoAlgorithmIdAesCbc:
+@@ -91,6 +97,7 @@ class AlgorithmRegistry {
+ 
+  private:
+   const std::unique_ptr<AlgorithmImplementation> sha_;
++  const std::unique_ptr<AlgorithmImplementation> sm4_cbc_;
+   const std::unique_ptr<AlgorithmImplementation> aes_gcm_;
+   const std::unique_ptr<AlgorithmImplementation> aes_cbc_;
+   const std::unique_ptr<AlgorithmImplementation> aes_ctr_;
+diff --git a/components/webcrypto/algorithms/sha.cc b/components/webcrypto/algorithms/sha.cc
+index 87741d1..01e0242 100644
+--- a/components/webcrypto/algorithms/sha.cc
++++ b/components/webcrypto/algorithms/sha.cc
+@@ -12,6 +12,7 @@
+ #include "components/webcrypto/algorithms/util.h"
+ #include "components/webcrypto/status.h"
+ #include "crypto/openssl_util.h"
++#include "gmssl/sm3.h"
+ #include "third_party/boringssl/src/include/openssl/digest.h"
+ 
+ namespace webcrypto {
+@@ -23,6 +24,13 @@ class ShaImplementation : public AlgorithmImplementation {
+   Status Digest(const blink::WebCryptoAlgorithm& algorithm,
+                 base::span<const uint8_t> data,
+                 std::vector<uint8_t>* buffer) const override {
++    if (algorithm.Id() == blink::kWebCryptoAlgorithmIdSm3) {
++      uint8_t digest[SM3_DIGEST_SIZE];
++      sm3_digest(data.data(), data.size(), digest);
++      buffer->assign(digest, digest + SM3_DIGEST_SIZE);
++      return Status::Success();
++    }
++
+     bssl::ScopedEVP_MD_CTX digest_context;
+     crypto::OpenSSLErrStackTracer err_tracer(FROM_HERE);
+ 
+diff --git a/components/webcrypto/algorithms/sha_unittest.cc b/components/webcrypto/algorithms/sha_unittest.cc
+index 5da22a3..dd09c98 100644
+--- a/components/webcrypto/algorithms/sha_unittest.cc
++++ b/components/webcrypto/algorithms/sha_unittest.cc
+@@ -20,6 +20,24 @@ namespace {
+ 
+ class WebCryptoShaTest : public WebCryptoTestBase {};
+ 
++TEST_F(WebCryptoShaTest, Sm3KnownVectors) {
++  const auto algorithm =
++      blink::WebCryptoAlgorithm::AdoptParamsAndCreate(
++          blink::kWebCryptoAlgorithmIdSm3, nullptr);
++  const std::vector<uint8_t> abc = {'a', 'b', 'c'};
++  std::vector<uint8_t> output;
++  ASSERT_EQ(Status::Success(), Digest(algorithm, abc, &output));
++  EXPECT_BYTES_EQ_HEX(
++      "66c7f0f462eeedd9d1f2d46bdc10e4e24167c4875cf2f7a2297da02b8f4ba8e0",
++      output);
++
++  ASSERT_EQ(Status::Success(), Digest(algorithm, {}, &output));
++  EXPECT_BYTES_EQ_HEX(
++      "1ab21d8355cfa17f8e61194831e81a8f22bec8c728fefb747ed035eb5082aa2b",
++      output);
++}
++
++
+ TEST_F(WebCryptoShaTest, DigestSampleSets) {
+   base::ListValue tests = ReadJsonTestFileAsList("sha.json");
+ 
+diff --git a/components/webcrypto/algorithms/sm4_cbc.cc b/components/webcrypto/algorithms/sm4_cbc.cc
+new file mode 100644
+index 0000000..d56e54b
+--- /dev/null
++++ b/components/webcrypto/algorithms/sm4_cbc.cc
+@@ -0,0 +1,129 @@
++// Copyright 2026 The VOS Authors
++// Use of this source code is governed by a BSD-style license that can be
++// found in the LICENSE file.
++
++#include <limits>
++#include <memory>
++#include <utility>
++
++#include "components/webcrypto/algorithm_implementation.h"
++#include "components/webcrypto/algorithms/secret_key_util.h"
++#include "components/webcrypto/algorithms/util.h"
++#include "components/webcrypto/blink_key_handle.h"
++#include "components/webcrypto/status.h"
++#include "gmssl/sm4.h"
++#include "third_party/blink/public/platform/web_crypto_algorithm_params.h"
++#include "third_party/blink/public/platform/web_crypto_key_algorithm.h"
++#include "third_party/boringssl/src/include/openssl/mem.h"
++
++namespace webcrypto {
++namespace {
++
++constexpr unsigned kSm4KeyBits = SM4_KEY_SIZE * 8;
++constexpr blink::WebCryptoKeyUsageMask kSm4Usages =
++    blink::kWebCryptoKeyUsageEncrypt | blink::kWebCryptoKeyUsageDecrypt;
++
++Status Crypt(bool encrypt,
++             const blink::WebCryptoAlgorithm& algorithm,
++             const blink::WebCryptoKey& key,
++             base::span<const uint8_t> data,
++             std::vector<uint8_t>* output) {
++  const auto& iv = algorithm.AesCbcParams()->Iv();
++  const auto& bytes = GetSymmetricKeyData(key);
++  if (iv.size() != SM4_BLOCK_SIZE || bytes.size() != SM4_KEY_SIZE)
++    return Status::OperationError();
++  if (data.size() > std::numeric_limits<int>::max() - SM4_BLOCK_SIZE)
++    return Status::ErrorDataTooLarge();
++  if (!encrypt && (data.empty() || data.size() % SM4_BLOCK_SIZE))
++    return Status::OperationError();
++
++  std::vector<uint8_t> result(data.size() + SM4_BLOCK_SIZE);
++  SM4_KEY schedule;
++  size_t size = 0;
++  int status;
++  if (encrypt) {
++    sm4_set_encrypt_key(&schedule, bytes.data());
++    status = sm4_cbc_padding_encrypt(
++        &schedule, iv.data(), data.empty() ? iv.data() : data.data(),
++        data.size(), result.data(), &size);
++  } else {
++    sm4_set_decrypt_key(&schedule, bytes.data());
++    status = sm4_cbc_padding_decrypt(
++        &schedule, iv.data(), data.data(), data.size(), result.data(), &size);
++  }
++  OPENSSL_cleanse(&schedule, sizeof(schedule));
++  if (status != 1)
++    return Status::OperationError();
++  result.resize(size);
++  *output = std::move(result);
++  return Status::Success();
++}
++
++class Sm4CbcImplementation final : public AlgorithmImplementation {
++ public:
++  Status Encrypt(const blink::WebCryptoAlgorithm& algorithm,
++                 const blink::WebCryptoKey& key,
++                 base::span<const uint8_t> data,
++                 std::vector<uint8_t>* output) const override {
++    return Crypt(true, algorithm, key, data, output);
++  }
++
++  Status Decrypt(const blink::WebCryptoAlgorithm& algorithm,
++                 const blink::WebCryptoKey& key,
++                 base::span<const uint8_t> data,
++                 std::vector<uint8_t>* output) const override {
++    return Crypt(false, algorithm, key, data, output);
++  }
++
++  Status GenerateKey(const blink::WebCryptoAlgorithm& algorithm,
++                     bool extractable,
++                     blink::WebCryptoKeyUsageMask usages,
++                     GenerateKeyResult* result) const override {
++    const Status status = CheckKeyCreationUsages(kSm4Usages, usages);
++    if (status.IsError())
++      return status;
++    if (algorithm.AesKeyGenParams()->LengthBits() != kSm4KeyBits)
++      return Status::OperationError();
++    return GenerateWebCryptoSecretKey(
++        blink::WebCryptoKeyAlgorithm::CreateAes(algorithm.Id(), kSm4KeyBits),
++        extractable, usages, kSm4KeyBits, result);
++  }
++
++  Status ImportKey(blink::WebCryptoKeyFormat format,
++                   base::span<const uint8_t> data,
++                   const blink::WebCryptoAlgorithm& algorithm,
++                   bool extractable,
++                   blink::WebCryptoKeyUsageMask usages,
++                   blink::WebCryptoKey* key) const override {
++    if (format != blink::kWebCryptoKeyFormatRaw &&
++        format != blink::kWebCryptoKeyFormatRawSecret)
++      return Status::ErrorUnsupportedImportKeyFormat();
++    const Status status = CheckKeyCreationUsages(kSm4Usages, usages);
++    if (status.IsError())
++      return status;
++    if (data.size() != SM4_KEY_SIZE)
++      return Status::DataError();
++    return CreateWebCryptoSecretKey(
++        data,
++        blink::WebCryptoKeyAlgorithm::CreateAes(algorithm.Id(), kSm4KeyBits),
++        extractable, usages, key);
++  }
++
++  Status ExportKey(blink::WebCryptoKeyFormat format,
++                   const blink::WebCryptoKey& key,
++                   std::vector<uint8_t>* output) const override {
++    if (format != blink::kWebCryptoKeyFormatRaw &&
++        format != blink::kWebCryptoKeyFormatRawSecret)
++      return Status::ErrorUnsupportedExportKeyFormat();
++    *output = GetSymmetricKeyData(key);
++    return Status::Success();
++  }
++};
++
++}  // namespace
++
++std::unique_ptr<AlgorithmImplementation> CreateSm4CbcImplementation() {
++  return std::make_unique<Sm4CbcImplementation>();
++}
++
++}  // namespace webcrypto
+diff --git a/third_party/blink/public/platform/web_crypto_algorithm.h b/third_party/blink/public/platform/web_crypto_algorithm.h
+index 4080f0e..f41184b 100644
+--- a/third_party/blink/public/platform/web_crypto_algorithm.h
++++ b/third_party/blink/public/platform/web_crypto_algorithm.h
+@@ -87,7 +87,9 @@ enum WebCryptoAlgorithmId {
+   kWebCryptoAlgorithmIdMlKem768,
+   kWebCryptoAlgorithmIdMlKem1024,
+   kWebCryptoAlgorithmIdMlKem768X25519,
+-  kWebCryptoAlgorithmIdLast = kWebCryptoAlgorithmIdMlKem768X25519,
++  kWebCryptoAlgorithmIdSm3,
++  kWebCryptoAlgorithmIdSm4Cbc,
++  kWebCryptoAlgorithmIdLast = kWebCryptoAlgorithmIdSm4Cbc,
+ };
+ 
+ enum WebCryptoNamedCurve {
+diff --git a/third_party/blink/renderer/modules/crypto/normalize_algorithm.cc b/third_party/blink/renderer/modules/crypto/normalize_algorithm.cc
+index 56f0d10..22e8c12 100644
+--- a/third_party/blink/renderer/modules/crypto/normalize_algorithm.cc
++++ b/third_party/blink/renderer/modules/crypto/normalize_algorithm.cc
+@@ -77,6 +77,7 @@ using AlgorithmNameMappingArray =
+ // Must be sorted by length, and then by reverse string.
+ // Also all names must be upper case ASCII.
+ constexpr AlgorithmNameMappingArray kAlgorithmNameMappings = {{
++    {"SM3", 3, kWebCryptoAlgorithmIdSm3},
+     {"HMAC", 4, kWebCryptoAlgorithmIdHmac},
+     {"HKDF", 4, kWebCryptoAlgorithmIdHkdf},
+     {"ECDH", 4, kWebCryptoAlgorithmIdEcdh},
+@@ -90,6 +91,7 @@ constexpr AlgorithmNameMappingArray kAlgorithmNameMappings = {{
+     {"SHA-256", 7, kWebCryptoAlgorithmIdSha256},
+     {"ED25519", 7, kWebCryptoAlgorithmIdEd25519},
+     {"AES-CBC", 7, kWebCryptoAlgorithmIdAesCbc},
++    {"SM4_CBC", 7, kWebCryptoAlgorithmIdSm4Cbc},
+     {"AES-GCM", 7, kWebCryptoAlgorithmIdAesGcm},
+     {"AES-CTR", 7, kWebCryptoAlgorithmIdAesCtr},
+     {"RSA-PSS", 7, kWebCryptoAlgorithmIdRsaPss},
+@@ -602,8 +604,16 @@ bool ParseHash(v8::Isolate* isolate,
+   }
+ 
+   context.Add("hash");
+-  return ParseAlgorithmIdentifier(isolate, *raw_hash, kWebCryptoOperationDigest,
+-                                  hash, context, exception_state);
++  if (!ParseAlgorithmIdentifier(isolate, *raw_hash, kWebCryptoOperationDigest,
++                                hash, context, exception_state)) {
++    return false;
++  }
++  if (hash.Id() == kWebCryptoAlgorithmIdSm3) {
++    SetNotSupportedError(context.ToString("SM3 is supported only by digest"),
++                         exception_state);
++    return false;
++  }
++  return true;
+ }
+ 
+ // Defined by the WebCrypto spec as:
+diff --git a/third_party/blink/renderer/platform/exported/web_crypto_algorithm.cc b/third_party/blink/renderer/platform/exported/web_crypto_algorithm.cc
+index a706e06..f24855c 100644
+--- a/third_party/blink/renderer/platform/exported/web_crypto_algorithm.cc
++++ b/third_party/blink/renderer/platform/exported/web_crypto_algorithm.cc
+@@ -535,6 +535,44 @@ constexpr auto kAlgorithmIdToInfo = std::to_array<WebCryptoAlgorithmInfo>({
+          kWebCryptoAlgorithmParamsTypeNone,   // GetPublicKey
+          kWebCryptoAlgorithmParamsTypeNone,   // ExportKey
+      }},
++    {// Index 25
++     "SM3",
++     {
++         WebCryptoAlgorithmInfo::kUndefined,  // Encrypt
++         WebCryptoAlgorithmInfo::kUndefined,  // Decrypt
++         WebCryptoAlgorithmInfo::kUndefined,  // Sign
++         WebCryptoAlgorithmInfo::kUndefined,  // Verify
++         kWebCryptoAlgorithmParamsTypeNone,  // Digest
++         WebCryptoAlgorithmInfo::kUndefined,  // GenerateKey
++         WebCryptoAlgorithmInfo::kUndefined,  // ImportKey
++         WebCryptoAlgorithmInfo::kUndefined,  // GetKeyLength
++         WebCryptoAlgorithmInfo::kUndefined,  // DeriveBits
++         WebCryptoAlgorithmInfo::kUndefined,  // WrapKey
++         WebCryptoAlgorithmInfo::kUndefined,  // UnwrapKey
++         WebCryptoAlgorithmInfo::kUndefined,  // Encapsulate
++         WebCryptoAlgorithmInfo::kUndefined,  // Decapsulate
++         WebCryptoAlgorithmInfo::kUndefined,  // GetPublicKey
++         WebCryptoAlgorithmInfo::kUndefined,  // ExportKey
++     }},
++    {// Index 26
++     "SM4_CBC",
++     {
++         kWebCryptoAlgorithmParamsTypeAesCbcParams,  // Encrypt
++         kWebCryptoAlgorithmParamsTypeAesCbcParams,  // Decrypt
++         WebCryptoAlgorithmInfo::kUndefined,  // Sign
++         WebCryptoAlgorithmInfo::kUndefined,  // Verify
++         WebCryptoAlgorithmInfo::kUndefined,  // Digest
++         kWebCryptoAlgorithmParamsTypeAesKeyGenParams,  // GenerateKey
++         kWebCryptoAlgorithmParamsTypeNone,  // ImportKey
++         WebCryptoAlgorithmInfo::kUndefined,  // GetKeyLength
++         WebCryptoAlgorithmInfo::kUndefined,  // DeriveBits
++         WebCryptoAlgorithmInfo::kUndefined,  // WrapKey
++         WebCryptoAlgorithmInfo::kUndefined,  // UnwrapKey
++         WebCryptoAlgorithmInfo::kUndefined,  // Encapsulate
++         WebCryptoAlgorithmInfo::kUndefined,  // Decapsulate
++         WebCryptoAlgorithmInfo::kUndefined,  // GetPublicKey
++         kWebCryptoAlgorithmParamsTypeNone,  // ExportKey
++     }},
+ });
+ 
+ // Initializing the algorithmIdToInfo table above depends on knowing the enum
+@@ -569,7 +607,9 @@ static_assert(kWebCryptoAlgorithmIdMlKem1024 == 23,
+               "ML-KEM-1024 id must match");
+ static_assert(kWebCryptoAlgorithmIdMlKem768X25519 == 24,
+               "MLKEM768-X25519 id must match");
+-static_assert(kWebCryptoAlgorithmIdLast == 24, "last id must match");
++static_assert(kWebCryptoAlgorithmIdSm3 == 25, "SM3 id must match");
++static_assert(kWebCryptoAlgorithmIdSm4Cbc == 26, "SM4 CBC id must match");
++static_assert(kWebCryptoAlgorithmIdLast == 26, "last id must match");
+ static_assert(14 == kWebCryptoOperationLast,
+               "the parameter mapping needs to be updated");
+ 
+@@ -765,7 +805,9 @@ bool WebCryptoAlgorithm::IsHash(WebCryptoAlgorithmId id) {
+     case kWebCryptoAlgorithmIdSha256:
+     case kWebCryptoAlgorithmIdSha384:
+     case kWebCryptoAlgorithmIdSha512:
++    case kWebCryptoAlgorithmIdSm3:
+       return true;
++    case kWebCryptoAlgorithmIdSm4Cbc:
+     case kWebCryptoAlgorithmIdAesCbc:
+     case kWebCryptoAlgorithmIdHmac:
+     case kWebCryptoAlgorithmIdRsaSsaPkcs1v1_5:
+@@ -800,6 +842,8 @@ bool WebCryptoAlgorithm::IsKdf(WebCryptoAlgorithmId id) {
+     case kWebCryptoAlgorithmIdSha256:
+     case kWebCryptoAlgorithmIdSha384:
+     case kWebCryptoAlgorithmIdSha512:
++    case kWebCryptoAlgorithmIdSm3:
++    case kWebCryptoAlgorithmIdSm4Cbc:
+     case kWebCryptoAlgorithmIdAesCbc:
+     case kWebCryptoAlgorithmIdHmac:
+     case kWebCryptoAlgorithmIdRsaSsaPkcs1v1_5:
+@@ -835,6 +879,8 @@ bool WebCryptoAlgorithm::IsMlDsa(WebCryptoAlgorithmId id) {
+     case kWebCryptoAlgorithmIdSha256:
+     case kWebCryptoAlgorithmIdSha384:
+     case kWebCryptoAlgorithmIdSha512:
++    case kWebCryptoAlgorithmIdSm3:
++    case kWebCryptoAlgorithmIdSm4Cbc:
+     case kWebCryptoAlgorithmIdAesCbc:
+     case kWebCryptoAlgorithmIdHmac:
+     case kWebCryptoAlgorithmIdRsaSsaPkcs1v1_5:
+@@ -884,6 +930,7 @@ bool WebCryptoAlgorithm::IsAsymmetric(WebCryptoAlgorithmId id) {
+     case kWebCryptoAlgorithmIdAesGcm:
+     case kWebCryptoAlgorithmIdAesCtr:
+     case kWebCryptoAlgorithmIdAesKw:
++    case kWebCryptoAlgorithmIdSm4Cbc:
+     case kWebCryptoAlgorithmIdAesCbc:
+     case kWebCryptoAlgorithmIdHmac:
+     case kWebCryptoAlgorithmIdChaCha20Poly1305:
+diff --git a/third_party/gmssl/BUILD.gn b/third_party/gmssl/BUILD.gn
+new file mode 100644
+index 0000000..6343bff
+--- /dev/null
++++ b/third_party/gmssl/BUILD.gn
+@@ -0,0 +1,24 @@
++# Copyright 2026 The VOS Authors
++# Use of this source code is governed by a BSD-style license that can be
++# found in the LICENSE file.
++
++config("sm3_headers") {
++  include_dirs = [ "src/include" ]
++}
++
++source_set("sm3") {
++  visibility = [ "//components/webcrypto" ]
++  sources = [
++    "src/include/gmssl/endian.h",
++    "src/include/gmssl/error.h",
++    "src/include/gmssl/sm3.h",
++    "src/include/gmssl/sm4.h",
++    "src/src/sm3.c",
++  ]
++  public = [
++    "src/include/gmssl/sm3.h",
++    "src/include/gmssl/sm4.h",
++  ]
++  libs = [ "//out/vos-gmssl/bin/libgmssl.a" ]
++  public_configs = [ ":sm3_headers" ]
++}

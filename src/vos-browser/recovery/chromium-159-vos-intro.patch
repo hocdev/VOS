@@ -1,0 +1,133 @@
+diff --git a/chrome/browser/resources/intro/welcome/app.css b/chrome/browser/resources/intro/welcome/app.css
+index 500b38a..7fa76be 100644
+--- a/chrome/browser/resources/intro/welcome/app.css
++++ b/chrome/browser/resources/intro/welcome/app.css
+@@ -63,6 +63,45 @@
+   text-align: center;
+ }
+ 
++#intro-slide {
++  min-height: 9rem;
++  text-align: center;
++}
++
++#intro-slide .title {
++  font-size: clamp(2rem, 5vw, 3.25rem);
++}
++
++#intro-slide-controls {
++  display: flex;
++  gap: 4px;
++}
++
++.intro-dot {
++  align-items: center;
++  background: transparent;
++  border: 0;
++  border-radius: 50%;
++  color: inherit;
++  cursor: pointer;
++  display: inline-flex;
++  height: 32px;
++  justify-content: center;
++  width: 32px;
++}
++
++.intro-dot::after {
++  border: 1px solid currentColor;
++  border-radius: 50%;
++  content: '';
++  height: 8px;
++  width: 8px;
++}
++
++.intro-dot[aria-pressed='true']::after {
++  background: currentColor;
++}
++
+ #default-browser-container {
+   align-items: center;
+   display: flex;
+diff --git a/chrome/browser/resources/intro/welcome/app.html.ts b/chrome/browser/resources/intro/welcome/app.html.ts
+index f2d4803..8b9e95b 100644
+--- a/chrome/browser/resources/intro/welcome/app.html.ts
++++ b/chrome/browser/resources/intro/welcome/app.html.ts
+@@ -13,7 +13,18 @@ export function getHtml(this: WelcomeAppElement) {
+   <img id="product-logo" src="images/product-logo.svg"
+       alt="$i18n{productLogoAltText}">
+ 
+-  <h1 class="title">$i18n{welcomeTitle}</h1>
++  <section id="intro-slide" aria-live="polite">
++    <h1 class="title">${this.introSlides_[this.introSlideIndex_][0]}</h1>
++    <p>${this.introSlides_[this.introSlideIndex_][1]}</p>
++  </section>
++  <div id="intro-slide-controls">
++    ${this.introSlides_.map(([title], index) => html`
++      <button type="button" class="intro-dot" .value="${String(index)}"
++          aria-label="${title}"
++          aria-pressed="${index === this.introSlideIndex_}"
++          @click="${this.onIntroSlideClick_}"></button>
++    `)}
++  </div>
+ 
+   ${this.showDefaultBrowserToggle_ ? html`
+     <div id="default-browser-container">
+diff --git a/chrome/browser/resources/intro/welcome/app.ts b/chrome/browser/resources/intro/welcome/app.ts
+index 66c3bb1..4b33c35 100644
+--- a/chrome/browser/resources/intro/welcome/app.ts
++++ b/chrome/browser/resources/intro/welcome/app.ts
+@@ -26,6 +26,27 @@ export interface WelcomeAppElement {
+   };
+ }
+ 
++const introSlides = {
++  vi: [
++    ['Chào mừng bạn đến với Trình duyệt VOS', 'Khám phá các tính năng của trình duyệt.'],
++    ['Hiệu năng', 'Quản lý mức sử dụng bộ nhớ và hiệu năng trong Cài đặt.'],
++    ['Tương thích web', 'Duyệt các trang web dùng tiêu chuẩn web hiện đại.'],
++    ['Tiện ích mở rộng', 'Xem và quản lý tiện ích đã cài đặt.'],
++    ['Phát video', 'Trình duyệt có thể dùng phần cứng được hỗ trợ để phát video.'],
++    ['Bảo mật kết nối', 'Kiểm tra thông tin kết nối trong thanh địa chỉ.'],
++    ['Dấu trang và dữ liệu', 'Quản lý dấu trang và dữ liệu trong hồ sơ trình duyệt.'],
++  ],
++  en: [
++    ['Welcome to VOS Browser', 'Explore the browser’s features.'],
++    ['Performance', 'Manage memory use and performance in Settings.'],
++    ['Web compatibility', 'Browse sites that use modern web standards.'],
++    ['Extensions', 'View and manage installed extensions.'],
++    ['Video playback', 'The browser can use supported hardware for video playback.'],
++    ['Connection security', 'Check connection details in the address bar.'],
++    ['Bookmarks and data', 'Manage bookmarks and data in your browser profile.'],
++  ],
++} as const;
++
+ const WelcomeAppElementBase = I18nMixinLit(CrLitElement);
+ 
+ export class WelcomeAppElement extends WelcomeAppElementBase {
+@@ -44,11 +65,26 @@ export class WelcomeAppElement extends WelcomeAppElementBase {
+   static override get properties() {
+     return {
+       anyButtonClicked_: {type: Boolean},
++      introSlideIndex_: {type: Number},
+       isMetricsEnabled_: {type: Boolean},
+       setDefaultBrowser_: {type: Boolean},
+     };
+   }
+ 
++  protected accessor introSlideIndex_: number = 0;
++  protected readonly introSlides_ =
++      /^vi(?:-|$)/i.test(document.documentElement.lang) ?
++      introSlides.vi : introSlides.en;
++
++  protected onIntroSlideClick_(event: Event) {
++    const button = event.currentTarget as HTMLButtonElement;
++    const index = Number(button.value);
++    if (Number.isInteger(index) && index >= 0 &&
++        index < this.introSlides_.length) {
++      this.introSlideIndex_ = index;
++    }
++  }
++
+   protected accessor setDefaultBrowser_: boolean | null =
+       loadTimeData.getBoolean('showDefaultBrowserToggle') ? true : null;
+   private accessor anyButtonClicked_: boolean = false;
