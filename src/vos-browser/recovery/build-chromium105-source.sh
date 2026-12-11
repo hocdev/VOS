@@ -34,7 +34,8 @@ cc -I"$gmssl_source/include" "$recovery/test_gmssl_sm2_sm4.c" \
 "$gmssl_build/test-gmssl-sm2-sm4"
 
 patches=("$recovery/chromium-105-vos-branding.patch"
-         "$recovery/chromium-105-gmssl-sm3.patch")
+         "$recovery/chromium-105-gmssl-sm3.patch"
+         "$recovery/chromium-105-gmssl-sm4-cbc.patch")
 for patch in "${patches[@]}"; do
     if ! git apply --reverse --check "$patch" 2>/dev/null; then
         git apply "$patch"
