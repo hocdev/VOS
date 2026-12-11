@@ -22,11 +22,8 @@ DOCKED_ICON	= "/usr/share/found-monitors-switcher/icons/dock.png"
 EXTENDED_ICON	= "/usr/share/found-monitors-switcher/icons/extension.png"
 INTERNAL_ICON	= "/usr/share/found-monitors-switcher/icons/internal.png"
 
-#CONFIG_FILE = "/usr/share/found-monitors-switcher/mode.config"
-#CONFIG_FILE = os.environ['HOME']+"/.config/mode.config"
 RESOLUTION_FILE = os.environ['HOME'] + "/.config/monitors.xml"
 print(RESOLUTION_FILE)
-#CONFIG_FILE = "/usr/share/found-monitors-switcher/mode.config"
 CONFIG_FILE = os.environ['HOME'] + "/.config/mode.config"
 print(CONFIG_FILE)
 GRAY_MIRRORED_ICON	= "/usr/share/found-monitors-switcher/icons/gray_mirror.png"

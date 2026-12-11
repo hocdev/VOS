@@ -65,225 +65,105 @@ ellipsize_cell_layout (GtkCellLayout *cell_layout)
   g_list_free (cells);
 }
 
-static struct {
-	const char* set_string;
-	const char* displayname;
-} gtk_themes[] = {
-	{"Panda",  "经典主题"},
-	{"DarkPanda",  "暗色主题"}
+typedef struct
+{
+  const gchar *name;
+  const gchar *english;
+  const gchar *vietnamese;
+} ThemeChoice;
+
+static const ThemeChoice desktop_themes[] = {
+  { "Found", "Light", "Sáng" },
+  { "FoundDark", "Dark", "Tối" },
 };
 
-static struct {
-	const char* set_string;
-	const char* displayname;
-} icon_themes[] = {
-	{"Panda",  "时尚"},
-	{"DarkPanda",  "经典暗色"}
-};
-
-static struct {
-	const char* set_string;
-	const char* displayname;
-} cursor_themes[] = {
-	{"Adwaita",  "炫酷黑"},
-	{"mate",  "灵动白"}
+static const ThemeChoice cursor_themes[] = {
+  { "Found", "Dark pointer", "Con trỏ tối" },
+  { "FoundSnow", "Light pointer", "Con trỏ sáng" },
 };
 
 static void
-gtk_theme_changed (GtkComboBox *widget,
-               CcThemePanel * self)
+save_selected_theme (GtkComboBox *widget,
+                     GSettings   *settings,
+                     const gchar *key)
 {
-  GtkTreeIter   iter;
-  gchar        *string = NULL;
-  GtkTreeModel *model;
+  GtkTreeIter iter;
+  g_autofree gchar *name = NULL;
 
-  /* Obtain currently selected item from combo box.
-    * If nothing is selected, do nothing. */
-  if ( gtk_combo_box_get_active_iter ( widget, &iter ) )
-  {
-      /* Obtain data model from combo box. */
-      model = gtk_combo_box_get_model ( widget );
+  if (!gtk_combo_box_get_active_iter (widget, &iter))
+    return;
 
-      /* Obtain string from model. */
-      gtk_tree_model_get ( model, &iter, 0, &string, -1 );
-  }
+  gtk_tree_model_get (gtk_combo_box_get_model (widget), &iter, 1, &name, -1);
+  g_settings_set_string (settings, key, name);
+}
 
-  if (self->settings != NULL) 
-  {
-    gint i;
-    for (i = 0; i < G_N_ELEMENTS(gtk_themes); i++)
-    {
-      if (g_str_equal (string, gtk_themes[i].displayname))
-      {
-          g_settings_set_string (self->settings,
-                       GTK_THEME, gtk_themes[i].set_string);
-      }
-    }
-  }
-  /* Free string (if not NULL). */
-  if ( string )
-      g_free( string );
-  
+static void
+gtk_theme_changed (GtkComboBox *widget,
+                   CcThemePanel *self)
+{
+  save_selected_theme (widget, self->settings, GTK_THEME);
 }
 
 static void
 icon_theme_changed (GtkComboBox *widget,
-               CcThemePanel * self)
+                    CcThemePanel *self)
 {
-
-  GtkTreeIter   iter;
-  gchar        *string = NULL;
-  GtkTreeModel *model;
-
-  /* Obtain currently selected item from combo box.
-    * If nothing is selected, do nothing. */
-  if ( gtk_combo_box_get_active_iter ( widget, &iter ) )
-  {
-      /* Obtain data model from combo box. */
-      model = gtk_combo_box_get_model ( widget );
-
-      /* Obtain string from model. */
-      gtk_tree_model_get ( model, &iter, 0, &string, -1 );
-  }
-
-  if (self->settings != NULL) 
-  {
-    gint i;
-    for (i = 0; i < G_N_ELEMENTS(icon_themes); i++)
-    {
-      if (g_str_equal (string, icon_themes[i].displayname))
-      {
-          g_settings_set_string (self->settings,
-                       ICON_THEME, icon_themes[i].set_string);
-      }
-    }
-  }
-  /* Free string (if not NULL). */
-  if ( string )
-      g_free ( string );
+  save_selected_theme (widget, self->settings, ICON_THEME);
 }
 
 static void
 cursor_theme_changed (GtkComboBox *widget,
-               CcThemePanel * self)
+                      CcThemePanel *self)
 {
-  GtkTreeIter   iter;
-  gchar        *string = NULL;
-  GtkTreeModel *model;
-
-  /* Obtain currently selected item from combo box.
-    * If nothing is selected, do nothing. */
-  if ( gtk_combo_box_get_active_iter ( widget, &iter ) )
-  {
-      /* Obtain data model from combo box. */
-      model = gtk_combo_box_get_model ( widget );
-
-      /* Obtain string from model. */
-      gtk_tree_model_get ( model, &iter, 0, &string, -1 );
-  }
-
-  if (self->gnome_settings != NULL) 
-  {
-    gint i;
-    for (i = 0; i < G_N_ELEMENTS(cursor_themes); i++)
-    {
-      if (g_str_equal (string, cursor_themes[i].displayname))
-      {
-          g_settings_set_string (self->gnome_settings,
-                       CURSOR_THEME, cursor_themes[i].set_string);
-      }
-    }
-  }
-  /* Free string (if not NULL). */
-  if ( string )
-      g_free ( string );
-  
+  save_selected_theme (widget, self->gnome_settings, CURSOR_THEME);
 }
 
 static void
-create_combobox_with_model (CcThemePanel   *self, 
-                            GtkWidget      *combobox,
-                            gchar          *theme_string)
+create_combobox_with_model (CcThemePanel *self,
+                            GtkWidget    *combobox,
+                            const gchar  *key)
 {
-    GtkListStore *store = NULL;
+    const gboolean is_cursor = g_str_equal (key, CURSOR_THEME);
+    GSettings *settings = is_cursor ? self->gnome_settings : self->settings;
+    const ThemeChoice *choices = is_cursor ? cursor_themes : desktop_themes;
+    gsize choice_count = is_cursor ? G_N_ELEMENTS (cursor_themes)
+                                   : G_N_ELEMENTS (desktop_themes);
+    g_autoptr(GtkListStore) store = gtk_list_store_new (2, G_TYPE_STRING, G_TYPE_STRING);
+    g_autofree gchar *theme = g_settings_get_string (settings, key);
+    GtkCellRenderer *renderer;
     GtkTreeIter iter;
-    GtkCellRenderer *renderer = NULL;
-    g_autofree gchar *theme = NULL;
-    gboolean in_themes = FALSE;
+    gboolean found = FALSE;
+    const gboolean vietnamese = g_str_has_prefix (g_get_language_names ()[0], "vi");
 
-    store = gtk_list_store_new (2, G_TYPE_STRING, G_TYPE_STRING);
-    gtk_combo_box_set_model (GTK_COMBO_BOX (combobox), GTK_TREE_MODEL(store));
-    if (strcmp (GTK_THEME, theme_string) == 0)
+    if (!is_cursor &&
+        (g_str_equal (theme, "Panda") || g_str_equal (theme, "DarkPanda")))
     {
-      theme = g_settings_get_string (self->settings, theme_string);
-      gint i;
-      for (i = 0; i < G_N_ELEMENTS(gtk_themes); i++)
-      {
-        gtk_list_store_append (store, &iter);
-        gtk_list_store_set (store, &iter, 0, gtk_themes[i].displayname,
-                                          1, gtk_themes[i].set_string, -1);
+        const gchar *replacement = g_str_equal (theme, "Panda") ? "Found" : "FoundDark";
+        g_settings_set_string (settings, key, replacement);
+        g_free (theme);
+        theme = g_strdup (replacement);
+    }
 
-        if (strcmp (gtk_themes[i].set_string, theme) == 0)
+    gtk_combo_box_set_model (GTK_COMBO_BOX (combobox), GTK_TREE_MODEL (store));
+    for (gsize i = 0; i < choice_count; i++)
+    {
+        gtk_list_store_append (store, &iter);
+        gtk_list_store_set (store, &iter, 0, vietnamese ? choices[i].vietnamese : choices[i].english,
+                                         1, choices[i].name, -1);
+        if (g_str_equal (choices[i].name, theme))
         {
-          gtk_combo_box_set_active_iter (GTK_COMBO_BOX (combobox), &iter);
-          in_themes = TRUE;
+            gtk_combo_box_set_active_iter (GTK_COMBO_BOX (combobox), &iter);
+            found = TRUE;
         }
-      }
-      if (in_themes == FALSE)
-      {
+    }
+
+    if (!found)
+    {
         gtk_list_store_append (store, &iter);
         gtk_list_store_set (store, &iter, 0, theme, 1, theme, -1);
         gtk_combo_box_set_active_iter (GTK_COMBO_BOX (combobox), &iter);
-      }
     }
-    else if (strcmp (ICON_THEME, theme_string) == 0)
-    {
-      theme = g_settings_get_string (self->settings, theme_string);
-      gint i;
-      for (i = 0; i < G_N_ELEMENTS(icon_themes); i++)
-      {
-        gtk_list_store_append (store, &iter);
-        gtk_list_store_set (store, &iter, 0, icon_themes[i].displayname,
-                                          1, icon_themes[i].set_string, -1);
 
-        if (strcmp (icon_themes[i].set_string, theme) == 0)
-        {
-          gtk_combo_box_set_active_iter (GTK_COMBO_BOX (combobox), &iter);
-          in_themes = TRUE;
-        }
-      }
-      if (in_themes == FALSE)
-      {
-        gtk_list_store_append (store, &iter);
-        gtk_list_store_set (store, &iter, 0, theme, 1, theme, -1);
-        gtk_combo_box_set_active_iter (GTK_COMBO_BOX (combobox), &iter);
-      }
-    }
-    else if (strcmp (CURSOR_THEME, theme_string) == 0)
-    {
-      theme = g_settings_get_string (self->gnome_settings, theme_string);
-      gint i;
-      for (i = 0; i < G_N_ELEMENTS(cursor_themes); i++)
-      {
-        gtk_list_store_append (store, &iter);
-        gtk_list_store_set (store, &iter, 0, cursor_themes[i].displayname,
-                                          1, cursor_themes[i].set_string, -1);
-
-        if (strcmp (cursor_themes[i].set_string, theme) == 0)
-        {
-          gtk_combo_box_set_active_iter (GTK_COMBO_BOX (combobox), &iter);
-          in_themes = TRUE;
-        }
-      }
-      if (in_themes == FALSE)
-      {
-        gtk_list_store_append (store, &iter);
-        gtk_list_store_set (store, &iter, 0, theme, 1, theme, -1);
-        gtk_combo_box_set_active_iter (GTK_COMBO_BOX (combobox), &iter);
-      }
-    }
-    
-    // 设置GtkTreeModel中的每一项数据如何在列表框中显示
     renderer = gtk_cell_renderer_text_new ();
     gtk_cell_layout_pack_start (GTK_CELL_LAYOUT(combobox), renderer, TRUE);
     gtk_cell_layout_set_attributes ( GTK_CELL_LAYOUT (combobox), renderer, "text", 0, NULL);

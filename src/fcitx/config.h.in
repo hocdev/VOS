@@ -30,8 +30,6 @@
 
 #cmakedefine EXECINFO_FOUND
 
-#cmakedefine ENCHANT_FOUND
-#cmakedefine ENABLE_ENCHANT
 #cmakedefine PRESAGE_FOUND
 #cmakedefine ENABLE_PRESAGE
 #cmakedefine LIBKVM_FOUND

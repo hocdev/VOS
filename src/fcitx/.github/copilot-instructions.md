@@ -31,7 +31,7 @@
   - install the addon config under `${FCITX_INSTALL_PKGDATADIR}/addon`
   - export public module headers with `fcitx5_export_module(...)`
 - Keep feature guards aligned across CMake, code, and tests. Optional pieces are consistently gated by options such as `ENABLE_DBUS`, `ENABLE_X11`, `ENABLE_WAYLAND`, `ENABLE_KEYBOARD`, `ENABLE_EMOJI`, and `ENABLE_SERVER`.
-- Tests are registered one executable per case in `test/CMakeLists.txt`, and the CTest name usually matches the target name (`testemoji`, `testcompose`, `testspell`, etc.). Build or run the exact named target instead of looking for grouped test binaries.
+- Tests are registered one executable per case in `test/CMakeLists.txt`, and the CTest name usually matches the target name (`testemoji`, `testcompose`, etc.). Build or run the exact named target instead of looking for grouped test binaries.
 - Some tests are conditional on platform features or host tools. For example, DBus-related tests depend on `dbus-daemon`, and the XIM/Xvfb path is intentionally disabled in `test/CMakeLists.txt`.
 - Source files consistently carry SPDX copyright/license headers, and C/C++ formatting follows the repository `.clang-format`.
 - Do not send pull requests that only update translations; translations are maintained separately and synced automatically.

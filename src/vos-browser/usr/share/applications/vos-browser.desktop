@@ -2,19 +2,12 @@
 Version=1.0
 Name=VOS Browser
 Name[vi]=Trình duyệt VOS
-Name[zh_CN]=VOS 浏览器
 GenericName=Web Browser
 GenericName[en_GB]=Web Browser
 GenericName[vi]=Trình duyệt web
-GenericName[zh_CN]=网页浏览器
-GenericName[zh_HK]=網頁瀏覽器
-GenericName[zh_TW]=網頁瀏覽器
 Comment=Access the Internet
 Comment[en_GB]=Access the Internet
 Comment[vi]=Truy cập Internet
-Comment[zh_CN]=访问互联网
-Comment[zh_HK]=連線到網際網路
-Comment[zh_TW]=連線到網際網路
 Exec=/usr/bin/vos-browser %U
 Terminal=false
 Icon=vos-browser
@@ -29,14 +22,10 @@ Actions=NewWindow;NewIncognito;
 Name=New Window
 Name[en_GB]=New Window
 Name[vi]=Cửa sổ mới
-Name[zh_CN]=新建窗口
-Name[zh_TW]=開新視窗
 Exec=/usr/bin/vos-browser --new-window
 
 [Desktop Action NewIncognito]
 Name=New Incognito Window
 Name[en_GB]=New Incognito window
 Name[vi]=Cửa sổ ẩn danh mới
-Name[zh_CN]=新建隐身窗口
-Name[zh_TW]=新增無痕式視窗
 Exec=/usr/bin/vos-browser --incognito

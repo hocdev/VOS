@@ -848,22 +848,6 @@ class Module(object):
                     return False
         return True
 
-    def judge_username_string_is_legal(self, string):
-        if string[0].isdigit():
-            return False
-        for char in string:
-            if char.isupper():
-                return False
-        return True
-
-    def judge_username_string_is_legal(self, string):
-        if string[0].isdigit():
-            return False
-        for char in string:
-            if char.isupper():
-                return False
-        return True
-
     def userask(self, msg):
         dialog = Gtk.MessageDialog(None,
                                    Gtk.DialogFlags.DESTROY_WITH_PARENT,

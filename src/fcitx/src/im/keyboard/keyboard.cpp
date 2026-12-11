@@ -27,7 +27,6 @@
 #include "fcitx-config/rawconfig.h"
 #include "fcitx-utils/capabilityflags.h"
 #include "fcitx-utils/event.h"
-#include "fcitx-utils/eventloopinterface.h"
 #include "fcitx-utils/i18n.h"
 #include "fcitx-utils/key.h"
 #include "fcitx-utils/keysym.h"
@@ -38,7 +37,6 @@
 #include "fcitx-utils/misc_p.h"
 #include "fcitx-utils/stringutils.h"
 #include "fcitx-utils/textformatflags.h"
-#include "fcitx-utils/utf8.h"
 #include "fcitx/addoninstance.h"
 #include "fcitx/candidatelist.h"
 #include "fcitx/event.h"
@@ -51,14 +49,9 @@
 #include "fcitx/misc_p.h"
 #include "fcitx/text.h"
 #include "fcitx/userinterface.h"
-#include "chardata.h"
 #include "config.h"
-#include "emoji_public.h"
 #include "isocodes.h"
 #include "longpress.h"
-#include "notifications_public.h"
-#include "quickphrase_public.h"
-#include "spell_public.h"
 
 #ifdef ENABLE_X11
 #define FCITX_NO_XCB
@@ -66,7 +59,6 @@
 #endif
 
 const char imNamePrefix[] = "keyboard-";
-#define FCITX_KEYBOARD_MAX_BUFFER 20
 
 namespace fcitx {
 
@@ -133,27 +125,6 @@ std::string findBestLanguage(const IsoCodes &isocodes, const std::string &hint,
     return languages.empty() ? "" : languages[0];
 }
 
-class KeyboardCandidateWord : public CandidateWord {
-public:
-    KeyboardCandidateWord(KeyboardEngine *engine, Text text, std::string commit)
-        : CandidateWord(std::move(text)), engine_(engine),
-          commit_(std::move(commit)) {}
-
-    void select(InputContext *inputContext) const override {
-        inputContext->inputPanel().reset();
-        inputContext->updatePreedit();
-        inputContext->updateUserInterface(UserInterfaceComponent::InputPanel);
-        inputContext->commitString(commit_);
-        engine_->resetState(inputContext);
-    }
-
-    const std::string &stringForCommit() const { return commit_; }
-
-private:
-    KeyboardEngine *engine_;
-    std::string commit_;
-};
-
 class LongPressCandidateWord : public CandidateWord {
 public:
     LongPressCandidateWord(KeyboardEngine *engine, const std::string &text,
@@ -165,15 +136,10 @@ public:
 
     void select(InputContext *inputContext) const override {
         auto *state = inputContext->propertyFor(engine_->factory());
-        state->mode_ = CandidateMode::Hint;
-        // Make sure the candidate is from not from long press mode.
-        inputContext->inputPanel().setCandidateList(nullptr);
-        if (!state->updateBuffer(text_)) {
-            state->commitBuffer();
-            inputContext->inputPanel().reset();
-            state->setPreedit();
-            inputContext->commitString(text_);
-        }
+        state->origKeyString_.clear();
+        inputContext->inputPanel().reset();
+        state->setPreedit();
+        inputContext->commitString(text_);
     }
 
 private:
@@ -186,9 +152,7 @@ private:
 KeyboardEngineState::KeyboardEngineState(KeyboardEngine *engine,
                                          InputContext *inputContext)
     : engine_(engine), inputContext_(inputContext),
-      compose_(engine->instance(), inputContext) {
-    enableWordHint_ = engine->config().enableHintByDefault.value();
-}
+      compose_(engine->instance(), inputContext) {}
 
 KeyboardEngine::KeyboardEngine(Instance *instance) : instance_(instance) {
     setupDefaultLongPressConfig(longPressConfig_);
@@ -238,12 +202,6 @@ KeyboardEngine::KeyboardEngine(Instance *instance) : instance_(instance) {
     instance_->inputContextManager().registerProperty("keyboardState",
                                                       &factory_);
     reloadConfig();
-
-    deferEvent_ = instance_->eventLoop().addDeferEvent([this](EventSource *) {
-        initQuickPhrase();
-        deferEvent_.reset();
-        return true;
-    });
 }
 
 KeyboardEngine::~KeyboardEngine() {}
@@ -358,12 +316,6 @@ std::vector<InputMethodEntry> KeyboardEngine::listInputMethods() {
 
 void KeyboardEngine::reloadConfig() {
     readAsIni(config_, "conf/keyboard.conf");
-    selectionKeys_.clear();
-    KeySym syms[] = {
-        FcitxKey_1, FcitxKey_2, FcitxKey_3, FcitxKey_4, FcitxKey_5,
-        FcitxKey_6, FcitxKey_7, FcitxKey_8, FcitxKey_9, FcitxKey_0,
-    };
-
     selectionModifier_ = KeyState::NoState;
     switch (config_.chooseModifier.value()) {
     case ChooseModifier::Alt:
@@ -379,9 +331,6 @@ void KeyboardEngine::reloadConfig() {
         break;
     }
 
-    for (auto sym : syms) {
-        selectionKeys_.emplace_back(sym, selectionModifier_);
-    }
     longPressBlocklistSet_ = decltype(longPressBlocklistSet_)(
         config_.blocklistApplicationForLongPress->begin(),
         config_.blocklistApplicationForLongPress->end());
@@ -390,44 +339,8 @@ void KeyboardEngine::reloadConfig() {
     longPressData_ = loadLongPressData(longPressConfig_);
 }
 
-static inline bool isValidSym(const Key &key) {
-    if (key.states()) {
-        return false;
-    }
-
-    return validSyms.contains(key.sym());
-}
-
-static KeyList FCITX_HYPHEN_APOS = Key::keyListFromString("minus apostrophe");
-
-bool KeyboardEngineState::updateBuffer(std::string_view chr) {
-    const auto *entry = engine_->instance()->inputMethodEntry(inputContext_);
-    if (!entry) {
-        return false;
-    }
-
-    const CapabilityFlags noPredictFlag{CapabilityFlag::Password,
-                                        CapabilityFlag::NoSpellCheck,
-                                        CapabilityFlag::Sensitive};
-    // no spell hint enabled or no supported dictionary
-    if (!hintEnabled() ||
-        inputContext_->capabilityFlags().testAny(noPredictFlag) ||
-        !engine_->supportHint(entry->languageCode())) {
-        return false;
-    }
-
-    buffer_.type(chr.data(), chr.size());
-
-    if (buffer_.size() >= FCITX_KEYBOARD_MAX_BUFFER) {
-        commitBuffer();
-    } else {
-        updateCandidate(*entry);
-    }
-    return true;
-}
-
-void KeyboardEngine::keyEvent(const InputMethodEntry &entry, KeyEvent &event) {
-    FCITX_UNUSED(entry);
+void KeyboardEngine::keyEvent(const InputMethodEntry & /*entry*/,
+                              KeyEvent &event) {
     auto *inputContext = event.inputContext();
 
     // by pass all key release
@@ -455,71 +368,33 @@ void KeyboardEngine::keyEvent(const InputMethodEntry &entry, KeyEvent &event) {
         return;
     }
 
-    if (state->handleSpellModeTrigger(entry, event)) {
-        event.filterAndAccept();
-        return;
-    }
-
     if (state->handleCandidateSelection(event)) {
         event.filterAndAccept();
         return;
     }
 
     if (event.key().check(FcitxKey_BackSpace)) {
-        if (state->handleBackspace(entry)) {
+        if (state->handleBackspace()) {
             event.filterAndAccept();
         }
         return;
     }
 
-    // Do not feed key into compose or buffer if it is a combination key.
+    // Do not feed shortcut combinations into compose.
     // Shift/Alt are ignored because of normalize does not always remove shift.
     if (event.key().states().testAny(
             KeyStates{KeyState::Ctrl, KeyState::Super})) {
         return;
     }
 
+    state->commitLongPress();
     auto [compose, consumeKey] = state->handleCompose(event);
-    auto range = utf8::MakeUTF8CharRange(compose);
-    for (auto i = std::begin(range); i != std::end(range); ++i) {
-        // If char will break the word, commit the compose char.
-        if (!validChars.contains(*i) || !state->updateBuffer(i.view())) {
-            state->commitBuffer();
-            inputContext->commitString(std::string(i.view()));
-        }
+    if (!compose.empty()) {
+        inputContext->commitString(compose);
     }
-
-    bool validSym = isValidSym(event.key());
-
-    // Check if current key contains a character is a word break character.
-    if (!consumeKey &&
-        (event.key().isLAZ() || event.key().isUAZ() || validSym ||
-         (!state->buffer_.empty() &&
-          event.key().checkKeyList(FCITX_HYPHEN_APOS)))) {
-        auto text = Key::keySymToUTF8(event.key().sym());
-        if (!text.empty() && state->updateBuffer(text)) {
-            event.filterAndAccept();
-            return;
-        }
-    }
-
-    // At this point, compose is already handled. The remaining is key event
-    // and now we want to forward key.
     if (consumeKey) {
         event.filterAndAccept();
-        return;
     }
-
-    // if we reach here, just commit and discard buffer.
-    state->commitBuffer();
-    inputContext->inputPanel().reset();
-}
-
-bool KeyboardEngine::supportHint(const std::string &language) {
-    const bool hasSpell = spell() && spell()->call<ISpell::checkDict>(language);
-    const bool hasEmoji = *config_.enableEmoji && emoji() &&
-                          emoji()->call<IEmoji::check>(language, true);
-    return hasSpell || hasEmoji;
 }
 
 void KeyboardEngineState::setPreedit() const {
@@ -546,50 +421,6 @@ void KeyboardEngineState::setPreedit() const {
     inputContext_->updateUserInterface(UserInterfaceComponent::InputPanel);
 }
 
-void KeyboardEngineState::updateCandidate(const InputMethodEntry &entry) {
-    inputContext_->inputPanel().reset();
-    std::vector<std::pair<std::string, std::string>> results;
-    if (auto *spell = engine_->spell()) {
-        results = spell->call<ISpell::hintForDisplay>(
-            entry.languageCode(), SpellProvider::Default, buffer_.userInput(),
-            engine_->config().pageSize.value());
-    }
-    if (engine_->config().enableEmoji.value() && engine_->emoji()) {
-        auto emojiResults = engine_->emoji()->call<IEmoji::query>(
-            entry.languageCode(), buffer_.userInput(), true);
-        // If we have emoji result and spell result is full, pop one from the
-        // original result, because emoji matching is always exact. Which means
-        // the spell is right.
-        if (!emojiResults.empty() && static_cast<int>(results.size()) ==
-                                         engine_->config().pageSize.value()) {
-            results.pop_back();
-        }
-        size_t i = 0;
-        while (i < emojiResults.size() &&
-               static_cast<int>(results.size()) <
-                   engine_->config().pageSize.value()) {
-            results.emplace_back(emojiResults[i], emojiResults[i]);
-            i++;
-        }
-    }
-
-    auto candidateList = std::make_unique<CommonCandidateList>();
-    for (const auto &result : results) {
-        candidateList->append<KeyboardCandidateWord>(
-            engine_, Text(result.first), result.second);
-    }
-    candidateList->setPageSize(*engine_->config().pageSize);
-    candidateList->setSelectionKey(engine_->selectionKeys());
-    candidateList->setCursorIncludeUnselected(true);
-    mode_ = CandidateMode::Hint;
-    inputContext_->inputPanel().setCandidateList(std::move(candidateList));
-}
-
-void KeyboardEngine::resetState(InputContext *inputContext) {
-    auto *state = inputContext->propertyFor(&factory_);
-    state->reset();
-}
-
 void KeyboardEngine::deactivate(const InputMethodEntry & /*entry*/,
                                 InputContextEvent &event) {
     auto *inputContext = event.inputContext();
@@ -597,7 +428,7 @@ void KeyboardEngine::deactivate(const InputMethodEntry & /*entry*/,
     // The reason that we do not commit here is we want to force the behavior.
     // When client get unfocused, the framework will try to commit the string.
     if (event.type() != EventType::InputContextFocusOut) {
-        state->commitBuffer();
+        state->commitLongPress();
     } else {
         state->reset();
     }
@@ -620,7 +451,7 @@ void KeyboardEngine::invokeActionImpl(const InputMethodEntry & /*entry*/,
                                       InvokeActionEvent &event) {
     auto *inputContext = event.inputContext();
     auto *state = inputContext->propertyFor(&factory_);
-    state->commitBuffer();
+    state->commitLongPress();
 }
 
 bool KeyboardEngine::foreachLayout(
@@ -650,38 +481,6 @@ bool KeyboardEngine::foreachVariant(
     return true;
 }
 
-void KeyboardEngine::initQuickPhrase() {
-    auto *qp = quickphrase();
-    if (!qp) {
-        return;
-    }
-    quickphraseHandler_ = qp->call<IQuickPhrase::addProvider>(
-        [this](InputContext *ic, const std::string &input,
-               const QuickPhraseAddCandidateCallback &callback) {
-            const auto *im = instance_->inputMethodEntry(ic);
-            if (!im || !im->isKeyboard() || !*config_.enableQuickphraseEmoji ||
-                !emoji()) {
-                return true;
-            }
-            std::set<std::string> result;
-            emoji()->call<IEmoji::prefix>(
-                im->languageCode(), input, true,
-                [&result, inputSize = input.size()](
-                    const std::string &key,
-                    const std::vector<std::string> &values) {
-                    if (inputSize + 1 < key.size()) {
-                        return true;
-                    }
-                    result.insert(values.begin(), values.end());
-                    return true;
-                });
-            for (const auto &str : result) {
-                callback(str, str, QuickPhraseAction::Commit);
-            }
-            return true;
-        });
-}
-
 const Configuration *
 KeyboardEngine::getSubConfig(const std::string &path) const {
     if (path == "longpress") {
@@ -700,35 +499,6 @@ void KeyboardEngine::setSubConfig(const std::string &path,
     }
 }
 
-void KeyboardEngineState::showHintNotification(
-    const InputMethodEntry &entry) const {
-    if (!engine_->notifications()) {
-        return;
-    }
-    bool hasSpell =
-        engine_->spell() &&
-        engine_->spell()->call<ISpell::checkDict>(entry.languageCode());
-    std::string extra;
-    if (!hasSpell) {
-        extra += " ";
-        extra += _("Only emoji support is found. To enable spell "
-                   "checking, you may need to install spell check data "
-                   "for the language.");
-    }
-    std::string message;
-    if (!hintEnabled()) {
-        message = _("Completion is disabled.");
-    } else if (oneTimeEnableWordHint_) {
-        message =
-            stringutils::concat(_("Completion is enabled temporarily."), extra);
-    } else {
-        message = stringutils::concat(_("Completion is enabled."), extra);
-    }
-    engine_->notifications()->call<INotifications::showTip>(
-        "fcitx-keyboard-hint", _("Input Method"), "tools-check-spelling",
-        _("Completion"), message, 1000);
-}
-
 bool KeyboardEngineState::handleLongPress(const KeyEvent &event) {
     auto *inputContext = event.inputContext();
     auto keystr = Key::keySymToUTF8(event.key().sym());
@@ -742,17 +512,12 @@ bool KeyboardEngineState::handleLongPress(const KeyEvent &event) {
             }
             repeatStarted_ = true;
 
-            mode_ = CandidateMode::LongPress;
             origKeyString_ = std::move(keystr);
-            if (buffer_.empty()) {
-                if (inputContext->capabilityFlags().test(
-                        CapabilityFlag::SurroundingText)) {
-                    inputContext->deleteSurroundingText(-1, 1);
-                } else {
-                    inputContext->forwardKey(Key(FcitxKey_BackSpace));
-                }
+            if (inputContext->capabilityFlags().test(
+                    CapabilityFlag::SurroundingText)) {
+                inputContext->deleteSurroundingText(-1, 1);
             } else {
-                buffer_.backspace();
+                inputContext->forwardKey(Key(FcitxKey_BackSpace));
             }
 
             inputContext->inputPanel().reset();
@@ -768,34 +533,6 @@ bool KeyboardEngineState::handleLongPress(const KeyEvent &event) {
                 std::move(candidateList));
             return true;
         }
-    }
-    return false;
-}
-
-bool KeyboardEngineState::handleSpellModeTrigger(const InputMethodEntry &entry,
-                                                 const KeyEvent &event) {
-    // check the spell trigger key
-    if (event.checkKeyList(engine_->config().hintTrigger.value(),
-                           KeyEventMatchingMode::MatchAllNormalizedKeys) &&
-        engine_->supportHint(entry.languageCode())) {
-        enableWordHint_ = !enableWordHint_;
-        oneTimeEnableWordHint_ = false;
-        commitBuffer();
-        showHintNotification(entry);
-        return true;
-    }
-
-    // check the spell trigger key
-    if (event.checkKeyList(engine_->config().oneTimeHintTrigger.value(),
-                           KeyEventMatchingMode::MatchAllNormalizedKeys) &&
-        engine_->supportHint(entry.languageCode())) {
-        bool oldOneTime = oneTimeEnableWordHint_;
-        enableWordHint_ = false;
-        commitBuffer();
-        // This need to be set after commit buffer.
-        oneTimeEnableWordHint_ = !oldOneTime;
-        showHintNotification(entry);
-        return true;
     }
     return false;
 }
@@ -827,7 +564,7 @@ bool KeyboardEngineState::handleCandidateSelection(
     return false;
 }
 
-void KeyboardEngineState::commitBuffer() {
+void KeyboardEngineState::commitLongPress() {
     auto preedit = currentSelection();
     if (preedit.empty()) {
         return;
@@ -838,10 +575,7 @@ void KeyboardEngineState::commitBuffer() {
 
 void KeyboardEngineState::reset(bool resetCompose) {
     origKeyString_.clear();
-    buffer_.clear();
-    mode_ = CandidateMode::Hint;
     repeatStarted_ = false;
-    oneTimeEnableWordHint_ = false;
     if (resetCompose) {
         compose_.reset();
         engine_->instance()->resetCompose(inputContext_);
@@ -850,38 +584,18 @@ void KeyboardEngineState::reset(bool resetCompose) {
 }
 
 std::string KeyboardEngineState::preeditString() const {
-    auto current = currentSelection();
-    if (mode_ == CandidateMode::Hint) {
-        current.append(compose_.preedit());
-    }
-    return current;
+    return origKeyString_.empty() ? compose_.preedit() : currentSelection();
 }
 
 std::string KeyboardEngineState::currentSelection() const {
     auto candidateList = inputContext_->inputPanel().candidateList();
-    if (mode_ == CandidateMode::Hint) {
-        if (candidateList && candidateList->cursorIndex() >= 0) {
-            if (const auto *candidate =
-                    dynamic_cast<const KeyboardCandidateWord *>(
-                        &candidateList->candidate(
-                            candidateList->cursorIndex()))) {
-                return candidate->stringForCommit();
-            }
+    if (candidateList && candidateList->cursorIndex() >= 0) {
+        if (const auto *candidate = dynamic_cast<const LongPressCandidateWord *>(
+                &candidateList->candidate(candidateList->cursorIndex()))) {
+            return candidate->str();
         }
-        return buffer_.userInput();
     }
-    if (mode_ == CandidateMode::LongPress) {
-        if (candidateList && candidateList->cursorIndex() >= 0) {
-            if (const auto *candidate =
-                    dynamic_cast<const LongPressCandidateWord *>(
-                        &candidateList->candidate(
-                            candidateList->cursorIndex()))) {
-                return buffer_.userInput() + candidate->str();
-            }
-        }
-        return buffer_.userInput() + origKeyString_;
-    }
-    return buffer_.userInput();
+    return origKeyString_;
 }
 
 std::tuple<std::string, bool>
@@ -894,13 +608,6 @@ KeyboardEngineState::handleCompose(const KeyEvent &event) {
     std::string compose;
     bool consumeKey = false;
     if constexpr (hasKeyboard) {
-        auto current = currentSelection();
-        if (buffer_.userInput() != current) {
-            buffer_.clear();
-            buffer_.type(current);
-            mode_ = CandidateMode::Hint;
-            origKeyString_.clear();
-        }
         if (*engine_->config().useNewComposeBehavior) {
             std::tie(compose, consumeKey) = compose_.type(event.key().sym());
         } else {
@@ -922,37 +629,15 @@ KeyboardEngineState::handleCompose(const KeyEvent &event) {
     return {compose, consumeKey};
 }
 
-bool KeyboardEngineState::handleBackspace(const InputMethodEntry &entry) {
-    if (mode_ == CandidateMode::LongPress) {
-        // Make sure the candidate is from not from long press mode.
-        inputContext_->inputPanel().reset();
-        origKeyString_.clear();
-        auto current = currentSelection();
-        mode_ = CandidateMode::Hint;
-        if (!updateBuffer(current)) {
-            commitBuffer();
-            inputContext_->commitString(current);
-        }
+bool KeyboardEngineState::handleBackspace() {
+    if (!origKeyString_.empty()) {
+        reset(/*resetCompose=*/false);
         return true;
     }
-    // If compose state is composing, we are definitely using the new behavior.
-    // Send backspace to compose state.
     if (compose_.isComposing()) {
         compose_.backspace();
         return true;
     }
-
-    // If buffer_ is not empty
-    if (buffer_.backspace()) {
-        if (buffer_.empty()) {
-            reset();
-        } else {
-            updateCandidate(entry);
-        }
-        return true;
-    }
-
-    // Forward backspace to application.
     return false;
 }
 

@@ -11,6 +11,7 @@ import sys
 import gettext
 import operator
 import tempfile
+import time
 import importlib
 import lxml.etree
 import _thread as thread
@@ -235,6 +236,8 @@ class ScreensaverIconView(Gtk.IconView):
             is_loading = self._loading
             self._loading_lock.release()
 
+        with self._loaded_data_lock:
+            self._loaded_data.clear()
         self._model.clear()
 
     def add_picture(self, picture):
@@ -279,6 +282,8 @@ class ScreensaverIconView(Gtk.IconView):
             filename = to_load["filename"]
             if filename.endswith(".xml"):
                 filename = self.get_first_file_from_screensaver_xml(filename)
+                if not filename:
+                    return
             pix = PIX_CACHE.get_pix(filename, SCREENSAVER_ICON_VIEW_ITEM_WIDTH)
             if pix != None:
                 if "name" in to_load:
@@ -309,15 +314,12 @@ class ScreensaverIconView(Gtk.IconView):
 
     def get_first_file_from_screensaver_xml(self, filename):
         try:
-            f = open(filename)
-            root_node = lxml.etree.fromstring(f.read())
-            f.close()
+            root_node = lxml.etree.parse(filename).getroot()
             if root_node.tag == "background":
-                for background_node in root_node:
-                    if background_node.tag == "static":
-                        for static_node in backgroundnode:
-                            if static_node.tag == "file":
-                                return static_node.text
+                for static_node in root_node.findall("static"):
+                    path = static_node.findtext("file")
+                    if path:
+                        return path.strip()
             print(("Screensaver: Could not find filename in %s" % filename))
             return None
         except Exception as detail:
@@ -417,88 +419,37 @@ class ScreensaverWallpaperPane(Gtk.Box):
             self.main_box.remove_button.set_sensitive(False)
         return
 
-    # def _on_selection_changed(self, iconview, path):
-    #     # TODO
-    #     pass
-
-    def split_locale_code(self, locale_code):
-        print(("Screensaver: Default is {}, local_code is {}".format(locale.getdefaultlocale(), locale_code)))
-        loc = locale_code.partition("_")
-        loc = (loc[0], loc[2])
-        return loc
-
-    def get_local_wallpaper_name(self, names, loc):
-        result = ""
-        main_loc_found = False
-        for wp in names:
-            wp_loc = wp[0]
-            wp_name = wp[1]
-            if wp_loc == ("", ""):
-                if not main_loc_found:
-                    result = wp_name
-            elif wp_loc[0] == loc[0]:
-                if wp_loc[1] == loc[1]:
-                    return wp_name
-                elif wp_loc[1] == "":
-                    result = wp_name
-                    main_loc_found = True
-        return result
-
     def parse_xml_screensaver_list(self, filename):
-        """get file list from parse xml file
-
-        This is written in a way that compatible with xml:lang="LOCAL_NAME", but no used.
-        Localized name is used as the content of the "name" filed, using wp_name directly
-        whitout using split_locale_code and get_local_wallpaper_name function
-
-        Args:
-            filename: xml for store picture metadata.
-
-        Returns:
-            A file name list or None.
-        """
+        """Return readable wallpapers from a wallpaper metadata file."""
         try:
-            # print('func:parse_xml_screensaver_list, filename:{}'.format(filename))
-            # loc_attr_name = "{http://www.w3.org/XML/1998/namespace}lang"
-            # loc = self.split_locale_code(locale.getdefaultlocale()[0])
-            res = []
-            # sub_locale_found = False
-            tmp_file = open(filename)
-            root_node = lxml.etree.fromstring(tmp_file.read())
-            tmp_file.close()
-            # get root node, parse xml file
-            if root_node.tag == "wallpapers":
-                for wallpaper_node in root_node:
-                    if wallpaper_node.tag == "wallpaper" and wallpaper_node.get("deleted") != "true":
-                        wallpaper_data = {"metadataFile": filename}
-                        names = []
-                        for prop in wallpaper_node:
-                            if isinstance(prop.tag, str):
-                                if prop.tag != "name":
-                                    wallpaper_data[prop.tag] = prop.text
-                                else:
-                                    # prop_attr = prop.attrib
-                                    wp_name = prop.text
-                                    # if prop_attr.has_key(loc_attr_name):
-                                    #     loc_name = self.split_locale_code(prop_attr.get(loc_attr_name))
-                                    # else:
-                                    #     loc_name = ("", "")
-                                    loc_name = ("", "")
-                                    names.append((loc_name, wp_name))
-                        # wallpaper_data["name"] = self.get_local_wallpaper_name(names, loc)
-                        wallpaper_data["name"] = wp_name
+            root_node = lxml.etree.parse(filename).getroot()
+            if root_node.tag != "wallpapers":
+                return []
 
-                        # filename in wallpaper_data, not None, filename's path exists, and have write permission
-                        if "filename" in wallpaper_data and \
-                            wallpaper_data["filename"] != "" and \
-                            os.path.exists(wallpaper_data["filename"]) and \
-                            os.access(wallpaper_data["filename"], os.R_OK):
-                            if wallpaper_data["name"] == "":
-                                wallpaper_data["name"] = os.path.basename(wallpaper_data["filename"])
-                            res.append(wallpaper_data)
-            return res
-        except Exception as e:
-            print(("Screensaver: Occur exception, {}".format(e)))
+            result = []
+            for wallpaper_node in root_node.findall("wallpaper"):
+                if wallpaper_node.get("deleted") == "true":
+                    continue
+                path = wallpaper_node.findtext("filename")
+                if not path or not os.path.isfile(path) or not os.access(path, os.R_OK):
+                    continue
+
+                wallpaper = {
+                    prop.tag: prop.text for prop in wallpaper_node
+                    if isinstance(prop.tag, str) and prop.tag != "name"
+                }
+                default_name = next(
+                    (name.text for name in wallpaper_node.findall("name")
+                     if name.get("{http://www.w3.org/XML/1998/namespace}lang") is None
+                     and name.text),
+                    os.path.basename(path),
+                )
+                wallpaper["name"] = default_name
+                wallpaper["metadataFile"] = filename
+                result.append(wallpaper)
+            return result
+        except (OSError, lxml.etree.XMLSyntaxError) as e:
+            print("Screensaver: Failed to read {}: {}".format(filename, e))
             return []
 
     def update_icon_view(self):
@@ -955,8 +906,7 @@ class Module:
             if filenames:
                 # dest_dir = os.path.join(os.getenv("HOME"), ".cdos", "screensaver")
                 dest_dir = os.path.expanduser("~/.cdos/screensaver")
-                if not os.path.exists(dest_dir):
-                    rec_mkdir(dest_dir)
+                os.makedirs(dest_dir, exist_ok=True)
                 for filename in filenames:
                     dest_filename = os.path.join(dest_dir, os.path.split(filename)[1])
                     if os.path.split(filename)[1] != '' and os.path.split(filename)[1].find(".") > 0:

@@ -29,7 +29,7 @@ build() {
 }
 build xcb-imdkit-1.0.9
 build fcitx5-5.1.25 -DENABLE_WAYLAND=OFF -DENABLE_TEST=OFF -DENABLE_TESTING_ADDONS=OFF \
-    -DENABLE_EMOJI=OFF -DENABLE_ENCHANT=OFF -DBUILD_SPELL_DICT=OFF
+    -DENABLE_EMOJI=OFF
 build fcitx5-gtk-5.1.8 -DENABLE_GTK4_IM_MODULE=OFF -DENABLE_GIR=OFF
 build fcitx5-qt-5.1.17 -DENABLE_QT6=OFF
 build fcitx5-vietnamese -DENABLE_TEST=OFF
@@ -44,13 +44,6 @@ for component in fcitx5-5.1.25 xcb-imdkit-1.0.9 fcitx5-gtk-5.1.8 fcitx5-qt-5.1.1
 done
 
 lib="$stage/usr/lib/$multiarch"
-# Drop optional tools outside Telex/VNI input from the runtime package.
-# Keep the keyboard engine, input frontends, and input method switching.
-fcitx_data="$stage/usr/share/fcitx5"
-for unused_addon in clipboard unicode quickphrase spell; do
-    rm -f "$lib/fcitx5/lib${unused_addon}.so" "$fcitx_data/addon/${unused_addon}.conf"
-done
-rm -rf "$fcitx_data/unicode" "$fcitx_data/spell" "$fcitx_data/data/quickphrase.d"
 chmod 0755 "$stage"
 mkdir -p "$stage/DEBIAN"
 
@@ -105,7 +98,7 @@ rm -rf "$stage/usr/include" "$lib/cmake" "$lib/pkgconfig" "$stage/usr/share/pkgc
 find "$lib" -maxdepth 1 -type l -name '*.so' -delete
 cat >"$stage/DEBIAN/control" <<EOF
 Package: fcitx5
-Version: 5.1.25-1+vos8
+Version: 5.1.25-1+vos9
 Architecture: $(dpkg-architecture -qDEB_HOST_ARCH)
 Maintainer: VOS Desktop
 Section: utils
@@ -119,4 +112,4 @@ Description: Fcitx 5 input framework with Vietnamese input method for VOS
  GTK and Qt frontends, and the Qt configuration tool.
 EOF
 
-dpkg-deb --root-owner-group --build "$stage" "$output/fcitx5_5.1.25-1+vos8_$(dpkg-architecture -qDEB_HOST_ARCH).deb"
+dpkg-deb --root-owner-group --build "$stage" "$output/fcitx5_5.1.25-1+vos9_$(dpkg-architecture -qDEB_HOST_ARCH).deb"

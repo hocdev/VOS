@@ -116,19 +116,20 @@ applet_notifications2_timeify (GDateTime* orig_time, const char *format)
 static void
 notification_update_calendar (AppletNotifications2 *self)
 {
-    GDateTime* now = g_date_time_new_now_local();
+    g_autoptr(GDateTime) now = g_date_time_new_now_local();
     gint day = g_date_time_get_day_of_month (now);
     gint month = g_date_time_get_month(now);
     gint year = g_date_time_get_year(now);
 
-    gchar *currentstrtmp = g_date_time_format(now, "%b%d  %A");
+    g_autofree gchar *currentstrtmp = g_date_time_format(now, "%b%d  %A");
     st_label_set_text (self->timelabel, currentstrtmp);
 
     const gchar *ret_lunar_month = NULL, *ret_lunar_day = NULL;
     cdos_sun_to_lunar (year, month, day, NULL, &ret_lunar_month, &ret_lunar_day, NULL);
     const gchar *ganzhi_of_year = cdos_get_ganzhi_of_year (year, month, day);
-    gchar lunarstr[128] = {0};
-    g_snprintf (lunarstr, sizeof(lunarstr), "%s年%s%s", ganzhi_of_year, ret_lunar_month, ret_lunar_day);
+    g_autofree gchar *lunarstr = g_strdup_printf ("%s · %s · %s",
+                                                 ganzhi_of_year, ret_lunar_month,
+                                                 ret_lunar_day);
     st_label_set_text (self->lunarlabel, lunarstr);
 }
 

@@ -662,11 +662,15 @@ fprint_proxy_check_signals (GDBusProxy      *proxy,
     }
     else if (g_strcmp0 (status, "verify-reject") == 0)
     {
-        st_label_set_text ((StLabel *)self->message_label, "指纹已禁用。请输入密码登录");
+        st_label_set_text ((StLabel *)self->message_label, (g_str_has_prefix (g_get_language_names ()[0], "vi")
+                            ? "Đã tắt nhận dạng vân tay. Nhập mật khẩu để mở khóa."
+                            : "Fingerprint is disabled. Enter your password to unlock."));
     }
     else if (g_strcmp0 (status, "verify-error") == 0)
     {
-        GVariant *variant = g_variant_new ("(ss)", "", "指纹识别错误");
+        GVariant *variant = g_variant_new ("(ss)", "", (g_str_has_prefix (g_get_language_names ()[0], "vi")
+                            ? "Không nhận diện được vân tay"
+                            : "Fingerprint recognition failed"));
         on_verify_signal (NULL, NULL, "VerificationFailed", variant, self);
     }
 }
@@ -1042,7 +1046,9 @@ cs_unlock_screen (CdosScreenSaver *self)
             g_variant_get (res, "(i)", &r);
             if (r == 0)
             {
-                st_label_set_text ((StLabel *)self->message_label, "输入密码或扫描指纹登录");
+                st_label_set_text ((StLabel *)self->message_label, (g_str_has_prefix (g_get_language_names ()[0], "vi")
+                            ? "Nhập mật khẩu hoặc quét vân tay để mở khóa"
+                            : "Enter your password or scan your fingerprint to unlock"));
                 g_signal_connect (self->fp_proxy,
                         "g-signal",
                         G_CALLBACK (fprint_proxy_check_signals),
@@ -1288,15 +1294,8 @@ hide_calendar (CdosScreenSaver *self)
 static const gchar *
 get_date_format (void)
 {
-    const gchar *format;
-    const gchar *lc_time;
-    lc_time = g_getenv ("LC_TIME"); 
-    g_debug ("%s:: lc_time = %s", __func__, lc_time);
-    if (g_strcmp0 (lc_time, "zh_CN.UTF-8") == 0)
-        format = "%m月%d日 %A";
-    else 
-        format = "%m/%d  %A";
-    return format; 
+    const gchar *locale = g_get_language_names_with_category ("LC_TIME")[0];
+    return g_str_has_prefix (locale, "vi") ? "%d/%m  %A" : "%m/%d  %A";
 }
 
 static gboolean

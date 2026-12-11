@@ -1,3 +1,0 @@
-#!/bin/bash
-. /usr/share/found-monitors-switcher/hotplug_monitor.sh &
-. /usr/share/found-monitors-switcher/switcher_mode

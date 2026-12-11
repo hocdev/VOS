@@ -110,7 +110,7 @@ build_pkg_archive() (
     install -D -s -m 755 "$stage/src/${built_path##*/}" "$stage/$built_path" || return 1
   fi
   rm -rf "$stage/src" "$stage/taskbar"
-  # Preserve upstream catalogs in src, while installed UI uses the VOS locale.
+  # Exclude any Chinese catalogs from the packaged desktop.
   rm -f "$stage"/usr/share/locale/zh{,_*}/LC_MESSAGES/*.mo
   case "$name" in
     found-control-center)
@@ -227,7 +227,6 @@ build_pkg_archive() (
         -Wl,-rpath,/usr/lib/x86_64-linux-gnu/mutter-6:/usr/lib/x86_64-linux-gnu/found-desktop \
         $(pkg-config --cflags gio-2.0 atk-bridge-2.0 gtk+-3.0) "$src_dir/src/cdos-desktop.c" \
         "$TASKBAR_DIR/panel-launchers-directory.c" "$TASKBAR_DIR/app-button-style.c" \
-        "$TASKBAR_DIR/calendar-labels.c" \
         "$desktop_libdir/libcdos-desktop.so" "$mutter_libdir/libmutter-6.so.0.0.0" \
         "$mutter_libdir/mutter-6/libmutter-clutter-6.so.0.0.0" \
         $(pkg-config --libs gio-2.0 atk-bridge-2.0 gtk+-3.0) -ldl -o "$stage/usr/bin/cdos-desktop" || return 1
@@ -339,7 +338,7 @@ dpkg-deb -x "$OUT_DIR/$mutter_deb" "$mutter_stage"
 mutter_libdir="$mutter_stage/usr/lib/x86_64-linux-gnu"
 dpkg-deb -x "$OUT_DIR/$found_desktop_lib_deb" "$mutter_stage/found-desktop-dependency"
 found_desktop_libdir="$mutter_stage/found-desktop-dependency/usr/lib/x86_64-linux-gnu"
-build_pkg_from_src "found-desktop"              "found-desktop_4.0.5-m117+3vos5_amd64.deb"
+build_pkg_from_src "found-desktop"              "found-desktop_4.0.5-m117+3vos6_amd64.deb"
 build_pkg_from_src "found-desktop-common"       "found-desktop-common_4.0.5-m117+1vos5_all.deb"
 build_pkg_from_src "found-desktop-environment"  "found-desktop-environment_4.0.6-m1+1vos5_all.deb"
 build_pkg_from_src "found-ui-scaling"           "found-ui-scaling_1.0.0-m1+1vos5_all.deb"
@@ -367,14 +366,14 @@ build_pkg_from_src "nemo-print"                 "nemo-print_1.0.5-m2+1vos5_amd64
 build_pkg_from_src "mutter"                     "mutter_3.36.11-m38+1vos5_amd64.deb"
 build_pkg_from_src "libnemo-extension1"         "libnemo-extension1_4.8.6-m262+1vos5_amd64.deb"
 build_pkg_from_src "found-session"              "found-session_3.22.7-m5+2vos5_amd64.deb"
-build_pkg_from_src "found-tools"                "found-tools_4.0.0-m18+1vos5_amd64.deb"
+build_pkg_from_src "found-tools"                "found-tools_4.0.0-m18+1vos6_amd64.deb"
 build_pkg_from_src "found-settings-daemon"      "found-settings-daemon_4.0.4-m19+1vos5_amd64.deb"
 build_pkg_from_src "vos-compat-libs"            "vos-compat-libs_1.0+vos5_amd64.deb"
 for dependency_deb in libfound-gtk3_4.0.0-m3+1vos5_amd64.deb libxapp1_2.0.7-1+vos5_amd64.deb vos-compat-libs_1.0+vos5_amd64.deb; do
   dpkg-deb -x "$OUT_DIR/$dependency_deb" "$mutter_stage/desktop-dependencies"
 done
 desktop_compat_libdir="$mutter_stage/desktop-dependencies/usr/lib/x86_64-linux-gnu"
-build_pkg_from_src "found-control-center"       "found-control-center_1_3.38.5-m120+1vos5_amd64.deb"
+build_pkg_from_src "found-control-center"       "found-control-center_1_3.38.5-m120+1vos6_amd64.deb"
 build_pkg_from_src "nemo"                       "nemo_4.8.6-m262+1vos5_amd64.deb"
 build_pkg_from_src "found-icon-theme-dark"      "found-icon-theme-dark_4.0.6-m10+1vos5_all.deb"
 build_pkg_from_src "vos-installer"              "vos-installer_1.0.0+1vos5_amd64.deb"

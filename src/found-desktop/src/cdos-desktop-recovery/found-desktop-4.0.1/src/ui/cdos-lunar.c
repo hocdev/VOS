@@ -28,36 +28,149 @@
 #include "cdos-lunar.h"
 #include "cdos-lunar-data.h"
 
-static const char *tiangan_dizhi[] =
+typedef struct
 {
-    "甲子", "乙丑", "丙寅", "丁卯", "戊辰", "己巳",
-    "庚午", "辛未", "壬申", "癸酉", "甲戌", "乙亥",
-    "丙子", "丁丑", "戊寅", "己卯", "庚辰", "辛巳",
-    "壬午", "癸未", "甲申", "乙酉", "丙戌", "丁亥",
-    "戊子", "己丑", "庚寅", "辛卯", "壬辰", "癸巳",
-    "甲午", "乙未", "丙申", "丁酉", "戊戌", "己亥",
-    "庚子", "辛丑", "壬寅", "癸卯", "甲辰", "乙巳",
-    "丙午", "丁未", "戊申", "己酉", "庚戌", "辛亥",
-    "壬子", "癸丑", "甲寅", "乙卯", "丙辰", "丁巳",
-    "戊午", "己未", "庚申", "辛酉", "壬戌", "癸亥"
+    const gchar *english;
+    const gchar *vietnamese;
+} LunarLabel;
+
+static const gchar *
+lunar_label (LunarLabel label)
+{
+    const gchar *locale = g_get_language_names_with_category ("LC_TIME")[0];
+    return g_str_has_prefix (locale, "vi") ? label.vietnamese : label.english;
+}
+
+static const LunarLabel tiangan_dizhi[] =
+{
+    { "Jia-Zi", "Giáp Tý" },
+    { "Yi-Chou", "Ất Sửu" },
+    { "Bing-Yin", "Bính Dần" },
+    { "Ding-Mao", "Đinh Mão" },
+    { "Wu-Chen", "Mậu Thìn" },
+    { "Ji-Si", "Kỷ Tỵ" },
+    { "Geng-Wu", "Canh Ngọ" },
+    { "Xin-Wei", "Tân Mùi" },
+    { "Ren-Shen", "Nhâm Thân" },
+    { "Gui-You", "Quý Dậu" },
+    { "Jia-Xu", "Giáp Tuất" },
+    { "Yi-Hai", "Ất Hợi" },
+    { "Bing-Zi", "Bính Tý" },
+    { "Ding-Chou", "Đinh Sửu" },
+    { "Wu-Yin", "Mậu Dần" },
+    { "Ji-Mao", "Kỷ Mão" },
+    { "Geng-Chen", "Canh Thìn" },
+    { "Xin-Si", "Tân Tỵ" },
+    { "Ren-Wu", "Nhâm Ngọ" },
+    { "Gui-Wei", "Quý Mùi" },
+    { "Jia-Shen", "Giáp Thân" },
+    { "Yi-You", "Ất Dậu" },
+    { "Bing-Xu", "Bính Tuất" },
+    { "Ding-Hai", "Đinh Hợi" },
+    { "Wu-Zi", "Mậu Tý" },
+    { "Ji-Chou", "Kỷ Sửu" },
+    { "Geng-Yin", "Canh Dần" },
+    { "Xin-Mao", "Tân Mão" },
+    { "Ren-Chen", "Nhâm Thìn" },
+    { "Gui-Si", "Quý Tỵ" },
+    { "Jia-Wu", "Giáp Ngọ" },
+    { "Yi-Wei", "Ất Mùi" },
+    { "Bing-Shen", "Bính Thân" },
+    { "Ding-You", "Đinh Dậu" },
+    { "Wu-Xu", "Mậu Tuất" },
+    { "Ji-Hai", "Kỷ Hợi" },
+    { "Geng-Zi", "Canh Tý" },
+    { "Xin-Chou", "Tân Sửu" },
+    { "Ren-Yin", "Nhâm Dần" },
+    { "Gui-Mao", "Quý Mão" },
+    { "Jia-Chen", "Giáp Thìn" },
+    { "Yi-Si", "Ất Tỵ" },
+    { "Bing-Wu", "Bính Ngọ" },
+    { "Ding-Wei", "Đinh Mùi" },
+    { "Wu-Shen", "Mậu Thân" },
+    { "Ji-You", "Kỷ Dậu" },
+    { "Geng-Xu", "Canh Tuất" },
+    { "Xin-Hai", "Tân Hợi" },
+    { "Ren-Zi", "Nhâm Tý" },
+    { "Gui-Chou", "Quý Sửu" },
+    { "Jia-Yin", "Giáp Dần" },
+    { "Yi-Mao", "Ất Mão" },
+    { "Bing-Chen", "Bính Thìn" },
+    { "Ding-Si", "Đinh Tỵ" },
+    { "Wu-Wu", "Mậu Ngọ" },
+    { "Ji-Wei", "Kỷ Mùi" },
+    { "Geng-Shen", "Canh Thân" },
+    { "Xin-You", "Tân Dậu" },
+    { "Ren-Xu", "Nhâm Tuất" },
+    { "Gui-Hai", "Quý Hợi" },
 };
 
-static const char *lunar_day[] =
+static const LunarLabel lunar_day[] =
 {
-    "混沌", "初一", "初二", "初三", "初四", "初五", "初六", "初七", "初八", "初九", "初十",
-    "十一", "十二", "十三", "十四", "十五", "十六", "十七", "十八", "十九", "二十",
-    "廿一", "廿二", "廿三", "廿四", "廿五", "廿六", "廿七", "廿八", "廿九", "三十"
+    { "Unknown", "Không rõ" },
+    { "01", "01" },
+    { "02", "02" },
+    { "03", "03" },
+    { "04", "04" },
+    { "05", "05" },
+    { "06", "06" },
+    { "07", "07" },
+    { "08", "08" },
+    { "09", "09" },
+    { "10", "10" },
+    { "11", "11" },
+    { "12", "12" },
+    { "13", "13" },
+    { "14", "14" },
+    { "15", "15" },
+    { "16", "16" },
+    { "17", "17" },
+    { "18", "18" },
+    { "19", "19" },
+    { "20", "20" },
+    { "21", "21" },
+    { "22", "22" },
+    { "23", "23" },
+    { "24", "24" },
+    { "25", "25" },
+    { "26", "26" },
+    { "27", "27" },
+    { "28", "28" },
+    { "29", "29" },
+    { "30", "30" },
 };
 
-static const char *lunar_month[] =
+static const LunarLabel lunar_month[] =
 {
-    "虚", "正月", "二月", "三月", "四月", "五月", "六月",
-    "七月", "八月", "九月", "十月", "冬月", "腊月"
+    { "Unknown", "Không rõ" },
+    { "Month 1", "Tháng 1" },
+    { "Month 2", "Tháng 2" },
+    { "Month 3", "Tháng 3" },
+    { "Month 4", "Tháng 4" },
+    { "Month 5", "Tháng 5" },
+    { "Month 6", "Tháng 6" },
+    { "Month 7", "Tháng 7" },
+    { "Month 8", "Tháng 8" },
+    { "Month 9", "Tháng 9" },
+    { "Month 10", "Tháng 10" },
+    { "Month 11", "Tháng 11" },
+    { "Month 12", "Tháng 12" },
 };
-static const char *lunar_leap_month[] =
+static const LunarLabel lunar_leap_month[] =
 {
-    "虚", "闰正月", "闰二月", "闰三月", "闰四月", "闰五月", "闰六月",
-    "闰七月", "闰八月", "闰九月", "闰十月", "闰冬月", "闰腊月"
+    { "Unknown", "Không rõ" },
+    { "Leap month 1", "Tháng 1 nhuận" },
+    { "Leap month 2", "Tháng 2 nhuận" },
+    { "Leap month 3", "Tháng 3 nhuận" },
+    { "Leap month 4", "Tháng 4 nhuận" },
+    { "Leap month 5", "Tháng 5 nhuận" },
+    { "Leap month 6", "Tháng 6 nhuận" },
+    { "Leap month 7", "Tháng 7 nhuận" },
+    { "Leap month 8", "Tháng 8 nhuận" },
+    { "Leap month 9", "Tháng 9 nhuận" },
+    { "Leap month 10", "Tháng 10 nhuận" },
+    { "Leap month 11", "Tháng 11 nhuận" },
+    { "Leap month 12", "Tháng 12 nhuận" },
 };
 
 static unsigned int lunar_calendar_table[199] =
@@ -107,13 +220,33 @@ static unsigned int lunar_calendar_table[199] =
 static unsigned int month_sum[12] = {0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334};
 
 /* 二十四节气 */
-static const gchar *solar_terms[] =
+static const LunarLabel solar_terms[] =
 {
-    "冬至",
-    "小寒", "大寒", "立春", "雨水", "惊蛰", "春分",
-    "清明", "谷雨", "立夏", "小满", "芒种", "夏至",
-    "小暑", "大暑", "立秋", "处暑", "白露", "秋分",
-    "寒露", "霜降", "立冬", "小雪", "大雪", "冬至"
+    { "Winter Solstice", "Đông chí" },
+    { "Minor Cold", "Tiểu hàn" },
+    { "Major Cold", "Đại hàn" },
+    { "Start of Spring", "Lập xuân" },
+    { "Rain Water", "Vũ thủy" },
+    { "Awakening of Insects", "Kinh trập" },
+    { "Spring Equinox", "Xuân phân" },
+    { "Clear and Bright", "Thanh minh" },
+    { "Grain Rain", "Cốc vũ" },
+    { "Start of Summer", "Lập hạ" },
+    { "Grain Buds", "Tiểu mãn" },
+    { "Grain in Ear", "Mang chủng" },
+    { "Summer Solstice", "Hạ chí" },
+    { "Minor Heat", "Tiểu thử" },
+    { "Major Heat", "Đại thử" },
+    { "Start of Autumn", "Lập thu" },
+    { "End of Heat", "Xử thử" },
+    { "White Dew", "Bạch lộ" },
+    { "Autumn Equinox", "Thu phân" },
+    { "Cold Dew", "Hàn lộ" },
+    { "Frost Descent", "Sương giáng" },
+    { "Start of Winter", "Lập đông" },
+    { "Minor Snow", "Tiểu tuyết" },
+    { "Major Snow", "Đại tuyết" },
+    { "Winter Solstice", "Đông chí" },
 };
 
 static const int days_of_year[] =
@@ -130,18 +263,18 @@ static guint lunar_festival_date[] =
 {
     0x41, 0x4f, 0x145, 0x1c7, 0x1cf, 0x20F, 0x249, 0x28F, 0x308, 0x40
 };
-static const gchar *lunar_festival[] =
+static const LunarLabel lunar_festival[] =
 {
-    "春节",
-    "元宵节",
-    "端午节",
-    "七夕",
-    "中元节",
-    "中秋节",
-    "重阳节",
-    "下元",
-    "腊八节",
-    "除夕"
+    { "Lunar New Year", "Tết Nguyên đán" },
+    { "Lantern Festival", "Tết Nguyên tiêu" },
+    { "Dragon Boat Festival", "Tết Đoan ngọ" },
+    { "Qixi Festival", "Lễ Thất tịch" },
+    { "Ghost Festival", "Lễ Trung nguyên" },
+    { "Mid-Autumn Festival", "Tết Trung thu" },
+    { "Double Ninth Festival", "Tết Trùng cửu" },
+    { "Xiayuan Festival", "Lễ Hạ nguyên" },
+    { "Laba Festival", "Lễ Lạp Bát" },
+    { "Lunar New Year's Eve", "Giao thừa" },
 };
 static guint lunar_festivals[0x31e] = {0};
 
@@ -151,17 +284,17 @@ static guint solar_festival_date[] =
     0x21, 0x4E, 0x68, 0x06C,
     0xA1, 0xC1, 0x101, 0x12A, 0x141
 };
-static const gchar *solar_festival[] =
+static const LunarLabel solar_festival[] =
 {
-    "元旦",
-    "情人节",
-    "妇女节",
-    "植树节",
-    "劳动节",
-    "儿童节",
-    "建军节",
-    "教师节",
-    "国庆节"
+    { "New Year's Day", "Tết Dương lịch" },
+    { "Valentine's Day", "Lễ Tình nhân" },
+    { "Women's Day", "Ngày Phụ nữ" },
+    { "Arbor Day", "Ngày trồng cây" },
+    { "Labour Day", "Ngày Quốc tế Lao động" },
+    { "Children's Day", "Ngày Thiếu nhi" },
+    { "PLA Day", "Ngày thành lập Quân Giải phóng Nhân dân" },
+    { "Teachers' Day", "Ngày Nhà giáo" },
+    { "China National Day", "Quốc khánh Trung Quốc" },
 };
 static guint solar_festivals[0x1A0] = {0};
 
@@ -437,33 +570,33 @@ cdos_sun_to_lunar (int year, int month, int day,
                 ((days_of_month == 30 && lunar_calendar_day == 0x31e)
                  || (days_of_month == 29 && lunar_calendar_day == 0x31d)))
             {
-                *ret_festival = lunar_festival[9];
+                *ret_festival = lunar_label (lunar_festival[9]);
             }
         }
         else if (!is_leap && lunar_festivals[lunar_calendar_day])
         {
-            *ret_festival = lunar_festival[lunar_festivals[lunar_calendar_day] - 1];
+            *ret_festival = lunar_label (lunar_festival[lunar_festivals[lunar_calendar_day] - 1]);
         }
         // year不在 1900 <=  year < 2100 范围内时，会导致 solar_terms_arrs 数组越界，这里加个年份过滤。
         else if ( 1900 <=  year  && year < 2100 && solar_terms_arrs[year - 1900][days_of_year[month - 1] + day] )
-            *ret_festival = solar_terms[solar_terms_arrs[year - 1900][days_of_year[month - 1] + day]];
+            *ret_festival = lunar_label (solar_terms[solar_terms_arrs[year - 1900][days_of_year[month - 1] + day]]);
         else if (!*ret_festival)
         {
             if (solar_festivals[(month << 5) + day])
-                *ret_festival = solar_festival[solar_festivals[(month << 5) + day] - 1];
+                *ret_festival = lunar_label (solar_festival[solar_festivals[(month << 5) + day] - 1]);
         }
     }
 
     if (ret_lunar_day)
     {
-        *ret_lunar_day = lunar_day[lunar_calendar_day & 0x3F];
+        *ret_lunar_day = lunar_label (lunar_day[lunar_calendar_day & 0x3F]);
     }
     if (ret_lunar_month)
     {
         if (is_leap)
-            *ret_lunar_month = lunar_leap_month[(lunar_calendar_day & 0x3C0) >> 6];
+            *ret_lunar_month = lunar_label (lunar_leap_month[(lunar_calendar_day & 0x3C0) >> 6]);
         else
-            *ret_lunar_month = lunar_month[(lunar_calendar_day & 0x3C0) >> 6];
+            *ret_lunar_month = lunar_label (lunar_month[(lunar_calendar_day & 0x3C0) >> 6]);
     }
 
     if (ret_lunar_year)
@@ -505,38 +638,5 @@ cdos_get_ganzhi_of_year (int year, int month, int day)
     while (gz < 0)
         gz += 60;
 
-    return tiangan_dizhi[gz];
+    return lunar_label (tiangan_dizhi[gz]);
 }
-
-#if 0
-int main (void)
-{
-    for (int i = 0; i < sizeof (lunar_festival_date) / sizeof (guint); i++)
-        lunar_festivals[lunar_festival_date[i]] = i + 1;
-
-    for (int i = 0; i < 31; i++)
-        cdos_sun_to_lunar_festival (2020, 2, i + 1);
-
-    /*
-    static const char *tiangan[] =
-    {
-        "甲", "乙", "丙", "丁", "戊", "己", "庚", "辛", "壬", "癸"
-    };
-
-    static const char *dizhi[] =
-    {
-        "子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"
-    };
-    for (int i = 0; i < 6; i += 1)
-    {
-        for (int j = 0; j < 10; j++)
-        {
-            printf("\"%s%s\", ", tiangan[j], dizhi[(j + i*10)%12]);
-        }
-    }
-    */
-    printf("%s\n", cdos_get_ganzhi_of_year(2020, 1, 26));
-
-    return 0;
-}
-#endif

@@ -162,7 +162,7 @@ int main() {
         FCITX5_BINARY_DIR, {"bin"},
         {"test", "src/modules", FCITX5_SOURCE_DIR "/test/addon/fcitx5"});
 
-    char arg0[] = "testquickphrase";
+    char arg0[] = "testxim";
     char arg1[] = "--disable=all";
     char arg2[] = "--enable=testim,testfrontend,xim,xcb,testui";
     char *argv[] = {arg0, arg1, arg2};

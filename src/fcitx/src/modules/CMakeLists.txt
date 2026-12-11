@@ -11,10 +11,6 @@ if (WAYLAND_FOUND)
 add_subdirectory(wayland)
 endif()
 
-add_subdirectory(spell)
-add_subdirectory(quickphrase)
-add_subdirectory(unicode)
-add_subdirectory(clipboard)
 add_subdirectory(emoji)
 add_subdirectory(imselector)
 
