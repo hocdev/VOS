@@ -6,13 +6,13 @@ WORK_DIR="${ROOT_DIR}/build"
 OUT_DIR="${ROOT_DIR}/out"
 REPO_DIR="${ROOT_DIR}/.lb-repo"
 CACHE_DIR="${ROOT_DIR}/.lb-cache"
-BROWSER_VERSION="$(sed -n 's/^Version: //p' "${ROOT_DIR}/src/vos-browser/DEBIAN/control")"
+BROWSER_VERSION="$(cat "${ROOT_DIR}/live-build/vos-browser.version")"
 BROWSER_DEB="${WORK_DIR}/debs/vos-browser_${BROWSER_VERSION}_amd64.deb"
 
 if [[ ! -f "$BROWSER_DEB" ]] ||
     [[ "$(dpkg-deb -f "$BROWSER_DEB" Package)" != vos-browser ]] ||
     [[ "$(dpkg-deb -f "$BROWSER_DEB" Version)" != "$BROWSER_VERSION" ]]; then
-    echo "ERROR: Build and package VOS Browser from source before building the ISO. Expected $BROWSER_DEB" >&2
+    echo "ERROR: Stage the VOS Browser release package before building the ISO. Expected $BROWSER_DEB" >&2
     exit 1
 fi
 

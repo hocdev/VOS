@@ -25,6 +25,16 @@ ISO **VOS** (amd64) hỗ trợ chạy Live và cài đặt. VOS dùng nền Book
 
 ## Build bằng GitHub Actions
 
+VOS Browser được build riêng trong repository `vos-browser`. Workflow ISO
+tải gói `.deb` và xác minh SHA-256 từ release có tag khớp
+[`live-build/vos-browser.version`](live-build/vos-browser.version). Các lần
+build lại ISO dùng cùng release và không biên dịch Chromium.
+
+Mặc định workflow đọc repository `<chủ sở hữu VOS>/vos-browser`. Đặt biến
+`VOS_BROWSER_REPOSITORY` nếu dùng repository khác. Với repository riêng
+tư, đặt secret `VOS_BROWSER_TOKEN` có quyền đọc release của repository đó.
+Release trình duyệt cần có trước lần chạy ISO đầu tiên.
+
 1. Khởi tạo git (nếu chưa có), commit toàn bộ repository và push lên GitHub (`main`).
 2. Vào tab **Actions** trên GitHub để theo dõi workflow **Build VOS ISO**. Khi chạy qua **Run workflow**, có thể nhập `release_tag` để tạo GitHub Release kèm tệp `.iso` và `.sha256`.
 3. Tải artifact `vos-desktop-amd64-iso` sau khi build hoàn tất.
