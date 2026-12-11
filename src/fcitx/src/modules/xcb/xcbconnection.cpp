@@ -16,17 +16,11 @@
 #include "fcitx-utils/misc.h"
 #include "fcitx/inputcontext.h"
 #include "fcitx/inputcontextmanager.h"
-#include "fcitx/inputmethodmanager.h"
 #include "fcitx/misc_p.h"
-#include "notifications_public.h"
 #include "xcbconvertselection.h"
 #include "xcbeventreader.h"
 #include "xcbkeyboard.h"
 #include "xcbmodule.h"
-
-#ifdef WAYLAND_FOUND
-#include "waylandim_public.h"
-#endif
 
 namespace fcitx {
 
@@ -119,39 +113,6 @@ XCBConnection::XCBConnection(XCBModule *xcb, const std::string &name)
     xcb_set_selection_owner(conn_.get(), w, atom_, XCB_CURRENT_TIME);
     serverWindow_ = w;
 
-    eventHandlers_.emplace_back(parent_->instance()->watchEvent(
-        EventType::InputMethodGroupChanged, EventWatcherPhase::Default,
-        [this](Event &) {
-            auto &imManager = parent_->instance()->inputMethodManager();
-            setDoGrab(imManager.groupCount() > 1);
-        }));
-
-    eventHandlers_.emplace_back(parent_->instance()->watchEvent(
-        EventType::GlobalConfigReloaded, EventWatcherPhase::Default,
-        [this](Event &) {
-            // Ungrab first, in order to grab new config.
-            setDoGrab(false);
-            auto &imManager = parent_->instance()->inputMethodManager();
-            setDoGrab(imManager.groupCount() > 1);
-        }));
-
-    connections_.emplace_back(
-        parent_->instance()
-            ->inputMethodManager()
-            .connect<InputMethodManager::GroupAdded>(
-                [this](const std::string &) {
-                    auto &imManager = parent_->instance()->inputMethodManager();
-                    setDoGrab(imManager.groupCount() > 1);
-                }));
-    connections_.emplace_back(
-        parent_->instance()
-            ->inputMethodManager()
-            .connect<InputMethodManager::GroupRemoved>(
-                [this](const std::string &) {
-                    auto &imManager = parent_->instance()->inputMethodManager();
-                    setDoGrab(imManager.groupCount() > 1);
-                }));
-
     // create a focus group for display server
     group_ =
         new FocusGroup("x11:" + name_, xcb->instance()->inputContextManager());
@@ -203,140 +164,16 @@ XCBConnection::XCBConnection(XCBModule *xcb, const std::string &name)
         FCITX_XCB_INFO() << "X11 display: " << name_ << " is xwayland.";
     }
 
-    syms_.reset(xcb_key_symbols_alloc(conn_.get()));
-
     filter_ = addEventFilter(
         [this](xcb_connection_t *conn, xcb_generic_event_t *event) {
             return filterEvent(conn, event);
         });
-    auto &imManager = parent_->instance()->inputMethodManager();
-    setDoGrab(imManager.groupCount() > 1);
     reader_ = std::make_unique<XCBEventReader>(this);
 }
 
 XCBConnection::~XCBConnection() {
-    setDoGrab(false);
-    if (keyboardGrabbed_) {
-        ungrabXKeyboard();
-    }
     xcb_ewmh_connection_wipe(&ewmh_);
     delete group_;
-}
-
-void XCBConnection::setDoGrab(bool doGrab) {
-    if (doGrab_ != doGrab) {
-        if (doGrab) {
-            grabKey();
-        } else {
-            ungrabKey();
-        }
-        doGrab_ = doGrab;
-    }
-}
-
-std::tuple<xcb_keycode_t, uint32_t> XCBConnection::getKeyCode(const Key &key) {
-    xcb_keycode_t keycode = 0;
-    uint32_t modifiers = key.states();
-    if (key.code()) {
-        keycode = key.code();
-    } else {
-        xcb_keysym_t sym = static_cast<xcb_keysym_t>(key.sym());
-        UniqueCPtr<xcb_keycode_t> xcbKeycode(
-            xcb_key_symbols_get_keycode(syms_.get(), sym));
-        if (key.isModifier()) {
-            modifiers &= ~Key::keySymToStates(key.sym());
-        }
-        if (!xcbKeycode) {
-            FCITX_XCB_WARN()
-                << "Can not convert keyval=" << sym << " to keycode!";
-        } else {
-            keycode = *xcbKeycode;
-        }
-    }
-
-    return {keycode, modifiers};
-}
-
-void XCBConnection::grabKey(const Key &key) {
-    auto [keycode, modifiers] = getKeyCode(key);
-
-    if (!keycode) {
-        return;
-    }
-
-    FCITX_XCB_DEBUG() << "grab keycode " << static_cast<int>(keycode)
-                      << " modifiers " << modifiers;
-    auto cookie =
-        xcb_grab_key_checked(conn_.get(), true, root_, modifiers, keycode,
-                             XCB_GRAB_MODE_ASYNC, XCB_GRAB_MODE_ASYNC);
-    UniqueCPtr<xcb_generic_error_t> error(
-        xcb_request_check(conn_.get(), cookie));
-    if (error) {
-        FCITX_XCB_DEBUG() << "grab key error "
-                          << static_cast<int>(error->error_code) << " "
-                          << root_;
-    }
-}
-
-void XCBConnection::ungrabKey(const Key &key) {
-    auto [keycode, modifiers] = getKeyCode(key);
-    if (!keycode) {
-        return;
-    }
-
-    xcb_ungrab_key(conn_.get(), keycode, root_, modifiers);
-}
-
-void XCBConnection::grabKey() {
-    FCITX_XCB_DEBUG() << "Grab key for X11 display: " << name_;
-    auto &globalConfig = parent_->instance()->globalConfig();
-    forwardGroup_ = globalConfig.enumerateGroupForwardKeys();
-    backwardGroup_ = globalConfig.enumerateGroupBackwardKeys();
-    for (const Key &key : forwardGroup_) {
-        grabKey(key);
-    }
-    for (const Key &key : backwardGroup_) {
-        grabKey(key);
-    }
-    // addEventMaskToWindow(conn_.get(), root_, XCB_EVENT_MASK_KEY_PRESS |
-    // XCB_EVENT_MASK_KEY_RELEASE);
-}
-
-void XCBConnection::ungrabKey() {
-    for (const Key &key : forwardGroup_) {
-        ungrabKey(key);
-    }
-    for (const Key &key : backwardGroup_) {
-        ungrabKey(key);
-    }
-}
-
-bool XCBConnection::grabXKeyboard() {
-    if (keyboardGrabbed_) {
-        return false;
-    }
-    FCITX_XCB_DEBUG() << "Grab keyboard for display: " << name_;
-    auto cookie = xcb_grab_keyboard(conn_.get(), false, root_, XCB_CURRENT_TIME,
-                                    XCB_GRAB_MODE_ASYNC, XCB_GRAB_MODE_ASYNC);
-    auto reply =
-        makeUniqueCPtr(xcb_grab_keyboard_reply(conn_.get(), cookie, nullptr));
-
-    if (reply && reply->status == XCB_GRAB_STATUS_SUCCESS) {
-        keyboardGrabbed_ = true;
-    }
-    return keyboardGrabbed_;
-}
-
-void XCBConnection::ungrabXKeyboard() {
-    if (!keyboardGrabbed_) {
-        // grabXKeyboard() may fail sometimes, so don't fail, but at least warn
-        // anyway
-        FCITX_XCB_DEBUG()
-            << "ungrabXKeyboard() called but keyboard not grabbed!";
-    }
-    FCITX_XCB_DEBUG() << "Ungrab keyboard for display: " << name_;
-    keyboardGrabbed_ = false;
-    xcb_ungrab_keyboard(conn_.get(), XCB_CURRENT_TIME);
 }
 
 void XCBConnection::processEvent() {
@@ -410,160 +247,8 @@ bool XCBConnection::filterEvent(xcb_connection_t *,
                 callback.handleReply(type, data, length);
             } while (0);
         }
-    } else if (response_type == XCB_KEY_PRESS) {
-#define USED_MASK                                                              \
-    (XCB_MOD_MASK_SHIFT | XCB_MOD_MASK_CONTROL | XCB_MOD_MASK_1 |              \
-     XCB_MOD_MASK_4)
-
-        auto *keypress = reinterpret_cast<xcb_key_press_event_t *>(event);
-        if (keypress->event == root_) {
-            auto sym = xcb_key_press_lookup_keysym(syms_.get(), keypress, 0);
-            auto state = keypress->state;
-            bool forward;
-            Key key(static_cast<KeySym>(sym), KeyStates(state),
-                    keypress->detail);
-            FCITX_XCB_DEBUG()
-                << "Received key event from root, resolved as: " << key
-                << " code: " << static_cast<int>(keypress->detail);
-            key = key.normalize();
-            if ((forward = key.checkKeyList(forwardGroup_)) ||
-                key.checkKeyList(backwardGroup_)) {
-
-#ifdef WAYLAND_FOUND
-                // When wayland im is used, don't grab keyboard again, otherwise
-                // we may get same event twice. When wayland keyboard grab is
-                // active, we will rely on wayland im to handle group switching
-                // key.
-                // This allows KDE Plasma's X11 legacy support to work
-                // correctly.
-                if (isXWayland_ && parent_->waylandim() &&
-                    parent_->mainDisplay() == name_) {
-                    bool isWaylandAppFocused =
-                        !parent_->instance()
-                             ->inputContextManager()
-                             .foreachFocused([](InputContext *ic) {
-                                 // Main wayland display, but not wayland im.
-                                 if (ic->display() == "wayland:" &&
-                                     !ic->frontendName().starts_with(
-                                         "wayland")) {
-                                     return false;
-                                 }
-                                 return true;
-                             });
-                    if (isWaylandAppFocused ||
-                        parent_->waylandim()
-                            ->call<IWaylandIMModule::hasKeyboardGrab>("")) {
-                        if (keyboardGrabbed_) {
-                            ungrabXKeyboard();
-                        }
-                        return true;
-                    }
-                }
-#endif
-                if (keyboardGrabbed_) {
-                    navigateGroup(key, forward);
-                } else {
-                    if (grabXKeyboard()) {
-                        groupIndex_ = 0;
-                        currentKey_ = key;
-                        navigateGroup(key, forward);
-                    } else {
-                        parent_->instance()
-                            ->inputMethodManager()
-                            .enumerateGroup(forward);
-                    }
-                }
-            }
-            return true;
-        }
-    } else if (response_type == XCB_KEY_RELEASE) {
-        auto *keyrelease = reinterpret_cast<xcb_key_release_event_t *>(event);
-        if (keyrelease->event == root_) {
-            keyRelease(keyrelease);
-            return true;
-        }
     }
     return false;
-}
-
-void XCBConnection::keyRelease(const xcb_key_release_event_t *event) {
-    unsigned int mk = event->state & USED_MASK;
-    // ev.state is state before the key release, so just checking mk being 0
-    // isn't enough
-    // using XQueryPointer() also doesn't seem to work well, so the check that
-    // all
-    // modifiers are released: only one modifier is active and the currently
-    // released
-    // key is this modifier - if yes, release the grab
-    int mod_index = -1;
-    // Find and check if mk has only one mask left.
-    for (int i = XCB_MAP_INDEX_SHIFT; i <= XCB_MAP_INDEX_5; ++i) {
-        if ((mk & (1 << i)) != 0) {
-            if (mod_index >= 0) {
-                return;
-            }
-            mod_index = i;
-        }
-    }
-    bool release = false;
-    if (mod_index == -1) {
-        release = true;
-    } else {
-        auto cookie = xcb_get_modifier_mapping(conn_.get());
-        auto reply = makeUniqueCPtr(
-            xcb_get_modifier_mapping_reply(conn_.get(), cookie, nullptr));
-        if (reply) {
-            auto *keycodes = xcb_get_modifier_mapping_keycodes(reply.get());
-            for (int i = 0; i < reply->keycodes_per_modifier; i++) {
-                if (keycodes[reply->keycodes_per_modifier * mod_index + i] ==
-                    event->detail) {
-                    release = true;
-                }
-            }
-        }
-    }
-    if (!release) {
-        return;
-    }
-    if (keyboardGrabbed_) {
-        acceptGroupChange();
-    }
-}
-
-void XCBConnection::acceptGroupChange() {
-    FCITX_XCB_DEBUG() << "Accept group change";
-    if (keyboardGrabbed_) {
-        ungrabXKeyboard();
-    }
-
-    auto &imManager = parent_->instance()->inputMethodManager();
-    auto groups = imManager.groups();
-    if (groups.size() > groupIndex_) {
-        if (isSingleKey(currentKey_)) {
-            imManager.enumerateGroupTo(groups[groupIndex_]);
-        } else {
-            imManager.setCurrentGroup(groups[groupIndex_]);
-        }
-    }
-    groupIndex_ = 0;
-    currentKey_ = Key();
-}
-
-void XCBConnection::navigateGroup(const Key &key, bool forward) {
-    auto &imManager = parent_->instance()->inputMethodManager();
-    if (imManager.groupCount() < 2) {
-        return;
-    }
-    groupIndex_ = (groupIndex_ + (forward ? 1 : imManager.groupCount() - 1)) %
-                  imManager.groupCount();
-    FCITX_XCB_DEBUG() << "Switch to group " << groupIndex_;
-
-    if (parent_->notifications() && !isSingleKey(key)) {
-        parent_->notifications()->call<INotifications::showTip>(
-            "enumerate-group", _("Input Method"), "input-keyboard",
-            _("Switch group"),
-            _("Switch group to {0}", imManager.groups()[groupIndex_]), 3000);
-    }
 }
 
 std::unique_ptr<HandlerTableEntry<XCBEventFilter>>
@@ -652,17 +337,6 @@ struct xkb_state *XCBConnection::xkbState() { return keyboard_->xkbState(); }
 
 XkbRulesNames XCBConnection::xkbRulesNames() {
     return keyboard_->xkbRulesNames();
-}
-
-void XCBConnection::modifierUpdate(KeyStates states) {
-    if (!keyboardGrabbed_) {
-        return;
-    }
-    states = states & USED_MASK;
-    if (states == 0 &&
-        (currentKey_.hasModifier() || currentKey_.isModifier())) {
-        acceptGroupChange();
-    }
 }
 
 } // namespace fcitx

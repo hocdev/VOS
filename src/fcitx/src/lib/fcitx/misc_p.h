@@ -263,14 +263,6 @@ static inline std::string stripLanguage(const std::string &lc) {
     return lang;
 }
 
-static inline bool isSingleModifier(const Key &key) {
-    return key.isModifier() && (key.states() == 0 ||
-                                key.states() == Key::keySymToStates(key.sym()));
-}
-static inline bool isSingleKey(const Key &key) {
-    return isSingleModifier(key) || !key.hasModifier();
-}
-
 inline void hash_combine(std::size_t &seed, std::size_t value) noexcept {
     seed ^= value + 0x9e3779b9 + (seed << 6) + (seed >> 2);
 }

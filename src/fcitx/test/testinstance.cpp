@@ -4,15 +4,12 @@
  * SPDX-License-Identifier: LGPL-2.1-or-later
  *
  */
-#include <chrono>
 #include <cstdint>
 #include <optional>
 #include <string>
-#include <thread>
 #include <tuple>
 #include <utility>
 #include <vector>
-#include "fcitx-config/rawconfig.h"
 #include "fcitx-utils/eventdispatcher.h"
 #include "fcitx-utils/key.h"
 #include "fcitx-utils/keysym.h"
@@ -22,6 +19,7 @@
 #include "fcitx-utils/testing.h"
 #include "fcitx/addonmanager.h"
 #include "fcitx/event.h"
+#include "fcitx/inputcontext.h"
 #include "fcitx/inputcontextmanager.h"
 #include "fcitx/inputmethodgroup.h"
 #include "fcitx/inputmethodmanager.h"
@@ -97,85 +95,63 @@ void testSetGroupDefaultInputMethod(Instance &instance) {
     });
 }
 
-void testModifierOnlyHotkey(Instance &instance) {
+void testInputMethodSwitchShortcuts(Instance &instance) {
     instance.eventDispatcher().schedule([&instance]() {
-        auto defaultGroup = instance.inputMethodManager().currentGroup();
-        defaultGroup.inputMethodList().clear();
-        defaultGroup.inputMethodList().push_back(
-            InputMethodGroupItem("keyboard-us"));
-        defaultGroup.inputMethodList().push_back(
-            InputMethodGroupItem("testim"));
-        instance.inputMethodManager().setGroup(std::move(defaultGroup));
+        auto group = instance.inputMethodManager().currentGroup();
+        group.inputMethodList() = {InputMethodGroupItem("keyboard-us"),
+                                   InputMethodGroupItem("testim")};
+        group.setDefaultInputMethod("testim");
+        instance.inputMethodManager().setGroup(std::move(group));
 
-        auto *testfrontend = instance.addonManager().addon("testfrontend");
-        auto uuid =
-            testfrontend->call<ITestFrontend::createInputContext>("testapp");
+        auto *frontend = instance.addonManager().addon("testfrontend");
+        const auto uuid =
+            frontend->call<ITestFrontend::createInputContext>("testapp");
         auto *ic = instance.inputContextManager().findByUUID(uuid);
         FCITX_ASSERT(ic);
+        auto send = [&](const Key &key, bool release = false) {
+            return frontend->call<ITestFrontend::sendKeyEvent>(uuid, key,
+                                                                release);
+        };
 
         FCITX_ASSERT(instance.inputMethod(ic) == "keyboard-us");
-        // Alt trigger doesn't work since we are at first im.
-        FCITX_ASSERT(!testfrontend->call<ITestFrontend::sendKeyEvent>(
-            uuid, Key("Shift_L"), false));
-        FCITX_ASSERT(!testfrontend->call<ITestFrontend::sendKeyEvent>(
-            uuid, Key("Shift+Shift_L"), true));
+        FCITX_ASSERT(send(Key("Control+space")));
+        FCITX_ASSERT(instance.inputMethod(ic) == "testim");
+        FCITX_ASSERT(send(
+            Key(FcitxKey_space, KeyStates{KeyState::Ctrl, KeyState::Repeat})));
+        FCITX_ASSERT(instance.inputMethod(ic) == "testim");
+        FCITX_ASSERT(send(Key("space"), true));
+
+        // Ctrl+Shift switches on the first release, in either press order.
+        send(Key("Control_L"));
+        send(Key("Control+Shift_R"));
+        FCITX_ASSERT(instance.inputMethod(ic) == "testim");
+        send(Key("Control+Shift+Control_L"), true);
+        FCITX_ASSERT(instance.inputMethod(ic) == "keyboard-us");
+        send(Key("Shift+Shift_R"), true);
         FCITX_ASSERT(instance.inputMethod(ic) == "keyboard-us");
 
+        send(Key("Shift_L"));
+        send(Key("Shift+Control_R"));
+        send(Key("Control+Shift+Control_R"), true);
+        send(Key("Shift+Shift_L"), true);
+        FCITX_ASSERT(instance.inputMethod(ic) == "testim");
+
+        // A third key cancels the switch and is handled normally.
+        send(Key("Control_L"));
+        send(Key("Control+Shift_L"));
+        FCITX_ASSERT(!send(Key("Control+Shift+S")));
+        send(Key("Control+Shift+S"), true);
+        send(Key("Control+Shift+Shift_L"), true);
+        send(Key("Control+Control_L"), true);
+        FCITX_ASSERT(instance.inputMethod(ic) == "testim");
+
+        auto preeditEnabled = ic->isPreeditEnabled();
+        FCITX_ASSERT(!send(Key("Control+Alt+P")));
+        FCITX_ASSERT(ic->isPreeditEnabled() == preeditEnabled);
+        FCITX_ASSERT(send(Key("Control+space")));
         FCITX_ASSERT(instance.inputMethod(ic) == "keyboard-us");
-        if (isApple()) {
-            // macOS includes Shift in the modifier state on key press and
-            // removes it on key release.
-            FCITX_ASSERT(!testfrontend->call<ITestFrontend::sendKeyEvent>(
-                uuid, Key("Control+Shift+Shift_L"), false));
-            FCITX_ASSERT(!testfrontend->call<ITestFrontend::sendKeyEvent>(
-                uuid, Key("Control+Shift_L"), true));
-        } else {
-            FCITX_ASSERT(testfrontend->call<ITestFrontend::sendKeyEvent>(
-                uuid, Key("Control+space"), false));
-        }
-        FCITX_ASSERT(instance.inputMethod(ic) == "testim");
 
-        FCITX_ASSERT(!testfrontend->call<ITestFrontend::sendKeyEvent>(
-            uuid, Key("Shift_L"), false));
-        FCITX_ASSERT(!testfrontend->call<ITestFrontend::sendKeyEvent>(
-            uuid, Key("Shift+Shift_L"), true));
-        FCITX_ASSERT(instance.inputMethod(ic) == "keyboard-us");
-
-        FCITX_ASSERT(!testfrontend->call<ITestFrontend::sendKeyEvent>(
-            uuid, Key("Shift_L"), false));
-        FCITX_ASSERT(!testfrontend->call<ITestFrontend::sendKeyEvent>(
-            uuid, Key("Shift+Shift_L"), true));
-        FCITX_ASSERT(instance.inputMethod(ic) == "testim");
-
-        // Sleep 1 sec between press and release, should not trigger based on
-        // default 250ms.
-        FCITX_ASSERT(!testfrontend->call<ITestFrontend::sendKeyEvent>(
-            uuid, Key("Shift_L"), false));
-        std::this_thread::sleep_until(std::chrono::steady_clock::now() +
-                                      std::chrono::seconds(1));
-        FCITX_ASSERT(!testfrontend->call<ITestFrontend::sendKeyEvent>(
-            uuid, Key("Shift+Shift_L"), true));
-        FCITX_ASSERT(instance.inputMethod(ic) == "testim");
-
-        // Some other key pressed between shift, should not trigger.
-        FCITX_ASSERT(!testfrontend->call<ITestFrontend::sendKeyEvent>(
-            uuid, Key("Shift_L"), false));
-        FCITX_ASSERT(!testfrontend->call<ITestFrontend::sendKeyEvent>(
-            uuid, Key("Shift+A"), false));
-        FCITX_ASSERT(!testfrontend->call<ITestFrontend::sendKeyEvent>(
-            uuid, Key("Shift+Shift_L"), true));
-        FCITX_ASSERT(instance.inputMethod(ic) == "testim");
-
-        // Some other modifier key pressed between shift, should not trigger.
-        FCITX_ASSERT(!testfrontend->call<ITestFrontend::sendKeyEvent>(
-            uuid, Key("Shift_R"), false));
-        FCITX_ASSERT(!testfrontend->call<ITestFrontend::sendKeyEvent>(
-            uuid, Key("Shift_L"), false));
-        FCITX_ASSERT(!testfrontend->call<ITestFrontend::sendKeyEvent>(
-            uuid, Key("Shift+Shift_R"), true));
-        FCITX_ASSERT(!testfrontend->call<ITestFrontend::sendKeyEvent>(
-            uuid, Key("Shift+Shift_L"), true));
-        FCITX_ASSERT(instance.inputMethod(ic) == "testim");
+        frontend->call<ITestFrontend::destroyInputContext>(uuid);
     });
 }
 
@@ -220,14 +196,6 @@ void testXkbStateMask(Instance &instance) {
 // the switching hotkey must not stay depressed in the custom xkb state.
 void testCustomXkbModifierReleaseWithoutGlobalState(Instance &instance) {
     instance.eventDispatcher().schedule([&instance]() {
-        // The default trigger key is platform dependent (Control+Shift_L on
-        // macOS); the regression needs a non-modifier key pressed with Control.
-        RawConfig savedConfig;
-        instance.globalConfig().save(savedConfig);
-        RawConfig triggerConfig;
-        triggerConfig.setValueByPath("Hotkey/TriggerKeys/0", "Control+space");
-        instance.globalConfig().load(triggerConfig, /*partial=*/true);
-
         auto group = instance.inputMethodManager().currentGroup();
         group.inputMethodList().clear();
         group.inputMethodList().push_back(InputMethodGroupItem("keyboard-us"));
@@ -278,7 +246,6 @@ void testCustomXkbModifierReleaseWithoutGlobalState(Instance &instance) {
 
         testim->call<ITestIM::setHandler>(nullptr);
         testfrontend->call<ITestFrontend::destroyInputContext>(uuid);
-        instance.globalConfig().load(savedConfig);
     });
 }
 #endif
@@ -304,7 +271,7 @@ int main() {
     testCheckUpdate(instance);
     testReloadGlobalConfig(instance);
     testSetGroupDefaultInputMethod(instance);
-    testModifierOnlyHotkey(instance);
+    testInputMethodSwitchShortcuts(instance);
     testXkbStateMask(instance);
 #ifdef ENABLE_KEYBOARD
     testCustomXkbModifierReleaseWithoutGlobalState(instance);

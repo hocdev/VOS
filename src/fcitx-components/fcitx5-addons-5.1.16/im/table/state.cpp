@@ -1130,9 +1130,7 @@ bool TableState::handle2nd3rdCandidate(const TableConfig &config,
             if (keyReleased == idx &&
                 keyReleasedIndex == event.key().keyListIndex(keyHandler.list)) {
                 if (isModifier) {
-                    if (engine_->instance()
-                            ->globalConfig()
-                            .checkModifierOnlyKeyTimeout(lastKeyPressedTime_) &&
+                    if (now(CLOCK_MONOTONIC) <= lastKeyPressedTime_ + 250'000 &&
                         keyHandler.selection < candidateList->size()) {
                         candidateList->candidate(keyHandler.selection)
                             .select(inputContext);

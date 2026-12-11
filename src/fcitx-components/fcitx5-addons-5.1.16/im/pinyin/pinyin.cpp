@@ -1493,8 +1493,8 @@ bool PinyinEngine::handle2nd3rdSelection(KeyEvent &event) {
             if (keyReleased == idx &&
                 keyReleasedIndex == event.key().keyListIndex(keyHandler.list)) {
                 if (isModifier) {
-                    if (instance_->globalConfig().checkModifierOnlyKeyTimeout(
-                            state->lastKeyPressedTime_) &&
+                    if (now(CLOCK_MONOTONIC) <=
+                            state->lastKeyPressedTime_ + 250'000 &&
                         keyHandler.selection < candidateList->size()) {
                         candidateList->candidate(keyHandler.selection)
                             .select(inputContext);

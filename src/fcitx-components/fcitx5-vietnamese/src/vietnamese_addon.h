@@ -40,6 +40,8 @@ FCITX_CONFIGURATION(
     VietnameseConfig,
     OptionWithAnnotation<VietnameseInputMode, VietnameseInputModeI18NAnnotation>
         inputMode{this, "InputMode", _("Kiểu gõ"), VietnameseInputMode::Telex};
+    Option<bool> noUnderline{this, "NoUnderline", _("Gõ không gạch chân"),
+                             true};
     Option<bool> modernTone{this, "ModernTone", _("Bỏ dấu kiểu mới (oà, uý)"),
                             true};
     Option<bool> autoRestore{

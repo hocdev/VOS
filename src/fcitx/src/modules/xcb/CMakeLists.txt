@@ -2,14 +2,10 @@ if (ENABLE_X11)
 add_fcitx5_addon(xcb xcbmodule.cpp xcbconnection.cpp xcbconvertselection.cpp xcbkeyboard.cpp
 xcbeventreader.cpp)
 target_compile_definitions(xcb PRIVATE -DFCITX_XCB_EWMH)
-target_link_libraries(xcb Fcitx5::Core XCB::XCB XCB::AUX XCB::XKB XCB::XFIXES XCB::EWMH XCB::RANDR XCB::KEYSYMS XKBCommon::XKBCommon XKBCommon::X11 PkgConfig::XkbFile Pthread::Pthread Fcitx5::Module::Notifications)
+target_link_libraries(xcb Fcitx5::Core XCB::XCB XCB::AUX XCB::XKB XCB::XFIXES XCB::EWMH XCB::RANDR XKBCommon::XKBCommon XKBCommon::X11 PkgConfig::XkbFile Pthread::Pthread)
 
 if (ENABLE_DBUS)
     target_link_libraries(xcb Fcitx5::Module::DBus)
-endif()
-
-if (WAYLAND_FOUND)
-    target_link_libraries(xcb Fcitx5::Module::WaylandIM)
 endif()
 
 install(TARGETS xcb DESTINATION "${FCITX_INSTALL_ADDONDIR}")

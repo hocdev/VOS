@@ -56,16 +56,11 @@ struct InputState : public InputContextProperty {
     void setLocalIM(const std::string &localIM);
 
     CheckInputMethodChanged *imChanged_ = nullptr;
-    int keyReleased_ = -1;
-    Key lastKeyPressed_;
-    uint64_t lastKeyPressedTime_ = 0;
-    bool totallyReleased_ = true;
-    bool firstTrigger_ = false;
-    size_t pendingGroupIndex_ = 0;
+
+    bool ctrlShiftPending_ = false;
+    bool ctrlSpaceDown_ = false;
 
     std::string lastIM_;
-
-    bool lastIMChangeIsAltTrigger_ = false;
 
     std::string overrideDeactivateIM_;
 
@@ -146,13 +141,9 @@ public:
 
     void showInputMethodInformation(InputContext *ic);
 
-    bool canActivate(InputContext *ic);
 
-    bool canDeactivate(InputContext *ic);
 
-    void navigateGroup(InputContext *ic, const Key &key, bool forward);
 
-    void acceptGroupChange(const Key &key, InputContext *ic);
 
     InstanceArgument arg_;
 

@@ -15,7 +15,6 @@
 #include <cstdint>
 #include <cstdlib>
 #include <filesystem>
-#include <functional>
 #include <iostream>
 #include <iterator>
 #include <memory>
@@ -475,64 +474,6 @@ void InstancePrivate::showInputMethodInformation(InputContext *ic) {
     inputState->showInputMethodInformation(display);
 }
 
-bool InstancePrivate::canActivate(InputContext *ic) {
-    FCITX_Q();
-    if (!q->canTrigger()) {
-        return false;
-    }
-    auto *inputState = ic->propertyFor(&inputStateFactory_);
-    return (!inputState->isActive()) ||
-           globalConfig_.consumeRedundantActivateKeys();
-}
-
-bool InstancePrivate::canDeactivate(InputContext *ic) {
-    FCITX_Q();
-    if (!q->canTrigger()) {
-        return false;
-    }
-    auto *inputState = ic->propertyFor(&inputStateFactory_);
-    return inputState->isActive() ||
-           globalConfig_.consumeRedundantActivateKeys();
-}
-
-void InstancePrivate::navigateGroup(InputContext *ic, const Key &key,
-                                    bool forward) {
-    auto *inputState = ic->propertyFor(&inputStateFactory_);
-    inputState->pendingGroupIndex_ =
-        (inputState->pendingGroupIndex_ +
-         (forward ? 1 : imManager_.groupCount() - 1)) %
-        imManager_.groupCount();
-    FCITX_DEBUG() << "Switch to group " << inputState->pendingGroupIndex_;
-
-    if (notifications_ && !isSingleKey(key)) {
-        notifications_->call<INotifications::showTip>(
-            "enumerate-group", _("Input Method"), "input-keyboard",
-            _("Switch group"),
-            _("Switch group to {0}",
-              imManager_.groups()[inputState->pendingGroupIndex_]),
-            3000);
-    }
-}
-
-void InstancePrivate::acceptGroupChange(const Key &key, InputContext *ic) {
-    FCITX_DEBUG() << "Accept group change, isSingleKey: " << key;
-
-    auto *inputState = ic->propertyFor(&inputStateFactory_);
-    auto groups = imManager_.groups();
-    if (groups.size() > inputState->pendingGroupIndex_) {
-        if (isSingleKey(key)) {
-            FCITX_DEBUG() << "EnumerateGroupTo: "
-                          << inputState->pendingGroupIndex_ << " " << key;
-            imManager_.enumerateGroupTo(groups[inputState->pendingGroupIndex_]);
-        } else {
-            FCITX_DEBUG() << "SetCurrentGroup: "
-                          << inputState->pendingGroupIndex_ << " " << key;
-            imManager_.setCurrentGroup(groups[inputState->pendingGroupIndex_]);
-        }
-    }
-    inputState->pendingGroupIndex_ = 0;
-}
-
 InputState::InputState(InstancePrivate *d, InputContext *ic)
     : d_ptr(d), ic_(ic) {
     active_ = d->globalConfig_.activeByDefault();
@@ -628,11 +569,8 @@ void InputState::reset() {
         xkb_compose_state_reset(xkbComposeState_.get());
     }
 #endif
-    pendingGroupIndex_ = 0;
-    keyReleased_ = -1;
-    lastKeyPressed_ = Key();
-    lastKeyPressedTime_ = 0;
-    totallyReleased_ = true;
+    ctrlShiftPending_ = false;
+    ctrlSpaceDown_ = false;
 }
 
 void InputState::hideInputMethodInfo() {
@@ -789,143 +727,6 @@ Instance::Instance(int argc, char **argv) {
             activateInputMethod(switchIM);
         }));
 
-    d->eventWatchers_.emplace_back(watchEvent(
-        EventType::InputContextKeyEvent, EventWatcherPhase::InputMethod,
-        [this, d](Event &event) {
-            auto &keyEvent = static_cast<KeyEvent &>(event);
-            auto *ic = keyEvent.inputContext();
-            CheckInputMethodChanged imChangedRAII(ic, d);
-            auto origKey = keyEvent.origKey().normalize();
-
-            struct {
-                const KeyList &list;
-                std::function<bool()> check;
-                std::function<void(bool)> trigger;
-            } keyHandlers[] = {
-                {.list = d->globalConfig_.triggerKeys(),
-                 .check = [this]() { return canTrigger(); },
-                 .trigger =
-                     [this, ic](bool totallyReleased) {
-                         return trigger(ic, totallyReleased);
-                     }},
-                {.list = d->globalConfig_.altTriggerKeys(),
-                 .check = [this, ic]() { return canAltTrigger(ic); },
-                 .trigger = [this, ic](bool) { return altTrigger(ic); }},
-                {.list = d->globalConfig_.activateKeys(),
-                 .check = [ic, d]() { return d->canActivate(ic); },
-                 .trigger = [this, ic](bool) { return activate(ic); }},
-                {.list = d->globalConfig_.deactivateKeys(),
-                 .check = [ic, d]() { return d->canDeactivate(ic); },
-                 .trigger = [this, ic](bool) { return deactivate(ic); }},
-                {.list = d->globalConfig_.enumerateForwardKeys(),
-                 .check = [this, ic]() { return canEnumerate(ic); },
-                 .trigger = [this, ic](bool) { return enumerate(ic, true); }},
-                {.list = d->globalConfig_.enumerateBackwardKeys(),
-                 .check = [this, ic]() { return canEnumerate(ic); },
-                 .trigger = [this, ic](bool) { return enumerate(ic, false); }},
-                {.list = d->globalConfig_.enumerateGroupForwardKeys(),
-                 .check = [this]() { return canChangeGroup(); },
-                 .trigger = [ic, d, origKey](
-                                bool) { d->navigateGroup(ic, origKey, true); }},
-                {.list = d->globalConfig_.enumerateGroupBackwardKeys(),
-                 .check = [this]() { return canChangeGroup(); },
-                 .trigger =
-                     [ic, d, origKey](bool) {
-                         d->navigateGroup(ic, origKey, false);
-                     }},
-            };
-
-            auto *inputState = ic->propertyFor(&d->inputStateFactory_);
-            int keyReleased = inputState->keyReleased_;
-            Key lastKeyPressed = inputState->lastKeyPressed_;
-            // Keep this value, and reset them in the state
-            inputState->keyReleased_ = -1;
-            const bool isModifier = origKey.isModifier();
-            if (keyEvent.isRelease()) {
-                int idx = 0;
-                for (auto &keyHandler : keyHandlers) {
-                    if (keyReleased == idx &&
-                        origKey.isReleaseOfModifier(lastKeyPressed) &&
-                        keyHandler.check()) {
-                        if (isModifier) {
-                            if (d->globalConfig_.checkModifierOnlyKeyTimeout(
-                                    inputState->lastKeyPressedTime_)) {
-                                keyHandler.trigger(
-                                    inputState->totallyReleased_);
-                            }
-                            inputState->lastKeyPressedTime_ = 0;
-                            if (origKey.hasModifier()) {
-                                inputState->totallyReleased_ = false;
-                            }
-                        }
-                        keyEvent.filter();
-                        break;
-                    }
-                    idx++;
-                }
-                if (isSingleModifier(origKey)) {
-                    inputState->totallyReleased_ = true;
-                }
-            }
-
-            if (inputState->pendingGroupIndex_ &&
-                inputState->totallyReleased_) {
-                auto *inputState = ic->propertyFor(&d->inputStateFactory_);
-                if (inputState->imChanged_) {
-                    inputState->imChanged_->ignore();
-                }
-                d->acceptGroupChange(lastKeyPressed, ic);
-                inputState->lastKeyPressed_ = Key();
-            }
-
-            if (!keyEvent.filtered() && !keyEvent.isRelease()) {
-                int idx = 0;
-                for (auto &keyHandler : keyHandlers) {
-                    auto keyIdx = origKey.keyListIndex(keyHandler.list);
-                    if (keyIdx >= 0 && keyHandler.check()) {
-                        inputState->keyReleased_ = idx;
-                        inputState->lastKeyPressed_ = origKey;
-                        if (isModifier) {
-                            inputState->lastKeyPressedTime_ =
-                                now(CLOCK_MONOTONIC);
-                            // don't forward to input method, but make it pass
-                            // through to client.
-                            keyEvent.filter();
-                            return;
-                        }
-                        keyHandler.trigger(inputState->totallyReleased_);
-                        if (origKey.hasModifier()) {
-                            inputState->totallyReleased_ = false;
-                        }
-                        keyEvent.filterAndAccept();
-                        return;
-                    }
-                    idx++;
-                }
-            }
-        }));
-    d->eventWatchers_.emplace_back(watchEvent(
-        EventType::InputContextKeyEvent, EventWatcherPhase::PreInputMethod,
-        [d](Event &event) {
-            auto &keyEvent = static_cast<KeyEvent &>(event);
-            auto *ic = keyEvent.inputContext();
-            if (!keyEvent.isRelease() &&
-                keyEvent.checkKeyList(
-                    d->globalConfig_.togglePreeditKeys(),
-                    KeyEventMatchingMode::MatchAllNormalizedKeys)) {
-                // Clear client preedit on disable.
-                ic->reset();
-                ic->setEnablePreedit(!ic->isPreeditEnabled());
-                if (d->notifications_) {
-                    d->notifications_->call<INotifications::showTip>(
-                        "toggle-preedit", _("Input Method"), "", _("Preedit"),
-                        ic->isPreeditEnabled() ? _("Preedit enabled")
-                                               : _("Preedit disabled"),
-                        3000);
-                }
-                keyEvent.filterAndAccept();
-            }
-        }));
     d->eventWatchers_.emplace_back(d->watchEvent(
         EventType::InputContextKeyEvent, EventWatcherPhase::ReservedFirst,
         [d](Event &event) {
@@ -1039,6 +840,47 @@ Instance::Instance(int argc, char **argv) {
                 // But ignore key release or modifier key so there is less UI
                 // flicker when it is just left over key from switching.
                 inputState->hideInputMethodInfo();
+            }
+        }));
+    d->eventWatchers_.emplace_back(watchEvent(
+        EventType::InputContextKeyEvent, EventWatcherPhase::PreInputMethod,
+        [this, d](Event &event) {
+            auto &keyEvent = static_cast<KeyEvent &>(event);
+            auto *ic = keyEvent.inputContext();
+            auto *state = ic->propertyFor(&d->inputStateFactory_);
+            const auto &original = keyEvent.origKey();
+            const auto key = original.normalize();
+            const auto modifier = Key::keySymToStates(key.sym());
+            const KeyStates ctrlShift{KeyState::Ctrl, KeyState::Shift};
+            const bool isCtrlOrShift =
+                modifier == KeyState::Ctrl || modifier == KeyState::Shift;
+
+            if (keyEvent.isRelease()) {
+                if (key.sym() == FcitxKey_space &&
+                    std::exchange(state->ctrlSpaceDown_, false)) {
+                    keyEvent.filterAndAccept();
+                }
+                if (std::exchange(state->ctrlShiftPending_, false) &&
+                    isCtrlOrShift) {
+                    CheckInputMethodChanged imChangedRAII(ic, d);
+                    toggle(ic, InputMethodSwitchedReason::Trigger);
+                }
+                return;
+            }
+
+            // Another key press cancels Ctrl+Shift as a standalone chord.
+            const bool repeat = original.states().test(KeyState::Repeat);
+            state->ctrlShiftPending_ =
+                !repeat && isCtrlOrShift &&
+                (key.states() | modifier) == ctrlShift;
+
+            if (key.check(FcitxKey_space, KeyState::Ctrl) && canTrigger()) {
+                if (!repeat && !state->ctrlSpaceDown_) {
+                    CheckInputMethodChanged imChangedRAII(ic, d);
+                    toggle(ic, InputMethodSwitchedReason::Trigger);
+                }
+                state->ctrlSpaceDown_ = true;
+                keyEvent.filterAndAccept();
             }
         }));
     d->eventWatchers_.emplace_back(
@@ -1255,7 +1097,7 @@ Instance::Instance(int argc, char **argv) {
         }));
     d->eventWatchers_.emplace_back(d->watchEvent(
         EventType::InputContextSwitchInputMethod,
-        EventWatcherPhase::ReservedLast, [this, d](Event &event) {
+        EventWatcherPhase::ReservedLast, [this](Event &event) {
             auto &icEvent =
                 static_cast<InputContextSwitchInputMethodEvent &>(event);
             auto *ic = icEvent.inputContext();
@@ -1263,12 +1105,7 @@ Instance::Instance(int argc, char **argv) {
                 return;
             }
 
-            auto *inputState = ic->propertyFor(&d->inputStateFactory_);
-            inputState->lastIMChangeIsAltTrigger_ =
-                icEvent.reason() == InputMethodSwitchedReason::AltTrigger;
-
             if ((icEvent.reason() != InputMethodSwitchedReason::Trigger &&
-                 icEvent.reason() != InputMethodSwitchedReason::AltTrigger &&
                  icEvent.reason() != InputMethodSwitchedReason::Enumerate &&
                  icEvent.reason() != InputMethodSwitchedReason::Activate &&
                  icEvent.reason() != InputMethodSwitchedReason::Other &&
@@ -2114,8 +1951,6 @@ void Instance::reloadConfig() {
     FCITX_D();
     readAsIni(d->globalConfig_.config(), StandardPathsType::PkgConfig,
               "config");
-    FCITX_DEBUG() << "Trigger Key: "
-                  << Key::keyListToString(d->globalConfig_.triggerKeys());
     d->icManager_.setPropertyPropagatePolicy(
         d->globalConfig_.shareInputState());
     if (d->globalConfig_.preeditEnabledByDefault() !=
@@ -2246,7 +2081,7 @@ void Instance::toggle() {
     FCITX_D();
     if (auto *ic = mostRecentInputContext()) {
         CheckInputMethodChanged imChangedRAII(ic, d);
-        trigger(ic, true);
+        toggle(ic, InputMethodSwitchedReason::Other);
     }
 }
 
@@ -2263,40 +2098,6 @@ bool Instance::canTrigger() const {
     return (imManager.currentGroup().inputMethodList().size() > 1);
 }
 
-bool Instance::canAltTrigger(InputContext *ic) const {
-    if (!canTrigger()) {
-        return false;
-    }
-    FCITX_D();
-    auto *inputState = ic->propertyFor(&d->inputStateFactory_);
-    if (inputState->isActive()) {
-        return true;
-    }
-    return inputState->lastIMChangeIsAltTrigger_;
-}
-
-bool Instance::canEnumerate(InputContext *ic) const {
-    FCITX_D();
-    if (!canTrigger()) {
-        return false;
-    }
-
-    if (d->globalConfig_.enumerateSkipFirst()) {
-        auto *inputState = ic->propertyFor(&d->inputStateFactory_);
-        if (!inputState->isActive()) {
-            return false;
-        }
-        return d->imManager_.currentGroup().inputMethodList().size() > 2;
-    }
-
-    return true;
-}
-
-bool Instance::canChangeGroup() const {
-    const auto &imManager = inputMethodManager();
-    return (imManager.groupCount() > 1);
-}
-
 bool Instance::toggle(InputContext *ic, InputMethodSwitchedReason reason) {
     FCITX_D();
     auto *inputState = ic->propertyFor(&d->inputStateFactory_);
@@ -2307,40 +2108,6 @@ bool Instance::toggle(InputContext *ic, InputMethodSwitchedReason reason) {
     if (inputState->imChanged_) {
         inputState->imChanged_->setReason(reason);
     }
-    return true;
-}
-
-bool Instance::trigger(InputContext *ic, bool totallyReleased) {
-    FCITX_D();
-    auto *inputState = ic->propertyFor(&d->inputStateFactory_);
-    if (!canTrigger()) {
-        return false;
-    }
-    // Active -> inactive -> enumerate.
-    // Inactive -> active -> inactive -> enumerate.
-    if (totallyReleased) {
-        toggle(ic);
-        inputState->firstTrigger_ = true;
-    } else {
-        if (!d->globalConfig_.enumerateWithTriggerKeys() ||
-            (inputState->firstTrigger_ && inputState->isActive()) ||
-            (d->globalConfig_.enumerateSkipFirst() &&
-             d->imManager_.currentGroup().inputMethodList().size() <= 2)) {
-            toggle(ic);
-        } else {
-            enumerate(ic, true);
-        }
-        inputState->firstTrigger_ = false;
-    }
-    return true;
-}
-
-bool Instance::altTrigger(InputContext *ic) {
-    if (!canAltTrigger(ic)) {
-        return false;
-    }
-
-    toggle(ic, InputMethodSwitchedReason::AltTrigger);
     return true;
 }
 
@@ -2386,10 +2153,6 @@ bool Instance::enumerate(InputContext *ic, bool forward) {
         return false;
     }
 
-    if (d->globalConfig_.enumerateSkipFirst() && imList.size() <= 2) {
-        return false;
-    }
-
     auto currentIM = inputMethod(ic);
 
     auto iter = std::ranges::find_if(
@@ -2399,16 +2162,8 @@ bool Instance::enumerate(InputContext *ic, bool forward) {
     if (iter == imList.end()) {
         return false;
     }
-    int idx = std::distance(imList.begin(), iter);
-    auto nextIdx = [forward, &imList](int idx) {
-        // be careful not to use negative to avoid overflow.
-        return (idx + (forward ? 1 : (imList.size() - 1))) % imList.size();
-    };
-
-    idx = nextIdx(idx);
-    if (d->globalConfig_.enumerateSkipFirst() && idx == 0) {
-        idx = nextIdx(idx);
-    }
+    const auto idx = (std::distance(imList.begin(), iter) +
+                      (forward ? 1 : imList.size() - 1)) % imList.size();
     if (idx != 0) {
         std::vector<std::unique_ptr<CheckInputMethodChanged>> groupRAIICheck;
         d->icManager_.foreachFocused([d, &groupRAIICheck](InputContext *ic) {

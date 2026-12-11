@@ -6,6 +6,7 @@
 #include <fcitx-utils/keysym.h>
 #include <fcitx-utils/standardpaths.h>
 #include <fcitx/candidatelist.h>
+#include <fcitx/event.h>
 #include <fcitx/inputcontext.h>
 #include <fcitx/inputcontextmanager.h>
 #include <fcitx/inputmethodmanager.h>
@@ -115,7 +116,9 @@ void VietnameseState::updateDirectUI() {
     }
 
     const std::string preeditStr = telexEngine_.preedit();
-    Text preedit(preeditStr, TextFormatFlag::Underline);
+    Text preedit(preeditStr, *addon_->config().noUnderline
+                                 ? TextFormatFlag::NoFlag
+                                 : TextFormatFlag::Underline);
     preedit.setCursor(static_cast<int>(preeditStr.size()));
     if (ic_->capabilityFlags().test(CapabilityFlag::Preedit)) {
         panel.setClientPreedit(preedit);
@@ -247,7 +250,9 @@ void VietnameseState::updateBinhAmUI() {
         preeditStr += buffer_;
     }
 
-    Text preedit(preeditStr, TextFormatFlag::Underline);
+    Text preedit(preeditStr, *addon_->config().noUnderline
+                                 ? TextFormatFlag::NoFlag
+                                 : TextFormatFlag::Underline);
     preedit.setCursor(static_cast<int>(preeditStr.size()));
     if (ic_->capabilityFlags().test(CapabilityFlag::Preedit)) {
         panel.setClientPreedit(preedit);
@@ -544,7 +549,13 @@ void VietnameseAddon::deactivate(const InputMethodEntry & /*entry*/,
                                  InputContextEvent &event) {
     auto *ic = event.inputContext();
     auto *state = ic->propertyFor(&factory_);
-    state->reset();
+    if (event.type() == EventType::InputContextSwitchInputMethod &&
+        static_cast<InputContextSwitchInputMethodEvent &>(event).reason() ==
+            InputMethodSwitchedReason::Trigger) {
+        state->finishComposition();
+    } else {
+        state->reset();
+    }
 }
 
 void VietnameseAddon::reset(const InputMethodEntry & /*entry*/,

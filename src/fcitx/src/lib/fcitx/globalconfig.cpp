@@ -6,7 +6,6 @@
  */
 
 #include "globalconfig.h"
-#include <cstdint>
 #include <memory>
 #include <string>
 #include <vector>
@@ -15,115 +14,21 @@
 #include "fcitx-config/iniparser.h"
 #include "fcitx-config/option.h"
 #include "fcitx-config/rawconfig.h"
-#include "fcitx-utils/eventloopinterface.h"
 #include "fcitx-utils/i18n.h"
 #include "fcitx-utils/key.h"
 #include "fcitx-utils/macros.h"
 #include "fcitx-utils/misc.h"
-#include "config.h"
 #include "inputcontextmanager.h"
 
 namespace fcitx {
 
 namespace impl {
 
-#ifdef ENABLE_KEYBOARD
-constexpr bool hasKeyboard = true;
-#else
-constexpr bool hasKeyboard = false;
-#endif
-
 FCITX_CONFIG_ENUM_I18N_ANNOTATION(PropertyPropagatePolicy, N_("All"),
                                   N_("Program"), N_("No"));
 
 FCITX_CONFIGURATION(
     HotkeyConfig,
-    KeyListOption triggerKeys{
-        this,
-        "TriggerKeys",
-        _("Toggle Input Method"),
-        {isApple() ? Key("Control+Shift_L") : Key("Control+space")},
-        KeyListConstrain({KeyConstrainFlag::AllowModifierLess,
-                          KeyConstrainFlag::AllowModifierOnly})};
-    OptionWithAnnotation<bool, ToolTipAnnotation> enumerateWithTriggerKeys{{
-        .parent = this,
-        .path{"EnumerateWithTriggerKeys"},
-        .description{_("Enumerate when holding modifier of Toggle key")},
-        .defaultValue = true,
-        .annotation{
-            _("For example, if Control+Space is the toggle key, after pressing "
-              "Control+Space for the first time, if Control is held, following "
-              "key press of Space will enumerate the input method.")},
-    }};
-    ConditionalHidden<true, KeyListOption> activateKeys{
-        this,
-        "ActivateKeys",
-        _("Activate Input Method"),
-        {},
-        KeyListConstrain({KeyConstrainFlag::AllowModifierLess,
-                          KeyConstrainFlag::AllowModifierOnly})};
-    ConditionalHidden<true, KeyListOption> deactivateKeys{
-        this,
-        "DeactivateKeys",
-        _("Deactivate Input Method"),
-        {},
-        KeyListConstrain({KeyConstrainFlag::AllowModifierLess,
-                          KeyConstrainFlag::AllowModifierOnly})};
-    ConditionalHidden<true, OptionWithAnnotation<bool, ToolTipAnnotation>>
-        consumeRedundantActivateKeys{{
-            .parent = this,
-            .path{"ConsumeRedundantActivateKeys"},
-            .description{_("Consume redundant Activate/Deactivate key")},
-            .defaultValue = false,
-            .annotation{
-                _("When the input method is already in the state the key "
-                  "requests, pressing an Activate/Deactivate key changes "
-                  "nothing; consume the key event in that case instead of "
-                  "forwarding it to the application. Modifier only keys are "
-                  "never consumed.")},
-        }};
-    ConditionalHidden<true, KeyListOptionWithAnnotation<ToolTipAnnotation>>
-        altTriggerKeys{
-            {.parent = this,
-             .path{"AltTriggerKeys"},
-             .description{_("Temporarily Toggle Input Method")},
-             .defaultValue{},
-             .constrain{KeyListConstrain({KeyConstrainFlag::AllowModifierLess,
-                                          KeyConstrainFlag::AllowModifierOnly})},
-             .annotation{_(
-                 "This key can only be used if current state is active, or is "
-                 "deactivated with this key.")}}};
-    KeyListOption enumerateForwardKeys{
-        this,
-        "EnumerateForwardKeys",
-        _("Enumerate Input Method Forward"),
-        {},
-        KeyListConstrain({KeyConstrainFlag::AllowModifierLess,
-                          KeyConstrainFlag::AllowModifierOnly})};
-    KeyListOption enumerateBackwardKeys{
-        this,
-        "EnumerateBackwardKeys",
-        _("Enumerate Input Method Backward"),
-        {},
-        KeyListConstrain({KeyConstrainFlag::AllowModifierLess,
-                          KeyConstrainFlag::AllowModifierOnly})};
-    Option<bool> enumerateSkipFirst{
-        this, "EnumerateSkipFirst",
-        _("Skip first input method while enumerating"), false};
-    KeyListOption enumerateGroupForwardKeys{
-        this,
-        "EnumerateGroupForwardKeys",
-        _("Enumerate Input Method Group Forward"),
-        {Key("Super+space")},
-        KeyListConstrain({KeyConstrainFlag::AllowModifierLess,
-                          KeyConstrainFlag::AllowModifierOnly})};
-    KeyListOption enumerateGroupBackwardKeys{
-        this,
-        "EnumerateGroupBackwardKeys",
-        _("Enumerate Input Method Group Backward"),
-        {Key("Super+Shift+space")},
-        KeyListConstrain({KeyConstrainFlag::AllowModifierLess,
-                          KeyConstrainFlag::AllowModifierOnly})};
     ConditionalHidden<true,
                       Option<KeyList, ListConstrain<KeyConstrain>,
                              DefaultMarshaller<KeyList>, ToolTipAnnotation>>
@@ -161,25 +66,7 @@ FCITX_CONFIGURATION(
         "NextCandidate",
         _("Fallback Next Candidate"),
         {Key("Tab")},
-        KeyListConstrain({KeyConstrainFlag::AllowModifierLess})};
-    KeyListOption togglePreedit{this,
-                                "TogglePreedit",
-                                _("Toggle embedded preedit"),
-                                {Key("Control+Alt+P")},
-                                KeyListConstrain()};
-    Option<int, IntConstrain, DefaultMarshaller<int>, ToolTipAnnotation>
-        modifierOnlyKeyTimeout{
-            this,
-            "ModifierOnlyKeyTimeout",
-            _("Time limit in milliseconds for triggering modifier key "
-              "shortcuts"),
-            250,
-            IntConstrain{-1, 5000},
-            {},
-            ToolTipAnnotation{
-                _("When using modifier only hotkey, the action may "
-                  "only be triggered if the modifier key is released within "
-                  "the timeout. -1 means there is no limit.")}};);
+        KeyListConstrain({KeyConstrainFlag::AllowModifierLess})};);
 
 FCITX_CONFIGURATION(
     BehaviorConfig,
@@ -247,10 +134,11 @@ FCITX_CONFIGURATION(
                        {_("If value is 0, the user data may only be saved when "
                           "fcitx quits (e.g. logout).")}};);
 
-FCITX_CONFIGURATION(GlobalConfig,
-                    Option<HotkeyConfig> hotkey{this, "Hotkey", _("Hotkey")};
-                    Option<BehaviorConfig> behavior{this, "Behavior",
-                                                    _("Behavior")};);
+FCITX_CONFIGURATION(
+    GlobalConfig,
+    // Preserve the configuration paths for candidate navigation.
+    HiddenOption<HotkeyConfig> hotkey{this, "Hotkey", "Hotkey"};
+    Option<BehaviorConfig> behavior{this, "Behavior", _("Behavior")};);
 } // namespace impl
 
 class GlobalConfigPrivate : public impl::GlobalConfig {};
@@ -272,66 +160,6 @@ void GlobalConfig::save(RawConfig &config) const {
 bool GlobalConfig::safeSave(const std::string &path) const {
     FCITX_D();
     return safeSaveAsIni(*d, path);
-}
-
-const KeyList &GlobalConfig::triggerKeys() const {
-    FCITX_D();
-    return *d->hotkey->triggerKeys;
-}
-
-bool GlobalConfig::enumerateWithTriggerKeys() const {
-    FCITX_D();
-    return *d->hotkey->enumerateWithTriggerKeys;
-}
-
-const KeyList &GlobalConfig::altTriggerKeys() const {
-    FCITX_D();
-    return *d->hotkey->altTriggerKeys;
-}
-
-const KeyList &GlobalConfig::activateKeys() const {
-    FCITX_D();
-    return *d->hotkey->activateKeys;
-}
-
-const KeyList &GlobalConfig::deactivateKeys() const {
-    FCITX_D();
-    return d->hotkey->deactivateKeys.value();
-}
-
-bool GlobalConfig::consumeRedundantActivateKeys() const {
-    FCITX_D();
-    return *d->hotkey->consumeRedundantActivateKeys;
-}
-
-const KeyList &GlobalConfig::enumerateForwardKeys() const {
-    FCITX_D();
-    return d->hotkey->enumerateForwardKeys.value();
-}
-
-const KeyList &GlobalConfig::enumerateBackwardKeys() const {
-    FCITX_D();
-    return d->hotkey->enumerateBackwardKeys.value();
-}
-
-bool GlobalConfig::enumerateSkipFirst() const {
-    FCITX_D();
-    return *d->hotkey->enumerateSkipFirst;
-}
-
-const KeyList &GlobalConfig::enumerateGroupForwardKeys() const {
-    FCITX_D();
-    return *d->hotkey->enumerateGroupForwardKeys;
-}
-
-const KeyList &GlobalConfig::enumerateGroupBackwardKeys() const {
-    FCITX_D();
-    return *d->hotkey->enumerateGroupBackwardKeys;
-}
-
-const KeyList &GlobalConfig::togglePreeditKeys() const {
-    FCITX_D();
-    return *d->hotkey->togglePreedit;
 }
 
 bool GlobalConfig::activeByDefault() const {
@@ -447,20 +275,6 @@ bool GlobalConfig::showPreeditForPassword() const {
 int GlobalConfig::autoSavePeriod() const {
     FCITX_D();
     return *d->behavior->autoSavePeriod;
-}
-
-int GlobalConfig::modifierOnlyKeyTimeout() const {
-    FCITX_D();
-    return *d->hotkey->modifierOnlyKeyTimeout;
-}
-
-bool GlobalConfig::checkModifierOnlyKeyTimeout(uint64_t lastPressedTime) const {
-    const auto timeout = modifierOnlyKeyTimeout();
-    if (timeout < 0) {
-        return true;
-    }
-    return now(CLOCK_MONOTONIC) <=
-           (lastPressedTime + static_cast<uint64_t>(timeout) * 1000ULL);
 }
 
 const Configuration &GlobalConfig::config() const {
