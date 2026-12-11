@@ -250,9 +250,13 @@ LogMessageBuilder::LogMessageBuilder(std::ostream &out, LogLevel l,
                 std::chrono::system_clock::now());
 #if __cpp_lib_chrono >= 201907L
             const auto *current_zone = std::chrono::current_zone();
+#if FMT_VERSION < 110000
+            auto timeString = fmt::format(
+                "{:%F %T}", now + current_zone->get_info(now).offset);
+#else
             std::chrono::zoned_time zoned_time{current_zone, now};
-
             auto timeString = fmt::format("{:%F %T}", zoned_time);
+#endif
 #else
             auto timeString = fmt::format("{:%F %T}", now);
 #endif

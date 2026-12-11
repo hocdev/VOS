@@ -2,18 +2,18 @@
 set -eu
 
 # Generate the offline APT metadata from the ISO tree before checksums.
-release=dists/bookworm/Release
+release=dists/trixie/Release
 date_rfc2822=$(date -R)
 rm -f "$release"
 apt-ftparchive \
     -o APT::FTPArchive::Release::Origin=VOS \
     -o APT::FTPArchive::Release::Label=VOS \
-    -o APT::FTPArchive::Release::Version=12 \
-    -o APT::FTPArchive::Release::Suite=bookworm \
-    -o APT::FTPArchive::Release::Codename=bookworm \
+    -o APT::FTPArchive::Release::Version=13 \
+    -o APT::FTPArchive::Release::Suite=trixie \
+    -o APT::FTPArchive::Release::Codename=trixie \
     -o APT::FTPArchive::Release::Architectures=amd64 \
     -o 'APT::FTPArchive::Release::Components=main contrib non-free non-free-firmware' \
     -o "APT::FTPArchive::Release::Date=$date_rfc2822" \
     -o "APT::FTPArchive::Release::Description=Last updated: $date_rfc2822" \
-    release dists/bookworm > dists/Release.new
+    release dists/trixie > dists/Release.new
 mv dists/Release.new "$release"

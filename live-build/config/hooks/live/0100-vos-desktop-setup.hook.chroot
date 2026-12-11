@@ -80,18 +80,6 @@ done
 # Set default system locales (English + Vietnamese UTF-8)
 locale-gen
 
-# Isolate found-control-center from Debian 12 libgoa (libsoup-3.0) so libsoup-2.4 does not abort
-if [ -x /usr/bin/found-control-center ] && [ ! -e /usr/libexec/found-control-center.real ]; then
-    mkdir -p /usr/libexec
-    mv /usr/bin/found-control-center /usr/libexec/found-control-center.real
-    cat > /usr/bin/found-control-center <<'EOF'
-#!/bin/bash
-export LD_LIBRARY_PATH="/usr/lib/found-control-center-compat${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
-exec -a found-control-center /usr/libexec/found-control-center.real "$@"
-EOF
-    chmod 0755 /usr/bin/found-control-center
-fi
-
 # Verify all core VOS Found binaries have zero missing shared libraries
 echo "=== Verifying ELF shared library resolution (ldd) ==="
 MISSING=0
@@ -99,7 +87,7 @@ for bin in \
     /usr/bin/cdos-desktop \
     /usr/lib/cdos-session/cdos-session-binary \
     /usr/lib/found-settings-daemon/cdos-settings-daemon \
-    /usr/libexec/found-control-center.real \
+    /usr/bin/found-control-center \
     /usr/bin/nemo \
     /usr/bin/nemo-desktop \
     /usr/lib/x86_64-linux-gnu/libmutter-6.so.0 \
@@ -108,15 +96,10 @@ for bin in \
 do
     if [ -e "$bin" ]; then
         echo "--- ldd $bin ---"
-        LDD_PREFIX=""
-        if [ "$bin" = "/usr/libexec/found-control-center.real" ]; then
-            LDD_PREFIX="LD_LIBRARY_PATH=/usr/lib/found-control-center-compat"
-            if eval "$LDD_PREFIX ldd \"$bin\"" | grep -q "libsoup-3"; then
-                echo "ERROR: $bin still links libsoup-3"
-                MISSING=1
-            fi
-        fi
-        if eval "$LDD_PREFIX ldd \"$bin\"" | grep -E "not found"; then
+        if ! links=$(ldd "$bin" 2>&1); then
+            printf '%s\n' "$links" >&2
+            MISSING=1
+        elif printf '%s\n' "$links" | grep -F "not found"; then
             echo "ERROR: Missing shared library for $bin"
             MISSING=1
         fi
@@ -154,17 +137,17 @@ cat > /etc/os-release <<'EOF'
 PRETTY_NAME="VOS Desktop"
 NAME="VOS"
 NAME_EN="VOS"
-VERSION_ID="12"
+VERSION_ID="13"
 VERSION="Desktop"
-VERSION_CODENAME=bookworm
+VERSION_CODENAME=trixie
 ID=vos
 ID_LIKE=debian
 HOME_URL="https://linux.hocdev.com/"
 EOF
 cat > /etc/lsb-release <<'EOF'
 DISTRIB_ID=VOS
-DISTRIB_RELEASE=12
-DISTRIB_CODENAME=bookworm
+DISTRIB_RELEASE=13
+DISTRIB_CODENAME=trixie
 DISTRIB_DESCRIPTION="VOS Desktop"
 EOF
 printf '%s\n' 'VOS \n \l' '' > /etc/issue

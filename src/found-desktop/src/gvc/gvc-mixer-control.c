@@ -3520,7 +3520,7 @@ gvc_mixer_control_open (GvcMixerControl *control)
                            pa_strerror (pa_context_errno (control->priv->pa_context)));
         }
 
-        return res;
+        return res == 0;
 }
 
 gboolean

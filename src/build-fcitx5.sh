@@ -85,8 +85,11 @@ for elf in stage.rglob("*"):
         candidates += [p.removeprefix("/usr") for p in candidates if p.startswith("/usr/lib/")]
         for candidate in candidates:
             owner = subprocess.run(["dpkg-query", "-S", candidate], text=True, capture_output=True)
-            if owner.returncode == 0:
-                packages.add(owner.stdout.split(":")[0])
+            match = re.search(
+                r"^([a-z0-9][a-z0-9+.-]*)(?::[a-z0-9-]+)?: ", owner.stdout, re.M
+            )
+            if match is not None:
+                packages.add(match.group(1))
                 break
         else:
             raise SystemExit(f"No Debian package owns {path}")

@@ -994,6 +994,13 @@ add_builtin_keybinding (MetaDisplay          *display,
                         MetaKeyHandlerFunc    handler,
                         int                   handler_arg)
 {
+  g_autoptr (GSettingsSchema) schema = NULL;
+
+  /* Newer gsettings-desktop-schemas may remove old shortcuts. */
+  g_object_get (settings, "settings-schema", &schema, NULL);
+  if (!g_settings_schema_has_key (schema, name))
+    return FALSE;
+
   return add_keybinding_internal (display, name, settings,
                                   flags | META_KEY_BINDING_BUILTIN,
                                   action, handler, handler_arg, NULL, NULL);

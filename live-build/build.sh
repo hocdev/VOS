@@ -9,9 +9,14 @@ CACHE_DIR="${ROOT_DIR}/.lb-cache"
 BROWSER_VERSION="$(cat "${ROOT_DIR}/live-build/vos-browser.version")"
 BROWSER_DEB="${WORK_DIR}/debs/vos-browser_${BROWSER_VERSION}_amd64.deb"
 
-if [[ ! -f "$BROWSER_DEB" ]] ||
+INCLUDE_VOS_BROWSER=${INCLUDE_VOS_BROWSER:-1}
+case "$INCLUDE_VOS_BROWSER" in
+    0|1) ;;
+    *) echo "ERROR: INCLUDE_VOS_BROWSER must be 0 or 1." >&2; exit 1 ;;
+esac
+if [[ "$INCLUDE_VOS_BROWSER" == 1 ]] && { [[ ! -f "$BROWSER_DEB" ]] ||
     [[ "$(dpkg-deb -f "$BROWSER_DEB" Package)" != vos-browser ]] ||
-    [[ "$(dpkg-deb -f "$BROWSER_DEB" Version)" != "$BROWSER_VERSION" ]]; then
+    [[ "$(dpkg-deb -f "$BROWSER_DEB" Version)" != "$BROWSER_VERSION" ]]; }; then
     echo "ERROR: Stage the VOS Browser release package before building the ISO. Expected $BROWSER_DEB" >&2
     exit 1
 fi
@@ -39,7 +44,9 @@ if ! compgen -G "${REPO_DIR}/pool/main/*.deb" > /dev/null; then
     exit 1
 fi
 
-bash "${ROOT_DIR}/live-build/bookworm/packages/build.sh" "${REPO_DIR}/pool/main"
+if [[ "$INCLUDE_VOS_BROWSER" == 0 ]]; then
+    rm -f -- "${REPO_DIR}"/pool/main/vos-browser_*.deb
+fi
 
 # Build APT repository metadata for local VOS packages
 cd "${REPO_DIR}"
@@ -116,7 +123,14 @@ if [ -d "${CACHE_DIR}" ] && [ "$(ls -A "${CACHE_DIR}" 2>/dev/null || true)" ]; t
 fi
 
 cp -a "${ROOT_DIR}/live-build/config" "${WORK_DIR}/config"
-chmod +x "${WORK_DIR}/config/hooks/live/"*.hook.chroot
+if [[ "$INCLUDE_VOS_BROWSER" == 0 ]]; then
+    sed -i '/^vos-browser$/d' "${WORK_DIR}/config/package-lists/vos-desktop.list.chroot"
+    includes="${WORK_DIR}/config/includes.chroot"
+    sed -i "s/'vos-browser.desktop', //g" "$includes/usr/share/glib-2.0/schemas/99_vos-debian.gschema.override"
+    sed -i '/<item>vos-browser\.desktop<\/item>/d' "$includes/usr/share/found-desktop/data/favorites-apps.xml"
+    sed -i '/=vos-browser\.desktop$/d' "$includes/etc/xdg/mimeapps.list"
+fi
+chmod +x "${WORK_DIR}/config/hooks/live/"*.hook.{chroot,binary}
 gcc -Wall -Wextra -O2 "${ROOT_DIR}/live-build/vos-x11-splash.c" \
     -o "${WORK_DIR}/config/includes.chroot/usr/libexec/vos-x11-splash" \
     "${splash_flags[@]}"
@@ -128,37 +142,6 @@ VOS_PACKAGES="$(awk '/^Package: / && $2 !~ /^(cpufrequtils|live-tools|usbmuxd)$/
 printf 'Package: %s\nPin: release o=Debian\nPin-Priority: -1\n' "${VOS_PACKAGES}" \
     > "${APT_PREFS_DIR}/vos-protected-packages.pref"
 
-# Build isolated libgoa stubs so found-control-center (libsoup-2.4) does not pull Debian 12 libsoup-3.0
-COMPAT_GOA_DIR="${WORK_DIR}/config/includes.chroot/usr/lib/found-control-center-compat"
-mkdir -p "${COMPAT_GOA_DIR}"
-cat > "${WORK_DIR}/goa_stub.c" <<'EOF'
-#include <glib-object.h>
-GType goa_provider_get_type(void) { return g_object_get_type(); }
-void goa_account_call_remove(void) {}
-gboolean goa_account_call_remove_finish(void) { return FALSE; }
-gboolean goa_account_call_remove_sync(void) { return FALSE; }
-const gchar *goa_account_get_id(void) { return NULL; }
-gboolean goa_account_get_is_locked(void) { return FALSE; }
-const gchar *goa_account_get_presentation_identity(void) { return NULL; }
-gpointer goa_account_get_provider_icon(void) { return NULL; }
-const gchar *goa_account_get_provider_name(void) { return NULL; }
-const gchar *goa_account_get_provider_type(void) { return NULL; }
-GList *goa_client_get_accounts(void) { return NULL; }
-gpointer goa_client_new_sync(void) { return NULL; }
-gpointer goa_object_peek_account(void) { return NULL; }
-gpointer goa_provider_add_account(void) { return NULL; }
-void goa_provider_get_all(void) {}
-gboolean goa_provider_get_all_finish(void) { return FALSE; }
-gpointer goa_provider_get_for_provider_type(void) { return NULL; }
-guint goa_provider_get_provider_features(void) { return 0; }
-gpointer goa_provider_get_provider_icon(void) { return NULL; }
-const gchar *goa_provider_get_provider_name(void) { return NULL; }
-void goa_provider_show_account(void) {}
-EOF
-gcc -shared -fPIC -Wl,-soname,libgoa-1.0.so.0 "${WORK_DIR}/goa_stub.c" $(pkg-config --cflags --libs gobject-2.0) -o "${COMPAT_GOA_DIR}/libgoa-1.0.so.0"
-gcc -shared -fPIC -Wl,-soname,libgoa-backend-1.0.so.1 "${WORK_DIR}/goa_stub.c" $(pkg-config --cflags --libs gobject-2.0) -o "${COMPAT_GOA_DIR}/libgoa-backend-1.0.so.1"
-rm -f "${WORK_DIR}/goa_stub.c"
-
 cd "${WORK_DIR}"
 
 lb clean --binary || true
@@ -166,7 +149,7 @@ rm -rf "${WORK_DIR}/chroot" "${WORK_DIR}/binary" "${WORK_DIR}/.build"
 
 lb config \
   --mode debian \
-  --distribution bookworm \
+  --distribution trixie \
   --archive-areas "main contrib non-free non-free-firmware" \
   --debian-installer none \
   --architectures amd64 \
@@ -174,7 +157,7 @@ lb config \
   --chroot-squashfs-compression-type zstd \
   --chroot-squashfs-compression-level 12 \
   --cache true \
-  --cache-indices true \
+  --cache-indices false \
   --cache-packages true \
   --cache-stages "bootstrap" \
   --bootappend-live "boot=live components quiet splash video=Virtual-1:800x600 locales=en_US.UTF-8,vi_VN.UTF-8" \
@@ -186,17 +169,17 @@ lb config \
   --checksums sha256 \
   --zsync false
 
-bash "${ROOT_DIR}/live-build/run-live-build.sh" build
+lb build
 
-if ! awk -v version="$BROWSER_VERSION" \
+if [[ "$INCLUDE_VOS_BROWSER" == 1 ]] && ! awk -v version="$BROWSER_VERSION" \
     '$1 == "vos-browser" && $2 == version { found = 1 } END { exit !found }' \
     "${WORK_DIR}/binary/live/filesystem.packages"; then
     echo "ERROR: The ISO is missing VOS Browser $BROWSER_VERSION." >&2
     exit 1
 fi
 
-# Check the on-media APT index that Debian Calamares uses for offline installs.
-MEDIA_PACKAGES="${WORK_DIR}/binary/dists/bookworm/main/binary-amd64/Packages"
+# Verify the offline bootloader and encryption packages on the ISO.
+MEDIA_PACKAGES="${WORK_DIR}/binary/dists/trixie/main/binary-amd64/Packages"
 for package in grub-efi-amd64 grub-pc cryptsetup-initramfs cryptsetup keyutils; do
     if ! grep -Fxq "Package: ${package}" "${MEDIA_PACKAGES}"; then
         echo "ERROR: Offline installer package missing from the ISO: ${package}" >&2
@@ -211,6 +194,9 @@ if [ -z "${ISO_FILE}" ]; then
 fi
 
 OUT_ISO="${OUT_DIR}/vos-desktop-amd64.iso"
+if [[ "$INCLUDE_VOS_BROWSER" == 0 ]]; then
+    OUT_ISO="${OUT_DIR}/vos-desktop-amd64-no-browser.iso"
+fi
 mv -f "${ISO_FILE}" "${OUT_ISO}"
 (cd "${OUT_DIR}" && sha256sum "$(basename "${OUT_ISO}")" > "$(basename "${OUT_ISO}").sha256")
 ls -lh "${OUT_DIR}"

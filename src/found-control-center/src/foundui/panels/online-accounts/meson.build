@@ -18,26 +18,11 @@ i18n.merge_file(
 
 sources = files('cc-online-accounts-panel.c')
 
-resource_data = files('online-accounts.ui')
-
-sources += gnome.compile_resources(
-  'cc-' + cappletname + '-resources',
-  cappletname + '.gresource.xml',
-  c_name: 'cc_' + cappletname.underscorify(),
-  dependencies: resource_data,
-  export: true
-)
-
-deps = common_deps + [
-  goa_dep,
-  dependency('goa-backend-1.0', version: goa_req_version)
-]
-
 panels_libs += static_library(
   cappletname,
   sources: sources,
   include_directories: [ top_inc, common_inc ],
-  dependencies: deps,
+  dependencies: common_deps,
   c_args: cflags
 )
 

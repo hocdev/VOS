@@ -41,7 +41,7 @@ export PKG_CONFIG_PATH="$work/pc:$work/printing/prefix/lib/pkgconfig${PKG_CONFIG
 meson setup "$work/build" "$sources/foundui" --prefix=/usr --libexecdir=libexec \
     --wrap-mode=nodownload --buildtype=release -Dcheese=false -Dprivileged_group=sudo
 desktop_targets=()
-for panel in info-privacy info-protocol online-accounts; do
+for panel in bluetooth info-privacy info-protocol online-accounts; do
     desktop_targets+=("panels/$panel/found-$panel-panel.desktop")
 done
 ninja -C "$work/build" -j6 shell/found-control-center "${desktop_targets[@]}"

@@ -168,18 +168,10 @@ get_sanitized_query_string (NemoQueryEditor *editor)
 static void
 nemo_query_editor_finalize (GObject *object)
 {
-    NemoQueryEditor *editor;
-    GList *l;
-    NemoQueryEditorRow *row;
+    NemoQueryEditor *editor = NEMO_QUERY_EDITOR (object);
 
-    editor = NEMO_QUERY_EDITOR (object);
-
-    for (l = editor->priv->rows; l != NULL; l = l->next) {
-        row = l->data;
-        editor->priv->rows = g_list_remove (editor->priv->rows, row);
-	    g_free (row);
-    }
-    g_list_free (editor->priv->rows);
+    g_clear_list (&editor->priv->rows, g_free);
+    G_OBJECT_CLASS (nemo_query_editor_parent_class)->finalize (object);
 }
 
 static void

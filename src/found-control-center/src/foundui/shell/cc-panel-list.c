@@ -411,7 +411,7 @@ static const gchar * const panel_order[] = {
   "wifi",
   "network",
   "mobile-broadband",
-  // "bluetooth",
+  "bluetooth",
   "background",
   "font",
   "theme",

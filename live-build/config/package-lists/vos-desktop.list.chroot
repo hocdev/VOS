@@ -1,4 +1,4 @@
-# Debian 12 Bookworm base system + Live + Installer
+# Debian 13 Trixie base system + Live + Installer
 live-boot
 live-config
 live-config-systemd
@@ -41,8 +41,9 @@ gvfs
 gvfs-backends
 gvfs-fuse
 accountsservice
-policykit-1
-policykit-1-gnome
+polkitd
+pkexec
+lxpolkit
 gnome-keyring
 libpam-gnome-keyring
 

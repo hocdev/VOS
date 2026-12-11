@@ -44,10 +44,6 @@ if host_is_linux
   deps += network_manager_deps
 endif
 
-if host_is_linux_not_s390
-  deps += gnome_bluetooth_dep
-endif
-
 panels_libs += static_library(
   cappletname,
   sources: sources,

@@ -764,18 +764,17 @@ applet_app_switcher_item_remove_old_windows (AppletAppSwitcherItem *self, GSList
     GSList *app_thumbnails = priv->app_thumbnails;
     while (app_thumbnails != NULL)
     {
+        GSList *next = app_thumbnails->next;
         AppletAppSwitcherItemAppThumbnail *thumbnail = app_thumbnails->data;
         if (g_slist_find (windows, thumbnail->meta_window) == NULL)
         {
             StWidget *thumb_actor = applet_window_thumbnail_get_actor (thumbnail->thumbnail);
-            g_clear_pointer ((ClutterActor **)&thumbnail->thumbnail, clutter_actor_destroy);
-            thumbnail->thumbnail = NULL;
-            priv->app_thumbnails = g_slist_remove (priv->app_thumbnails, thumbnail);
+            priv->app_thumbnails = g_slist_delete_link (priv->app_thumbnails, app_thumbnails);
             priv->thumbnail_actors = g_slist_remove (priv->thumbnail_actors, thumb_actor);
-
+            g_clear_pointer ((ClutterActor **)&thumbnail->thumbnail, clutter_actor_destroy);
             g_free (thumbnail);
         }
-        app_thumbnails = app_thumbnails->next;
+        app_thumbnails = next;
     }
 
     GList *children = clutter_actor_get_children (CLUTTER_ACTOR (priv->app_container));

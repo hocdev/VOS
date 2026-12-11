@@ -1,6 +1,6 @@
 # VOS
 
-ISO **VOS** (amd64) hỗ trợ chạy Live và cài đặt. VOS dùng nền Bookworm và môi trường desktop **Found Desktop (CDOS)**.
+ISO **VOS** (amd64) hỗ trợ chạy Live và cài đặt. VOS dùng nền Debian 13 Trixie và môi trường desktop **Found Desktop (CDOS)**.
 
 ## Thành phần chính
 
@@ -13,15 +13,15 @@ ISO **VOS** (amd64) hỗ trợ chạy Live và cài đặt. VOS dùng nền Book
 
 ## Cấu trúc thư mục
 
-- [repo/pool/main/](repo/pool/main/): Các gói `.deb` tương thích với Bookworm.
+- [repo/pool/main/](repo/pool/main/): Các gói `.deb` cục bộ bổ sung cho ISO.
 - [src/](src/): Cây gói `.deb` và mã C phục dựng. Build tích hợp hàm lấy thư mục launcher vào `cdos-desktop` và hai hàm kiểm tra môi trường vào `libfound-desktop-4`. Các phần còn lại của hai thư viện vẫn cần binary Found hiện có để cung cấp đủ ABI. Found Control Center và search provider được build từ C dựa trên [FoundUI 3.38.4](https://gitee.com/src-anolis-foundui/found-control-center/tree/22a37415013839c4eaf32061dcb70069277821b9). Bản build dùng archive nguồn đã ghim SHA-256 và bổ sung hai panel `remote` và `display-mate`.
 - Mã C của các helper lấy từ [GNOME Control Center 3.38.5](https://download.gnome.org/sources/gnome-control-center/3.38/), [GNOME Session 3.22.2](https://download.gnome.org/sources/gnome-session/3.22/) và [Mutter 3.36.9](https://download.gnome.org/sources/mutter/3.36/). Giấy phép chung của các mã nguồn này nằm trong [COPYING](COPYING). `mem-usage` được phục dựng theo hành vi của bản Found.
 - Mã C cho các plugin accessibility, automount, clipboard, thông báo in, screensaver proxy, sound và helper X11 của Settings Daemon dựa trên mã Cinnamon Settings Daemon, có điều chỉnh ABI, schema và hành vi theo bản Found. `csd-tlp-helper` được phục dựng theo cấu hình và cách gọi TLP của bản Found.
 - `cdos-settings-daemon` dựa trên [Cinnamon Settings Daemon 2.4.3](https://github.com/linuxmint/cinnamon-settings-daemon/tree/2.4.3) và `libcsd.so` dùng mã nền [Cinnamon Settings Daemon 2.8.4](https://github.com/linuxmint/cinnamon-settings-daemon/tree/2.8.4) cùng các API phục dựng của Found. Cả hai được biên dịch khi đóng gói. Trên Debian hoặc WSL, build Settings Daemon cần thêm `libcups2-dev`, `libdbus-glib-1-dev`, `libgeoclue-2-dev`, `libgeocode-glib-dev`, `libgnomekbd-dev`, `libgudev-1.0-dev`, `libnotify-dev`, `libpolkit-gobject-1-dev`, `libpulse-dev`, `libsystemd-dev`, `libupower-glib-dev`, `libxcb-randr0-dev`, `libxklavier-dev` và `libxkbregistry0` bên cạnh GCC, Make, GTK 3 và pkg-config.
 - `found-screen-color` dùng bảng gamma từ [Redshift 1.12](https://github.com/sharpbracket/redshift/tree/v1.12) theo giấy phép [GPL-3.0-or-later](COPYING.GPL-3.0).
 - [tools/vos-exporter/](tools/vos-exporter/): Công cụ Rust + Python hỗ trợ đóng gói và trích xuất tài nguyên hệ thống.
-- [live-build/](live-build/): Cấu hình `live-build` (`bookworm`, `amd64`, LightDM mặc định phiên `cdos-xorg`, Calamares, hook `ldd` kiểm tra liên kết động).
-- [.github/workflows/build-iso.yml](.github/workflows/build-iso.yml): Workflow GitHub Actions tự động build ISO trong container `debian:bookworm` và tải artifact chứa `vos-desktop-amd64.iso`.
+- [live-build/](live-build/): Cấu hình `live-build` (`trixie`, `amd64`, LightDM mặc định phiên `cdos-xorg`, trình cài đặt VOS và kiểm tra liên kết động).
+- [.github/workflows/build-iso.yml](.github/workflows/build-iso.yml): Workflow GitHub Actions tự động build ISO trong container `debian:trixie` và tải artifact chứa `vos-desktop-amd64.iso`.
 
 ## Build bằng GitHub Actions
 
@@ -41,9 +41,15 @@ Release trình duyệt cần có trước lần chạy ISO đầu tiên.
 
 ## Cập nhật hệ thống
 
-`apt update` tải danh mục từ các kho Bookworm chính thức, gồm kho bảo mật. ISO tự tạo quy tắc APT từ danh sách gói VOS đã đóng gói. Khi chạy `apt upgrade`, APT bỏ qua bản Debian của các gói đó và cập nhật các gói hệ thống còn lại.
+`apt update` tải danh mục từ `trixie`, `trixie-updates` và `trixie-security`. ISO dùng metapackage kernel `linux-image-amd64` của Debian và bảo vệ các gói VOS có cùng tên với gói Debian bằng APT pinning.
 
-ISO dùng kernel 6.12 đã ký của Debian để nhận bản sửa CVE-2026-139281. Cấu hình APT chỉ cho phép các gói kernel 6.12, `linux-image-amd64` và `linux-base` đến từ Trixie và kho bảo mật Trixie. Các gói hệ thống khác tiếp tục dùng Bookworm.
+Có thể đặt `INCLUDE_VOS_BROWSER=0` khi chạy `bash live-build/build.sh` trên WSL Debian 13 để tạo `out/vos-desktop-amd64-no-browser.iso` cho kiểm thử VirtualBox. Build phát hành mặc định yêu cầu gói trình duyệt đã xác minh.
+
+## Nâng cấp từ VOS Bookworm
+
+Đường nâng cấp tại chỗ cần bộ gói VOS được build cho Trixie, kể cả các gói có cùng số phiên bản. Trên VM thử nghiệm, cần bỏ nguồn và pin Trixie chỉ dành cho kernel của bản cũ, chuyển APT sang các suite Trixie và cài lại bộ gói VOS cùng lần nâng cấp. Gói `desktop-base` của bản cũ được giữ để bảo vệ giao diện. Khi nâng gói này, cần áp dụng lại hình nền và chủ đề khởi động của VOS.
+
+Với cài đặt UEFI dùng đường dẫn dự phòng `EFI/BOOT/BOOTX64.EFI`, cần cài lại GRUB vào phân vùng EFI đã gắn và chạy `update-grub` sau khi nâng cấp gói. Lượt thử trên VirtualBox đã cần bước này để khởi động lại từ ổ đĩa.
 
 ## Bộ gõ
 

@@ -67,7 +67,6 @@ launchers_file_operation (const gchar *app_id, LauncherFileOperation oper)
             res = g_file_copy (source_file, dest_file, G_FILE_COPY_OVERWRITE, NULL, NULL, NULL, &error);
             if (res)
                 g_chmod (dest_path, DEFAULT_DIRECTORY_MODE);
-            g_object_unref (dest_file);
         }
     }
 

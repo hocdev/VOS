@@ -18,22 +18,10 @@ i18n.merge_file(
 
 sources = files('cc-bluetooth-panel.c')
 
-resource_data = files('cc-bluetooth-panel.ui')
-
-sources += gnome.compile_resources(
-  'cc-' + cappletname + '-resources',
-  cappletname + '.gresource.xml',
-  c_name: 'cc_' + cappletname,
-  dependencies: resource_data,
-  export: true
-)
-
-deps = common_deps + [gnome_bluetooth_dep]
-
 panels_libs += static_library(
   cappletname,
   sources: sources,
   include_directories: top_inc,
-  dependencies: deps,
+  dependencies: common_deps,
   c_args: cflags
 )

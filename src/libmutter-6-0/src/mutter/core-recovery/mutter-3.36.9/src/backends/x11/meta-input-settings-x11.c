@@ -99,11 +99,12 @@ device_ensure_xdevice (ClutterInputDevice *device)
 }
 
 static void *
-get_property (ClutterInputDevice *device,
-              const gchar        *property,
-              Atom                type,
-              int                 format,
-              gulong              nitems)
+get_property_with_count (ClutterInputDevice *device,
+                         const gchar        *property,
+                         Atom                type,
+                         int                 format,
+                         gulong              nitems,
+                         gulong             *actual_nitems)
 {
   MetaBackend *backend = meta_get_backend ();
   Display *xdisplay = meta_backend_x11_get_xdisplay (META_BACKEND_X11 (backend));
@@ -126,7 +127,9 @@ get_property (ClutterInputDevice *device,
 
   if (rc == Success && type_ret == type && format_ret == format && nitems_ret >= nitems)
     {
-      if (nitems_ret > nitems)
+      if (actual_nitems)
+        *actual_nitems = nitems_ret;
+      else if (nitems_ret > nitems)
         g_warning ("Property '%s' for device '%s' returned %lu items, expected %lu",
                    property, clutter_input_device_get_device_name (device), nitems_ret, nitems);
       return data_ret;
@@ -134,6 +137,16 @@ get_property (ClutterInputDevice *device,
 
   meta_XFree (data_ret);
   return NULL;
+}
+
+static void *
+get_property (ClutterInputDevice *device,
+              const gchar        *property,
+              Atom                type,
+              int                 format,
+              gulong              nitems)
+{
+  return get_property_with_count (device, property, type, format, nitems, NULL);
 }
 
 static void
@@ -653,42 +666,42 @@ set_device_accel_profile (ClutterInputDevice         *device,
                           GDesktopPointerAccelProfile profile)
 {
   guchar *defaults, *available;
-  guchar values[2] = { 0 }; /* adaptive, flat */
+  gulong nitems, available_nitems;
+  guchar values[3] = { 0 }; /* adaptive, flat, custom (newer libinput) */
 
-  defaults = get_property (device, "libinput Accel Profile Enabled Default",
-                           XA_INTEGER, 8, 2);
+  defaults = get_property_with_count (device, "libinput Accel Profile Enabled Default",
+                                      XA_INTEGER, 8, 2, &nitems);
   if (!defaults)
     return;
 
-  available = get_property (device, "libinput Accel Profiles Available",
-                           XA_INTEGER, 8, 2);
-  if (!available)
-    goto err_available;
+  available = get_property_with_count (device, "libinput Accel Profiles Available",
+                                       XA_INTEGER, 8, 2, &available_nitems);
+  if (!available || nitems != available_nitems || nitems > G_N_ELEMENTS (values))
+    goto out;
 
   switch (profile)
     {
     case G_DESKTOP_POINTER_ACCEL_PROFILE_FLAT:
-      values[0] = 0;
+      if (!available[1])
+        goto out;
       values[1] = 1;
       break;
     case G_DESKTOP_POINTER_ACCEL_PROFILE_ADAPTIVE:
+      if (!available[0])
+        goto out;
       values[0] = 1;
-      values[1] = 0;
       break;
     default:
-      g_warn_if_reached ();
     case G_DESKTOP_POINTER_ACCEL_PROFILE_DEFAULT:
-      values[0] = defaults[0];
-      values[1] = defaults[1];
+      memcpy (values, defaults, nitems);
       break;
     }
 
   change_property (device, "libinput Accel Profile Enabled",
-                   XA_INTEGER, 8, &values, 2);
+                   XA_INTEGER, 8, values, nitems);
 
+out:
   meta_XFree (available);
-
-err_available:
   meta_XFree (defaults);
 }
 
