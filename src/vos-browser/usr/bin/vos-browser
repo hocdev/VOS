@@ -1,6 +1,8 @@
 #!/bin/sh
 set -eu
 
+export CHROME_DESKTOP=vos-browser.desktop
+
 if [ -d /run/live/medium ]; then
     exec /opt/vos-browser/vos-browser --password-store=basic "$@"
 fi

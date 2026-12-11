@@ -51,8 +51,11 @@ trình duyệt mới được biên dịch và kiểm chứng từ source.
   tệp gốc `.gn`. Ca kiểm thử WebCrypto trong Chromium và tương thích thiết
   bị SKF còn chờ xác minh.
 
-Danh sách gói ISO bỏ trống trình duyệt trong lúc quy trình biên dịch và
-đóng gói VOS Browser từ source còn đang phục dựng.
+Workflow `Build VOS ISO` chạy job build Chromium trước, rồi chuyển
+`vos-browser_159.0.8154.58+vos1_amd64.deb` từ cùng lần chạy sang job ISO.
+Job ISO kiểm tra phiên bản đã cài trong danh sách gói của hệ thống live.
+Job Chromium có thể dùng runner Linux x64 dung lượng lớn qua biến
+repository `VOS_CHROMIUM_RUNNER` khi runner mặc định thiếu tài nguyên.
 
 ## Kiểm tra bổ sung SM2, SM4, TLCP và SKF
 

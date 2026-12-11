@@ -1,6 +1,10 @@
 [Default Applications]
 inode/directory=nemo.desktop
 application/x-gnome-saved-search=nemo.desktop
+text/html=vos-browser.desktop
+application/xhtml+xml=vos-browser.desktop
+x-scheme-handler/http=vos-browser.desktop
+x-scheme-handler/https=vos-browser.desktop
 text/plain=org.gnome.gedit.desktop
 application/pdf=org.gnome.Evince.desktop
 application/x-7z-compressed=org.gnome.FileRoller.desktop

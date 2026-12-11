@@ -6,6 +6,15 @@ WORK_DIR="${ROOT_DIR}/build"
 OUT_DIR="${ROOT_DIR}/out"
 REPO_DIR="${ROOT_DIR}/.lb-repo"
 CACHE_DIR="${ROOT_DIR}/.lb-cache"
+BROWSER_VERSION="$(sed -n 's/^Version: //p' "${ROOT_DIR}/src/vos-browser/DEBIAN/control")"
+BROWSER_DEB="${WORK_DIR}/debs/vos-browser_${BROWSER_VERSION}_amd64.deb"
+
+if [[ ! -f "$BROWSER_DEB" ]] ||
+    [[ "$(dpkg-deb -f "$BROWSER_DEB" Package)" != vos-browser ]] ||
+    [[ "$(dpkg-deb -f "$BROWSER_DEB" Version)" != "$BROWSER_VERSION" ]]; then
+    echo "ERROR: Build and package VOS Browser from source before building the ISO. Expected $BROWSER_DEB" >&2
+    exit 1
+fi
 
 if ! splash_pkg_flags=$(pkg-config --cflags --libs cairo-xlib); then
     echo "ERROR: Install libcairo2-dev and libx11-dev to build vos-x11-splash." >&2
@@ -178,6 +187,13 @@ lb config \
   --zsync false
 
 bash "${ROOT_DIR}/live-build/run-live-build.sh" build
+
+if ! awk -v version="$BROWSER_VERSION" \
+    '$1 == "vos-browser" && $2 == version { found = 1 } END { exit !found }' \
+    "${WORK_DIR}/binary/live/filesystem.packages"; then
+    echo "ERROR: The ISO is missing VOS Browser $BROWSER_VERSION." >&2
+    exit 1
+fi
 
 # Check the on-media APT index that Debian Calamares uses for offline installs.
 MEDIA_PACKAGES="${WORK_DIR}/binary/dists/bookworm/main/binary-amd64/Packages"

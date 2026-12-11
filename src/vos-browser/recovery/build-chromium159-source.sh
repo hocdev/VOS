@@ -14,6 +14,9 @@ fi
 gclient sync --revision "src@$chromium" --nohooks --no-history
 cd src
 test "$(git rev-parse HEAD)" = "$chromium"
+if [[ "${VOS_INSTALL_BUILD_DEPS:-0}" == 1 ]]; then
+    bash build/install-build-deps.sh --no-prompt --no-arm --no-chromeos-fonts
+fi
 gclient runhooks
 
 if [[ ! -d third_party/gmssl/src/.git ]]; then
@@ -44,7 +47,7 @@ for patch in "${patches[@]}"; do
 done
 cp -a "$recovery/branding-assets/chrome/." chrome/
 
-gn gen out/vos-recovery --args='target_os="linux" target_cpu="x64" is_debug=false symbol_level=0'
-autoninja -C out/vos-recovery chrome components_unittests
+gn gen out/vos-recovery --args='target_os="linux" target_cpu="x64" is_debug=false is_component_build=false symbol_level=0 blink_symbol_level=0 v8_symbol_level=0'
+autoninja -C out/vos-recovery chrome chrome_sandbox components_unittests
 out/vos-recovery/components_unittests \
     --gtest_filter='WebCryptoShaTest.*:WebCryptoSm2SignTest.*'
