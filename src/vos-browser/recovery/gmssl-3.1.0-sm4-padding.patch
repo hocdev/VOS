@@ -1,0 +1,48 @@
+--- a/src/sm4_modes.c
++++ b/src/sm4_modes.c
+@@ -64,8 +64,8 @@
+ 	uint8_t *out, size_t *outlen)
+ {
+ 	uint8_t block[16];
+-	size_t len = sizeof(block);
+-	int padding;
++	uint32_t padding, mismatch = 0;
++	const uint8_t *last_iv = iv;
+ 
+ 	if (inlen == 0) {
+ 		error_puts("warning: input lenght = 0");
+@@ -76,18 +76,23 @@
+ 		return -1;
+ 	}
+ 	if (inlen > 16) {
++		last_iv = in + inlen - 32;
++	}
++	sm4_cbc_decrypt(key, last_iv, in + inlen - 16, 1, block);
++
++	padding = block[15];
++	/* Check all 16 bytes before releasing any plaintext. */
++	for (uint32_t i = 0; i < 16; i++) {
++		uint32_t mask = 0u - ((i - padding) >> 31);
++		mismatch |= (block[15 - i] ^ padding) & mask;
++	}
++	if (padding < 1 || padding > 16 || mismatch != 0) {
++		return -1;
++	}
++	if (inlen > 16) {
+ 		sm4_cbc_decrypt(key, iv, in, inlen/16 - 1, out);
+-		iv = in + inlen - 32;
+-	}
+-	sm4_cbc_decrypt(key, iv, in + inlen - 16, 1, block);
+-
+-	padding = block[15];
+-	if (padding < 1 || padding > 16) {
+-		error_print();
+-		return -1;
+-	}
+-	len -= padding;
+-	memcpy(out + inlen - 16, block, len);
++	}
++	memcpy(out + inlen - 16, block, 16 - padding);
+ 	*outlen = inlen - padding;
+ 	return 1;
+ }

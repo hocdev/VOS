@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+recovery=$(cd "$(dirname "$0")" && pwd)
+build_root=${1:?Đường dẫn tuyệt đối tới thư mục build trên Linux}
+chromium=86e3b2265a746d90ce9333eaadf697d90205a106
+gmssl=f48e05164fe275d6b596e1248627871491ddcbbd
+
+mkdir -p "$build_root"
+cd "$build_root"
+if [[ ! -f .gclient ]]; then
+    gclient config --unmanaged https://chromium.googlesource.com/chromium/src.git
+fi
+gclient sync --revision "src@$chromium" --nohooks --no-history
+cd src
+test "$(git rev-parse HEAD)" = "$chromium"
+gclient runhooks
+
+if [[ ! -d third_party/gmssl/src/.git ]]; then
+    git clone https://github.com/guanzhi/GmSSL.git third_party/gmssl/src
+fi
+git -C third_party/gmssl/src checkout --detach "$gmssl"
+gmssl_source="$PWD/third_party/gmssl/src"
+gmssl_build="$PWD/out/vos-gmssl"
+gmssl_patch="$recovery/gmssl-3.1.0-sm4-padding.patch"
+if ! git -C "$gmssl_source" apply --reverse --check "$gmssl_patch" 2>/dev/null; then
+    git -C "$gmssl_source" apply "$gmssl_patch"
+fi
+cmake -S "$gmssl_source" -B "$gmssl_build" -G Ninja \
+    -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF
+cmake --build "$gmssl_build" --target gmssl
+cc -I"$gmssl_source/include" "$recovery/test_gmssl_sm2_sm4.c" \
+    "$gmssl_build/bin/libgmssl.a" -ldl -o "$gmssl_build/test-gmssl-sm2-sm4"
+"$gmssl_build/test-gmssl-sm2-sm4"
+
+patches=("$recovery/chromium-105-vos-branding.patch"
+         "$recovery/chromium-105-gmssl-sm3.patch")
+for patch in "${patches[@]}"; do
+    if ! git apply --reverse --check "$patch" 2>/dev/null; then
+        git apply "$patch"
+    fi
+done
+cp -a "$recovery/branding-assets/chrome/." chrome/
+
+gn gen out/vos-recovery --args='target_os="linux" target_cpu="x64" is_debug=false symbol_level=0'
+autoninja -C out/vos-recovery chrome components_unittests
+out/vos-recovery/components_unittests --gtest_filter='WebCryptoShaTest.*'
