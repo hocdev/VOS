@@ -133,17 +133,4 @@
         <separator/>
 	<placeholder name="After Zoom Items"/>
 </popup>
-<popup name="Menu Options">
-	<placeholder name="New Items Placeholder">
-		<menuitem name="New Window" action="New Window"/>
-	</placeholder>
-	<menuitem name="Connect to Server" action="Connect to Server"/>
-	<separator/>
-	<menuitem name="Preferences" action="Preferences"/>
-	<separator/>
-	<menuitem action="NemoHelp"/>
-	<menuitem name="About Nemo" action="About Nemo"/>
-	<separator/>
-	<menuitem name="Close" action="Close"/>
-</popup>
 </ui>

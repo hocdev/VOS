@@ -16,6 +16,13 @@ decoration
     border-bottom-right-radius: 6px;
 }
 
+window.csd.nemo-window:not(.maximized):not(.fullscreen):not(.tiled):not(.tiled-top):not(.tiled-bottom):not(.tiled-left):not(.tiled-right),
+window.csd.nemo-window:not(.maximized):not(.fullscreen):not(.tiled):not(.tiled-top):not(.tiled-bottom):not(.tiled-left):not(.tiled-right) decoration,
+window.csd.nemo-window:not(.maximized):not(.fullscreen):not(.tiled):not(.tiled-top):not(.tiled-bottom):not(.tiled-left):not(.tiled-right) .nemo-window-paned {
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+}
+
 headerbar.default-decoration
 {
     min-height: 38px;

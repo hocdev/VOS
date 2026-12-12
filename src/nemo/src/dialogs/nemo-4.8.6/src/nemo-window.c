@@ -601,6 +601,54 @@ create_imagetext_hbox (const gchar *text, const gchar *image_name)
 	return hbox;
 }
 
+typedef GtkPaned NemoContentPaned;
+typedef GtkPanedClass NemoContentPanedClass;
+
+G_DEFINE_TYPE (NemoContentPaned, nemo_content_paned, GTK_TYPE_PANED)
+
+static gboolean
+nemo_content_paned_draw (GtkWidget *widget, cairo_t *cr)
+{
+	GdkWindow *window = gtk_widget_get_window (gtk_widget_get_toplevel (widget));
+	GdkWindowState square = GDK_WINDOW_STATE_MAXIMIZED |
+	                        GDK_WINDOW_STATE_FULLSCREEN |
+	                        GDK_WINDOW_STATE_TILED;
+	const double radius = 8;
+	double width = gtk_widget_get_allocated_width (widget);
+	double height = gtk_widget_get_allocated_height (widget);
+
+	GtkWidgetClass *parent = GTK_WIDGET_CLASS (nemo_content_paned_parent_class);
+	gboolean result;
+
+	if (window == NULL || (gdk_window_get_state (window) & square))
+		return parent->draw (widget, cr);
+
+	/* Leave the header bar and the window shadow to GTK. */
+	cairo_save (cr);
+	cairo_new_sub_path (cr);
+	cairo_move_to (cr, 0, 0);
+	cairo_line_to (cr, width, 0);
+	cairo_arc (cr, width - radius, height - radius, radius, 0, G_PI_2);
+	cairo_arc (cr, radius, height - radius, radius, G_PI_2, G_PI);
+	cairo_close_path (cr);
+	cairo_clip (cr);
+
+	result = parent->draw (widget, cr);
+	cairo_restore (cr);
+	return result;
+}
+
+static void
+nemo_content_paned_class_init (NemoContentPanedClass *klass)
+{
+	GTK_WIDGET_CLASS (klass)->draw = nemo_content_paned_draw;
+}
+
+static void
+nemo_content_paned_init (NemoContentPaned *paned)
+{
+}
+
 static void
 nemo_window_constructed (GObject *self)
 {
@@ -652,7 +700,10 @@ nemo_window_constructed (GObject *self)
 	hbox = create_imagetext_hbox (_("File Manager"),"system-file-manager");
 	gtk_box_pack_start (GTK_BOX (window->details->toolbar_holder), hbox, FALSE, TRUE, 0);
 
-	window->details->window_paned = gtk_paned_new (GTK_ORIENTATION_HORIZONTAL);
+	window->details->window_paned = window->details->disable_chrome
+		? gtk_paned_new (GTK_ORIENTATION_HORIZONTAL)
+		: g_object_new (nemo_content_paned_get_type (),
+		                "orientation", GTK_ORIENTATION_HORIZONTAL, NULL);
 	gtk_style_context_add_class (gtk_widget_get_style_context (GTK_WIDGET (window->details->window_paned)), "nemo-window-paned");
 	gtk_widget_set_hexpand (window->details->window_paned, TRUE);
 	gtk_widget_set_vexpand (window->details->window_paned, TRUE);

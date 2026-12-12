@@ -1796,14 +1796,6 @@ nemo_window_create_toolbar_action_group (NemoWindow *window)
 
    	g_object_unref (action);
 
-    action = GTK_ACTION (gtk_toggle_action_new (NEMO_ACTION_MENU_OPTIONS,
-                                         _("Menu Options"),
-                                         _("Show menu options"),
-                                         NULL));
-    gtk_action_group_add_action (action_group, GTK_ACTION (action));
-    gtk_action_set_icon_name (GTK_ACTION (action), "open-menu-symbolic");
-    g_object_unref (action);
-
 	navigation_state = nemo_window_get_navigation_state (window);
 	nemo_navigation_state_add_group (navigation_state, action_group);
 
