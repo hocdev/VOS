@@ -1,0 +1,3889 @@
+stage {
+    /*font-family: cantarell, sans-serif, Source Han Sans CN;*/
+}
+
+.cdos-link {
+    color: #0000ff;
+    text-decoration: underline;
+}
+
+.cdos-link:hover {
+    color: #0000e0;
+}
+
+.label-shadow {
+    color: rgba(0,0,0,0.5);
+}
+StScrollBar
+{
+  padding: 0px;
+}
+StScrollView.menu-applications-scrollbox StScrollBar
+{
+  min-width: 6px;
+  min-height: 16px;
+  margin-right: 2px;
+}
+
+StScrollView.hfade,
+StScrollView.vfade
+{
+  -st-vfade-offset: 68px;
+}
+
+StScrollView StScrollBar
+{
+  min-width: 4px;
+  min-height: 16px;
+}
+
+
+StScrollBar StBin#trough {
+    background: none;
+    /*border-right: 1px solid #FFF;*/
+    border-radius: 2px;
+}
+
+StScrollBar StButton#vhandle
+{
+    background-color: #49535C;
+    border: 0px solid #FFF;
+    border-radius: 3px;
+    border-left:none;
+}
+
+StScrollBar StButton#hhandle
+{
+    background-color: #49535C;
+    border: 0px solid #FFF;
+    border-radius: 2px; 
+    border-top:none;
+}
+
+StScrollBar StButton#hhandle:hover,
+StScrollBar StButton#vhandle:hover
+{
+    background-color: #49535C;
+}
+
+StEntry {
+	background: #FFF;
+	padding:5px;
+	selected-color: #FFF;
+	caret-color: rgb(128, 128, 128);
+	caret-size: 1px;
+	transition-duration: 300;
+	border-radius: 0;
+	color:#333;
+	selection-background-color:#4a90d9;
+}
+
+.slider {
+    width: 10px;
+    height: 26px;
+    border-radius: 5px;
+    background-color: #429cff;
+    -gtk-background-color: "@theme_selected_bg_color";
+}
+.slider:hover {
+    background-color: rgba(66, 156, 255, 0.90);
+}
+
+CdosScale {
+    margin: 18px;
+    -trough-width: 4px;
+    -trough-normal-color: #ccc;
+    /* use '-gtk-background-color' replace '-trough-active-color' */
+    /* -trough-active-color: #429cff; */
+    -trough-fill-color: #999;
+    background-color: rgba(66, 156, 255, 1.0);
+    -gtk-background-color: "@theme_selected_bg_color";
+}
+
+.tooltip {
+    border-radius: 4px;
+    padding: 5px 10px;
+    background: #FFF;
+    color: #333;
+    min-width: 90px;
+    /*font-size: 8.5pt;
+    font-weight: normal;*/    
+    text-align: center;
+}
+
+#Tooltip {
+    border-radius: 4px;
+    padding: 5px 10px;
+    background: #FFF;
+    color: #333;   
+    text-align: center;
+}
+
+/* ===================================================================
+ * Shared button properties 
+ * ===================================================================*/
+
+.hotplug-notification-item, .hotplug-resident-eject-button {
+    color: white;
+    border: 1px solid #8b8b8b;
+    background-gradient-direction: vertical;
+    background-gradient-start: rgba(255, 255, 255, 0.2);
+    background-gradient-end: rgba(255, 255, 255, 0);
+    font-size: 8.5pt;
+    font-weight: normal;    
+    text-align: center;
+}
+
+.hotplug-notification-item:hover,
+.hotplug-resident-eject-button:hover {
+    background-gradient-start: rgba(255, 255, 255, 0.3);
+    background-gradient-end: rgba(255, 255, 255, 0.1);
+}
+
+.hotplug-notification-item:focus {
+    border: 1px solid rgba(35,35,35,1);
+}
+
+.hotplug-resident-eject-button:active {
+    background-gradient-start: rgba(255, 255, 255, 0);
+    background-gradient-end: rgba(255, 255, 255, 0.2);
+}
+
+/* ===================================================================
+ * PopupMenu
+ * ===================================================================*/
+.source-actor:selected {
+    background-color: rgba(255, 255, 255, 0.10);
+}
+CdosPanel.source-actor:selected {
+    background-color:rgba(0, 0, 0, 0.0);
+}
+/* 弹出框外观容器 (popup_menu) */
+.popup-menu-boxpointer {
+/*
+    -arrow-border-radius: 4px;
+    -arrow-background-color: rgba(63,63,63,0.95);
+    -arrow-border-width: 1px;
+    -arrow-border-color: rgba(120,120,120,1);
+    -arrow-base: 21px;
+    -arrow-rise: 9px;
+    -boxpointer-gap: 2px;*/
+}
+.popup-menu {
+    /*border:1px solid #D7E3E8;
+    box-shadow: 0px 0px 1px 1px rgba(170,170,170,1);*/
+    border: 0px solid;
+    border-color:rgba(102,102,102,0.8);
+    background-color: rgba(41,46,51,1.0);
+    color: #FFF;
+    /*font-size: 10pt;*/
+    min-width: 100px;
+    border-radius: 6px;
+    padding: 6px 0;
+}
+
+.popup-submenu-menu-item:open {
+    background-color: rgba(41,46,51,1.0);
+}
+
+.popup-submenu-menu-item .popup-menu-icon {
+    icon-size: 16px;
+}
+
+.popup-sub-menu {
+    background-color: rgba(41,46,51,1.0);
+    /*background-gradient-start: rgba(180,200,200,0.2);
+	background-gradient-end: rgba(180,200,200,0.3);
+	background-gradient-direction: vertical;*/
+}
+
+.popup-sub-menu StScrollBar {
+    padding: 4px;
+}
+
+.popup-sub-menu StScrollBar StBin#trough {
+    border-width: 0px;
+}
+
+.popup-sub-menu StScrollBar StBin#vhandle {
+    background-color: #4c4c4c;
+    border-width: 0px;
+}
+
+/* The remaining popup-menu sizing is all done in ems, so that if you
+ * override .popup-menu.font-size, everything else will scale with it.
+ */
+/*弹出框基础主容器（popup_menu_base->box），*/
+.popup-menu-content {
+    padding: 0;
+}
+.popup-menu-item-ornament {
+    width: 1em;
+    font-weight: bold;
+}
+.popup-menu-item {
+    padding: 8px 16px;
+    overflow:hidden;
+    spacing: 8px;
+    margin: 0px 6px;
+    border-radius: 4px;
+}
+
+.popup-menu-item:active {
+    background-color: #0A84FF;
+	 color: #fff;
+    transition-duration: 150;
+    -gtk-background-color: "@theme_selected_bg_color";
+}
+.popup-menu-item:clicked {
+    /* background-color: rgba(87,117,255,1);
+    color: #fff;
+    transition-duration: 150; */
+}
+
+.popup-menu-item:insensitive {
+    color: #FFFFFF;
+}
+
+.popup-image-menu-item {
+	padding: .2em 0.8em;
+}
+
+.popup-combobox-item {
+    spacing: 1em;
+    text-align: left;
+}
+
+.popup-separator-menu-item {
+    padding: 0;
+    background: rgba(73,83,92,1);
+    height:1px;
+    margin: 6px;
+}
+.popup-separator-menu-item-separator {
+    height: 1px;
+    -gradient-height: 1px;
+    -gradient-start: rgba(73,83,92,1);
+    -gradient-end: rgba(73,83,92,1);
+    
+}
+
+.popup-device-menu-item {
+    spacing: .5em;
+}
+
+.popup-inactive-menu-item {
+    /*font-weight: normal;*/
+    color: #333;
+}
+
+.popup-subtitle-menu-item {
+    color: #FFF;
+    /*font-weight: bold;*/
+}
+
+.popup-menu-item-icon{
+    icon-size: 18px;
+}
+
+/* Switches (to be used in menus) */
+.toggle-switch {
+    width: 14px;
+    height: 14px;
+}
+
+.toggle-switch-us {
+    border: 1px solid #eee;
+    border-radius: 2px;
+}
+.popup-menu-item:active .toggle-switch-us {
+    border: 1px solid #eee;
+}
+/*
+.toggle-switch-us:hover {
+}
+*/
+.toggle-switch-us:checked {
+    background-size: 12px 12px;
+    background-image: url("checkbox-white.svg");
+}
+
+.toggle-switch-intl {
+    background-image: url("checkbox-l.svg");
+}
+.toggle-switch-intl:checked {
+    background-image: url("toggle-on-intl.svg");
+}
+
+/* ===================================================================
+ * Applets (applet.js) 
+ * ===================================================================*/
+.applet-separator {
+    padding: 5px 4px;
+}
+.applet-separator-line {
+    width: 2px;
+    background: rgba(255,255,255,.5);
+}
+.applet-box-systray {
+    height: 34px;
+    padding: 0px 6px;
+    border-radius: 4px;
+}
+
+.applet-box-systray:hover {
+    background: #414A52;
+    /*background-color:rgba(255,255,255,0.13);
+    background-image:url('tray-bg-hover.png');*/
+}
+.applet-box:active, .applet-box-systray:active {
+    background: #414A52;
+}
+
+/* applet的图标容器 */
+.applet-box {
+    padding-left: 6px;
+    padding-right: 6px;
+    margin: 3px 0px;
+    height:40px;
+    border-radius: 4px;
+    /*text-shadow: white 0px 0px 2px;*/
+}
+
+.applet-box:hover {
+	/*background-image:url('tray-bg-hover.png');*/
+    background-color: #414A52;
+}
+.applet-label {
+    font-weight: bold;
+    color: #FFF;
+    font-size: 12px;
+}
+.applet-label:hover,
+.applet-box:hover > .applet-label {
+    /*text-shadow: black 0px 0px 2px;*/
+}
+.applet-icon {
+    icon-size: 26px;
+    color: #FFF;
+}
+.applet-scale-icon {
+    icon-size: 26px;
+}
+
+.applet-scale-icon:hover {
+    /*background-image: url('Scale-hover.png');*/
+}
+
+.applet-icon:hover,
+.applet-box:hover > .applet-icon {
+    /*icon-shadow: white 0px 0px 3px;*/
+}
+
+/* applet's popup menu box pointer */
+.applet-popup-menu-boxpointer {
+    -boxpointer-gap: 4px;
+}
+
+/* applet's context menu box pointer */
+.applet-context-menu-boxpointer {
+    -boxpointer-gap: 4px;
+}
+
+.applet-box-scale{
+
+}
+.applet-badge {
+    background-color: rgba(0, 0, 0, 0.7);
+    font-family: sans-serif;
+    /*font-size: 11px;*/
+    color: white;
+    border-radius: 7px;
+    border: 1px solid #ccc;
+    padding-left: 0px;
+    padding-right: 0px;
+}
+
+/* ===================================================================
+ * NetWork 网络设置模块
+ * ===================================================================*/
+.nm-popup-menu{
+    background: #292E33;
+    padding: 6px 0;
+}
+.nm-menu-item-icons {
+    spacing: 0.5em;
+	padding:0 1em;
+}
+.nm-menu-item{
+	padding:0.5em 16px;
+}
+.nm-menu-item:active{
+    color: white;
+}
+.nm-menu-item-strength{
+	padding:0 0.5em; width:3em;
+}
+.nm-menu-item-label{
+	padding:0 0.5em; 
+	padding-left:0;
+}
+.nm-menu-item-icon{
+	icon-size: 18px;
+}
+.popup-menu-item-submenu-label{
+
+}
+.nm-button-disconnect {
+    padding: 4px 12px;
+    border-radius: 4px;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+.nm-button-disconnect:hover {
+    background-color: rgba(255, 255, 255, 1.0);
+    -gtk-background-color: "@theme_selected_bg_color";
+}
+
+/* ===================================================================
+ * ContextMenu，此处专门定义了右键菜单弹窗样式；
+ * ===================================================================*/
+/* 对右键菜单进行了重定义(popup_menu->actor),和popup-menu同级 */
+.popup-contextmenu{
+    width: 198px;
+    background: #292E33;
+    padding: 6px 0;
+    -boxpointer-gap: 1px;
+
+    /*-arrow-border-width: 2px;
+    -arrow-rise: 10px;
+    -arrow-base: 10px;
+    -arrow-border-color: rgba(33, 66, 99, 0.6);
+    -arrow-background-color: rgba(0, 0, 0, 1);
+    */
+}
+.popup-contextmenu-item{
+    /*font-size: 10pt;*/
+    padding-left: 8px;
+    padding-right: 8px;
+    border-radius: 4px;
+}
+.popup-contextmenu-item .popup-menu-item-label
+{
+    padding-left: 24px;
+}
+
+.popup-contextmenu-item .toggle-switch-us,
+.popup-contextmenu-item:active .toggle-switch-us {
+    border: 0px solid #FFF;
+}
+.popup-contextmenu-item .toggle-switch-us:checked,
+.popup-contextmenu-item:active .toggle-switch-us:checked {
+    background-image: url("checkbox-white.svg");
+}
+.popup-contextmenu-item:active{
+    transition-duration: 150;
+}
+
+/* ===================================================================
+ * Panel
+ * ===================================================================*/
+
+#panel {
+    background-color:rgba(20, 30, 39, 0.85);
+}
+CdosPanel.panel-bottom {
+    height: 40px;
+}
+
+CdosPanel.panel-top {
+    height: 40px;
+}
+
+#panelLeft, #panelCenter {
+    spacing: 0px;
+}
+
+#panelCenter {
+    padding-right: 20px;
+}
+
+#panelLeft:ltr {
+    padding-right: 4px;
+}
+#panelLeft:rtl {
+    padding-left: 4px;
+}
+
+#panelRight:ltr {
+    padding-left: 0px;
+    spacing: 0px;
+}
+
+#panelRight:rtl {
+    padding-right: 0px;
+    spacing: 0px;
+}
+
+.panel-top {
+}
+.panel-bottom {
+	height:40px;
+}
+
+
+/* ===================================================================
+ * Overview 
+ * ===================================================================*/
+
+#overview {
+    spacing: 12px;
+}
+
+.workspace-controls {
+    visible-height: 32px; /* Amount visible before hovering */
+}
+
+.workspace-thumbnails-background {
+    border: 1px solid rgba(128, 128, 128, 0.4);
+    border-right: 0px;
+    border-radius: 9px 9px 0px 0px;
+    background-color: rgba(0, 0, 0, 0.5);
+    padding: 8px;
+}
+
+.workspace-thumbnails-background:rtl {
+    border-right: 1px;
+    border-left: 0px;
+    border-radius: 9px 9px 0px 0px;
+}
+
+.workspace-thumbnail-background {
+    color: white;
+    background-color: rgba(0, 0, 0,0.45);
+    box-shadow: inset 0px 1px 0px 0px rgba(100,100,100,1);
+    border-radius: 2px;
+    padding: 2px 8px;
+    margin-left: 4px;
+ }
+
+.workspace-thumbnails {
+        spacing: 14px;
+}
+
+.workspace-add-button {
+    background-image: url("add-workspace.png");
+    height: 200px;
+    width: 35px;
+    transition-duration: 300;
+}
+
+.workspace-add-button:hover {  
+    background-image: url("add-workspace-hover.png");
+    transition-duration: 300;
+}
+
+.workspace-close-button {
+    background-image: url("close-window.svg");
+    height: 34px;
+    width: 34px;
+}
+
+.workspace-thumbnail-indicator {
+    outline: 2px solid white;
+    border: 1px solid #888;
+}
+
+.window-caption#selected {
+  background-color: white;
+  color: black;
+}
+
+.window-caption {
+    color: white;
+    background-gradient-direction: vertical;
+    background-gradient-start: rgba(90,90,90,1);
+    background-gradient-end: rgba(70,70,70,1);
+    box-shadow: inset 0px 1px 0px 0px rgba(100,100,100,1);
+    border-radius: 2px;
+    /*font-size: 12pt;*/
+    padding: 2px 8px;
+    margin-left: 4px;
+}
+
+.window-close {
+    background-image: url("close-window.svg");
+    height: 34px;
+    width: 34px;
+    -cdos-close-overlap: 20px;
+}
+
+.window-close:rtl {
+    -st-background-image-shadow: 2px 2px 6px rgba(0,0,0,0.5);
+}
+.workspace-overview-background-shade {
+  background-color: rgba(0,0,0,0.4);
+}
+
+/* ===================================================================
+ * Date applet 
+ * ===================================================================*/
+.calendar {
+    padding: 12px 24px;
+}
+.calendar-datemenu {
+    
+}
+
+.calendar-month-label {
+    color: #fff;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.calendar-month-label:hover {
+    -gtk-color: "@theme_selected_bg_color";
+}
+/* .calendar-month-label:active {
+    color: #888888;
+} */
+
+.calendar-month-label:insensitive {
+    color: #888888;
+}
+
+.calendar-change-month-back {
+    width: 24px;
+    height: 24px;
+    background-image: url("calendar-arrow-left.png");
+    border-radius: 4px;
+    border: 1px solid rgba(0,0,0,0);
+    margin-left: 24px;
+}
+
+.calendar-change-month-back:hover {
+    background-color: rgba(65, 74, 82, 0.8);
+    border: 1px solid rgba(120,120,120,0);
+}
+.calendar-change-month-back:active {
+    background-color: rgba(65, 74, 82, 1.0);
+}
+
+.calendar-change-month-forward {
+    width: 24px;
+    height: 24px;
+    background-image: url("calendar-arrow-right.png");
+    border-radius: 4px;
+    border: 1px solid rgba(0,0,0,0);
+    margin-left: 18px;
+}
+
+.calendar-change-month-forward:hover {
+    background-color: rgba(65, 74, 82, 0.8);
+    border: 1px solid rgba(120,120,120,0);
+}
+
+.calendar-change-month-forward:active {
+    background-color: rgba(65, 74, 82, 1.0);
+}
+
+.datemenu-date-label {
+    /*font-size: 30px;*/
+    color: #fff;
+    padding-top: 12px;
+    padding-left: 30px;
+    font-weight: 400;
+    font-size: 30px;
+}
+
+.calendar-main-container {
+    background-color: rgba(0, 0, 0, 0.0);
+    border: none;
+}
+
+.calendar-top {
+    padding: 12px 6px;
+}
+
+/* 当月日期列表的文本 */
+.calendar-day {
+    /* margin: 1px 2px;
+    border-top-width: 0;
+    border-left-width: 0;*/
+}
+
+.calendar-day-base {
+    font-size: 16px;
+    font-weight: 400;
+    color: #fff;
+    border: 1px solid rgba(0, 0, 0, 0.0);
+    width: 54px;
+    height: 54px;
+    border-radius: 4px;
+    text-align: center;
+}
+
+.calendar-day-base:hover {
+    background: #414A52;
+}
+
+.calendar-day-base:active {
+    
+}
+
+.calendar-lunar {
+    font-size: 10px;
+    color: #8fa6bf;
+    margin-top: 3px;
+}
+
+.calendar-today .calendar-lunar {
+    color: #dbeafe;
+}
+
+.calendar-other-month-day .calendar-lunar {
+    color: #636b73;
+}
+
+.calendar-rest-r {
+    font-size: 12px;
+    color: #2773ff;
+    margin-top: 5px;
+    margin-left: 3px;
+}
+
+.calendar-rest-w {
+    font-size: 12px;
+    color: #ff312a;
+    margin-top: 5px;
+    margin-left: 3px;
+}
+
+.calendar-day-heading {
+    color: #333;
+    padding-top: 1em;
+}
+
+.calendar-week-number {
+    margin-top: 10px;
+    margin-bottom: 12px;
+    border: none;
+    /*font-size: 12px;*/
+}
+
+.calendar-week-number:hover {
+    border: none;
+    background: none;
+}
+
+.calendar-week-number:active {
+    border: none;
+    background: none;
+}
+
+.calendar-work-day {
+}
+/*WJ*/
+.calendar-nonwork-day {
+    /*background-color: rgba(128, 128, 128, 0.2);*/ 
+}
+
+.calendar-today {
+    color: #ffffff;
+    background-color: #007AFF;
+    -gtk-background-color: "@theme_selected_bg_color";
+}
+
+.calendar-today:hover {
+    background-color: #007AFF;
+    -gtk-background-color: "@theme_selected_bg_color";
+}
+/* 当月月首和月末之外的日期文本 */
+.calendar-other-month-day {
+    color: #888888;
+}
+
+.calendar-day-with-events {
+    /*font-weight: bold;*/
+    color: #333;
+}
+
+
+.calendar-month-base, .calendar-year-base{
+    font-size: 16px;
+    text-align: center;
+    width: 60px;
+    height: 50px;
+    border: 1px solid rgba(0, 0, 0, 0.0);
+}
+.calendar-month-top, .calendar-year-top{
+
+}
+.calendar-month-left, .calendar-year-left{
+
+}
+/* 选择月份和年份列表的文本 */
+.calendar-month, .calendar-year{
+    color: #fff;
+    padding-top: 3px;
+    padding-bottom: 3px;
+    padding-left: 3px;
+    padding-right: 3px;
+    border-radius: 4px;
+}
+
+.calendar-month:hover, .calendar-year:hover {
+    background: #414A52;
+}
+
+.calendar-month:active, .calendar-year:active {
+    background-color: #007AFF;
+}
+
+.calendar-current-month, .calendar-current-year{
+    background-color: #007AFF;
+    -gtk-background-color: "@theme_selected_bg_color";
+}
+
+.calendar-current-month:hover, .calendar-current-year:hover {
+    background-color: #007AFF;
+    -gtk-background-color: "@theme_selected_bg_color";
+}
+
+.calendar-other-x-year{
+    color: #888888;
+}
+
+.calendar-h-separator{
+    margin-left: 0px;
+    margin-right: 0px;
+}
+
+.calendar-time-current-date {
+    color: #999;
+    font-size: 14px;
+    font-weight: 400;
+    padding: 12px 30px;
+}
+
+.calendar-time-current-date:hover {
+    font-weight: bold;
+    -gtk-color: "@theme_selected_bg_color";
+}
+
+.calendar-time-setting-button{
+    color: #007ece;
+    /*font-size: 12px;*/
+    text-decoration: underline;
+    padding-top: 5px;
+    padding-bottom: 5px;
+}
+
+.popup-menu-item.calendar-clock{
+    padding: .4em 1.75em;
+    spacing: 1em;
+    background-image: url(clock.png);
+}
+.popup-menu-item.calendar-clock:active {
+    background-color: rgba(80,80,80,0);
+    border: none;
+    border-radius: 0;
+}
+
+/* .applet-box .applet-calendar-bg {
+    padding-left: 5px;
+    padding-right: 5px;
+    color: #CCC;
+} */
+.applet-box .applet-calendar-bg:hover{
+	/*background-image:url("applet-calendar-bg.png");*/
+}
+.applet-box .applet-calendar-bg-94:hover{
+	/*background-image:url("applet-calendar-bg-94.png")*/
+}
+.applet-box .applet-calendar-bg-74:hover{
+	/*background-image:url("applet-calendar-bg-74.png")*/
+}
+.applet-box .applet-calendar-bg-68:hover{
+	/*background-image:url("applet-calendar-bg-68.png")*/
+}
+.applet-box .applet-calendar-bg-48:hover{
+	/*background-image:url("applet-calendar-bg-48.png")*/
+}
+/* ===================================================================
+ * Notifications
+ * ===================================================================*/
+
+.notification {
+    background-color: rgba(55, 55, 55,0.9);
+    width: 328px;
+    padding: 12px;
+    margin: 0;
+    /*font-size: 14px;*/
+    color: white;
+    border-radius: 4px;
+}
+/*
+.notification{
+    font-size: 8.5pt;
+    border-radius: 10px 10px 10px 10px;
+    border: 2px solid rgba(214,214,214,0.5);
+    background-gradient-direction: vertical;
+    background-gradient-start: rgba(66,66,66,0.9);
+    background-gradient-end: rgba(55,55,55,0.9);
+    padding: 8px 8px 8px 8px;
+    spacing-rows: 10px;
+    spacing-columns: 10px;
+    margin-from-right-edge-of-screen: 20px; 
+    width: 34em;
+    color: white;    
+}
+*/
+
+.notification:hover {
+    background: #0A84FF;
+    -gtk-background-color: "@theme_selected_bg_color";
+}
+
+.notification-app-name,
+.notification-title {
+    /*font-size: 14px;*/
+    /*font-weight: bold;*/
+    color: #fff;
+    padding: 2px 12px; 
+}
+
+.notification-body {
+    color: #999;
+    /*font-size: 14px;*/
+    link-color: #0000ff;
+    padding: 2px 12px;
+}
+
+.url-highlighter {
+    link-color: #0000ff;
+}
+.notification-time {
+    /*font-size: 12px;*/
+    color: #aaa;
+    padding: 0 12px;
+}
+
+.close-notification {
+    background-image: url("close-notification.svg");
+    color: #000;
+    width: 14px;
+    height: 14px;
+}
+
+.expand-notification {
+    background-image: url("expand-notification.svg");
+    color: #000;
+    width: 14px;
+    height: 14px;
+    margin-top: 2px;
+}
+
+.collapse-notification {
+    background-image: url("collapse-notification.svg");
+    width: 14px;
+    height: 14px;
+    margin-top: 2px;
+}
+
+.notification-actions {
+    spacing: 24px;
+}
+
+.notification-button {
+    color: #fff;
+    /*font-size: 12px;*/
+    border-radius: 6px;
+    padding: 2px 12px;
+    background-color: rgba(100, 100, 100, 0.6);
+    box-shadow: 0px 0px 2px 0px rgba(0,0,0,0.1);
+}
+
+.notification-button:hover {
+    background-color: rgba(130, 130, 130, 0.6);
+    transition-duration: 250;
+}
+
+.notification-icon-button {
+    padding: 6px 12px;
+    border: 1px solid rgba(0, 0, 0, 0);
+}
+
+.notification-icon-button:hover {
+    background-color: rgba(90, 90, 90, 0.7);
+    box-shadow: 0px 0px 3px 0px rgba(0,0,0,0.1);
+    transition-duration: 250;
+}
+
+/* ===================================================================
+ * Notification Applet
+ * ===================================================================*/
+.applet-notification {
+    width: 450px;
+    background-color: #292E33;
+    padding: 6px;
+    margin: 0;
+}
+
+.applet-notification-title {
+    max-height: 32px;
+    color: #FFF;
+    padding: 6px;
+    /*font-weight: bold;*/
+}
+
+.applet-notification-clear{
+    background: #414A52;
+    margin: 6px 12px;
+}
+
+.applet-notification-padding {
+    border-radius: 4px;
+    background: none;
+}
+
+.applet-notification-padding:hover {
+    transition-duration: 350;
+}
+
+.applet-notification-container {
+    padding: 0 5px;
+}
+
+StButton#clear {
+    color: #999;
+    font-size: 14px;
+    margin: 6px 24px 13px;
+}
+
+StButton#clear:hover {
+    color: #fff;
+}
+
+.notification-calendar {
+    background-color: #222;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.notification-time-label {
+    font-size: 32pt;
+    color: white;
+    padding-top: 33px;
+    margin-left: 16px;
+    margin-bottom: 3px;
+}
+
+.notification-lunar-label {
+    /*font-size: 16pt;*/
+    color: #fff;
+    margin-top: 3px;
+    margin-left: 16px;
+    margin-bottom: 33px;
+}
+
+.settings-center-box {
+    spacing: 7px;
+}
+
+.notification-settings-button {
+    width: 68px;
+    /**/height: 62px;/**/
+    /*height: 76px;*/
+    /*margin-left: 7px;*/
+    margin-bottom: 7px;
+    /*background-color: #ccffff;*/
+}
+
+.notification-settings-button:hover {
+    background-color: rgba(240, 240, 240, 0.85);
+}
+
+.notification-settings-button:click {
+    background-color: rgba(240, 240, 240, 0.92);
+}
+
+.notification-settings-button:open {
+    background-color: #3c93d3;
+}
+
+.notification-settings-button-icon-box {
+    border-style: solid;
+    border-color: #ffff00;
+    margin-top: 7px;
+    margin-bottom: 2px;
+    /*background-color: #3366ff;*/
+}
+
+.hotplug-transient-box {
+    spacing: 6px;
+    padding: 2px 72px 2px 12px;
+}
+
+.hotplug-notification-item {
+    padding: 2px 10px;
+    border-radius: 18px;
+    font-size: 10pt;
+}
+
+.hotplug-notification-item:focus {
+    padding: 1px 71px 1px 11px;
+}
+
+.hotplug-notification-item-icon {
+    icon-size: 24px;
+    padding: 2px 5px;
+}
+
+.hotplug-resident-box {
+    spacing: 8px;
+}
+
+.hotplug-resident-mount {
+    spacing: 8px;
+    border-radius: 4px;
+
+    color: #ccc;
+}
+
+.hotplug-resident-mount:hover {
+    background-gradient-direction: horizontal;
+    background-gradient-start: rgba(255, 255, 255, 0.1);
+    background-gradient-end: rgba(255, 255, 255, 0);
+
+    color: #fff;
+}
+
+.hotplug-resident-mount-label {
+    color: inherit;
+    padding-left: 6px;
+}
+
+.hotplug-resident-mount-icon {
+    icon-size: 24px;
+    padding-left: 6px;
+}
+
+.hotplug-resident-eject-icon {
+    icon-size: 16px;
+}
+
+.hotplug-resident-eject-button {
+    padding: 7px;
+    border-radius: 5px;
+    color: #ccc;
+}
+
+.notification-box-list-item{
+  border-width:1px;
+  border-radius:5px;
+  background-gradient-start: rgba(136,136,136,0.13);
+  background-gradient-end: rgba(136,136,136,0.13);
+}
+
+/* ===================================================================
+ * WindowList
+ * ===================================================================*/
+.applet-box-window-list {
+    margin: 0px;
+    padding-left: 0px;
+}
+.window-list-hover-menu {
+    background-color: rgba(20,30,39,0);
+    border-radius: 6px;
+    -boxpointer-gap: 1px;
+}
+.window-list-context-menu
+{
+    -boxpointer-gap: 1px;
+}
+/* 窗口列表预览主容器 */
+.switcher-list {
+    border-radius: 0px;
+}
+.switcher-list-item-container {
+    /*spacing: 8px;*/
+}
+
+/* 窗口列表项主容器 */
+.switcher-list .item-box {
+    background-color: rgba(20,30,39,1.0);
+    padding: 8px;
+    border-radius: 6px;
+    margin: 0px 1px;
+}
+.switcher-list .item-box:hover {
+    background-color: rgba(61,69,77,1.0);
+}
+.switcher-list .item-box-last-focused {
+    background-color: rgba(203,122,8,1.0);
+    -gtk-background-color: "@theme_selected_bg_color";
+}
+
+.switcher-list .item-box-highlight {
+    background-color: rgba(203,122,8,1.0);
+}
+
+.switcher-list-box:vertical{
+    border-radius: 6px;
+    padding: 6px;
+    background-color: rgba(20,30,39,1.0);
+}
+
+.switcher-list-box:vertical .item-box
+{
+    
+}
+.switcher-list-box:vertical .item-box:hover{
+    background-color: rgba(61,69,77,1.0);
+}
+
+/* 窗口缩略图容器 */
+.switcher-list .thumbnail {
+    padding-top:6px;
+    width:  200px;
+    height:108px;
+}
+/* 窗口缩略图：窗口图标icon和标题容器 */
+.switcher-list .thumbnail-title-box{
+	min-width:100px;
+	max-width:180px;
+}
+/* 窗口缩略图：窗口标题 */
+.switcher-list .thumbnail-title-label{
+	color:#FFF;
+	/*font-size:10pt;*/
+	padding-left:5px;
+}
+
+.switcher-list .separator {
+    width: 1px;
+    background: rgba(255,255,255,0.33);
+}
+
+.window-list-app-list {
+    spacing: 2px;
+}
+.window-list-box {
+    spacing: 0px;
+    padding-top: 0px;
+}
+
+/*the buttons of app list scroll;*/
+.window-list-button-prev,
+.window-list-button-next {
+    width: 8px;
+    padding: 0 9px;
+    background-color: rgba(255, 255, 255, 0.05);
+}
+.window-list-button-prev:hover,
+.window-list-button-next:hover {
+    background-color: rgba(255, 255, 255, 0.15); 
+}
+
+.window-list-button-prev:click,
+.window-list-button-next:click {
+    background-color: rgba(255, 255, 255, 0.08); 
+}
+
+.window-list-button-prev {
+    background-image: url('./window-list/go-prev.png');
+}
+.window-list-button-prev:disable {
+    background-color: none; 
+    background-image: url('./window-list/go-prev-disable.png');
+}
+.window-list-button-next {
+    background-image: url('./window-list/go-next.png');
+}
+.window-list-button-next:disable {
+    background-color: none; 
+    background-image: url('./window-list/go-next-disable.png');
+}
+
+.window-list-button-label {
+    /*font-weight: normal;*/
+    /*font-size: 14px;*/
+    min-width: 5em;
+    max-width: 12em;
+}
+
+.window-list-item-demands-attention {
+    background-gradient-start: rgba(255,52,52,0.5);
+    background-gradient-end: rgba(255,144,144,0.5);
+}
+
+/* 窗口列表预览：缩略图的窗口关闭按钮 */
+.window-close-cs {
+	background-image: url("window-list/btn-close.png");
+	height: 13px;
+	width: 14px;
+	margin-left:6px;
+	/*-cdos-close-overlap: 20px;*/
+}
+.window-close-cs:hover {
+	/* background-image: url("window-list/btn-close-hover.png");
+	height: 13px;
+	width: 14px; */
+}
+.label-width{
+	width: 1px;
+}
+/* 应用程序组的主容器 */
+.window-list-group{
+    spacing: 0px;
+}
+/* 应用程序组的子容器 */
+.window-list-group-box{
+    /*background:#00f;*/
+}
+.window-list-button-box {
+    spacing: 2px;
+}
+
+/* 应用程序图标：初始化状态 */
+.window-list-window-button{
+    spacing:4px;
+    padding: 0 8px;
+    icon-size: 24px;
+    background: rgba(255, 255, 255, 0);
+    background-repeat: repeat;
+    background-size: cover;
+}
+.window-list-window-button:hover {
+    background-image: url("window-list/pin-hover.png");
+}
+.window-list-window-button:focus,
+.window-list-window-button:click {
+    background-image: url("window-list/pin-click.png");
+}
+.window-list-app-button {
+    padding: 0 8px;
+    spacing: 0px;
+    icon-size: 24px;
+    background-size: cover;
+}
+
+.window-list-app-button:hover {
+    background-image: url("window-list/pin-hover.png");
+}
+
+.window-list-app-button:click {
+    background: url("window-list/pin-click.png");
+}
+
+.window-list-app-button.source-actor:selected {
+    background-color: rgba(255, 255, 255, 0);
+}
+
+.window-list-pinned-favs {
+    spacing: 2px;
+    padding: 0;
+    padding-right: 1px;
+}
+.window-list-pinned-expand {
+    width: 12px;
+    padding: 9px 2px;
+    background-image: url("window-list/page-up.png");
+}
+.window-list-pinned-expand:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+.window-list-pinned-separator {
+    padding: 9px 2px;
+    /*font-weight: 100;*/
+    color: rgba(255, 255, 255, 0.1);
+    /*font-size: 18px;*/
+}
+
+.window-list-pinned-button {
+
+}
+
+.window-list-pinned-button: focus {
+    
+}
+
+.window-list-item-box-none {
+    background-size: cover;
+}
+/* 应用程序图标：无窗口，鼠标悬浮状态 */
+.window-list-pinned-button:hover,
+.window-list-item-box-none:hover {
+    background-image: url("window-list/pin-hover.png");
+}
+
+/* 应用程序图标：无窗口，鼠标按下状态 */
+.window-list-pinned-button:click,
+.window-list-item-box-none:click {
+    background-image: url("window-list/pin-click.png");
+}
+/* 应用程序图标：有一个窗口，未聚焦，未激活，默认状态 */
+.window-list-item-box-one {
+    background-image: url("window-list/open-normal-one.png");
+    background-size: cover;
+}
+/* 应用程序图标：有一个窗口，应用聚焦状态 ，当前应用激活后默认显示状态（window-list-item-box-one-active）*/
+.window-list-item-box-one-active{
+    background-image: url("window-list/open-selected-one.png");
+    background-size: cover;
+}
+/* 应用程序图标：有一个窗口，未激活，鼠标悬浮状态 */
+.window-list-item-box-one:hover     {
+    background-image: url("window-list/open-normal-one-hover.png");
+}
+/* 应用程序图标：有一个窗口，激活，鼠标悬浮状态 */
+.window-list-item-box-one-active:hover{
+    background-image: url("window-list/open-selected-one-hover.png");
+}
+/* 应用程序图标：有一个窗口，激活，鼠标按下状态 */
+.window-list-item-box-one-active:active{
+    background-image: url("window-list/open-selected-one-click.png");
+}
+/* 应用程序图标：有一个窗口，未激活，鼠标按下状态 */
+.window-list-item-box-one:click{
+    background-image: url("window-list/open-normal-one-click.png");
+}
+
+/* 应用程序图标：有2个窗口，未聚焦，未激活，默认状态 */
+.window-list-item-box-two {
+    background-image: url("window-list/open-normal-more.png");
+    background-size: cover;
+}
+/* 应用程序图标：有2个窗口，应用聚焦状态 ，当前应用激活后默认显示状态（window-list-item-box-two-active）*/
+/*.window-list-item-box-two:active,*/
+.window-list-item-box-two-active{
+    background-image: url("window-list/open-selected-more.png");
+    background-size: cover;
+}
+/* 应用程序图标：有2个窗口，未激活，鼠标悬浮状态 */
+.window-list-item-box-two:hover     {
+    background-image: url("window-list/open-normal-more-hover.png");
+}
+/* 应用程序图标：有2个窗口，激活，鼠标悬浮状态 */
+.window-list-item-box-two-active:hover{
+    background-image: url("window-list/open-selected-more-hover.png");
+}
+/* 应用程序图标：有2个窗口，激活，鼠标按下状态 */
+.window-list-item-box-two-active:active{
+    background-image: url("window-list/open-selected-more-click.png");
+}
+/* 应用程序图标：有2个窗口，未激活，鼠标按下状态 */
+.window-list-item-box-two:click{
+    background-image: url("window-list/open-normal-more-click.png");
+}
+
+/* 应用程序图标：有2个以上窗口，未聚焦，未激活，默认状态 */
+.window-list-item-box-more {
+    background-image: url("window-list/open-normal-more.png");
+    background-size: cover;
+}
+/* 应用程序图标：有2个以上窗口，应用聚焦状态 ，当前应用激活后默认显示状态（window-list-item-box-more-active）*/
+/*.window-list-item-box-more:active,*/
+.window-list-item-box-more:checked,
+.window-list-item-box-more:focus,
+.window-list-item-box-more-active{
+    background-image: url("window-list/open-selected-more.png");
+    background-size: cover;
+}
+/* 应用程序图标：有2个以上窗口，未激活，鼠标悬浮状态 */
+.window-list-item-box-more:hover{
+    background-image: url("window-list/open-normal-more-hover.png");
+}
+/* 应用程序图标：有2个以上窗口，激活，鼠标悬浮状态 */
+.window-list-item-box-more-active:hover{
+    background-image: url("window-list/open-selected-more-hover.png");
+}
+/* 应用程序图标：有2个以上窗口，激活，鼠标按下状态 */
+.window-list-item-box-more-active:active{
+    background-image: url("window-list/open-selected-more-click.png");
+}
+/* 应用程序图标：有2个以上窗口，未激活，鼠标按下状态 */
+.window-list-item-box-more:click{
+    background-image: url("window-list/open-normal-more-click.png");
+}
+
+.window-list-item-box-highlight{
+    background-image: url("window-list/highlight-normal.png");
+    background-size: cover;
+}
+
+.window-list-switcher-item-container{
+   width:216px;
+}
+.window-list-switcher-item-container2{
+   width:216px;
+}
+.window-list-switcher-item-container3{
+  width:216px;
+}
+.window-list-switcher-page-up-button{
+    height:16px;
+    padding-top:6px;
+    border-radius: 4px;
+    background-image: url("window-list/page-up.png");
+    background-repeat:no-repeat;
+}
+.window-list-switcher-page-down-button{
+    background-image: url("window-list/page-down.png");
+    height:16px;
+    padding-top:6px;
+    border-radius: 4px; 
+    background-repeat:no-repeat;
+}
+.window-list-switcher-page-up-button:hover,
+.window-list-switcher-page-down-button:hover{
+  background-color: #0A84FF;
+  -gtk-background-color: "@theme_selected_bg_color";
+}
+.window-list-switcher-page-up-button:insensitive{
+    background-image: url("window-list/page-up-insensitive.png");
+}
+.window-list-switcher-page-down-button:insensitive{
+   background-image: url("window-list/page-down-insensitive.png");
+}
+.panel-placeholder {
+    background: url("panel-placeholder.svg");
+    width: 30px;
+}
+
+/* ===================================================================
+ * Modal dialogs
+ * ===================================================================*/
+
+.modal-dialog {
+    border-radius: 8px;
+    background-color: rgba(41,46,51,1.0);
+    color: white;
+    padding: 12px;
+}
+
+.modal-dialog-button-box {
+    spacing: 12px;
+    margin-top: 18px;
+}
+
+.modal-dialog-button {
+    border-radius: 6px;
+    background-gradient-direction: vertical;
+    background-gradient-start: rgba(65,74,82,1);
+    background-gradient-end: rgba(65,74,82,1);
+    margin-left: 8px;
+    margin-right: 8px;
+    padding: 8px 16px 8px;
+}
+
+.modal-dialog-button:hover {
+    background-gradient-direction: vertical;
+    background-gradient-start: rgba(65,74,82,0.6);
+    background-gradient-end: rgba(65,74,82,0.6);
+}
+
+.modal-dialog-button:active,
+.modal-dialog-button:checked {
+    background-gradient-direction: vertical;
+    background-gradient-start: rgba(65,74,82,1);
+    background-gradient-end: rgba(65,74,82,1);
+}
+
+.modal-dialog-button:disabled {
+    color: rgb(60, 60, 60);
+}
+
+.modal-dialog-button:focus {
+    /* padding: 3px 31px 4px; */
+}
+
+/* ===================================================================
+ * Run dialog
+ * ===================================================================*/
+
+.run-dialog-label {
+    font-size: 10pt;
+    color: white;
+}
+
+.run-dialog-error-label {
+    font-size: 10pt;
+    color: white;
+}
+
+.run-dialog-error-box {
+    padding-top: 15px;
+    spacing: 5px;
+}
+
+.run-dialog-entry {
+    font-size: 10pt;
+    font-weight: bold;
+    width: 23em;
+}
+
+.run-dialog-completion-box { 
+    padding-left: 15px;
+    font-size: 10pt;
+} 
+
+.run-dialog {
+    border-radius: 8px;	
+    padding-right: 21px;
+    padding-left: 21px;
+    padding-bottom: 15px;
+    padding-top: 15px;
+}
+
+.lightbox {
+    background-color: rgba(0, 0, 0, 0.4);
+}
+
+/* ===================================================================
+ * End session dialog
+ * ===================================================================*/
+
+.end-session-dialog {
+    spacing: 42px;
+}
+
+.end-session-dialog-subject {
+    font-size: 12pt;
+    font-weight: bold;
+    color: #666666;
+    padding-top: 10px;
+    padding-left: 17px;
+    padding-bottom: 30px;
+}
+
+.end-session-dialog-subject:rtl {
+    padding-left: 0px;
+    padding-right: 17px;
+}
+
+.end-session-dialog-description {
+    font-size: 10pt;
+    color: white;
+    padding-left: 17px;
+    width: 28em;
+}
+
+.end-session-dialog-description:rtl {
+    padding-right: 17px;
+}
+
+.end-session-dialog-logout-icon {
+    border: 2px solid #8b8b8b;
+    border-radius: 5px;
+    width: 32px;
+    height: 32px;
+}
+
+.end-session-dialog-shutdown-icon {
+    width: 32px;
+    height: 32px;
+}
+
+.end-session-dialog-app-list {
+    font-size: 10pt;
+    max-height: 200px;
+    padding-top: 42px;
+    padding-left: 49px;
+    padding-right: 32px;
+}
+
+.end-session-dialog-app-list:rtl {
+    padding-right: 49px;
+    padding-left: 32px;
+}
+
+.end-session-dialog-app-list-item {
+    color: #ccc;
+}
+
+.end-session-dialog-app-list-item:hover {
+    color: white;
+}
+
+.end-session-dialog-app-list-item:ltr {
+    padding-right: 1em;
+}
+
+.end-session-dialog-app-list-item:rtl {
+    padding-left: 1em;
+}
+
+.end-session-dialog-app-list-item-icon:ltr {
+    padding-right: 17px;
+}
+
+.end-session-dialog-app-list-item-icon:rtl {
+    padding-left: 17px;
+}
+
+.end-session-dialog-app-list-item-name {
+    font-size: 10pt;
+}
+
+.end-session-dialog-app-list-item-description {
+    font-size: 8pt;
+    color: #444444;
+}
+
+.cdos-mount-operation-icon {
+    icon-size: 48px;
+}
+
+.mount-password-reask {
+    color: red;
+}
+
+.show-processes-dialog,
+.mount-question-dialog {
+    spacing: 24px;
+}
+
+.show-processes-dialog-subject,
+.mount-question-dialog-subject {
+    font-size: 12pt;
+    font-weight: bold;
+    color: #666666;
+    padding-top: 10px;
+    padding-left: 17px;
+    padding-bottom: 6px;
+}
+
+.show-processes-dialog-subject:rtl,
+.mount-question-dialog-subject:rtl {
+    padding-left: 0px;
+    padding-right: 17px;
+}
+
+.show-processes-dialog-description,
+.mount-question-dialog-description {
+    font-size: 10pt;
+    color: white;
+    padding-left: 17px;
+    width: 28em;
+}
+
+.show-processes-dialog-description:rtl,
+.mount-question-dialog-description:rtl {
+    padding-right: 17px;
+}
+
+.show-processes-dialog-app-list {
+    font-size: 10pt;
+    max-height: 200px;
+    padding-top: 24px;
+    padding-left: 49px;
+    padding-right: 32px;
+}
+
+.show-processes-dialog-app-list:rtl {
+    padding-right: 49px;
+    padding-left: 32px;
+}
+
+.show-processes-dialog-app-list-item {
+    color: rgba(200,200,200,1);
+}
+
+.show-processes-dialog-app-list-item:hover {
+    color: white;
+}
+
+.show-processes-dialog-app-list-item:ltr {
+    padding-right: 1em;
+}
+
+.show-processes-dialog-app-list-item:rtl {
+    padding-left: 1em;
+}
+
+.show-processes-dialog-app-list-item-icon:ltr {
+    padding-right: 17px;
+}
+
+.show-processes-dialog-app-list-item-icon:rtl {
+    padding-left: 17px;
+}
+
+.show-processes-dialog-app-list-item-name {
+    font-size: 10pt;
+}
+
+/* ===================================================================
+ * Policykit authentication dialog
+ * ===================================================================*/
+
+.polkit-dialog {
+    /* this is the width of the entire modal popup */
+    width: 500px;
+}
+
+.polkit-dialog-main-layout {
+    spacing: 24px;
+    padding: 10px;
+}
+
+.polkit-dialog-message-layout {
+    spacing: 16px;
+}
+
+.polkit-dialog-headline {
+    font-size: 12pt;
+    font-weight: bold;
+    color: #666666;
+}
+
+.polkit-dialog-description {
+    font-size: 10pt;
+    color: white;
+}
+
+.polkit-dialog-user-layout {
+    padding-left: 10px;
+    spacing: 10px;
+}
+
+.polkit-dialog-user-layout:rtl {
+    padding-left: 0px;
+    padding-right: 10px;
+}
+
+.polkit-dialog-user-root-label {
+    color: #ff0000;
+}
+
+.polkit-dialog-password-label:ltr {
+    padding-right: 0.5em;
+}
+
+.polkit-dialog-password-label:rtl {
+    padding-left: 0.5em;
+}
+
+.polkit-dialog-password-entry {
+    background-gradient-start: rgb(236,236,236);
+    background-gradient-end: white;
+    background-gradient-direction: vertical;
+    color: black;
+    border-radius: 5px;
+    border: 2px solid #555753;
+}
+
+.polkit-dialog-password-entry:focus {
+    border: 2px solid #3465a4;
+}
+
+.polkit-dialog-password-entry .capslock-warning {
+    icon-size: 16px;
+    warning-color: #999;
+    padding: 0 4px;
+}
+
+.polkit-dialog-error-label {
+    font-size: 10pt;
+    color: #ffff00;
+    padding-bottom: 8px;
+}
+
+.polkit-dialog-info-label {
+    font-size: 10pt;
+    padding-bottom: 8px;
+}
+
+/* intentionally left transparent to avoid dialog changing size */
+.polkit-dialog-null-label {
+    font-size: 10pt;
+    color: rgba(0,0,0,0);
+    padding-bottom: 8px;
+}
+
+.network-dialog-secret-table {
+    spacing-rows: 15px;
+}
+
+/* ===================================================================
+ * Magnifier
+ * ===================================================================*/
+
+
+.magnifier-zoom-region {
+    border: 2px solid rgba(128, 0, 0, 255);
+}
+
+.magnifier-zoom-region.full-screen {
+    border-width: 0px;
+}
+
+/* ===================================================================
+ * On screen keyboard
+ * ===================================================================*/
+
+
+#keyboard {
+    background-color: rgba(55,55,55,1);
+    box-shadow: 0px 0px 2px 2px rgba(0,0,0,0.5);
+}
+
+.keyboard-layout {
+    spacing: 10px;
+    padding: 10px;
+}
+
+.keyboard-row {
+    spacing: 15px;
+}
+
+.keyboard-key {
+    min-height: 30px;
+    min-width: 30px;
+    background-gradient-start: rgba(80,80,80,1);
+    background-gradient-end: rgba(60,60,60,1);
+    background-gradient-direction: vertical;
+    box-shadow: inset 0px 1px 0px 0px rgba(100,100,100,1);
+    font-size: 14pt;
+    font-weight: bold;
+    border-radius: 8px;
+    border: 1px solid rgba(0,0,0,0);
+    color: white;
+}
+
+.keyboard-key:grayed {
+   color: #808080;
+   border-color: #808080;
+}
+
+.keyboard-key:checked,
+.keyboard-key:hover {
+    background-gradient-start: rgba(90,90,90,1);
+    background-gradient-end: rgba(70,70,70,1);
+    background-gradient-direction: vertical;
+    border: 1px solid rgba(120,120,120,1);
+}
+
+.keyboard-key:active {
+    background-gradient-start: rgba(60,60,60,1);
+    background-gradient-end: rgba(40,40,40,1);
+    background-gradient-direction: vertical;
+    box-shadow: inset 0px 1px 0px 0px rgba(35,35,35,1);
+}
+
+.keyboard-subkeys {
+    color: white;
+    padding: 5px;
+    -arrow-border-radius: 8px;
+    -arrow-background-color: rgba(50,50,50,1);
+    -arrow-border-width: 1px;
+    -arrow-border-color: rgba(90,90,90,1);
+    -arrow-base: 20px;
+    -arrow-rise: 10px;
+    -boxpointer-gap: 1px;
+}
+
+/* ===================================================================
+ * Menu Applet
+ * ===================================================================*/
+.applet-box.applet-box-menu
+{
+    margin-left: 7px;
+}
+
+.menu-box-pointer {
+    background: rgba(20,30,39, 0.9);
+    padding: 0;
+}
+.menu-main-box
+{
+    padding-left: 0px;
+    width: 420px;
+    height: 680px;
+    font-weight: 400;
+}
+.menu-main-box StEntry
+{
+
+}
+.menu-main-box StEntry:focus
+{
+   
+}
+.main-right-panel {
+    padding-left: 56px;
+    padding-bottom: 8px;
+    width: 364px;
+}
+.main-left-panel {
+    border: 0px solid #49535C;
+    border-right: 1px;
+    width: 50px;
+}
+.main-left-panel-expand {
+    width: 144px;
+    background: #292E33;
+    border-right: 0px;
+    border-radius: 6px;
+}
+.menu-left-panel-top {
+    padding-top: 2px;
+}
+.menu-left-panel-middle {
+}
+.menu-left-panel-bottom {
+    padding-bottom: 4px;
+}
+
+.menu-right-panel-top {
+    padding: 20px;
+    padding-left: 6px;
+}
+
+.menu-shortcut-button
+{
+    padding: 13px;
+    color: #FFF;
+    border-radius: 4px;
+    margin: 2px 4px;
+}
+.menu-shortcut-button:hover {
+    background: #414A52;
+}
+.menu-shortcut-button:focus {
+    /* outline: 2px solid #FFF; */
+    background: #414A52;
+}
+.menu-shortcut-button:click {
+    
+}
+.menu-shortcut-button StLabel {
+    padding: 0px 10px;
+}
+
+/* user face is larger, icon size is 24 */
+.menu-button-user-face
+{
+    padding: 9px;
+}
+
+.menu-button-user-face StLabel
+{
+    padding-top: 4px;
+}
+
+.menu-search-entry {
+    padding: 6px;
+    background: #292E33;
+    border: 1px solid #49535C;
+    color: #FFF;
+    border-radius: 4px;
+}
+.menu-search-entry:indeterminate {
+    color: #aaa;
+}
+
+.menu-search-entry-search-icon,
+.menu-search-entry-icon
+{
+    padding: 4px;
+    color: #FFF;
+}
+.menu-search-entry-icon:hover {
+}
+
+.menu-search-entry StIcon:hover {
+    /* background: rgba(68,166,229,0.15); */
+}
+.menu-search-entry StIcon:click {
+    /* background: rgba(68,166,229,0.08); */
+}
+
+.menu-results-none {
+    
+}
+.menu-results-none StLabel {
+    padding: 10px;
+}
+
+.menu-app-button{
+    color: #FFF;
+    border-radius: 4px;
+}
+
+.menu-app-button:vertical {
+    width: 90px;
+    padding: 5px;
+}
+
+.menu-app-button:horizontal {
+    height: 36px;
+    padding: 6px 0px;
+}
+.menu-app-button:horizontal StIcon
+{
+    margin-left: 24px;
+}
+.menu-app-button StLabel {
+    padding: 5px;
+}
+.menu-app-button:horizontal StLabel
+{
+    padding: 0px;
+    margin-left: 12px;
+    padding-right: 12px;
+}
+.menu-app-button:hover {
+    background: #414A52;
+}
+.menu-app-button:click {
+    
+}
+.menu-app-button:focus {
+    /* outline: 2px solid #FFF; */
+    background: #414A52;
+}
+
+.menu-search-results-list {
+    padding: 6px;
+    padding-right: 16px;
+}
+
+/*
+#menu-search-app-button {
+    padding-left: 10px;
+}
+#menu-search-app-button StLabel {
+    padding: 8px; 
+}
+
+.menu-search-results-list .menu-app-button {
+    padding: 3px 0;
+} */
+.menu-search-results-list .menu-app-button:hover {
+  
+}
+.menu-search-results-list .menu-app-button:click {
+    
+}
+.menu-search-results-list .menu-app-button:focus {
+    /* outline: none;
+    border: 2px solid #44a6e5; */
+}
+.menu-search-results-list StLabel{
+
+}
+
+.menu-app-button-contextmenu
+{
+    background-color: #343B41;
+}
+.menu-apps-box {
+    padding: 0;
+}
+.menu-apps-list {
+    padding: 0 10px;
+    padding-left: 0px;
+}
+.menu-category-box {
+
+}
+.menu-category-head {
+    height: 36px;
+    color: #FFF;
+    padding: 6px 0px;
+    border-radius: 4px;
+}
+.menu-category-head StIcon
+{
+    margin-left: 12px;
+}
+.menu-category-body {
+    
+}
+.menu-category-head:hover {
+    background: #414A52;
+}
+.menu-category-head:drag {
+    background: #008eea;
+}
+.menu-category-head:edit {
+    background: #008eea;
+}
+
+.menu-category-title-label {
+    margin-left: 12px;
+}
+
+.menu-category-title-entry {
+    padding: 5px;
+    background: #FFF;
+    color: #000;
+    border: 2px solid #008eea;
+    padding-right: 0;
+}
+.menu-category-title-entry:focus {
+    
+}
+.menu-title-entry-icon {
+    padding: 10px;
+}
+.menu-title-entry-icon:hover {
+    background: #daedfa;
+}
+.menu-category-expand-button{
+    padding-left: 8px;
+    padding-right: 8px;
+}
+.menu-category-delete-button {
+    padding-left: 8px;
+    padding-right: 8px;
+}
+.menu-category-head:edit .menu-category-expand-button:hover,
+.menu-category-head:edit .menu-category-delete-button:hover
+{
+    background: rgba(255,255,255,0.15);
+}
+.menu-favorites-box {
+    
+}
+.menu-favorites-category {
+    padding: 20px 10px;
+    padding-top: 0px;
+}
+.menu-apps-category {
+    padding: 6px;
+    padding-top: 0px;
+}
+/*
+.menu-apps-category .menu-app-button {
+    padding: 5px 15px;
+}*/
+
+.menu-favorites-list-box
+{
+    width: 320px;
+    padding: 0px;
+    padding-bottom: 30px;
+}
+
+.battery-menu-box {
+    width: 215px;
+    height: 96px;
+}
+
+.battery-title-box {
+    width: 197px;
+    padding-top: 20px;
+    padding-bottom: 18px;
+    margin-left: 18px;
+    margin-right: 18px;
+}
+
+.battery-percentage-box {
+    width: 197px;
+    margin-left: 18px;
+    margin-right: 18px;
+}
+
+.battery-title-charging {
+    font-size: 12px;
+    color: #999;
+}
+
+.battery-percentage {
+    text-align: right;
+}
+
+/* ===================================================================
+ * Sound Applet (status/volume.js)
+ * ===================================================================*/
+CdosScale.sound-scale {
+    height: 26px;
+    width: 224px;
+}
+
+.sound-title {
+    padding-top: 8px;
+    padding-left: 18px;
+}
+
+.sound-control-center-button {
+    height: 18px;
+    width: 18px;
+    padding-top: 8px;
+    padding-right: 18px;
+}
+
+.sound-subtitle {
+    padding-left: 18px;
+    color: #808080;
+    font-size: 14px;
+    max-width: 300px;
+}
+
+.sound-mute {
+    height: 24px;
+    width: 24px;
+    padding-left: 24px;
+}
+
+.sound-mute-icon:hover {
+    opacity: 0.5;
+}
+
+.sound-text {
+    padding-right: 24px;
+}
+
+.sound-container {
+    max-height: 142px;
+    max-width: 300px;
+}
+
+.sound-radio {
+    width: 16px;
+    height: 16px;
+}
+.sound-radio-us {
+    background-size: 16px 16px;
+    background-image: url("sound-radio-unchecked.svg");
+}
+.sound-radio-us:checked {
+    background-size: 16px 16px;
+    background-image: url("sound-radio-checked.svg");
+}
+
+.sound-device-icon-box {
+    padding-left: 5px;
+    padding-right: 5px;
+}
+.sound-device-icon{
+    icon-size: 16px;
+}
+
+.sound-volume-control-box {
+    padding-top: 10px;
+    padding-bottom: 20px;
+}
+
+.sound-switch-button {
+    height: 20px;
+    width: 36px;
+    padding-top: 8px;
+    padding-right: 18px;
+}
+
+/* ===================================================================
+ * Workspace Switcher applet (workspaceSwitcher.js)
+ * ===================================================================*/
+#workspaceSwitcher {
+    spacing: 0px;
+    padding: 3px;
+    
+}
+
+.workspace-button {
+    width: 20px;
+    height: 10px;
+    color: rgba(200,200,200,1);
+    transition-duration: 100;
+    border: 1px;
+    border-color: rgba(200,200,200,1);
+    padding: 1px;
+}
+
+.workspace-button:outlined {
+    padding: 1px;    
+    background: rgba(200,200,200,1);
+    color: rgba(55,55,55,1);
+}
+
+/* ===================================================================
+ * Panel Launchers Applet (panelLaunchers.js)
+ * ===================================================================*/
+
+#panel-launchers-box {
+    
+}
+
+.panel-launcher {
+    margin: 1px;
+    padding: 1px;
+}
+
+.panel-launcher:hover {
+    background-gradient-direction: vertical;
+    background-gradient-start: rgba(255,255,255,0.0);
+    background-gradient-end: rgba(255,255,255,0.2);
+    border: 0px solid rgba(255,255,255,0.5);
+    border-bottom-width: 1px;
+}
+
+.panel-launcher-add-dialog-content-box {
+	padding: 6px;
+	spacing: 20px;
+}
+
+.panel-launcher-add-dialog-content-box-left {
+	padding: 6px;
+	spacing: 20px;
+}
+
+.panel-launcher-add-dialog-content-box-right {
+	padding: 6px;
+	spacing: 10px;
+}
+
+.panel-launcher-add-dialog-entry {
+    padding: 5px;
+    border-radius: 4px;
+    color: rgb(50, 50, 50);
+    border: 1px solid rgba(245,245,245,0.2);
+    background-gradient-start: rgba(200,200,200,0.5);
+    background-gradient-end: rgba(254,254,254,0.5);
+    background-gradient-direction: vertical;
+    box-shadow: inset 0px 1px 2px 0px rgba(0,0,0,0.5);
+    selected-color: black;
+    caret-color: rgb(128, 128, 128);
+    caret-size: 1px;
+    width: 250px;
+    transition-duration: 300;
+}
+
+.panel-launcher-add-dialog-entry:focus,
+.panel-launcher-add-dialog-entry:hover {
+    border: 1px solid rgba(120,120,120,1);
+    background-gradient-start: rgb(200,200,200);
+    background-gradient-end: white;
+    background-gradient-direction: vertical;
+}
+
+.panel-launcher-add-dialog-entry:hover {
+    transition-duration: 300;
+}
+
+.panel-launcher-add-dialog-entry:focus {
+    color: rgb(64, 64, 64);
+    font-weight: bold;
+    transition-duration: 0;
+}
+
+/* ===================================================================
+ * Overview corner
+ * ===================================================================*/
+#overview-corner {
+	background-image: url("overview.png");
+}
+
+#overview-corner:hover {    
+    background-image:  url("overview-hover.png");
+}
+
+/* ===================================================================
+ * 任务栏：托盘区
+ * ===================================================================*/
+/* 托盘区应用主容器(同applet-box) */
+.applet-systray{
+    padding:0 1px;
+}
+/* 托盘区应用图标的内容容器（applet-systray>applet-systray-box） */
+.applet-systray-box{
+    height: 40px;
+    padding: 0 4px;
+}
+.applet-systray-box:hover
+{
+  /*background-color:rgba(255,255,255,0.13);*/
+}
+/* 托盘区应用图标 */
+.applet-systray-icon{
+    icon-size:18px;
+}
+.applet-systray-label{
+}
+/* ===================================================================
+ * 托盘区应用组
+ * ===================================================================*/
+.applet-group-item{
+	height:40px;
+}
+.applet-group-item:hover{
+ 	border-radius: 4px;
+}
+
+/* ===================================================================
+ * Workspace OSD
+ * ===================================================================*/
+
+.workspace-osd {
+	color: #ffffff;
+	text-shadow: black 5px 5px 5px;
+	/*font-weight: bold;*/
+	font-size: 48pt;	
+}
+
+.check-box StBin {
+    width: 24px;
+    height: 18px;
+    background-image: url("checkbox-off.svg");
+}
+
+.check-box:focus StBin {
+    background-image: url("checkbox-off-focused.svg");
+}
+
+.check-box:checked StBin {
+    background-image: url("checkbox.svg");
+}
+
+.check-box:focus:checked StBin {
+    background-image: url("checkbox-focused.svg");
+}
+
+.check-box StLabel {
+   /*font-weight: normal;*/
+}
+
+.radiobutton StBin {
+    width: 22px;
+    height: 22px;
+    background-image: url("radiobutton-off.svg");
+    border-radius: 15px;
+}
+
+.radiobutton:focus StBin {
+    background-image: url("radiobutton-off.svg");
+}
+
+.radiobutton:checked StBin {
+    background-image: url("radiobutton.svg");
+}
+
+.radiobutton:focus:checked StBin {
+    background-image: url("radiobutton.svg");
+}
+
+.radiobutton StLabel {
+   padding-top: 4px;
+   font-size: 0.9em;
+   box-shadow: none;
+}
+
+.flashspot {
+   background-color: white;
+}
+
+/* ===================================================================
+ * Snap/Tile OSD Popup
+ * ===================================================================*/
+
+.snap-osd {
+    font-size: 18pt;
+    border-radius: 24px;
+    background-color: rgba(55,55,55,0.9);
+    border: 2px solid rgba(90,90,90,1);
+    color: #fff;
+    padding-right: 20px;
+    padding-left: 20px;
+    padding-bottom: 20px;
+    padding-top: 20px;
+    text-align: center;    
+}
+
+/* ===================================================================
+ * show-desktop Applet
+ * ===================================================================*/
+/* 任务栏最左侧的显示桌面功能主容器 */
+.show-desktop{
+    margin-left: 3px;
+}
+/* 任务栏最左侧的显示桌面功能子容器 */
+.show-desktop-box{
+	width:15px;
+	height:40px;
+	/* background-image:url(show-desktop.png); */
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-right: none;
+    border-top: none;
+    border-bottom: none;
+}
+.show-desktop-box:hover{
+	/*background-image:url(show-desktop-hover.png);	*/
+	background-color: #414A52;
+}
+
+.drive-menu-item-eject-icon {
+    icon-size: 16px;
+}
+
+CdosTilePreview {
+    background-color: rgba(0, 142, 234, 0.2);
+}
+
+.message-tray {
+    width: 480px;
+}
+
+/* ===================================================================
+ * Screensaver
+ * ===================================================================*/
+.cs-contents {
+    min-width: 320px;
+    max-width: 450px;
+    padding: 20px;
+    background-color: rgba(0,0,0,0);
+    /*background-color: #fff;*/
+}
+.cs-user-box {
+    spacing: 10px;
+    color: #FFF;
+}
+.cs-user-icon {
+    border-radius: 72px;
+    color: #b2b2f2;
+    width: 144px;
+    height: 144px;
+    background-size:144px;
+}
+.cs-user-label {
+    font-size: 20px;
+    color: #fff;
+    text-shadow: #ccc 0px 0px 2px;
+}
+.cs-prompt-entry {
+    background-color: rgba(255, 255, 255, 0.5);
+    padding: 6px;
+    color: #eee;
+    selected-color: #000;
+    selection-background-color: rgba(255, 255, 255, 0.5);
+    caret-color: #eee;
+    border-radius: 5px;
+	transition-duration: 200;
+	width: 320px;
+}
+.cs-prompt-entry:warning {
+    border: 1px solid #EE1121;
+	transition-duration: 350;
+}
+.cs-prompt-entry:indeterminate {
+    /* color: #aaa; */
+}
+
+.cs-prompt-entry .capslock-warning {
+    icon-size: 16px;
+}
+.cs-prompt-primary-icon,
+.cs-prompt-secondary-icon
+{
+    width: 16px;
+    height: 16px;
+    border-radius: 12px;
+    padding: 4px;
+}
+.cs-prompt-primary-icon:hover
+{
+    background-color: #007AFF;
+    -gtk-background-color: "@theme_selected_bg_color";
+}
+.cs-prompt-secondary-icon:hover
+{
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+
+.cs-message-label, .cs-text-info-label {
+    margin: 6px 0;
+    color: white;
+    text-shadow: black 0px 0px 5px;
+}
+.cs-message-label
+{
+    margin-top: 24px;
+    min-width: 284px;
+    text-align: center;
+}
+
+.cs-calendar {
+    color: #fff;
+}
+.cs-time-label {
+    font: 72px lato;
+    font-weight: bold;
+}
+.cs-date-label {
+    font: 24px lato;
+    margin-top: 16px;
+}
+.cs-motto-label {
+    font-size: 16px;
+    margin-top: 16px;
+}
+
+.cs-button-box {
+    spacing: 20px;
+}
+
+.cs-auth-box
+{
+    min-height: 550px; 
+    spacing: 10px;
+}
+
+.cs-switch-button-box
+{
+    spacing: 20px;
+}
+
+.cs-switch-auth-button
+{
+    border-radius: 4px;
+    padding: 5px 10px;
+    color:#FFF;
+    min-width: 150px;
+    background-color: rgba(0, 122, 255, 1.0);
+    -gtk-background-color: "@theme_selected_bg_color";
+}
+.cs-switch-auth-button:hover
+{
+    background-color: rgba(0, 122, 255, 0.8);
+    -gtk-background-color: "@theme_selected_bg_color";
+}
+
+.cs-switch-auth-button:active
+{
+    background-color: rgba(0, 122, 255, 0.9);
+    -gtk-background-color: "@theme_selected_bg_color";
+}
+
+.cs-refresh-qr-button{
+    background: none;
+    border: none;
+    color: rgba(0, 122, 255, 0.8);
+    text-decoration: underline;
+}
+
+.cs-bio-face
+{
+    icon-size: 96px;
+}
+
+.cs-bio-type{
+    color: #FFF;
+    padding-right: 10px;
+}
+.cs-bio-selection
+{
+    icon-size: 16px;
+    height: 32px;
+    width: 32px;
+    border-radius: 5px;
+}
+
+.cs-switch-user-button,
+.cs-screen-keyboard-button,
+.cs-power-button {
+    color: #fff;
+    height: 40px;
+    width: 40px;
+    border-radius: 5px;
+    icon-size: 32px;
+}
+.cs-switch-user-button:hover,
+.cs-screen-keyboard-button:hover,
+.cs-bio-selection:hover,
+.cs-power-button:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+.cs-switch-user-button:active,
+.cs-screen-keyboard-button:active,
+.cs-bio-selection:active,
+.cs-power-button:active {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+
+.cs-menu {
+    min-width: 72px;
+}
+
+.cs-spinner-box{
+    margin-top: 16px;
+    min-height: 36px;
+    min-width: 36px;
+}
+
+.cs-spinner {
+    
+}
+/* 
+.cs-menu .popup-menu-item {
+    color: #FFF;
+}
+.cs-menu .popup-menu-item:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+.cs-menu .popup-menu-item:active {
+    background-color: rgba(255, 255, 255, 0.1);
+} */
+
+/* ===================================================================
+ * Message Dialog
+ * ===================================================================*/
+
+.msg-dialog {
+    min-width: 490px;
+    height: 170px;
+    border: 1px solid #a0a0a0;
+    background: #fcfcfc;
+    box-shadow: 0px 0px 20px 10px rgba(10,10,10, 0.7);
+}
+.msg-dialog-header {
+    height: 30px;
+    background-color: #f2f2f2;
+    border-bottom: 1px solid #dbdb00;
+    padding-left: 16px;
+    padding-right: 10px;
+}
+.msg-title {
+    margin-top: 3px;
+    /*font-weight: bold;*/
+}
+.msg-close-button{
+    width: 32px;
+    height: 24px;
+}
+.msg-close-button:hover{
+    background: #d0d0d0;
+    transition-duration: 200;
+}
+.msg-close-button:active{
+    background: #e0e0e0;
+    transition-duration: 200;
+}
+.msg-dialog-center {
+    margin-top: 26px;
+    margin-left: 20px;
+    margin-right: 20px;
+    spacing: 12px;
+}
+.msg-warning {
+    background-size: 32px 32px;
+    width: 32px;
+    height: 32px;
+    background-image: url("msg-warning.png");
+}
+.msg-dialog-bottom {
+    margin: 0 20px 16px 20px;
+    spacing: 10px;
+}
+.msg-dialog-button-box
+{
+    spacing: 24px;
+    padding: 24px;
+}
+
+.msg-dialog-button {
+    min-width: 100px;
+    padding: 4px 12px;
+    color: #eee;
+    border-radius: 6px;
+    background-color: #44a6e5;
+    border: 1px solid #3d95ef;
+	  transition-duration: 200;
+}
+.msg-dialog-button:hover {
+    background-color: #60b2e9;
+    border: 1px solid #419eda;
+    transition-duration: 300;
+}
+.msg-dialog-button:active {
+    background-color: #3d95cf;
+    border: 1px solid #337dac;
+    transition-duration: 300;
+}
+
+.msg-button-cancel {
+    background-color: #ddd;
+    border: 1px solid #c7c7c7;
+    color: #000;
+}
+.msg-button-cancel:hover {
+    background-color: #e7e7e7;
+    border: 1px solid #d3d3d3;
+}
+.msg-button-cancel:active {
+    background-color: #c7c7c7;
+    border: 1px solid #b1b1b1;
+}
+
+/* ===================================================================
+ * Music Player
+ * ===================================================================*/
+.music-player {
+    font-size: 12px;
+    color: #fff;
+    background-color: #222;
+    margin-bottom: 10px;
+}
+.music-player-cover {
+    padding: 10px 0 10px 10px;
+}
+
+.music-player-title {
+    margin-top: 20px;
+    margin-bottom: 6px;
+    max-width: 172px;
+    font-size: 14px;
+}
+.music-player-artists {
+    margin-bottom: 6px;
+    max-width: 172px;
+    color: #999;
+}
+.music-player-album {
+    max-width: 150px;
+    margin-bottom: 9px;
+    color: #999;
+}
+.music-player-seekbar {
+    margin: 0 18px 0 12px;
+
+    -trough-width: 1px;
+    -trough-active-color: #999;
+    -trough-normal-color: #707070;
+}
+.music-player-seekbar .slider {
+    width: 3px;
+    height: 3px;
+    box-shadow: 0px 0px 2px 2px #fff;
+    border-radius: 2px;
+    background-color: white;
+}
+.music-player-time-current {
+    margin-left: 12px;
+    color: #999;
+}
+.music-player-time-length {
+    margin-right: 18px;
+    color: #999;
+}
+.music-player-buttons {
+    margin-top: 9px;
+    spacing: 36px;
+    height: 36px;
+}
+
+.music-player-buttons StBin{
+    /*border-radius: 18px;*/
+    width: 36px;
+    height: 36px;
+}
+.music-player-buttons StBin:hover{
+    /*border-radius: 18px;*/
+    background-color: #555;
+}
+
+/* ===================================================================
+ * Switch monitor
+ * ===================================================================*/
+.monitor-switcher
+{
+    background-color: #292E33;
+    padding: 12px;
+    border-radius: 6px;
+}
+.monitor-switcher-box
+{
+    spacing: 12px;
+}
+.monitor-switcher-button
+{
+    border-radius: 6px;
+    padding: 24px;
+    spacing: 6px;
+    color: #FFF;
+}
+.monitor-switcher-button:hover
+{
+    background-color: #414A52;
+}
+.monitor-switcher-button:focus
+{
+    background-color: #414A52;
+}
+.monitor-switcher-button StLabel
+{
+    padding-bottom: 24px;
+}
+
+/* ===================================================================
+ * Power dialog for session
+ * ===================================================================*/
+.pd-contents {
+    min-width: 360px;
+    max-width: 800px;
+    padding: 20px;
+    color: #fff;
+    border-radius: 6px;
+    background-color: rgba(255, 255, 255, 0);
+}
+.pd-message-label {
+    margin-top: 36px;
+    font-size: 16px;
+    color: #fff;
+    text-align: center;
+}
+.pd-spinner-label {
+    margin-top: 6px;
+    margin-bottom: 16px;
+    font-size: 16px;
+    color: #fff;
+    text-align: center;
+}
+/* user item */
+.pd-users-box {
+
+}
+.pd-user-item {
+    spacing: 12px;
+    color: #FFF;
+    margin-left: 15px;
+    margin-right: 15px;
+}
+.pd-user-icon {
+    border-radius: 50px;
+    color: #b2b2f2;
+    width: 100px;
+    height: 100px;
+    background-size:100px;
+}
+.pd-user-label {
+    font-size: 20px;
+    font-family: sans-serif;
+    color: #fff;
+    text-shadow: #ccc 0px 0px 2px;
+    margin-top: 10px;
+    margin-bottom: 15px;
+}
+/* inhibitor item */
+.pd-inhibitors-box {
+    min-width: 320px;
+    max-height: 200px;
+}
+.pd-inhibitor-list
+{
+    spacing: 12px;
+}
+.pd-inhibitor-item {
+    padding: 12px;
+    color: #FFF;
+}
+.pd-inhibitor-icon {
+
+}
+.pd-app-label {
+    font-weight: bold;
+}
+.pd-reason-label {
+    color: #CCC;
+}
+.pd-button-cancel {
+    margin-top: 36px;
+    color: #fff;
+    height: 56px;
+    width: 160px;
+    border-radius: 5px;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+.pd-button-cancel:hover {
+    background-color: rgba(255, 255, 255, 0.25);
+}
+.pd-button-enforce StLabel
+{
+    color: #fff;
+}
+.pd-button-enforce {
+    margin-top: 30px;
+    color: #fff;
+    height: 56px;
+    width: 160px;
+    border-radius: 5px;
+    background-color: rgba(10, 132, 255, 1.0);
+    -gtk-background-color: "@theme_selected_bg_color";
+}
+.pd-button-enforce:hover {
+    background-color: rgba(10, 132, 255, 0.75);
+    -gtk-background-color: "@theme_selected_bg_color";
+}
+/* action buttons */
+.pd-button-box {
+    spacing: 18px;
+}
+.pd-action-button {
+    color: #fff;
+    border-radius: 6px;
+    padding: 8px;
+    width: 80px;
+    height: 80px;
+}
+.pd-action-button:focus {
+    background-color: rgba(255, 255, 255, 0.45);
+}
+.pd-action-button:hover {
+    background-color: rgba(255, 255, 255, 0.35);
+}
+.pd-action-button:active {
+    background-color: rgba(255, 255, 255, 0.45);
+}
+.pd-action-label {
+    font-size: 16px;
+    margin-top: 8px;
+}
+.pd-message-box 
+{
+    color: #FFF;
+}
+
+/* ===================================================================
+ * Feedback applet
+ * ===================================================================*/
+.feedback-title-box {
+    padding-top: 20px;
+    padding-bottom: 20px;
+    margin-left: 20px;
+    margin-right: 20px;
+}
+
+.feedback-title-font {
+    font-weight: bold;
+    font-size: 17px;
+}
+
+.feedback-context-box {
+    width: 290px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+    margin-left: 20px;
+    margin-right: 20px;
+}
+
+.feedback-context-label {
+    margin-left: 10px;
+}
+
+.feedback-pic-box {
+    padding-top: 30px;
+    padding-bottom: 3px;
+    margin-left: 20px;
+    margin-right: 20px;
+}
+
+.feedback-ac-box {
+    padding-top: 3px;
+    padding-bottom: 30px;
+    margin-left: 20px;
+    margin-right: 20px;
+}
+
+
+/* ===================================================================
+ * VOS Light Glass Theme Overrides
+ * Bright frosted glass style for Panel, Start Menu, Launcher & Popups
+ * ===================================================================*/
+
+StScrollBar StButton#vhandle,
+StScrollBar StButton#hhandle {
+    background-color: rgba(30, 41, 59, 0.22);
+    border-radius: 3px;
+}
+
+StScrollBar StButton#vhandle:hover,
+StScrollBar StButton#hhandle:hover {
+    background-color: rgba(30, 41, 59, 0.38);
+}
+
+StEntry {
+    background-color: rgba(255, 255, 255, 0.85);
+    color: #1e293b;
+    caret-color: #1677ed;
+    selection-background-color: #1677ed;
+    selected-color: #ffffff;
+    border-radius: 8px;
+}
+
+.slider {
+    background-color: #1677ed;
+    -gtk-background-color: "@theme_selected_bg_color";
+}
+
+.slider:hover {
+    background-color: #0d66d6;
+}
+
+CdosScale {
+    -trough-normal-color: rgba(15, 23, 42, 0.14);
+    -trough-fill-color: rgba(15, 23, 42, 0.24);
+    background-color: #1677ed;
+    -gtk-background-color: "@theme_selected_bg_color";
+}
+
+.tooltip,
+#Tooltip {
+    border-radius: 6px;
+    padding: 5px 10px;
+    background-color: rgba(248, 251, 255, 0.94);
+    color: #1e293b;
+    border: 1px solid rgba(15, 23, 42, 0.10);
+    box-shadow: 0px 4px 14px rgba(15, 23, 42, 0.14);
+}
+
+/* ===================================================================
+ * Glass Panel (Taskbar)
+ * ===================================================================*/
+
+#panel {
+    background-color: rgba(240, 246, 255, 0.80);
+    border-top: 1px solid rgba(255, 255, 255, 0.78);
+    box-shadow: 0px -1px 12px rgba(15, 23, 42, 0.08);
+    color: #1e293b;
+}
+
+.source-actor:selected {
+    background-color: rgba(15, 23, 42, 0.08);
+}
+
+.applet-separator-line {
+    background: rgba(15, 23, 42, 0.16);
+}
+
+.applet-box {
+    border-radius: 6px;
+    color: #1e293b;
+}
+
+.applet-box:hover,
+.applet-box-systray:hover {
+    background: rgba(255, 255, 255, 0.56);
+    background-color: rgba(255, 255, 255, 0.56);
+}
+
+.applet-box:active,
+.applet-box-systray:active {
+    background: rgba(255, 255, 255, 0.76);
+    background-color: rgba(255, 255, 255, 0.76);
+}
+
+.applet-label {
+    font-weight: 600;
+    color: #1e293b;
+    font-size: 12px;
+}
+
+.applet-icon {
+    icon-size: 26px;
+    color: #1e293b;
+}
+
+.applet-badge {
+    background-color: #1677ed;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.85);
+}
+
+/* ===================================================================
+ * Glass Popup Menus & Context Menus
+ * ===================================================================*/
+
+.popup-menu {
+    background-color: rgba(244, 248, 255, 0.90);
+    border: 1px solid rgba(255, 255, 255, 0.82);
+    color: #1e293b;
+    border-radius: 10px;
+    box-shadow: 0px 8px 26px rgba(15, 23, 42, 0.16);
+    padding: 6px 0;
+}
+
+.popup-submenu-menu-item:open,
+.popup-sub-menu {
+    background-color: rgba(236, 243, 254, 0.88);
+    color: #1e293b;
+}
+
+.popup-sub-menu StScrollBar StBin#vhandle {
+    background-color: rgba(30, 41, 59, 0.24);
+}
+
+.popup-menu-item {
+    color: #1e293b;
+    border-radius: 6px;
+}
+
+.popup-menu-item:active {
+    background-color: #1677ed;
+    color: #ffffff;
+    -gtk-background-color: "@theme_selected_bg_color";
+}
+
+.popup-menu-item:insensitive {
+    color: #94a3b8;
+}
+
+.popup-separator-menu-item {
+    background: rgba(15, 23, 42, 0.09);
+}
+
+.popup-separator-menu-item-separator {
+    -gradient-start: rgba(15, 23, 42, 0.09);
+    -gradient-end: rgba(15, 23, 42, 0.09);
+}
+
+.popup-inactive-menu-item {
+    color: #64748b;
+}
+
+.popup-subtitle-menu-item {
+    color: #1e293b;
+}
+
+.toggle-switch-us {
+    border: 1px solid #94a3b8;
+    border-radius: 3px;
+}
+
+.toggle-switch-us:checked {
+    background-size: 12px 12px;
+    background-image: url("checkbox-dark.svg");
+}
+
+.popup-menu-item:active .toggle-switch-us {
+    border: 1px solid #ffffff;
+}
+
+.popup-menu-item:active .toggle-switch-us:checked {
+    background-image: url("checkbox-white.svg");
+}
+
+.nm-popup-menu {
+    background: rgba(244, 248, 255, 0.90);
+    border: 1px solid rgba(255, 255, 255, 0.82);
+    border-radius: 10px;
+    color: #1e293b;
+    box-shadow: 0px 8px 26px rgba(15, 23, 42, 0.16);
+}
+
+.nm-menu-item {
+    color: #1e293b;
+}
+
+.nm-menu-item:active {
+    color: #ffffff;
+}
+
+.nm-button-disconnect {
+    background-color: rgba(15, 23, 42, 0.07);
+    color: #1e293b;
+}
+
+.nm-button-disconnect:hover {
+    background-color: #1677ed;
+    color: #ffffff;
+    -gtk-background-color: "@theme_selected_bg_color";
+}
+
+.popup-contextmenu {
+    background: rgba(246, 250, 255, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.84);
+    border-radius: 10px;
+    color: #1e293b;
+    box-shadow: 0px 8px 24px rgba(15, 23, 42, 0.16);
+}
+
+.popup-contextmenu-item .toggle-switch-us:checked {
+    background-image: url("checkbox-dark.svg");
+}
+
+.popup-contextmenu-item:active .toggle-switch-us:checked {
+    background-image: url("checkbox-white.svg");
+}
+
+/* ===================================================================
+ * Glass Start Menu & Launcher (Images 2 & 4)
+ * ===================================================================*/
+
+.menu-box-pointer {
+    background: rgba(242, 247, 255, 0.84);
+    border: 1px solid rgba(255, 255, 255, 0.82);
+    border-radius: 12px;
+    box-shadow: 0px 10px 34px rgba(15, 23, 42, 0.18);
+    padding: 0;
+}
+
+.menu-main-box {
+    color: #1e293b;
+}
+
+.main-left-panel {
+    border: 0px solid rgba(15, 23, 42, 0.08);
+    border-right: 1px;
+    background-color: rgba(255, 255, 255, 0.28);
+}
+
+.main-left-panel-expand {
+    background: rgba(244, 248, 255, 0.96);
+    border: 1px solid rgba(255, 255, 255, 0.88);
+    box-shadow: 2px 0px 16px rgba(15, 23, 42, 0.10);
+    border-radius: 12px;
+}
+
+.menu-shortcut-button {
+    color: #334155;
+    border-radius: 6px;
+}
+
+.menu-shortcut-button:hover,
+.menu-shortcut-button:focus {
+    background: rgba(255, 255, 255, 0.68);
+    color: #0f172a;
+}
+
+.menu-search-entry {
+    padding: 6px 10px;
+    background: rgba(15, 23, 42, 0.06);
+    border: 1px solid rgba(15, 23, 42, 0.09);
+    color: #1e293b;
+    border-radius: 8px;
+}
+
+.menu-search-entry:focus {
+    background: rgba(255, 255, 255, 0.88);
+    border: 1px solid rgba(22, 119, 237, 0.55);
+}
+
+.menu-search-entry:indeterminate {
+    color: #64748b;
+}
+
+.menu-search-entry-search-icon,
+.menu-search-entry-icon {
+    color: #475569;
+}
+
+.menu-results-none StLabel {
+    color: #64748b;
+}
+
+.menu-app-button {
+    color: #1e293b;
+    border-radius: 6px;
+}
+
+.menu-app-button:hover,
+.menu-app-button:focus {
+    background: rgba(255, 255, 255, 0.68);
+    color: #0f172a;
+}
+
+.menu-app-button-contextmenu {
+    background-color: rgba(248, 251, 255, 0.95);
+    border: 1px solid rgba(15, 23, 42, 0.10);
+    color: #1e293b;
+}
+
+.menu-category-head {
+    color: #475569;
+    font-weight: 600;
+    border-radius: 6px;
+}
+
+.menu-category-head:hover {
+    background: rgba(255, 255, 255, 0.60);
+    color: #0f172a;
+}
+
+.menu-category-head:drag,
+.menu-category-head:edit {
+    background: #1677ed;
+    color: #ffffff;
+}
+
+/* ===================================================================
+ * Glass Window List & Previews
+ * ===================================================================*/
+
+.switcher-list .item-box {
+    background-color: rgba(244, 248, 255, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.84);
+    border-radius: 8px;
+    box-shadow: 0px 6px 20px rgba(15, 23, 42, 0.14);
+}
+
+.switcher-list .item-box:hover,
+.switcher-list-box:vertical .item-box:hover {
+    background-color: rgba(255, 255, 255, 0.96);
+}
+
+.switcher-list-box:vertical {
+    background-color: rgba(244, 248, 255, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.84);
+    border-radius: 10px;
+}
+
+.switcher-list .thumbnail-title-label {
+    color: #1e293b;
+}
+
+.switcher-list .separator {
+    background: rgba(15, 23, 42, 0.12);
+}
+
+.window-list-window-button,
+.window-list-app-button {
+    border-radius: 6px;
+    margin: 2px 1px;
+    color: #1e293b;
+}
+
+.window-list-window-button:hover,
+.window-list-app-button:hover,
+.window-list-pinned-button:hover,
+.window-list-item-box-none:hover {
+    background-image: none;
+    background-color: rgba(255, 255, 255, 0.54);
+    border-radius: 6px;
+}
+
+.window-list-window-button:focus,
+.window-list-window-button:click,
+.window-list-app-button:click,
+.window-list-pinned-button:click,
+.window-list-item-box-none:click {
+    background-image: none;
+    background-color: rgba(255, 255, 255, 0.72);
+    border-radius: 6px;
+}
+
+.window-list-item-box-one,
+.window-list-item-box-two,
+.window-list-item-box-more {
+    background-image: none;
+    background-color: rgba(255, 255, 255, 0.36);
+    border-bottom: 2px solid rgba(22, 119, 237, 0.55);
+    border-radius: 6px;
+}
+
+.window-list-item-box-one:hover,
+.window-list-item-box-two:hover,
+.window-list-item-box-more:hover {
+    background-image: none;
+    background-color: rgba(255, 255, 255, 0.62);
+    border-bottom: 2px solid #1677ed;
+    border-radius: 6px;
+}
+
+.window-list-item-box-one-active,
+.window-list-item-box-two-active,
+.window-list-item-box-more:checked,
+.window-list-item-box-more:focus,
+.window-list-item-box-more-active {
+    background-image: none;
+    background-color: rgba(255, 255, 255, 0.78);
+    border-bottom: 3px solid #1677ed;
+    border-radius: 6px;
+    box-shadow: 0px 1px 4px rgba(15, 23, 42, 0.08);
+}
+
+.window-list-item-box-one-active:hover,
+.window-list-item-box-two-active:hover,
+.window-list-item-box-more-active:hover,
+.window-list-item-box-one-active:active,
+.window-list-item-box-two-active:active,
+.window-list-item-box-more-active:active,
+.window-list-item-box-one:click,
+.window-list-item-box-two:click,
+.window-list-item-box-more:click {
+    background-image: none;
+    background-color: rgba(255, 255, 255, 0.88);
+    border-bottom: 3px solid #1677ed;
+    border-radius: 6px;
+}
+
+.window-list-pinned-separator {
+    color: rgba(15, 23, 42, 0.16);
+}
+
+/* ===================================================================
+ * Glass Date & Calendar Applet
+ * ===================================================================*/
+
+.calendar-month-label {
+    color: #0f172a;
+}
+
+.calendar-month-label:insensitive {
+    color: #94a3b8;
+}
+
+.calendar-change-month-back {
+    background-image: url("calendar-arrow-left.svg");
+}
+
+.calendar-change-month-forward {
+    background-image: url("calendar-arrow-right.svg");
+}
+
+.calendar-change-month-back:hover,
+.calendar-change-month-forward:hover {
+    background-color: rgba(15, 23, 42, 0.07);
+}
+
+.calendar-change-month-back:active,
+.calendar-change-month-forward:active {
+    background-color: rgba(15, 23, 42, 0.14);
+}
+
+.datemenu-date-label {
+    color: #0f172a;
+}
+
+.calendar-day-base {
+    color: #1e293b;
+    border-radius: 6px;
+}
+
+.calendar-day-base:hover {
+    background: rgba(22, 119, 237, 0.12);
+}
+
+.calendar-day-heading {
+    color: #64748b;
+}
+
+.calendar-lunar {
+    color: #64748b;
+}
+
+.calendar-today {
+    color: #ffffff;
+    background-color: #1677ed;
+    -gtk-background-color: "@theme_selected_bg_color";
+}
+
+.calendar-today:hover {
+    background-color: #0d66d6;
+    -gtk-background-color: "@theme_selected_bg_color";
+}
+
+.calendar-today .calendar-lunar {
+    color: #e0f2fe;
+}
+
+.calendar-other-month-day {
+    color: #94a3b8;
+}
+
+.calendar-other-month-day .calendar-lunar {
+    color: #cbd5e1;
+}
+
+.calendar-month,
+.calendar-year {
+    color: #1e293b;
+    border-radius: 6px;
+}
+
+.calendar-month:hover,
+.calendar-year:hover {
+    background: rgba(22, 119, 237, 0.12);
+}
+
+.calendar-current-month,
+.calendar-current-year {
+    color: #ffffff;
+    background-color: #1677ed;
+    -gtk-background-color: "@theme_selected_bg_color";
+}
+
+.calendar-other-x-year {
+    color: #94a3b8;
+}
+
+.calendar-time-current-date {
+    color: #475569;
+}
+
+.calendar-time-setting-button {
+    color: #1677ed;
+}
+
+/* ===================================================================
+ * Glass Notifications & Notification Center
+ * ===================================================================*/
+
+.notification {
+    background-color: rgba(246, 250, 255, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    color: #1e293b;
+    border-radius: 10px;
+    box-shadow: 0px 6px 22px rgba(15, 23, 42, 0.14);
+}
+
+.notification:hover {
+    background: rgba(235, 244, 255, 0.96);
+    -gtk-background-color: none;
+}
+
+.notification-app-name,
+.notification-title {
+    color: #0f172a;
+}
+
+.notification-body {
+    color: #475569;
+    link-color: #1677ed;
+}
+
+.notification-time {
+    color: #64748b;
+}
+
+.notification-button {
+    color: #1e293b;
+    background-color: rgba(15, 23, 42, 0.07);
+    border-radius: 6px;
+}
+
+.notification-button:hover {
+    background-color: #1677ed;
+    color: #ffffff;
+}
+
+.applet-notification {
+    background-color: rgba(242, 247, 255, 0.88);
+    border-left: 1px solid rgba(255, 255, 255, 0.80);
+    color: #1e293b;
+}
+
+.applet-notification-title {
+    color: #0f172a;
+}
+
+.applet-notification-clear {
+    background: rgba(15, 23, 42, 0.06);
+    border-radius: 6px;
+}
+
+StButton#clear {
+    color: #475569;
+}
+
+StButton#clear:hover {
+    color: #1677ed;
+}
+
+.notification-calendar {
+    background-color: rgba(255, 255, 255, 0.55);
+    border-radius: 10px;
+}
+
+.notification-time-label {
+    color: #0f172a;
+}
+
+.notification-lunar-label {
+    color: #475569;
+}
+
+.notification-box-list-item {
+    background-gradient-start: rgba(255, 255, 255, 0.72);
+    background-gradient-end: rgba(255, 255, 255, 0.72);
+    border-color: rgba(15, 23, 42, 0.08);
+    border-radius: 8px;
+}
+
+.hotplug-resident-mount {
+    color: #334155;
+}
+
+.hotplug-resident-mount:hover {
+    background-gradient-start: rgba(22, 119, 237, 0.12);
+    background-gradient-end: rgba(22, 119, 237, 0.04);
+    color: #0f172a;
+}
+
+.hotplug-resident-eject-button {
+    color: #334155;
+}
+
+/* ===================================================================
+ * Glass Sound, Battery, Modal Dialogs & Switchers
+ * ===================================================================*/
+
+.sound-title {
+    color: #0f172a;
+}
+
+.sound-subtitle {
+    color: #64748b;
+}
+
+.sound-text {
+    color: #1e293b;
+}
+
+.battery-title-charging {
+    color: #64748b;
+}
+
+.modal-dialog {
+    border-radius: 12px;
+    background-color: rgba(246, 250, 255, 0.94);
+    border: 1px solid rgba(255, 255, 255, 0.86);
+    color: #1e293b;
+    box-shadow: 0px 12px 36px rgba(15, 23, 42, 0.18);
+}
+
+.modal-dialog-button {
+    border-radius: 6px;
+    color: #1e293b;
+    background-gradient-direction: vertical;
+    background-gradient-start: rgba(15, 23, 42, 0.07);
+    background-gradient-end: rgba(15, 23, 42, 0.07);
+}
+
+.modal-dialog-button:hover {
+    background-gradient-start: rgba(22, 119, 237, 0.14);
+    background-gradient-end: rgba(22, 119, 237, 0.14);
+    color: #0f172a;
+}
+
+.modal-dialog-button:active,
+.modal-dialog-button:checked {
+    background-gradient-start: #1677ed;
+    background-gradient-end: #1677ed;
+    color: #ffffff;
+}
+
+.run-dialog-label,
+.run-dialog-error-label,
+.end-session-dialog-description {
+    color: #1e293b;
+}
+
+.monitor-switcher {
+    background-color: rgba(244, 248, 255, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 12px;
+    box-shadow: 0px 10px 30px rgba(15, 23, 42, 0.16);
+}
+
+.monitor-switcher-button {
+    color: #1e293b;
+}
+
+.monitor-switcher-button:hover,
+.monitor-switcher-button:focus {
+    background-color: rgba(22, 119, 237, 0.14);
+}

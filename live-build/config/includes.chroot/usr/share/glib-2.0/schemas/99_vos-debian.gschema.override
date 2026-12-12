@@ -5,18 +5,18 @@ panel-launchers=['vos-browser.desktop', 'nemo.desktop', 'org.gnome.Terminal.desk
 favorite-apps=['vos-browser.desktop', 'nemo.desktop', 'org.gnome.Terminal.desktop', 'found-control-center.desktop', 'org.gnome.gedit.desktop', 'evince.desktop']
 
 [org.cdos.theme]
-name='Found'
+name='FoundDark'
 
 [org.cdos.desktop.interface]
-gtk-theme='Found'
-icon-theme='Found'
+gtk-theme='FoundDark'
+icon-theme='FoundDark'
 cursor-theme='Found'
 font-name='Noto Sans 11'
 monospace-font-name='Noto Sans Mono 11'
 
 [org.gnome.desktop.interface]
-gtk-theme='Found'
-icon-theme='Found'
+gtk-theme='FoundDark'
+icon-theme='FoundDark'
 cursor-theme='Found'
 font-name='Noto Sans 11'
 monospace-font-name='Noto Sans Mono 11'

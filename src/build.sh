@@ -121,7 +121,7 @@ build_pkg_archive() (
       mkdir -p "$stage/usr/libexec"
       g++ -std=c++17 -O2 -fstack-protector-strong "$src_dir/action.cpp" \
         -o "$stage/usr/libexec/vos-appstore-action" || return 1
-      rm -f "$stage/main.cpp" "$stage/action.cpp"
+      rm -f "$stage/main.cpp" "$stage/action.cpp" "$stage/i18n.h"
       ;;
     found-control-center)
       bash "$src_dir/src/build.sh" "$stage/usr/bin/found-control-center" \

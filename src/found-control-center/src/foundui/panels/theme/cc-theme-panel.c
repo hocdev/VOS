@@ -38,6 +38,8 @@
 #define GNOME_DESKTOP_INTERFACE_SCHEMA    "org.gnome.desktop.interface"
 
 #define INTERFACE_SCHEMA          "org.cdos.desktop.interface"
+#define CDOS_THEME_SCHEMA         "org.cdos.theme"
+#define CDOS_THEME_NAME           "name"
 
 struct _CcThemePanel
 {
@@ -49,6 +51,7 @@ struct _CcThemePanel
 
   GSettings           *settings;
   GSettings           *gnome_settings;
+  GSettings           *cdos_theme_settings;
 };
 
 G_DEFINE_TYPE (CcThemePanel, cc_theme_panel, CC_TYPE_PANEL)
@@ -73,8 +76,8 @@ typedef struct
 } ThemeChoice;
 
 static const ThemeChoice desktop_themes[] = {
-  { "Found", "Light", "Sáng" },
   { "FoundDark", "Dark", "Tối" },
+  { "Found", "Light", "Sáng" },
 };
 
 static const ThemeChoice cursor_themes[] = {
@@ -82,18 +85,29 @@ static const ThemeChoice cursor_themes[] = {
   { "FoundSnow", "Light pointer", "Con trỏ sáng" },
 };
 
+static gchar *
+get_selected_theme_name (GtkComboBox *widget)
+{
+  GtkTreeIter iter;
+  gchar *name = NULL;
+
+  if (!gtk_combo_box_get_active_iter (widget, &iter))
+    return NULL;
+
+  gtk_tree_model_get (gtk_combo_box_get_model (widget), &iter, 1, &name, -1);
+  return name;
+}
+
 static void
 save_selected_theme (GtkComboBox *widget,
                      GSettings   *settings,
                      const gchar *key)
 {
-  GtkTreeIter iter;
-  g_autofree gchar *name = NULL;
+  g_autofree gchar *name = get_selected_theme_name (widget);
 
-  if (!gtk_combo_box_get_active_iter (widget, &iter))
+  if (name == NULL)
     return;
 
-  gtk_tree_model_get (gtk_combo_box_get_model (widget), &iter, 1, &name, -1);
   g_settings_set_string (settings, key, name);
 }
 
@@ -101,14 +115,28 @@ static void
 gtk_theme_changed (GtkComboBox *widget,
                    CcThemePanel *self)
 {
-  save_selected_theme (widget, self->settings, GTK_THEME);
+  g_autofree gchar *name = get_selected_theme_name (widget);
+
+  if (name == NULL)
+    return;
+
+  g_settings_set_string (self->settings, GTK_THEME, name);
+  g_settings_set_string (self->gnome_settings, GTK_THEME, name);
+  if (self->cdos_theme_settings != NULL)
+    g_settings_set_string (self->cdos_theme_settings, CDOS_THEME_NAME, name);
 }
 
 static void
 icon_theme_changed (GtkComboBox *widget,
                     CcThemePanel *self)
 {
-  save_selected_theme (widget, self->settings, ICON_THEME);
+  g_autofree gchar *name = get_selected_theme_name (widget);
+
+  if (name == NULL)
+    return;
+
+  g_settings_set_string (self->settings, ICON_THEME, name);
+  g_settings_set_string (self->gnome_settings, ICON_THEME, name);
 }
 
 static void
@@ -202,7 +230,11 @@ theme_restore_default_settings (CcThemePanel *self)
 {
   g_settings_reset(self->settings, GTK_THEME);
   g_settings_reset(self->settings, ICON_THEME);
+  g_settings_reset(self->gnome_settings, GTK_THEME);
+  g_settings_reset(self->gnome_settings, ICON_THEME);
   g_settings_reset(self->gnome_settings, CURSOR_THEME);
+  if (self->cdos_theme_settings != NULL)
+    g_settings_reset (self->cdos_theme_settings, CDOS_THEME_NAME);
 }
 
 static void
@@ -260,6 +292,7 @@ cc_theme_panel_dispose (GObject *object)
   CcThemePanel *self = CC_THEME_PANEL (object);
   g_clear_object (&self->settings);
   g_clear_object (&self->gnome_settings);
+  g_clear_object (&self->cdos_theme_settings);
   G_OBJECT_CLASS (cc_theme_panel_parent_class)->dispose (object);
 }
 
@@ -288,6 +321,7 @@ cc_theme_panel_init (CcThemePanel *self)
   gtk_widget_init_template (GTK_WIDGET (self));
   self->settings = g_settings_new (INTERFACE_SCHEMA);
   self->gnome_settings = g_settings_new (GNOME_DESKTOP_INTERFACE_SCHEMA);
+  self->cdos_theme_settings = g_settings_new (CDOS_THEME_SCHEMA);
 
   ellipsize_cell_layout (GTK_CELL_LAYOUT (self->gtk_theme_combox));
   ellipsize_cell_layout (GTK_CELL_LAYOUT (self->icon_theme_combox));

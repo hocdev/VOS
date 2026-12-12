@@ -15,6 +15,8 @@
 
 #define SETTINGS_SCHEMA  "org.cdos.theme"
 #define SETTINGS_KEY  "name"
+#define INTERFACE_SCHEMA "org.cdos.desktop.interface"
+#define INTERFACE_GTK_THEME_KEY "gtk-theme"
 #define HOME_THEMES  "/.themes/"
 #define CDOS_CSS_FILE  "style.css"
 #define CDOS_DIR "/found/"
@@ -61,11 +63,36 @@ cdos_theme_manager_class_init (CdosThemeManagerClass *klass)
 }
 
 static void
+cdos_theme_manager_gtk_theme_changed (GSettings        *interface_settings,
+                                      gchar            *key,
+                                      CdosThemeManager *tm)
+{
+    g_autofree gchar *gtk_theme = g_settings_get_string (interface_settings, INTERFACE_GTK_THEME_KEY);
+    g_autofree gchar *shell_theme = g_settings_get_string (tm->settings, SETTINGS_KEY);
+
+    if (gtk_theme != NULL && *gtk_theme != '\0' && g_strcmp0 (gtk_theme, shell_theme) != 0)
+    {
+        g_settings_set_string (tm->settings, SETTINGS_KEY, gtk_theme);
+    }
+}
+
+static void
 cdos_theme_manager_init (CdosThemeManager *tm)
 {
+    GSettings *interface_settings;
+
     tm->settings = g_settings_new (SETTINGS_SCHEMA);
     tm->changed_id = g_signal_connect (tm->settings, "changed::name", G_CALLBACK(cdos_theme_manager_changed_theme),tm);
     tm->theme_path = NULL;
+
+    interface_settings = g_settings_new (INTERFACE_SCHEMA);
+    g_signal_connect_object (interface_settings,
+                             "changed::" INTERFACE_GTK_THEME_KEY,
+                             G_CALLBACK (cdos_theme_manager_gtk_theme_changed),
+                             tm,
+                             0);
+    g_object_set_data_full (G_OBJECT (tm), "vos-interface-settings", interface_settings, g_object_unref);
+
     cdos_theme_manager_changed_theme (tm->settings, NULL, tm);
     //cdos_load_theme ();
 }
@@ -129,8 +156,16 @@ cdos_theme_manager_changed_theme (GSettings *settings,
 
     if (tm->theme_path)
     {
-        int len = strlen(tm->theme_path) - strlen(CDOS_CSS_FILE);
-        gchar *tmp_path = g_strndup (tm->theme_path, len);
+        gchar *tmp_path;
+        if (g_str_has_suffix (tm->theme_path, CDOS_CSS_FILE))
+        {
+            int len = strlen(tm->theme_path) - strlen(CDOS_CSS_FILE);
+            tmp_path = g_strndup (tm->theme_path, len);
+        }
+        else
+        {
+            tmp_path = g_strdup (tm->theme_path);
+        }
 
         gchar **search_path = NULL;
         gint i, n_elements;
@@ -146,21 +181,24 @@ cdos_theme_manager_changed_theme (GSettings *settings,
             }
         }
         g_free (tmp_path);
-        gint j = 0, k = 0;
-        gchar **tmp = g_new (gchar *, n_elements - find_icon_dir);
-
-        while(j < n_elements)
+        if (find_icon_dir)
         {
-            if(i != j)
+            gint j = 0, k = 0;
+            gchar **tmp = g_new0 (gchar *, n_elements);
+
+            while (j < n_elements)
             {
-                tmp[k] = g_strdup (search_path[j]);
-                k++;
+                if (i != j)
+                {
+                    tmp[k] = g_strdup (search_path[j]);
+                    k++;
+                }
+                j++;
             }
-            j++;
+            gtk_icon_theme_set_search_path (icon_theme, (const gchar **)tmp, k);
+            g_strfreev (tmp);
         }
-        gtk_icon_theme_set_search_path (icon_theme, (const gchar **)tmp, n_elements-find_icon_dir);
         g_strfreev (search_path);
-        //g_strfreev (tmp);
     }
 
     gchar *stylesheet = NULL;

@@ -1,0 +1,186 @@
+/* ===================================================================
+ * VOS Light Glass Theme Refinements (GTK 3)
+ * Bright crisp surfaces, soft cool-gray sidebars, vivid blue accents,
+ * and frosted glass popovers/menus matching Found Light Glass style.
+ * ===================================================================*/
+
+@define-color theme_selected_bg_color #1677ed;
+@define-color theme_unfocused_selected_bg_color #1677ed;
+@define-color theme_bg_color #f5f7fb;
+@define-color theme_base_color #ffffff;
+@define-color theme_fg_color #1e293b;
+@define-color theme_text_color #0f172a;
+@define-color borders #dfe5ee;
+@define-color unfocused_borders #e5eaf2;
+@define-color wm_bg_a #fafcff;
+@define-color wm_bg_b #f5f7fb;
+
+window.background {
+    background-color: #f6f8fc;
+    color: #1e293b;
+}
+
+decoration {
+    border-radius: 8px;
+    box-shadow: 0 6px 24px rgba(15, 23, 42, 0.14), 0 0 0 1px rgba(15, 23, 42, 0.08);
+}
+
+decoration:backdrop {
+    box-shadow: 0 3px 14px rgba(15, 23, 42, 0.09), 0 0 0 1px rgba(15, 23, 42, 0.06);
+}
+
+headerbar,
+.titlebar:not(headerbar) {
+    background-color: rgba(251, 253, 255, 0.96);
+    background-image: none;
+    border-bottom: 1px solid #e4e9f1;
+    color: #1e293b;
+}
+
+headerbar:backdrop,
+.titlebar:not(headerbar):backdrop {
+    background-color: #f6f8fc;
+    border-bottom-color: #e9edf4;
+}
+
+/* Sidebars (Control Center, Nemo, etc.) */
+placessidebar,
+placessidebar list,
+.sidebar,
+.sidebar list,
+stacksidebar list,
+navigation-sidebar {
+    background-color: #f2f5fa;
+    border-right: 1px solid #e3e8f0;
+    color: #334155;
+}
+
+placessidebar row,
+.sidebar row,
+stacksidebar row,
+list.navigation-sidebar row {
+    border-radius: 6px;
+    margin: 2px 8px;
+}
+
+placessidebar row:hover,
+.sidebar row:hover,
+stacksidebar row:hover,
+list.navigation-sidebar row:hover {
+    background-color: rgba(22, 119, 237, 0.09);
+}
+
+placessidebar row:selected,
+.sidebar row:selected,
+stacksidebar row:selected,
+list.navigation-sidebar row:selected {
+    background-color: #1677ed;
+    color: #ffffff;
+}
+
+/* Main content lists & views */
+list,
+.view,
+iconview,
+textview text {
+    background-color: #ffffff;
+    color: #1e293b;
+}
+
+row:selected,
+.view:selected,
+.view:selected:focus {
+    background-color: #1677ed;
+    color: #ffffff;
+    border-radius: 6px;
+}
+
+/* Entries & Search bars */
+entry,
+spinbutton:not(.vertical) {
+    background-color: #f1f4f9;
+    border: 1px solid #dfe5ef;
+    border-radius: 7px;
+    color: #1e293b;
+    box-shadow: none;
+}
+
+entry:focus,
+spinbutton:not(.vertical):focus {
+    background-color: #ffffff;
+    border-color: #1677ed;
+    box-shadow: 0 0 0 2px rgba(22, 119, 237, 0.16);
+}
+
+/* Buttons */
+button {
+    border-radius: 6px;
+    border-color: #dce2ec;
+    background-image: none;
+    background-color: #ffffff;
+    color: #1e293b;
+    box-shadow: none;
+}
+
+button:hover {
+    background-color: #f0f5ff;
+    border-color: #bfd7f8;
+}
+
+button:active,
+button:checked {
+    background-color: #e3eefc;
+    border-color: #9dc2f5;
+}
+
+button.suggested-action {
+    background-color: #1677ed;
+    border-color: #1677ed;
+    color: #ffffff;
+}
+
+button.suggested-action:hover {
+    background-color: #0d66d6;
+    border-color: #0d66d6;
+}
+
+/* Frosted Glass Popovers & Menus */
+popover.background,
+.csd popover.background,
+menu,
+.menu,
+.context-menu {
+    background-color: rgba(246, 250, 255, 0.93);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 10px;
+    box-shadow: 0 8px 26px rgba(15, 23, 42, 0.15), 0 0 0 1px rgba(15, 23, 42, 0.06);
+    color: #1e293b;
+}
+
+menu menuitem,
+.menu menuitem,
+.context-menu menuitem {
+    border-radius: 6px;
+    margin: 2px 5px;
+    padding: 5px 10px;
+}
+
+menu menuitem:hover,
+.menu menuitem:hover,
+.context-menu menuitem:hover {
+    background-color: #1677ed;
+    color: #ffffff;
+}
+
+/* Switches & Checkboxes */
+switch:checked {
+    background-color: #1677ed;
+    border-color: #1677ed;
+}
+
+check:checked,
+radio:checked {
+    background-color: #1677ed;
+    border-color: #1677ed;
+    color: #ffffff;
+}

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_图层_2" data-name="图层 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+  <g id="_图层_1-2" data-name="图层 1">
+    <g id="icon_单选_已选中">
+      <path d="m8,1c3.8598,0,7,3.1402,7,7s-3.1402,7-7,7S1,11.8598,1,8,4.1402,1,8,1m0-1C3.5817,0,0,3.5817,0,8s3.5817,8,8,8,8-3.5817,8-8S12.4183,0,8,0h0Z" fill="#fff"/>
+      <circle cx="8" cy="8" r="4" fill="#429cff"/>
+    </g>
+  </g>
+</svg>
