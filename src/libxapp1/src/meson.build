@@ -1,6 +1,7 @@
 project('xapp',
     'c',
     version : '2.0.7',
+    meson_version : '>=0.51.0',
     default_options : [ 'buildtype=debugoptimized' ],
 )
 
@@ -8,8 +9,9 @@ gnome = import('gnome')
 pkg = import('pkgconfig')
 i18n = import('i18n')
 
-dbus_services_dir = dependency('dbus-1').get_pkgconfig_variable('session_bus_services_dir',
-                                                                define_variable: ['datadir', get_option('datadir')])
+dbus_services_dir = dependency('dbus-1').get_variable(
+    pkgconfig: 'session_bus_services_dir',
+    pkgconfig_define: ['datadir', get_option('datadir')])
 libexec_path = join_paths(get_option('prefix'), get_option('libexecdir'), 'xapps', 'sn-watcher')
 
 cdata = configuration_data()

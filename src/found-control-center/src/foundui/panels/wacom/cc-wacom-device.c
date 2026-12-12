@@ -250,7 +250,10 @@ cc_wacom_device_get_supported_tools (CcWacomDevice *device,
 
 	g_return_val_if_fail (CC_IS_WACOM_DEVICE (device), NULL);
 
+	/* The caller expects the database-owned array of legacy integer tool IDs. */
+	G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 	return libwacom_get_supported_styli (device->wdevice, n_tools);
+	G_GNUC_END_IGNORE_DEPRECATIONS
 }
 
 static GnomeRROutput *

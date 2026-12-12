@@ -283,7 +283,11 @@ cdos_popup_base_menu_item_allocate (ClutterActor           *actor,
     for (i = 0; i < n_vis_children; i++)
         spreading[i] = i;
 
+#if GLIB_CHECK_VERSION(2, 82, 0)
+    g_sort_array (spreading,
+#else
     g_qsort_with_data (spreading,
+#endif
                        n_vis_children, sizeof (guint),
                        compare_gap, sizes);
 

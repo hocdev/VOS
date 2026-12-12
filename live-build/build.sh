@@ -166,11 +166,14 @@ lb config \
 
 lb build
 
-if [[ "$INCLUDE_VOS_BROWSER" == 1 ]] && ! awk -v version="$BROWSER_VERSION" \
-    '$1 == "vos-browser" && $2 == version { found = 1 } END { exit !found }' \
-    "${WORK_DIR}/binary/live/filesystem.packages"; then
-    echo "ERROR: The ISO is missing VOS Browser $BROWSER_VERSION." >&2
-    exit 1
+if [[ "$INCLUDE_VOS_BROWSER" == 1 ]]; then
+    if ! awk -v version="$BROWSER_VERSION" \
+        '$1 == "vos-browser" && $2 == version { found = 1 } END { exit !found }' \
+        "${WORK_DIR}/binary/live/filesystem.packages"; then
+        echo "ERROR: The ISO is missing VOS Browser $BROWSER_VERSION." >&2
+        exit 1
+    fi
+    echo "Verified VOS Browser $BROWSER_VERSION in the ISO package manifest."
 fi
 
 # Verify the offline bootloader and encryption packages on the ISO.

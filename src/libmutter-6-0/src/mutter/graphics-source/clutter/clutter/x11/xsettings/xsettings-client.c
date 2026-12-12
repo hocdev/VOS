@@ -199,8 +199,8 @@ parse_settings (unsigned char *data,
   buffer.len = len;
   
   result = fetch_card8 (&buffer, (unsigned char *)&buffer.byte_order);
-  if (buffer.byte_order != MSBFirst &&
-      buffer.byte_order != LSBFirst)
+  if (result != XSETTINGS_SUCCESS ||
+      (buffer.byte_order != MSBFirst && buffer.byte_order != LSBFirst))
     {
       fprintf (stderr, "Invalid byte order in XSETTINGS property\n");
       result = XSETTINGS_FAILED;

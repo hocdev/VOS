@@ -270,8 +270,9 @@ tracker_offsets_function (const Fts5ExtensionApi  *api,
 		g_array_free (offsets, TRUE);
 
 	if (rc == SQLITE_OK) {
-		sqlite3_result_text (ctx, str->str, str->len, g_free);
-		g_string_free (str, FALSE);
+		gsize length = str->len;
+		gchar *text = g_string_free (str, FALSE);
+		sqlite3_result_text (ctx, text, length, g_free);
 	} else {
 		sqlite3_result_error_code (ctx, rc);
 		g_string_free (str, TRUE);

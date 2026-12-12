@@ -7,6 +7,10 @@ on:
     branches: [ main, master ]
   workflow_dispatch:
     inputs:
+      include_vos_browser:
+        description: "Include the archived VOS Browser"
+        type: boolean
+        default: true
       release_tag:
         description: "Optional tag name to publish ISO release (e.g. v1.0.0)"
         required: false
@@ -20,7 +24,7 @@ jobs:
   build-iso:
     runs-on: ubuntu-latest
     env:
-      INCLUDE_VOS_BROWSER: ${{ vars.INCLUDE_VOS_BROWSER == '0' && '0' || '1' }}
+      INCLUDE_VOS_BROWSER: ${{ ((github.event_name == 'workflow_dispatch' && inputs.include_vos_browser) || (github.event_name != 'workflow_dispatch' && vars.INCLUDE_VOS_BROWSER != '0')) && '1' || '0' }}
     permissions:
       contents: read
       actions: write

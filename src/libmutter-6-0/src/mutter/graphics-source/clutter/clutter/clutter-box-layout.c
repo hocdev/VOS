@@ -943,7 +943,11 @@ distribute_natural_allocation (float          extra_space,
    */
 
   /* Sort descending by gap and position. */
+#if GLIB_CHECK_VERSION(2, 82, 0)
+  g_sort_array (spreading,
+#else
   g_qsort_with_data (spreading,
+#endif
                      n_requested_sizes, sizeof (unsigned int),
                      compare_gap, sizes);
 

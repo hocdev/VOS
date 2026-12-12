@@ -100,12 +100,18 @@ private:
 
 public:
     CollationIterator(const CollationData *d, UBool numeric)
-            : trie(d->trie),
+            : CollationIterator(d, d->trie, numeric) {}
+
+protected:
+    CollationIterator(const CollationData *d, const UTrie2 *lookupTrie, UBool numeric)
+            : trie(lookupTrie),
               data(d),
               cesIndex(0),
               skipped(NULL),
               numCpFwd(-1),
               isNumeric(numeric) {}
+
+public:
 
     virtual ~CollationIterator();
 

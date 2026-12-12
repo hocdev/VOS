@@ -165,10 +165,10 @@ cc_wacom_tool_initable_init (GInitable     *initable,
 			tool->id = ids[0];
 	}
 
-	if (tool->id == 0)
-		tool->wstylus = libwacom_stylus_get_for_id (wacom_db, 0xfffff);
-	else
-		tool->wstylus = libwacom_stylus_get_for_id (wacom_db, tool->id);
+	/* Stored tool IDs and the generic stylus ID use Wacom's legacy ID space. */
+	G_GNUC_BEGIN_IGNORE_DEPRECATIONS
+	tool->wstylus = libwacom_stylus_get_for_id (wacom_db, tool->id ? tool->id : 0xfffff);
+	G_GNUC_END_IGNORE_DEPRECATIONS
 
 	if (!tool->wstylus) {
 		g_set_error (error, 0, 0, "Stylus description not found");

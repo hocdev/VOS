@@ -460,7 +460,7 @@ wireless_try_to_connect (NetDeviceWifi *self,
                          GBytes *ssid,
                          const gchar *ap_object_path)
 {
-        const gchar *ssid_target;
+        g_autofree gchar *ssid_target = NULL;
 
         if (self->updating_device)
                 return;
@@ -468,7 +468,7 @@ wireless_try_to_connect (NetDeviceWifi *self,
         if (ap_object_path == NULL || ap_object_path[0] == 0)
                 return;
 
-        ssid_target = nm_utils_escape_ssid ((gpointer) g_bytes_get_data (ssid, NULL), g_bytes_get_size (ssid));
+        ssid_target = nm_utils_ssid_to_utf8 (g_bytes_get_data (ssid, NULL), g_bytes_get_size (ssid));
         g_debug ("try to connect to WIFI network %s [%s]",
                  ssid_target, ap_object_path);
 

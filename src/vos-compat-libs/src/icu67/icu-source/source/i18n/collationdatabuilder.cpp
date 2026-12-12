@@ -152,7 +152,7 @@ protected:
 };
 
 DataBuilderCollationIterator::DataBuilderCollationIterator(CollationDataBuilder &b)
-        : CollationIterator(&builderData, /*numeric=*/ FALSE),
+        : CollationIterator(&builderData, /*lookupTrie=*/ NULL, /*numeric=*/ FALSE),
           builder(b), builderData(b.nfcImpl),
           s(NULL), pos(0) {
     builderData.base = builder.base;

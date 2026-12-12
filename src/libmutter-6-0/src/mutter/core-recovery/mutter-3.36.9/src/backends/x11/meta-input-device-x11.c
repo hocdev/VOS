@@ -149,14 +149,22 @@ meta_input_device_x11_get_group_n_modes (ClutterInputDevice *device,
     {
       if (group == 0)
         {
+#ifdef HAVE_LIBWACOM_GET_NUM_RINGS
+          if (libwacom_get_num_rings (wacom_device) >= 1)
+#else
           if (libwacom_has_ring (wacom_device))
+#endif
             return libwacom_get_ring_num_modes (wacom_device);
           else if (libwacom_get_num_strips (wacom_device) >= 1)
             return libwacom_get_strips_num_modes (wacom_device);
         }
       else if (group == 1)
         {
+#ifdef HAVE_LIBWACOM_GET_NUM_RINGS
+          if (libwacom_get_num_rings (wacom_device) >= 2)
+#else
           if (libwacom_has_ring2 (wacom_device))
+#endif
             return libwacom_get_ring2_num_modes (wacom_device);
           else if (libwacom_get_num_strips (wacom_device) >= 2)
             return libwacom_get_strips_num_modes (wacom_device);

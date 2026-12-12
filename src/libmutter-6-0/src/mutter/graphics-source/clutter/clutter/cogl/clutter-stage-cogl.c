@@ -652,7 +652,7 @@ clutter_stage_cogl_redraw_view (ClutterStageWindow *stage_window,
   float fb_scale;
   int subpixel_compensation = 0;
   int fb_width, fb_height;
-  int buffer_age;
+  int buffer_age = 0;
 
   wrapper = CLUTTER_ACTOR (stage_cogl->wrapper);
 
