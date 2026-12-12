@@ -322,6 +322,15 @@ action_plugins_callback (GtkAction *action,
     nemo_file_management_properties_dialog_show (window, "plugins");
 }
 
+static gboolean
+nemo_about_dialog_draw_background (GtkWidget *content, cairo_t *cr, gpointer user_data)
+{
+	gtk_render_background (gtk_widget_get_style_context (content), cr, 0, 0,
+	                       gtk_widget_get_allocated_width (content),
+	                       gtk_widget_get_allocated_height (content));
+	return FALSE;
+}
+
 static void
 action_about_nemo_callback (GtkAction *action,
 				gpointer user_data)
@@ -340,14 +349,16 @@ action_about_nemo_callback (GtkAction *action,
 		   "51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA")
 	};
 	gchar *license_trans;
-	GDateTime *date;
+	GtkWidget *dialog;
 
 	license_trans = g_strjoin ("\n\n", _(license[0]), _(license[1]),
 					     _(license[2]), NULL);
 
-	date = g_date_time_new_now_local ();
-
-	gtk_show_about_dialog (GTK_WINDOW (user_data),
+	dialog = g_object_new (GTK_TYPE_ABOUT_DIALOG,
+			       "use-header-bar", TRUE,
+			       "transient-for", GTK_WINDOW (user_data),
+			       "modal", TRUE,
+			       "destroy-with-parent", TRUE,
 			       "program-name", _("Nemo"),
 			       "version", VERSION,
 			       "comments", _("Nemo lets you organize "
@@ -358,8 +369,40 @@ action_about_nemo_callback (GtkAction *action,
 			      "logo-icon-name", "folder",
 			      NULL);
 
+	gtk_style_context_add_class (gtk_widget_get_style_context (dialog), "nemo-about-dialog");
+	if (gdk_screen_is_composited (gtk_widget_get_screen (dialog))) {
+		GtkWidget *content = gtk_bin_get_child (GTK_BIN (dialog));
+		GtkCssProvider *background = gtk_css_provider_new ();
+		gint padding = gtk_container_get_border_width (GTK_CONTAINER (dialog)) +
+		               gtk_container_get_border_width (GTK_CONTAINER (content));
+		GList *children = gtk_container_get_children (GTK_CONTAINER (content));
+
+		/* Move the dialog's inset inside the background so it can reach the frame. */
+		gtk_container_set_border_width (GTK_CONTAINER (dialog), 0);
+		gtk_container_set_border_width (GTK_CONTAINER (content), 0);
+		for (GList *child = children; child != NULL; child = child->next) {
+			GtkWidget *widget = GTK_WIDGET (child->data);
+
+			gtk_widget_set_margin_start (widget, gtk_widget_get_margin_start (widget) + padding);
+			gtk_widget_set_margin_end (widget, gtk_widget_get_margin_end (widget) + padding);
+			gtk_widget_set_margin_top (widget, gtk_widget_get_margin_top (widget) + padding);
+			gtk_widget_set_margin_bottom (widget, gtk_widget_get_margin_bottom (widget) + padding);
+		}
+		g_list_free (children);
+
+		gtk_css_provider_load_from_data (background,
+		                                 "box { background-color: @theme_base_color;"
+		                                 " border-radius: 0 0 8px 8px; }", -1, NULL);
+		gtk_style_context_add_provider (gtk_widget_get_style_context (content),
+		                                GTK_STYLE_PROVIDER (background),
+		                                GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
+		g_object_unref (background);
+		gtk_widget_set_app_paintable (dialog, TRUE);
+		g_signal_connect (content, "draw", G_CALLBACK (nemo_about_dialog_draw_background), NULL);
+	}
+	g_signal_connect (dialog, "response", G_CALLBACK (gtk_widget_destroy), NULL);
+	gtk_window_present (GTK_WINDOW (dialog));
 	g_free (license_trans);
-	g_date_time_unref (date);
 }
 
 static void

@@ -16,6 +16,10 @@ decoration
     border-bottom-right-radius: 6px;
 }
 
+window.csd.nemo-about-dialog decoration {
+    border-radius: 8px;
+}
+
 headerbar.default-decoration
 {
     min-height: 38px;

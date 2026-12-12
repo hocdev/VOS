@@ -16,6 +16,11 @@ decoration
     border-bottom-right-radius: 6px;
 }
 
+window.csd.nemo-about-dialog decoration,
+window.csd.file-management-dialog decoration {
+    border-radius: 8px;
+}
+
 window.csd.nemo-window:not(.maximized):not(.fullscreen):not(.tiled):not(.tiled-top):not(.tiled-bottom):not(.tiled-left):not(.tiled-right),
 window.csd.nemo-window:not(.maximized):not(.fullscreen):not(.tiled):not(.tiled-top):not(.tiled-bottom):not(.tiled-left):not(.tiled-right) decoration,
 window.csd.nemo-window:not(.maximized):not(.fullscreen):not(.tiled):not(.tiled-top):not(.tiled-bottom):not(.tiled-left):not(.tiled-right) .nemo-window-paned {

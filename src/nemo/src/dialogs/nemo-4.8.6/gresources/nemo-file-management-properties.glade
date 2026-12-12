@@ -384,7 +384,7 @@ along with .  If not, see <http://www.gnu.org/licenses/>.
         <property name="can-focus">False</property>
         <property name="orientation">vertical</property>
         <child>
-          <object class="GtkBox">
+          <object class="GtkBox" id="file_management_pages">
             <property name="visible">True</property>
             <property name="can-focus">False</property>
             <child>
