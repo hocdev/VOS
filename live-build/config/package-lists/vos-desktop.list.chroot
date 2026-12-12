@@ -12,6 +12,7 @@ grub-efi-amd64-bin
 plymouth
 plymouth-themes
 vos-installer
+vos-appstore
 parted
 dosfstools
 squashfs-tools

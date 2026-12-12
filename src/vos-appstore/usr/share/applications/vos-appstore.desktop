@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=VOS App Store
+Comment=Browse and install applications
+Exec=vos-appstore
+Icon=/usr/share/vos-appstore/icon.png
+Categories=System;PackageManager;
+Terminal=false

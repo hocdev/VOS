@@ -12,7 +12,9 @@
 *.sha256
 *.deb
 !/repo/pool/main/*.deb
+!/deploy/linux.hocdev.com/downloads/*.deb
 /new
+/src/nfs-appstore-original/
 /src/found-desktop/taskbar/*.o
 /src/found-desktop/taskbar/*.so
 /src/libfound-gtk3/src/*.o

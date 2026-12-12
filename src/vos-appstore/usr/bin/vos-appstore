@@ -1,0 +1,226 @@
+#!/usr/bin/python3
+"""Browse the original application catalogue against the system's APT sources."""
+
+import sqlite3
+import subprocess
+from pathlib import Path
+
+import apt
+import gi
+
+gi.require_version("Gtk", "3.0")
+from gi.repository import GdkPixbuf, GLib, Gtk
+
+
+CATALOGUE = Path("/usr/share/vos-appstore/catalog.db")
+FEATURED = {
+    "libreoffice-writer": "LibreOffice Writer",
+    "gimp": "GIMP",
+    "vlc": "VLC",
+    "audacity": "Audacity",
+    "geany": "Geany",
+    "filezilla": "FileZilla",
+}
+CATEGORIES = (
+    "All",
+    "Internet",
+    "Office",
+    "Graphics",
+    "Multimedia",
+    "Development",
+)
+
+
+def category_for(section):
+    section = section.rsplit("/", 1)[-1]
+    return {
+        "web": "Internet",
+        "net": "Internet",
+        "mail": "Internet",
+        "comm": "Internet",
+        "editors": "Office",
+        "text": "Office",
+        "graphics": "Graphics",
+        "video": "Multimedia",
+        "sound": "Multimedia",
+        "devel": "Development",
+        "debug": "Development",
+        "interpreters": "Development",
+        "games": "Games",
+        "admin": "System",
+        "utils": "System",
+        "system": "System",
+    }.get(section, "Other")
+
+
+class AppStore(Gtk.Window):
+    def __init__(self):
+        super().__init__(title="VOS App Store")
+        self.set_default_size(980, 680)
+        self.cache = apt.Cache()
+        self.entries = self.load_entries()
+        self.search_timer = None
+        self.install_process = None
+
+        header = Gtk.HeaderBar(title="VOS App Store")
+        header.set_show_close_button(True)
+        self.set_titlebar(header)
+
+        refresh = Gtk.Button.new_from_icon_name("view-refresh-symbolic", Gtk.IconSize.BUTTON)
+        refresh.set_tooltip_text("Refresh installed applications")
+        refresh.connect("clicked", self.refresh)
+        header.pack_end(refresh)
+
+        body = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
+        body.set_border_width(18)
+        self.add(body)
+
+        self.search = Gtk.SearchEntry()
+        self.search.set_placeholder_text("Search applications")
+        self.search.connect("search-changed", self.schedule_render)
+        body.pack_start(self.search, False, False, 0)
+
+        self.categories = Gtk.ComboBoxText()
+        available = {entry[3] for entry in self.entries}
+        for name in CATEGORIES:
+            if name != "All" and name not in available:
+                continue
+            self.categories.append_text(name)
+        self.categories.set_active(0)
+        self.categories.connect("changed", self.render)
+        body.pack_start(self.categories, False, False, 0)
+
+        scroll = Gtk.ScrolledWindow()
+        scroll.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
+        body.pack_start(scroll, True, True, 0)
+
+        self.list_box = Gtk.ListBox()
+        self.list_box.set_selection_mode(Gtk.SelectionMode.NONE)
+        scroll.add(self.list_box)
+
+        self.status = Gtk.Label(xalign=0)
+        body.pack_start(self.status, False, False, 0)
+        self.render()
+
+    def load_entries(self):
+        database = sqlite3.connect(f"file:{CATALOGUE}?mode=ro", uri=True)
+        rows = dict(
+            (name, (english_title, original_title))
+            for name, english_title, original_title in database.execute(
+                "SELECT software, entitle, title FROM cos_software"
+            )
+        )
+        database.close()
+
+        entries = []
+        for package_name, title in FEATURED.items():
+            if package_name not in rows or package_name not in self.cache:
+                continue
+            package = self.cache[package_name]
+            if package.candidate is None:
+                continue
+            entries.append(
+                (
+                    package_name,
+                    title,
+                    package.candidate.summary or package_name,
+                    category_for(package.candidate.section),
+                )
+            )
+        return entries
+
+    def schedule_render(self, *_args):
+        if self.search_timer is not None:
+            GLib.source_remove(self.search_timer)
+        self.search_timer = GLib.timeout_add(200, self.render)
+
+    def matching_entries(self):
+        query = self.search.get_text().strip().casefold()
+        category = self.categories.get_active_text()
+        return [
+            entry
+            for entry in self.entries
+            if (category == "All" or entry[3] == category)
+            and (not query or query in entry[0].casefold() or query in entry[1].casefold())
+        ]
+
+    def render(self, *_args):
+        self.search_timer = None
+        for row in self.list_box.get_children():
+            self.list_box.remove(row)
+
+        matches = self.matching_entries()
+        for package_name, title, summary, _category in matches:
+            row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=16)
+            row.set_border_width(12)
+
+            icon_path = f"/usr/share/vos-appstore/icons/{package_name}.png"
+            icon = GdkPixbuf.Pixbuf.new_from_file_at_scale(icon_path, 48, 48, True)
+            row.pack_start(Gtk.Image.new_from_pixbuf(icon), False, False, 0)
+
+            labels = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
+            name_label = Gtk.Label(label=title, xalign=0)
+            name_label.get_style_context().add_class("heading")
+            labels.pack_start(name_label, False, False, 0)
+            summary_label = Gtk.Label(label=f"{package_name} · {summary}", xalign=0)
+            summary_label.set_ellipsize(3)
+            labels.pack_start(summary_label, False, False, 0)
+            row.pack_start(labels, True, True, 0)
+
+            installed = self.cache[package_name].is_installed
+            action = Gtk.Button(label="Installed" if installed else "Install")
+            action.set_sensitive(not installed and self.install_process is None)
+            if not installed:
+                action.connect("clicked", self.install, package_name)
+            row.pack_end(action, False, False, 0)
+            self.list_box.add(row)
+
+        self.list_box.show_all()
+        self.status.set_text(f"{len(matches)} applications")
+        return False
+
+    def refresh(self, *_args):
+        self.cache.open()
+        self.render()
+
+    def install(self, _button, package_name):
+        dialog = Gtk.MessageDialog(
+            transient_for=self,
+            flags=0,
+            message_type=Gtk.MessageType.QUESTION,
+            buttons=Gtk.ButtonsType.OK_CANCEL,
+            text=f"Install {package_name}?",
+        )
+        accepted = dialog.run() == Gtk.ResponseType.OK
+        dialog.destroy()
+        if not accepted:
+            return
+
+        self.install_process = subprocess.Popen(
+            ["pkexec", "/usr/bin/apt-get", "install", "-y", "--", package_name],
+            stdin=subprocess.DEVNULL,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+        self.render()
+        self.status.set_text(f"Installing {package_name}…")
+        GLib.timeout_add(500, self.check_install, package_name)
+
+    def check_install(self, package_name):
+        result = self.install_process.poll()
+        if result is None:
+            return True
+        self.install_process = None
+        self.cache.open()
+        self.render()
+        if result != 0:
+            self.status.set_text(f"Installation failed for {package_name}")
+        else:
+            self.status.set_text(f"Installed {package_name}")
+        return False
+
+
+window = AppStore()
+window.connect("destroy", Gtk.main_quit)
+window.show_all()
+Gtk.main()
