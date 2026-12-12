@@ -317,48 +317,28 @@ nemo_window_prompt_for_location (NemoWindow *window,
 	}
 }
 
-/* Code should never force the window taller than this size.
- * (The user can still stretch the window taller if desired).
- */
-static guint
-get_max_forced_height (GdkScreen *screen)
-{
-	return (gdk_screen_get_height (screen) * 90) / 100;
-}
-
-/* Code should never force the window wider than this size.
- * (The user can still stretch the window wider if desired).
- */
-static guint
-get_max_forced_width (GdkScreen *screen)
-{
-	return (gdk_screen_get_width (screen) * 90) / 100;
-}
-
-/* This must be called when construction of NemoWindow is finished,
- * since it depends on the type of the argument, which isn't decided at
- * construction time.
- */
+/* Set the default after the window type is known. */
 static void
 nemo_window_set_initial_window_geometry (NemoWindow *window)
 {
-	GdkScreen *screen;
-	guint max_width_for_screen, max_height_for_screen;
-	guint default_width, default_height;
+	GdkDisplay *display = gtk_widget_get_display (GTK_WIDGET (window));
+	GdkMonitor *monitor = gdk_display_get_primary_monitor (display);
+	gint width = NEMO_WINDOW_DEFAULT_WIDTH;
+	gint height = NEMO_WINDOW_DEFAULT_HEIGHT;
 
-	screen = gtk_window_get_screen (GTK_WINDOW (window));
+	if (monitor == NULL)
+		monitor = gdk_display_get_monitor (display, 0);
 
-	max_width_for_screen = get_max_forced_width (screen);
-	max_height_for_screen = get_max_forced_height (screen);
+	if (monitor != NULL) {
+		GdkRectangle workarea;
 
-	default_width = NEMO_WINDOW_DEFAULT_WIDTH;
-	default_height = NEMO_WINDOW_DEFAULT_HEIGHT;
+		gdk_monitor_get_workarea (monitor, &workarea);
+		/* Leave space for the header and stay below Mutter's auto-maximize threshold. */
+		width = MIN (width, workarea.width * 90 / 100);
+		height = MIN (height, workarea.height * 76 / 100);
+	}
 
-	gtk_window_set_default_size (GTK_WINDOW (window),
-				     MIN (default_width,
-				          max_width_for_screen),
-				     MIN (default_height,
-				          max_height_for_screen));
+	gtk_window_set_default_size (GTK_WINDOW (window), width, height);
 }
 
 static gboolean
