@@ -718,7 +718,24 @@ get_size_limits (MetaWindow           *window,
         min_size->width = info->work_area_monitor.width;
       if (min_size->height > info->work_area_monitor.height)
         min_size->height = info->work_area_monitor.height;
-      if (!info->is_user_action)
+      if (info->is_user_action &&
+          info->action_type == ACTION_RESIZE &&
+          window->display->grab_window == window &&
+          !META_WINDOW_TILED_SIDE_BY_SIDE (window))
+        {
+          /* Size hints may change while the pointer is grabbed. If the
+           * requested edge is moving in, stop at the last viable size.
+           * Already oversized windows can still shrink into the work area.
+           */
+          if (info->current.width <= info->orig.width)
+            min_size->width = MIN (min_size->width, info->orig.width);
+          if (info->current.height <= info->orig.height)
+            min_size->height = MIN (min_size->height, info->orig.height);
+
+          max_size->width = MIN (max_size->width, info->work_area_monitor.width);
+          max_size->height = MIN (max_size->height, info->work_area_monitor.height);
+        }
+      else if (!info->is_user_action)
         {
           if (max_size->width > info->work_area_monitor.width)
             max_size->width = info->work_area_monitor.width;

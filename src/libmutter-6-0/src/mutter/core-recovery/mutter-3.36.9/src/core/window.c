@@ -6331,6 +6331,7 @@ update_resize (MetaWindow *window,
   MetaGravity gravity;
   MetaRectangle new_rect;
   MetaRectangle old_rect;
+  int requested_width, requested_height;
   double remaining = 0;
 
   window->display->grab_latest_motion_x = x;
@@ -6388,7 +6389,17 @@ update_resize (MetaWindow *window,
   else if (window->display->grab_op & META_GRAB_OP_WINDOW_DIR_NORTH)
     new_rect.height -= dy;
 
+  requested_width = new_rect.width;
+  requested_height = new_rect.height;
   meta_window_maybe_apply_size_hints (window, &new_rect);
+
+  /* A minimum size hint must not turn an inward drag into an outward one.
+   * The final limits are applied again after edge resistance.
+   */
+  if (requested_width <= window->display->grab_anchor_window_pos.width)
+    new_rect.width = MIN (new_rect.width, window->display->grab_anchor_window_pos.width);
+  if (requested_height <= window->display->grab_anchor_window_pos.height)
+    new_rect.height = MIN (new_rect.height, window->display->grab_anchor_window_pos.height);
 
   /* If we're waiting for a request for _NET_WM_SYNC_REQUEST, we'll
    * resize the window when the window responds, or when we time
