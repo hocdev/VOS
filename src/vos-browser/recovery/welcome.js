@@ -9,9 +9,9 @@ var _i18nMap = {
     '方德安全浏览器': 'Trình duyệt VOS',
     '方德安全浏览器\r焕新升级': 'Trình duyệt VOS\rPhiên bản mới',
     '内核升级到chromium105': 'Nâng cấp nhân Chromium 105',
-    '极致性能': 'Hiệu năng vượt trội',
+    '极致性能': '',
     '上网更快': 'Lướt web nhanh hơn',
-    '兼容更强': 'Tương thích mạnh mẽ',
+    '兼容更强': '',
     '支持IE内核': 'Tương thích đa nền tảng',
     '升级专业版 兼容性进一步提升': 'Hiển thị ổn định trên mọi trang web',
     '应用中心全新升级': 'Kho tiện ích mở rộng',
@@ -27,9 +27,9 @@ var _i18nMap = {
     '方德安全浏览器': 'VOS Browser',
     '方德安全浏览器\r焕新升级': 'VOS Browser\rAll-New Upgrade',
     '内核升级到chromium105': 'Upgraded to Chromium 105',
-    '极致性能': 'Peak Performance',
+    '极致性能': '',
     '上网更快': 'Faster Browsing',
-    '兼容更强': 'Better Compatibility',
+    '兼容更强': '',
     '支持IE内核': 'Wide Web Compatibility',
     '升级专业版 兼容性进一步提升': 'Smooth rendering across modern sites',
     '应用中心全新升级': 'Upgraded Extensions',
@@ -56,6 +56,7 @@ function _localizeLottie(node) {
   var dict = _i18nMap[_locale] || _i18nMap.en;
   if (typeof node.t === 'string' && Object.prototype.hasOwnProperty.call(dict, node.t)) {
     node.t = dict[node.t];
+    node.tr = 0;
   }
   for (var key in node) {
     if (Object.prototype.hasOwnProperty.call(node, key)) {

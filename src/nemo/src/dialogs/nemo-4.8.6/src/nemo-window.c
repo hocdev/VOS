@@ -590,6 +590,7 @@ create_imagetext_hbox (const gchar *text, const gchar *image_name)
 
 	image = gtk_image_new_from_icon_name (image_name, GTK_ICON_SIZE_LARGE_TOOLBAR);
 	label = gtk_label_new (text);
+	gtk_label_set_ellipsize (GTK_LABEL (label), PANGO_ELLIPSIZE_END);
 	hbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 0);
 	gtk_style_context_add_class (gtk_widget_get_style_context (GTK_WIDGET (hbox)), "name-box");
 	gtk_box_set_spacing (GTK_BOX (hbox), 12);

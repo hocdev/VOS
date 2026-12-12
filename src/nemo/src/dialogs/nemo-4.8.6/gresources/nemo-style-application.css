@@ -169,7 +169,6 @@ NemoDesktopWindow GtkPaned {
 /* 图标及名称 */
 .name-box{
     padding-left: 18px;
-    min-width: 223px;
 }
 
 .primary-toolbar .raised,

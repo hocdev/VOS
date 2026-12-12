@@ -410,6 +410,7 @@ nemo_toolbar_constructed (GObject *obj)
 
     /* Container to hold the location and pathbars */
     self->priv->stack = gtk_stack_new();
+    gtk_stack_set_hhomogeneous (GTK_STACK (self->priv->stack), FALSE);
     gtk_stack_set_transition_type (GTK_STACK (self->priv->stack), GTK_STACK_TRANSITION_TYPE_CROSSFADE);
     gtk_stack_set_transition_duration (GTK_STACK (self->priv->stack), 150);
 
@@ -430,6 +431,7 @@ nemo_toolbar_constructed (GObject *obj)
     self->priv->searchbar_box = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 0);
     gtk_style_context_add_class (gtk_widget_get_style_context (self->priv->searchbar_box), "search-box");
     self->priv->search_bar = gtk_search_entry_new ();
+    gtk_entry_set_width_chars (GTK_ENTRY (self->priv->search_bar), 8);
     gtk_style_context_add_class (gtk_widget_get_style_context (self->priv->search_bar), "search-bar");
     gtk_widget_set_events (self->priv->search_bar, GDK_BUTTON_PRESS_MASK);
     gtk_box_pack_start (GTK_BOX (self->priv->searchbar_box), self->priv->search_bar, TRUE, TRUE, 0);
