@@ -435,7 +435,7 @@ private:
         const Action action = actionFor(app);
         auto *install = new QPushButton(actionLabel(action));
         install->setObjectName("install");
-        install->setFixedWidth(82);
+        install->setFixedWidth(81);
         install->setEnabled(action != Action::Unavailable && installProcess == nullptr);
         connect(install, &QPushButton::clicked, this, [this, app, action] { perform(app, action); });
         if (action == Action::Upgrade) {
