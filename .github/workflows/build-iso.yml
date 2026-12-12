@@ -20,7 +20,7 @@ jobs:
   build-iso:
     runs-on: ubuntu-latest
     env:
-      INCLUDE_VOS_BROWSER: ${{ vars.INCLUDE_VOS_BROWSER == '1' && '1' || '0' }}
+      INCLUDE_VOS_BROWSER: ${{ vars.INCLUDE_VOS_BROWSER == '0' && '0' || '1' }}
     permissions:
       contents: read
       actions: write
@@ -35,15 +35,6 @@ jobs:
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
-
-      - name: Download pinned VOS Browser release
-        if: env.INCLUDE_VOS_BROWSER == '1'
-        env:
-          VOS_BROWSER_REPOSITORY: ${{ vars.VOS_BROWSER_REPOSITORY }}
-          GH_TOKEN: ${{ secrets.VOS_BROWSER_TOKEN || github.token }}
-        run: |
-          bash live-build/download-vos-browser.sh \
-            "${VOS_BROWSER_REPOSITORY:-$GITHUB_REPOSITORY_OWNER/vos-browser}" build/browser-release
 
       - name: Restore Debian bootstrap
         id: bootstrap
@@ -103,13 +94,6 @@ jobs:
         with:
           path: .deb-cache
           key: ${{ steps.vos-debs.outputs.cache-primary-key }}
-
-      - name: Stage VOS Browser before building the ISO
-        if: env.INCLUDE_VOS_BROWSER == '1'
-        run: |
-          version=$(cat live-build/vos-browser.version)
-          package="vos-browser_${version}_amd64.deb"
-          install -D -m 0644 "build/browser-release/$package" "build/debs/$package"
 
       - name: Build VOS Live ISO
         run: |

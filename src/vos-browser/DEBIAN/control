@@ -1,0 +1,12 @@
+Package: vos-browser
+Version: 6.0.1-m3+16vos7
+Architecture: amd64
+Maintainer: OS Support Team <support@hocdev.com>
+Section: web
+Priority: optional
+Provides: www-browser, x-www-browser, gnome-www-browser
+Conflicts: nfs-browser
+Replaces: nfs-browser
+Depends: ca-certificates, fonts-liberation, libasound2 (>= 1.0.16), libatk1.0-0 (>= 1.12.4), libatk-bridge2.0-0, libatspi2.0-0, libc6 (>= 2.29), libcairo2 (>= 1.6.0), libcups2 (>= 1.4.0), libdbus-1-3 (>= 1.2.14), libdrm2, libexpat1 (>= 2.0.1), libgbm1, libgcc-s1, libglib2.0-0 (>= 2.31.8), libgtk-3-0, libnspr4, libnss3 (>= 2:3.17.2), libpango-1.0-0 (>= 1.14.0), libx11-6, libxcb1, libxcomposite1, libxdamage1, libxext6, libxfixes3, libxkbcommon0, libxrandr2, xdg-utils
+Description: VOS Browser - Web Browser for VOS
+ Chromium-based VOS Browser packaged for VOS with Vietnamese and English locales.

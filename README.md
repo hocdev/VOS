@@ -25,15 +25,11 @@ ISO **VOS** (amd64) hỗ trợ chạy Live và cài đặt. VOS dùng nền Debi
 
 ## Build bằng GitHub Actions
 
-VOS Browser được build riêng trong repository `vos-browser`. Workflow ISO
-tải gói `.deb` và xác minh SHA-256 từ release có tag khớp
-[`live-build/vos-browser.version`](live-build/vos-browser.version). Các lần
-build lại ISO dùng cùng release và không biên dịch Chromium.
-
-Mặc định workflow đọc repository `<chủ sở hữu VOS>/vos-browser`. Đặt biến
-`VOS_BROWSER_REPOSITORY` nếu dùng repository khác. Với repository riêng
-tư, đặt secret `VOS_BROWSER_TOKEN` có quyền đọc release của repository đó.
-Release trình duyệt cần có trước lần chạy ISO đầu tiên.
+ISO mặc định tích hợp VOS Browser `6.0.1-m3+16vos7` có trong commit `6b6108eb`.
+Hai phần của bộ cài được lấy lại từ commit `d9632b62`.
+[`src/build-vos-browser.sh`](src/build-vos-browser.sh) ghép hai phần trong
+[`src/vos-browser/payload/`](src/vos-browser/payload/), xác minh SHA-256
+và đóng gói trình duyệt thành `.deb` để cài vào ISO.
 
 1. Khởi tạo git (nếu chưa có), commit toàn bộ repository và push lên GitHub (`main`).
 2. Vào tab **Actions** trên GitHub để theo dõi workflow **Build VOS ISO**. Khi chạy qua **Run workflow**, có thể nhập `release_tag` để tạo GitHub Release kèm tệp `.iso` và `.sha256`.
@@ -43,7 +39,7 @@ Release trình duyệt cần có trước lần chạy ISO đầu tiên.
 
 `apt update` tải danh mục từ `trixie`, `trixie-updates` và `trixie-security`. ISO dùng metapackage kernel `linux-image-amd64` của Debian và bảo vệ các gói VOS có cùng tên với gói Debian bằng APT pinning.
 
-Có thể đặt `INCLUDE_VOS_BROWSER=0` khi chạy `bash live-build/build.sh` trên WSL Debian 13 để tạo `out/vos-desktop-amd64-no-browser.iso` cho kiểm thử VirtualBox. Build trực tiếp mặc định yêu cầu gói trình duyệt đã xác minh. Trong GitHub Actions, đặt biến repository `INCLUDE_VOS_BROWSER=1` để bật trình duyệt.
+Có thể đặt `INCLUDE_VOS_BROWSER=0` khi chạy `bash live-build/build.sh` trên WSL Debian 13 để tạo `out/vos-desktop-amd64-no-browser.iso` cho kiểm thử VirtualBox. Trong GitHub Actions, đặt biến repository `INCLUDE_VOS_BROWSER=0` để bỏ trình duyệt khỏi ISO.
 
 ## Nâng cấp từ VOS Bookworm
 

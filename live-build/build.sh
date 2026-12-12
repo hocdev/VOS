@@ -6,20 +6,12 @@ WORK_DIR="${ROOT_DIR}/build"
 OUT_DIR="${ROOT_DIR}/out"
 REPO_DIR="${ROOT_DIR}/.lb-repo"
 CACHE_DIR="${ROOT_DIR}/.lb-cache"
-BROWSER_VERSION="$(cat "${ROOT_DIR}/live-build/vos-browser.version")"
-BROWSER_DEB="${WORK_DIR}/debs/vos-browser_${BROWSER_VERSION}_amd64.deb"
 
 INCLUDE_VOS_BROWSER=${INCLUDE_VOS_BROWSER:-1}
 case "$INCLUDE_VOS_BROWSER" in
     0|1) ;;
     *) echo "ERROR: INCLUDE_VOS_BROWSER must be 0 or 1." >&2; exit 1 ;;
 esac
-if [[ "$INCLUDE_VOS_BROWSER" == 1 ]] && { [[ ! -f "$BROWSER_DEB" ]] ||
-    [[ "$(dpkg-deb -f "$BROWSER_DEB" Package)" != vos-browser ]] ||
-    [[ "$(dpkg-deb -f "$BROWSER_DEB" Version)" != "$BROWSER_VERSION" ]]; }; then
-    echo "ERROR: Stage the VOS Browser release package before building the ISO. Expected $BROWSER_DEB" >&2
-    exit 1
-fi
 
 if ! splash_pkg_flags=$(pkg-config --cflags --libs cairo-xlib); then
     echo "ERROR: Install libcairo2-dev and libx11-dev to build vos-x11-splash." >&2
@@ -39,13 +31,16 @@ if compgen -G "${ROOT_DIR}/build/debs/*.deb" > /dev/null; then
         cp -f "$deb" "${REPO_DIR}/pool/main/"
     done
 fi
+rm -f -- "${REPO_DIR}"/pool/main/vos-browser_*.deb
 if ! compgen -G "${REPO_DIR}/pool/main/*.deb" > /dev/null; then
     echo "ERROR: No .deb packages found in repo/pool/main or build/debs" >&2
     exit 1
 fi
 
-if [[ "$INCLUDE_VOS_BROWSER" == 0 ]]; then
-    rm -f -- "${REPO_DIR}"/pool/main/vos-browser_*.deb
+if [[ "$INCLUDE_VOS_BROWSER" == 1 ]]; then
+    BROWSER_VERSION="$(sed -n 's/^Version: //p' "${ROOT_DIR}/src/vos-browser/DEBIAN/control")"
+    bash "${ROOT_DIR}/src/build-vos-browser.sh" "${REPO_DIR}/pool/main"
+    dpkg-deb --contents "${REPO_DIR}/pool/main/vos-browser_${BROWSER_VERSION}_amd64.deb" >/dev/null
 fi
 
 # Build APT repository metadata for local VOS packages
