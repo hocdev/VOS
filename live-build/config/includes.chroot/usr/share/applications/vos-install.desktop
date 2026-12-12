@@ -8,5 +8,5 @@ Exec=vos-launch-installer
 Icon=vos-installer
 Terminal=false
 Categories=GTK;System;
-StartupNotify=true
+StartupNotify=false
 StartupWMClass=Vos-installer

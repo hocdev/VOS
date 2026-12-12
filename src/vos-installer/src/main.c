@@ -346,7 +346,7 @@ static GtkWidget *load_scaled_image(const char *filename, int w, int h) {
 
 static GtkWidget *build_sidebar(AppState *app) {
     GtkWidget *side = gtk_box_new(GTK_ORIENTATION_VERTICAL, 8);
-    gtk_widget_set_size_request(side, 220, -1);
+    gtk_widget_set_size_request(side, 200, -1);
     gtk_style_context_add_class(gtk_widget_get_style_context(side), "vos-sidebar");
 
     GtkWidget *logo = gtk_image_new_from_icon_name("vos-installer", GTK_ICON_SIZE_DIALOG);
@@ -375,15 +375,15 @@ static GtkWidget *build_sidebar(AppState *app) {
 }
 
 static GtkWidget *build_welcome_page(AppState *app) {
-    GtkWidget *box = gtk_box_new(GTK_ORIENTATION_VERTICAL, 14);
-    gtk_container_set_border_width(GTK_CONTAINER(box), 24);
+    GtkWidget *box = gtk_box_new(GTK_ORIENTATION_VERTICAL, 10);
+    gtk_container_set_border_width(GTK_CONTAINER(box), 20);
 
     GtkWidget *hdr = gtk_label_new("Welcome to VOS Desktop Installer");
     gtk_style_context_add_class(gtk_widget_get_style_context(hdr), "page-title");
     gtk_widget_set_halign(hdr, GTK_ALIGN_START);
     gtk_box_pack_start(GTK_BOX(box), hdr, FALSE, FALSE, 0);
 
-    GtkWidget *banner = load_scaled_image("welcome.png", 460, 200);
+    GtkWidget *banner = load_scaled_image("welcome.png", 460, 150);
     gtk_box_pack_start(GTK_BOX(box), banner, FALSE, FALSE, 4);
 
     guint64 ram_mb = vos_installer_get_ram_mb();
@@ -565,12 +565,27 @@ static GtkWidget *build_done_page(AppState *app) {
     return box;
 }
 
+static gboolean draw_installer_background(GtkWidget *widget, cairo_t *cr, gpointer data) {
+    (void)data;
+    gtk_render_background(gtk_widget_get_style_context(widget), cr, 0, 0,
+                          gtk_widget_get_allocated_width(widget),
+                          gtk_widget_get_allocated_height(widget));
+    return FALSE;
+}
+
 int main(int argc, char **argv) {
     gtk_init(&argc, &argv);
 
     GtkCssProvider *css = gtk_css_provider_new();
     gtk_css_provider_load_from_data(
         css,
+        "window.vos-installer.csd:not(.maximized):not(.fullscreen):not(.tiled) decoration"
+        " { border-radius: 8px; }"
+        ".vos-installer-page-panel { background-color: @theme_bg_color; }"
+        "window.vos-installer.csd:not(.maximized):not(.fullscreen):not(.tiled) .vos-installer-page-panel"
+        " { border-bottom-right-radius: 8px; }"
+        "window.vos-installer.csd:not(.maximized):not(.fullscreen):not(.tiled) .vos-sidebar"
+        " { border-bottom-left-radius: 8px; }"
         ".vos-sidebar { background-color: #2c3133; padding: 20px 14px; }"
         ".sidebar-title { color: #ffffff; font-size: 16px; font-weight: bold; }"
         ".step-row { background-color: #363c3f; border-radius: 8px; padding: 10px 12px; }"
@@ -590,7 +605,30 @@ int main(int argc, char **argv) {
     app.window = gtk_window_new(GTK_WINDOW_TOPLEVEL);
     gtk_window_set_title(GTK_WINDOW(app.window), "VOS Desktop Installer");
     gtk_window_set_icon_from_file(GTK_WINDOW(app.window), INSTALLER_ICON, NULL);
-    gtk_window_set_default_size(GTK_WINDOW(app.window), 780, 560);
+    gboolean rounded = gdk_screen_is_composited(gtk_widget_get_screen(app.window));
+    if (rounded) {
+        GtkWidget *header = gtk_header_bar_new();
+        gtk_header_bar_set_title(GTK_HEADER_BAR(header), gtk_window_get_title(GTK_WINDOW(app.window)));
+        gtk_header_bar_set_show_close_button(GTK_HEADER_BAR(header), TRUE);
+        gtk_window_set_titlebar(GTK_WINDOW(app.window), header);
+        gtk_style_context_add_class(gtk_widget_get_style_context(app.window), "vos-installer");
+        gtk_widget_set_app_paintable(app.window, TRUE);
+    }
+    GdkDisplay *display = gtk_widget_get_display(app.window);
+    GdkMonitor *monitor = gdk_display_get_primary_monitor(display);
+    if (!monitor)
+        monitor = gdk_display_get_monitor(display, 0);
+
+    int width = 740;
+    int height = 490;
+    if (monitor) {
+        GdkRectangle workarea;
+        gdk_monitor_get_workarea(monitor, &workarea);
+        /* Leave room for decorations and Mutter's automatic maximization threshold. */
+        width = MIN(width, workarea.width * 88 / 100);
+        height = MIN(height, workarea.height * 76 / 100);
+    }
+    gtk_window_set_default_size(GTK_WINDOW(app.window), width, height);
     gtk_window_set_position(GTK_WINDOW(app.window), GTK_WIN_POS_CENTER);
     g_signal_connect(app.window, "destroy", G_CALLBACK(gtk_main_quit), NULL);
     g_signal_connect(app.window, "delete-event", G_CALLBACK(on_window_delete), &app);
@@ -600,12 +638,27 @@ int main(int argc, char **argv) {
     gtk_box_pack_start(GTK_BOX(root), build_sidebar(&app), FALSE, FALSE, 0);
 
     app.stack = gtk_stack_new();
+    gtk_stack_set_vhomogeneous(GTK_STACK(app.stack), FALSE);
     gtk_stack_set_transition_type(GTK_STACK(app.stack), GTK_STACK_TRANSITION_TYPE_SLIDE_LEFT_RIGHT);
     gtk_stack_add_named(GTK_STACK(app.stack), build_welcome_page(&app), "welcome");
     gtk_stack_add_named(GTK_STACK(app.stack), build_setup_page(&app), "setup");
     gtk_stack_add_named(GTK_STACK(app.stack), build_install_page(&app), "install");
     gtk_stack_add_named(GTK_STACK(app.stack), build_done_page(&app), "done");
-    gtk_box_pack_start(GTK_BOX(root), app.stack, TRUE, TRUE, 0);
+    GtkWidget *pages = gtk_scrolled_window_new(NULL, NULL);
+    gtk_scrolled_window_set_policy(GTK_SCROLLED_WINDOW(pages),
+                                   GTK_POLICY_AUTOMATIC, GTK_POLICY_AUTOMATIC);
+    gtk_container_add(GTK_CONTAINER(pages), app.stack);
+    if (rounded) {
+        GtkWidget *panel = gtk_box_new(GTK_ORIENTATION_VERTICAL, 0);
+        gtk_style_context_add_class(gtk_widget_get_style_context(panel), "vos-installer-page-panel");
+        g_signal_connect(panel, "draw", G_CALLBACK(draw_installer_background), NULL);
+        /* Keep the viewport's own window above the rounded edge. */
+        gtk_widget_set_margin_bottom(pages, 8);
+        gtk_box_pack_start(GTK_BOX(panel), pages, TRUE, TRUE, 0);
+        gtk_box_pack_start(GTK_BOX(root), panel, TRUE, TRUE, 0);
+    } else {
+        gtk_box_pack_start(GTK_BOX(root), pages, TRUE, TRUE, 0);
+    }
 
     set_active_step(&app, 0);
     gtk_widget_show_all(app.window);
