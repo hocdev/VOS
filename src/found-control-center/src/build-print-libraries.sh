@@ -9,6 +9,13 @@ cd "$work"
 sources=$(cd "$(dirname "$0")/printing" && pwd)
 cp -a "$sources/libcupsfilters-2.0.0" "$sources/libppd-2.1.1" .
 
+# Git checkout timestamps can trigger Automake's regeneration rules.
+# Both snapshots ship generated files. Refresh them in dependency order.
+for source in libcupsfilters-2.0.0 libppd-2.1.1; do
+    touch "$source/aclocal.m4"
+    touch "$source/configure" "$source/config.h.in" "$source/Makefile.in"
+done
+
 # Bookworm ships libcupsfilters 1.x. Link the newer printing libraries
 # into Found Control Center so legacy PPD handling does not change other apps.
 (
