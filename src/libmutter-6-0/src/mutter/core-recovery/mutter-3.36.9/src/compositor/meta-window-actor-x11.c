@@ -828,7 +828,7 @@ scan_visible_region (guchar         *mask_data,
           for (x = rect.x; x < (rect.x + rect.width); x++)
             {
               int x2 = x;
-              while (mask_data[y * stride + x2] == 255 && x2 < (rect.x + rect.width))
+              while (x2 < rect.x + rect.width && mask_data[y * stride + x2] == 255)
                 x2++;
 
               if (x2 > x)
@@ -926,6 +926,7 @@ build_and_scan_frame_mask (MetaWindowActorX11    *actor_x11,
       cairo_rectangle_int_t rect = { 0, 0, tex_width, tex_height };
       cairo_rectangle_int_t client_area;
       cairo_rectangle_int_t frame_rect;
+      cairo_rectangle_int_t affected;
 
       /* If we update the shape regardless of the frozen state of the actor,
        * as with Xwayland to avoid the black shadow effect, we ought to base
@@ -948,19 +949,36 @@ build_and_scan_frame_mask (MetaWindowActorX11    *actor_x11,
       frame_paint_region = cairo_region_create_rectangle (&rect);
       cairo_region_subtract_rectangle (frame_paint_region, &client_area);
 
+      cairo_save (cr);
       gdk_cairo_region (cr, frame_paint_region);
       cairo_clip (cr);
 
       meta_frame_get_mask (window->frame, &frame_rect, cr);
+      cairo_restore (cr);
 
       cairo_surface_flush (image);
       scanned_region = scan_visible_region (mask_data, stride, frame_paint_region);
       cairo_region_union (shape_region, scanned_region);
       cairo_region_destroy (scanned_region);
       cairo_region_destroy (frame_paint_region);
+
+      if (meta_ui_frame_mask_terminal_corners (window->frame->ui_frame, cr, &affected))
+        {
+          cairo_region_t *scan_area = cairo_region_create_rectangle (&affected);
+
+          /* Fractional edge pixels must use the blended texture pass. */
+          cairo_region_intersect_rectangle (scan_area, &rect);
+          cairo_surface_flush (image);
+          scanned_region = scan_visible_region (mask_data, stride, scan_area);
+          cairo_region_subtract (shape_region, scan_area);
+          cairo_region_union (shape_region, scanned_region);
+          cairo_region_destroy (scanned_region);
+          cairo_region_destroy (scan_area);
+        }
     }
 
   cairo_destroy (cr);
+  cairo_surface_flush (image);
   cairo_surface_destroy (image);
 
   mask_texture = cogl_texture_2d_new_from_data (ctx, tex_width, tex_height,

@@ -21,6 +21,7 @@ fi
 echo "=== Configuring VOS ==="
 ldconfig
 chmod 0755 /usr/bin/vos-launch-installer
+install -m 0644 /usr/share/icons/Found/places/48/start-here.svg /etc/skel/.face
 
 echo "=== Verifying VOS Mutter 3.36 ==="
 for mp in mutter mutter-common libmutter-6-0 gir1.2-mutter-6; do

@@ -134,6 +134,9 @@ void meta_ui_frame_get_borders (MetaUIFrame      *frame,
                                 MetaFrameBorders *borders);
 
 cairo_region_t * meta_ui_frame_get_bounds (MetaUIFrame *frame);
+gboolean meta_ui_frame_mask_terminal_corners (MetaUIFrame *frame,
+                                             cairo_t     *cr,
+                                             cairo_rectangle_int_t *affected);
 
 void meta_ui_frame_get_mask (MetaUIFrame           *frame,
                              cairo_rectangle_int_t *frame_rect,

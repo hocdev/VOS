@@ -56,11 +56,30 @@ class GroupedManager:
         self.listBox.set_property("selection-mode",False)
 
         self.body.add(self.listBox)
-        window.add(self.body)
+        if window.get_screen().is_composited():
+            header = Gtk.HeaderBar(title=window.get_title(), show_close_button=True)
+            window.set_titlebar(header)
+            window.get_style_context().add_class("traygroup-window")
+            window.set_app_paintable(True)
+
+            content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+            content.get_style_context().add_class("traygroup-body")
+            content.connect("draw", self.draw_background)
+            self.body.set_margin_bottom(8)
+            content.pack_start(self.body, True, True, 0)
+            window.add(content)
+        else:
+            window.add(self.body)
 
         self._load()
         window.show_all()
         Gtk.main()
+
+    @staticmethod
+    def draw_background(widget, cr):
+        Gtk.render_background(widget.get_style_context(), cr, 0, 0,
+                              widget.get_allocated_width(), widget.get_allocated_height())
+        return False
 
     def _load(self):
 

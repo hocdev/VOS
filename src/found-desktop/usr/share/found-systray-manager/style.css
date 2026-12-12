@@ -1,4 +1,13 @@
 /*cdos-settings:TrayGroup*/
+.traygroup-window.csd:not(.maximized):not(.fullscreen):not(.tiled) decoration {
+    border-radius: 8px;
+}
+.traygroup-body {
+    background-color: @theme_base_color;
+}
+.traygroup-window.csd:not(.maximized):not(.fullscreen):not(.tiled) .traygroup-body {
+    border-radius: 0 0 8px 8px;
+}
 .traygroup-box{
     
 }

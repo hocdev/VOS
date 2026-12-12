@@ -701,12 +701,73 @@ get_visible_region (MetaUIFrame       *frame,
   return visible_region;
 }
 
+static gboolean
+terminal_corners_enabled (MetaUIFrame *frame)
+{
+  MetaWindow *window = frame->meta_window;
+
+  return !window->maximized_horizontally && !window->maximized_vertically &&
+         !window->fullscreen && window->tile_mode == META_TILE_NONE &&
+         g_strcmp0 (meta_window_get_wm_class (window), "Gnome-terminal") == 0;
+}
+
 cairo_region_t *
 meta_ui_frame_get_bounds (MetaUIFrame *frame)
 {
   MetaFrameGeometry fgeom;
+
   meta_ui_frame_calc_geometry (frame, &fgeom);
+  if (terminal_corners_enabled (frame))
+    {
+      fgeom.bottom_left_corner_rounded_radius = fgeom.top_left_corner_rounded_radius;
+      fgeom.bottom_right_corner_rounded_radius = fgeom.top_right_corner_rounded_radius;
+    }
   return get_visible_region (frame, &fgeom);
+}
+
+gboolean
+meta_ui_frame_mask_terminal_corners (MetaUIFrame           *frame,
+                                     cairo_t               *cr,
+                                     cairo_rectangle_int_t *affected)
+{
+  MetaFrameGeometry fgeom;
+  cairo_rectangle_int_t rect;
+  double left, right, bottom, radius;
+
+  if (!terminal_corners_enabled (frame))
+    return FALSE;
+
+  meta_ui_frame_calc_geometry (frame, &fgeom);
+  get_visible_frame_rect (&fgeom, &rect);
+  left = rect.x;
+  right = rect.x + rect.width;
+  bottom = rect.y + rect.height;
+
+  cairo_save (cr);
+  cairo_set_operator (cr, CAIRO_OPERATOR_DEST_OUT);
+  cairo_set_source_rgba (cr, 0, 0, 0, 1);
+  cairo_set_antialias (cr, CAIRO_ANTIALIAS_BEST);
+
+  radius = fgeom.top_left_corner_rounded_radius;
+  cairo_move_to (cr, left, bottom);
+  cairo_line_to (cr, left, bottom - radius);
+  cairo_arc_negative (cr, left + radius, bottom - radius, radius, G_PI, G_PI_2);
+  cairo_close_path (cr);
+
+  radius = fgeom.top_right_corner_rounded_radius;
+  cairo_move_to (cr, right, bottom);
+  cairo_line_to (cr, right - radius, bottom);
+  cairo_arc_negative (cr, right - radius, bottom - radius, radius, G_PI_2, 0);
+  cairo_close_path (cr);
+
+  cairo_fill (cr);
+  cairo_restore (cr);
+
+  *affected = rect;
+  affected->height = MAX (fgeom.top_left_corner_rounded_radius,
+                          fgeom.top_right_corner_rounded_radius);
+  affected->y = bottom - affected->height;
+  return TRUE;
 }
 
 void
