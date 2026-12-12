@@ -113,6 +113,16 @@ build_pkg_archive() (
   # Exclude any Chinese catalogs from the packaged desktop.
   rm -f "$stage"/usr/share/locale/zh{,_*}/LC_MESSAGES/*.mo
   case "$name" in
+    vos-appstore)
+      mkdir -p "$stage/usr/bin"
+      g++ -std=c++17 -O2 -fPIC -fstack-protector-strong \
+        $(pkg-config --cflags Qt5Widgets sqlite3) "$src_dir/main.cpp" \
+        $(pkg-config --libs Qt5Widgets sqlite3) -o "$stage/usr/bin/vos-appstore" || return 1
+      mkdir -p "$stage/usr/libexec"
+      g++ -std=c++17 -O2 -fstack-protector-strong "$src_dir/action.cpp" \
+        -o "$stage/usr/libexec/vos-appstore-action" || return 1
+      rm -f "$stage/main.cpp" "$stage/action.cpp"
+      ;;
     found-control-center)
       bash "$src_dir/src/build.sh" "$stage/usr/bin/found-control-center" \
         "$desktop_compat_libdir" "$desktop_compat_libdir" || return 1
@@ -377,7 +387,7 @@ build_pkg_from_src "found-control-center"       "found-control-center_1_3.38.5-m
 build_pkg_from_src "nemo"                       "nemo_4.8.6-m262+1vos5_amd64.deb"
 build_pkg_from_src "found-icon-theme-dark"      "found-icon-theme-dark_4.0.6-m10+1vos5_all.deb"
 build_pkg_from_src "vos-installer"              "vos-installer_1.0.0+1vos6_amd64.deb"
-build_pkg_from_src "vos-appstore"               "vos-appstore_2.0+vos4_amd64.deb"
+build_pkg_from_src "vos-appstore"               "vos-appstore_2.1+vos2_amd64.deb"
 build_cached_debs fcitx5 bash "$SRC_ROOT/build-fcitx5.sh" -- \
   fcitx fcitx-components build-fcitx5.sh
 
