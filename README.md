@@ -43,13 +43,13 @@ Release trình duyệt cần có trước lần chạy ISO đầu tiên.
 
 `apt update` tải danh mục từ `trixie`, `trixie-updates` và `trixie-security`. ISO dùng metapackage kernel `linux-image-amd64` của Debian và bảo vệ các gói VOS có cùng tên với gói Debian bằng APT pinning.
 
-Có thể đặt `INCLUDE_VOS_BROWSER=0` khi chạy `bash live-build/build.sh` trên WSL Debian 13 để tạo `out/vos-desktop-amd64-no-browser.iso` cho kiểm thử VirtualBox. Build phát hành mặc định yêu cầu gói trình duyệt đã xác minh.
+Có thể đặt `INCLUDE_VOS_BROWSER=0` khi chạy `bash live-build/build.sh` trên WSL Debian 13 để tạo `out/vos-desktop-amd64-no-browser.iso` cho kiểm thử VirtualBox. Build trực tiếp mặc định yêu cầu gói trình duyệt đã xác minh. Trong GitHub Actions, đặt biến repository `INCLUDE_VOS_BROWSER=1` để bật trình duyệt.
 
 ## Nâng cấp từ VOS Bookworm
 
 Đường nâng cấp tại chỗ cần bộ gói VOS được build cho Trixie, kể cả các gói có cùng số phiên bản. Trên VM thử nghiệm, cần bỏ nguồn và pin Trixie chỉ dành cho kernel của bản cũ, chuyển APT sang các suite Trixie và cài lại bộ gói VOS cùng lần nâng cấp. Gói `desktop-base` của bản cũ được giữ để bảo vệ giao diện. Khi nâng gói này, cần áp dụng lại hình nền và chủ đề khởi động của VOS.
 
-Với cài đặt UEFI dùng đường dẫn dự phòng `EFI/BOOT/BOOTX64.EFI`, cần cài lại GRUB vào phân vùng EFI đã gắn và chạy `update-grub` sau khi nâng cấp gói. Lượt thử trên VirtualBox đã cần bước này để khởi động lại từ ổ đĩa.
+Với cài đặt UEFI dùng đường dẫn dự phòng `EFI/BOOT/BOOTX64.EFI`, gói `vos-installer` cập nhật shim và GRUB đã ký, sau đó chạy `update-grub`. Phân vùng EFI phải được gắn tại `/boot/efi`. Gói chỉ làm mới đường dẫn dự phòng khi cấu hình GRUB tại đó trỏ tới hệ thống VOS đang nâng cấp. Các lần cập nhật gói shim hoặc GRUB đã ký cũng kích hoạt bước này.
 
 ## Bộ gõ
 

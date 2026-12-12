@@ -396,7 +396,7 @@ gboolean vos_installer_run(const InstallConfig *cfg,
     /* 9. Install GRUB2 bootloader */
     if (uefi) {
         cmd = g_strdup(
-            "chroot " TARGET_MOUNT " grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=VOS --recheck --removable && "
+            "chroot " TARGET_MOUNT " /usr/libexec/vos-install-grub-efi && "
             "chroot " TARGET_MOUNT " grub-mkconfig -o /boot/grub/grub.cfg");
     } else {
         cmd = g_strdup_printf(

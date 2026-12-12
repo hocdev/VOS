@@ -19,6 +19,8 @@ concurrency:
 jobs:
   build-iso:
     runs-on: ubuntu-latest
+    env:
+      INCLUDE_VOS_BROWSER: ${{ vars.INCLUDE_VOS_BROWSER == '1' && '1' || '0' }}
     permissions:
       contents: read
       actions: write
@@ -35,6 +37,7 @@ jobs:
           persist-credentials: false
 
       - name: Download pinned VOS Browser release
+        if: env.INCLUDE_VOS_BROWSER == '1'
         env:
           VOS_BROWSER_REPOSITORY: ${{ vars.VOS_BROWSER_REPOSITORY }}
           GH_TOKEN: ${{ secrets.VOS_BROWSER_TOKEN || github.token }}
@@ -102,6 +105,7 @@ jobs:
           key: ${{ steps.vos-debs.outputs.cache-primary-key }}
 
       - name: Stage VOS Browser before building the ISO
+        if: env.INCLUDE_VOS_BROWSER == '1'
         run: |
           version=$(cat live-build/vos-browser.version)
           package="vos-browser_${version}_amd64.deb"
@@ -110,7 +114,7 @@ jobs:
       - name: Build VOS Live ISO
         run: |
           chmod +x live-build/build.sh
-          docker run --privileged --rm \
+          docker run --privileged --rm -e INCLUDE_VOS_BROWSER \
             -v "${{ github.workspace }}:/work" \
             -w /work \
             debian:trixie \
@@ -226,7 +230,7 @@ jobs:
 
       - name: Check ISO checksum
         working-directory: out
-        run: sha256sum --check vos-desktop-amd64.iso.sha256
+        run: sha256sum --check ./*.iso.sha256
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2

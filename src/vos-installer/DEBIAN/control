@@ -1,11 +1,11 @@
 Package: vos-installer
-Version: 1.0.0+1vos5
+Version: 1.0.0+1vos6
 Architecture: amd64
 Maintainer: VOS OS Team <maintainers@vos-os.local>
 Installed-Size: 512
 Section: admin
 Priority: optional
-Depends: libc6 (>= 2.34), libglib2.0-0 (>= 2.74), libgtk-3-0 (>= 3.24), parted, dosfstools, e2fsprogs, squashfs-tools, grub-pc-bin | grub-efi-amd64-bin, efibootmgr, util-linux, polkitd, pkexec
+Depends: libc6 (>= 2.34), libglib2.0-0 (>= 2.74), libgtk-3-0 (>= 3.24), parted, dosfstools, e2fsprogs, squashfs-tools, grub2-common, grub-pc-bin, grub-efi-amd64-bin, grub-efi-amd64-signed, shim-signed, efibootmgr, util-linux, polkitd, pkexec
 Replaces: calamares, calamares-settings-debian
 Conflicts: calamares
 Description: VOS Desktop System Installer

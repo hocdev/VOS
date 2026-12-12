@@ -1,0 +1,29 @@
+#!/bin/sh
+set -eu
+
+case "$1" in
+    configure|triggered) ;;
+    *) exit 0 ;;
+esac
+
+# Only refresh an existing VOS fallback installation. The live ISO and
+# installs using a different EFI boot entry have no VOS fallback to update.
+grep -qx 'DISTRIB_ID=VOS' /etc/lsb-release 2>/dev/null || exit 0
+awk '$1 !~ /^#/ && $2 == "/boot/efi" && $3 == "vfat" { found = 1 } END { exit !found }' /etc/fstab || exit 0
+
+if ! mountpoint -q /boot/efi; then
+    echo "vos-installer: mount /boot/efi before configuring the EFI bootloader." >&2
+    exit 1
+fi
+
+fallback=/boot/efi/EFI/BOOT
+[ -f "$fallback/BOOTX64.EFI" ] && [ -f "$fallback/grub.cfg" ] || exit 0
+boot_uuid=$(grub-probe --target=fs_uuid /boot/grub)
+# The signed GRUB stub identifies the filesystem that owns this fallback.
+awk -v uuid="$boot_uuid" '
+    $1 == "search.fs_uuid" && $2 == uuid { found = 1 }
+    END { exit !found }
+' "$fallback/grub.cfg" || exit 0
+
+/usr/libexec/vos-install-grub-efi
+update-grub
