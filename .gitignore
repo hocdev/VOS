@@ -12,7 +12,7 @@
 *.sha256
 *.deb
 !/repo/pool/main/*.deb
-!/deploy/linux.hocdev.com/downloads/*.deb
+/deploy/
 /new
 /src/nfs-appstore-original/
 /src/found-desktop/taskbar/*.o

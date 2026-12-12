@@ -9,7 +9,7 @@ import apt
 import gi
 
 gi.require_version("Gtk", "3.0")
-from gi.repository import GdkPixbuf, GLib, Gtk
+from gi.repository import Gdk, GdkPixbuf, GLib, Gtk, Pango
 
 
 CATALOGUE = Path("/usr/share/vos-appstore/catalog.db")
@@ -21,14 +21,36 @@ FEATURED = {
     "geany": "Geany",
     "filezilla": "FileZilla",
 }
-CATEGORIES = (
-    "All",
-    "Internet",
-    "Office",
-    "Graphics",
-    "Multimedia",
-    "Development",
+NAVIGATION = (
+    ("Khám phá", "featured"),
+    ("Ứng dụng thiết yếu", "essentials"),
+    ("Văn phòng", "office"),
+    ("Tất cả ứng dụng", "all"),
+    ("Đã cài đặt", "installed"),
 )
+
+STYLES = b"""
+window { background: #f5f7fb; }
+.app-sidebar { background: #ffffff; border-right: 1px solid #e4e9f2; }
+.sidebar-title { color: #142440; font-size: 17px; font-weight: 700; }
+.nav-button { border: 0; border-radius: 8px; background: transparent; color: #46566f;
+              padding: 10px 14px; box-shadow: none; }
+.nav-button:hover { background: #edf4ff; }
+.nav-button.active { background: #e5f0ff; color: #0767d9; font-weight: 700; }
+.content { background: #f7f9fc; }
+.banner { background: #1674e8; border-radius: 12px; color: white; }
+.banner-title { font-size: 23px; font-weight: 700; color: white; }
+.banner-subtitle { font-size: 13px; color: #e6f1ff; }
+.section-title { font-size: 17px; font-weight: 700; color: #17243c; }
+.app-card { background: white; border: 1px solid #e7ecf4; border-radius: 10px; }
+.card-title { font-size: 14px; font-weight: 700; color: #17243c; }
+.card-description { font-size: 11px; color: #6c7890; }
+.category-label { color: #2471cf; font-size: 11px; }
+.install-button { color: white; background: #087aff; border: 0; border-radius: 6px;
+                  min-width: 66px; min-height: 30px; box-shadow: none; }
+.install-button:hover { background: #0067dc; }
+.status-bar { background: white; border-top: 1px solid #e4e9f2; color: #68758c; }
+"""
 
 
 def category_for(section):
@@ -56,50 +78,83 @@ def category_for(section):
 class AppStore(Gtk.Window):
     def __init__(self):
         super().__init__(title="VOS App Store")
-        self.set_default_size(980, 680)
+        self.set_default_size(1050, 710)
+        self.set_size_request(780, 550)
+        styles = Gtk.CssProvider()
+        styles.load_from_data(STYLES)
+        Gtk.StyleContext.add_provider_for_screen(
+            Gdk.Screen.get_default(), styles, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION
+        )
         self.cache = apt.Cache()
         self.entries = self.load_entries()
         self.search_timer = None
         self.install_process = None
+        self.current_page = "featured"
+        self.nav_buttons = {}
 
         header = Gtk.HeaderBar(title="VOS App Store")
         header.set_show_close_button(True)
         self.set_titlebar(header)
 
+        self.search = Gtk.SearchEntry()
+        self.search.set_placeholder_text("Tìm ứng dụng")
+        self.search.set_size_request(290, -1)
+        self.search.connect("search-changed", self.schedule_render)
+        header.pack_start(self.search)
+
         refresh = Gtk.Button.new_from_icon_name("view-refresh-symbolic", Gtk.IconSize.BUTTON)
-        refresh.set_tooltip_text("Refresh installed applications")
+        refresh.set_tooltip_text("Làm mới trạng thái ứng dụng")
         refresh.connect("clicked", self.refresh)
         header.pack_end(refresh)
 
-        body = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
-        body.set_border_width(18)
-        self.add(body)
+        outer = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        self.add(outer)
+        body = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL)
+        outer.pack_start(body, True, True, 0)
 
-        self.search = Gtk.SearchEntry()
-        self.search.set_placeholder_text("Search applications")
-        self.search.connect("search-changed", self.schedule_render)
-        body.pack_start(self.search, False, False, 0)
+        sidebar = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+        sidebar.set_size_request(205, -1)
+        sidebar.set_border_width(16)
+        sidebar.get_style_context().add_class("app-sidebar")
+        body.pack_start(sidebar, False, False, 0)
+        identity = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
+        icon = Gtk.Image.new_from_file("/usr/share/vos-appstore/icon.png")
+        identity.pack_start(icon, False, False, 0)
+        title = Gtk.Label(label="Ứng dụng VOS", xalign=0)
+        title.get_style_context().add_class("sidebar-title")
+        identity.pack_start(title, True, True, 0)
+        sidebar.pack_start(identity, False, False, 20)
 
-        self.categories = Gtk.ComboBoxText()
-        available = {entry[3] for entry in self.entries}
-        for name in CATEGORIES:
-            if name != "All" and name not in available:
-                continue
-            self.categories.append_text(name)
-        self.categories.set_active(0)
-        self.categories.connect("changed", self.render)
-        body.pack_start(self.categories, False, False, 0)
+        for label, page in NAVIGATION:
+            button = Gtk.Button(label=label)
+            button.set_halign(Gtk.Align.FILL)
+            button.get_child().set_xalign(0)
+            button.get_style_context().add_class("nav-button")
+            button.connect("clicked", self.select_page, page)
+            sidebar.pack_start(button, False, False, 0)
+            self.nav_buttons[page] = button
+
+        spacer = Gtk.Box()
+        sidebar.pack_start(spacer, True, True, 0)
+        sidebar.pack_start(Gtk.Separator(), False, False, 2)
+        side_status = Gtk.Label(label="Quản lý bằng APT", xalign=0)
+        side_status.get_style_context().add_class("card-description")
+        sidebar.pack_start(side_status, False, False, 0)
 
         scroll = Gtk.ScrolledWindow()
         scroll.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
+        scroll.get_style_context().add_class("content")
         body.pack_start(scroll, True, True, 0)
+        self.content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=18)
+        self.content.set_border_width(24)
+        scroll.add(self.content)
 
-        self.list_box = Gtk.ListBox()
-        self.list_box.set_selection_mode(Gtk.SelectionMode.NONE)
-        scroll.add(self.list_box)
-
+        status_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL)
+        status_box.set_border_width(10)
+        status_box.get_style_context().add_class("status-bar")
         self.status = Gtk.Label(xalign=0)
-        body.pack_start(self.status, False, False, 0)
+        status_box.pack_start(self.status, True, True, 0)
+        outer.pack_end(status_box, False, False, 0)
         self.render()
 
     def load_entries(self):
@@ -136,47 +191,104 @@ class AppStore(Gtk.Window):
 
     def matching_entries(self):
         query = self.search.get_text().strip().casefold()
-        category = self.categories.get_active_text()
-        return [
-            entry
-            for entry in self.entries
-            if (category == "All" or entry[3] == category)
-            and (not query or query in entry[0].casefold() or query in entry[1].casefold())
-        ]
+        entries = self.entries
+        if self.current_page == "essentials":
+            entries = [item for item in entries if item[0] in {"libreoffice-writer", "vlc", "filezilla"}]
+        elif self.current_page == "office":
+            entries = [item for item in entries if item[3] == "Office"]
+        elif self.current_page == "installed":
+            entries = [item for item in entries if self.cache[item[0]].is_installed]
+        return [item for item in entries if not query or query in item[0].casefold() or query in item[1].casefold()]
+
+    def select_page(self, _button, page):
+        self.current_page = page
+        self.render()
+
+    def make_card(self, entry):
+        package_name, title, summary, category = entry
+        card = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
+        card.set_border_width(14)
+        card.get_style_context().add_class("app-card")
+        icon_path = f"/usr/share/vos-appstore/icons/{package_name}.png"
+        icon = GdkPixbuf.Pixbuf.new_from_file_at_scale(icon_path, 54, 54, True)
+        card.pack_start(Gtk.Image.new_from_pixbuf(icon), False, False, 0)
+
+        labels = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
+        name_label = Gtk.Label(label=title, xalign=0)
+        name_label.get_style_context().add_class("card-title")
+        labels.pack_start(name_label, False, False, 0)
+        description = Gtk.Label(label=summary, xalign=0)
+        description.set_ellipsize(Pango.EllipsizeMode.END)
+        description.set_max_width_chars(28)
+        description.get_style_context().add_class("card-description")
+        labels.pack_start(description, False, False, 0)
+        category_label = Gtk.Label(label=category, xalign=0)
+        category_label.get_style_context().add_class("category-label")
+        labels.pack_start(category_label, False, False, 0)
+        card.pack_start(labels, True, True, 0)
+
+        installed = self.cache[package_name].is_installed
+        action = Gtk.Button(label="Đã cài" if installed else "Cài đặt")
+        action.set_valign(Gtk.Align.CENTER)
+        action.set_sensitive(not installed and self.install_process is None)
+        if not installed:
+            action.get_style_context().add_class("install-button")
+            action.connect("clicked", self.install, package_name)
+        card.pack_end(action, False, False, 0)
+        return card
 
     def render(self, *_args):
         self.search_timer = None
-        for row in self.list_box.get_children():
-            self.list_box.remove(row)
+        for child in self.content.get_children():
+            self.content.remove(child)
+        for page, button in self.nav_buttons.items():
+            context = button.get_style_context()
+            if page == self.current_page:
+                context.add_class("active")
+            else:
+                context.remove_class("active")
+
+        if self.current_page == "featured" and not self.search.get_text().strip():
+            banner = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=22)
+            banner.set_size_request(-1, 165)
+            banner.set_border_width(22)
+            banner.get_style_context().add_class("banner")
+            banner_texts = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=9)
+            banner_texts.set_valign(Gtk.Align.CENTER)
+            banner_title = Gtk.Label(label="LibreOffice Writer", xalign=0)
+            banner_title.get_style_context().add_class("banner-title")
+            banner_texts.pack_start(banner_title, False, False, 0)
+            banner_text = Gtk.Label(label="Soạn thảo tài liệu và làm việc hiệu quả trên VOS.", xalign=0)
+            banner_text.set_line_wrap(True)
+            banner_text.get_style_context().add_class("banner-subtitle")
+            banner_texts.pack_start(banner_text, False, False, 0)
+            banner.pack_start(banner_texts, True, True, 0)
+            feature_icon = GdkPixbuf.Pixbuf.new_from_file_at_scale(
+                "/usr/share/vos-appstore/icons/libreoffice-writer.png", 100, 100, True
+            )
+            banner.pack_end(Gtk.Image.new_from_pixbuf(feature_icon), False, False, 0)
+            self.content.pack_start(banner, False, False, 0)
 
         matches = self.matching_entries()
-        for package_name, title, summary, _category in matches:
-            row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=16)
-            row.set_border_width(12)
+        titles = dict((page, label) for label, page in NAVIGATION)
+        heading = Gtk.Label(label="Ứng dụng nổi bật" if self.current_page == "featured" else titles[self.current_page], xalign=0)
+        heading.get_style_context().add_class("section-title")
+        self.content.pack_start(heading, False, False, 0)
 
-            icon_path = f"/usr/share/vos-appstore/icons/{package_name}.png"
-            icon = GdkPixbuf.Pixbuf.new_from_file_at_scale(icon_path, 48, 48, True)
-            row.pack_start(Gtk.Image.new_from_pixbuf(icon), False, False, 0)
+        if matches:
+            grid = Gtk.Grid()
+            grid.set_row_spacing(14)
+            grid.set_column_spacing(14)
+            grid.set_column_homogeneous(True)
+            for index, entry in enumerate(matches):
+                grid.attach(self.make_card(entry), index % 2, index // 2, 1, 1)
+            self.content.pack_start(grid, False, False, 0)
+        else:
+            empty = Gtk.Label(label="Không tìm thấy ứng dụng phù hợp.", xalign=0)
+            self.content.pack_start(empty, False, False, 0)
 
-            labels = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
-            name_label = Gtk.Label(label=title, xalign=0)
-            name_label.get_style_context().add_class("heading")
-            labels.pack_start(name_label, False, False, 0)
-            summary_label = Gtk.Label(label=f"{package_name} · {summary}", xalign=0)
-            summary_label.set_ellipsize(3)
-            labels.pack_start(summary_label, False, False, 0)
-            row.pack_start(labels, True, True, 0)
-
-            installed = self.cache[package_name].is_installed
-            action = Gtk.Button(label="Installed" if installed else "Install")
-            action.set_sensitive(not installed and self.install_process is None)
-            if not installed:
-                action.connect("clicked", self.install, package_name)
-            row.pack_end(action, False, False, 0)
-            self.list_box.add(row)
-
-        self.list_box.show_all()
-        self.status.set_text(f"{len(matches)} applications")
+        self.content.show_all()
+        self.status.set_text(f"{len(matches)} ứng dụng")
         return False
 
     def refresh(self, *_args):
@@ -189,7 +301,7 @@ class AppStore(Gtk.Window):
             flags=0,
             message_type=Gtk.MessageType.QUESTION,
             buttons=Gtk.ButtonsType.OK_CANCEL,
-            text=f"Install {package_name}?",
+            text=f"Cài đặt {package_name}?",
         )
         accepted = dialog.run() == Gtk.ResponseType.OK
         dialog.destroy()
@@ -203,7 +315,7 @@ class AppStore(Gtk.Window):
             stderr=subprocess.DEVNULL,
         )
         self.render()
-        self.status.set_text(f"Installing {package_name}…")
+        self.status.set_text(f"Đang cài đặt {package_name}…")
         GLib.timeout_add(500, self.check_install, package_name)
 
     def check_install(self, package_name):
@@ -214,9 +326,9 @@ class AppStore(Gtk.Window):
         self.cache.open()
         self.render()
         if result != 0:
-            self.status.set_text(f"Installation failed for {package_name}")
+            self.status.set_text(f"Không cài đặt được {package_name}")
         else:
-            self.status.set_text(f"Installed {package_name}")
+            self.status.set_text(f"Đã cài đặt {package_name}")
         return False
 
 
