@@ -101,6 +101,14 @@ headerbar button.titlebutton.minimize,
     padding: 7px;
 }
 
+headerbar.nemo-window-headerbar button.titlebutton {
+    min-width: 32px;
+    padding-left: 2px;
+    padding-right: 2px;
+    margin-left: 2px;
+    margin-right: 2px;
+}
+
 .titlebar button.titlebutton.close
 {
     margin-right: 1px;

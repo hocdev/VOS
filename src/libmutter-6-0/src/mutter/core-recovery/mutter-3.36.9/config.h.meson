@@ -33,6 +33,7 @@
 
 /* Building with libwacom for advanced tablet management */
 #mesondefine HAVE_LIBWACOM
+#mesondefine HAVE_LIBWACOM_GET_NUM_RINGS
 
 /* Define if you want to enable the native (KMS) backend based on systemd */
 #mesondefine HAVE_NATIVE_BACKEND

@@ -1,7 +1,7 @@
 project('xapp',
     'c',
     version : '2.0.7',
-    meson_version : '>=0.51.0',
+    meson_version : '>=0.55.0',
     default_options : [ 'buildtype=debugoptimized' ],
 )
 

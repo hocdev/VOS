@@ -464,6 +464,7 @@ nemo_toolbar_constructed (GObject *obj)
     gtk_container_add (GTK_CONTAINER (box), self->priv->new_folder_button);
 
     self->priv->search_button = toolbar_create_toolbutton (self, TRUE, NEMO_ACTION_SEARCH);
+    gtk_widget_set_size_request (self->priv->search_button, 36, -1);
     gtk_container_add (GTK_CONTAINER (box), self->priv->search_button);
     
     self->priv->show_thumbnails_button = toolbar_create_toolbutton (self, TRUE, NEMO_ACTION_SHOW_THUMBNAILS);
@@ -504,6 +505,8 @@ nemo_toolbar_constructed (GObject *obj)
     box = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 0);
 
     self->priv->menu_options_button = toolbar_create_toolbutton (self, TRUE, NEMO_ACTION_MENU_OPTIONS);
+    gtk_widget_set_size_request (self->priv->menu_options_button, 36, -1);
+    gtk_widget_set_margin_end (self->priv->menu_options_button, 4);
     g_signal_connect (self->priv->menu_options_button, "toggled", 
                       G_CALLBACK (popup_menu_options), self);
     gtk_container_add (GTK_CONTAINER (box), self->priv->menu_options_button);
