@@ -32,14 +32,14 @@ Hai phần của bộ cài được lấy lại từ commit `d9632b62`.
 và đóng gói trình duyệt thành `.deb` để cài vào ISO.
 
 1. Khởi tạo git (nếu chưa có), commit toàn bộ repository và push lên GitHub (`main`).
-2. Vào tab **Actions** trên GitHub để theo dõi workflow **Build VOS ISO**. Khi chạy qua **Run workflow**, tùy chọn **Include the archived VOS Browser** mặc định được bật. Có thể nhập `release_tag` để tạo GitHub Release kèm tệp `.iso` và `.sha256`.
+2. Vào tab **Actions** trên GitHub để theo dõi workflow **Build VOS ISO**. Workflow luôn tích hợp VOS Browser. Khi chạy qua **Run workflow**, có thể nhập `release_tag` để tạo GitHub Release kèm tệp `.iso` và `.sha256`.
 3. Tải artifact `vos-desktop-amd64-iso` sau khi build hoàn tất.
 
 ## Cập nhật hệ thống
 
 `apt update` tải danh mục từ `trixie`, `trixie-updates` và `trixie-security`. ISO dùng metapackage kernel `linux-image-amd64` của Debian và bảo vệ các gói VOS có cùng tên với gói Debian bằng APT pinning.
 
-Có thể đặt `INCLUDE_VOS_BROWSER=0` khi chạy `bash live-build/build.sh` trên WSL Debian 13 để tạo `out/vos-desktop-amd64-no-browser.iso` cho kiểm thử VirtualBox. Trong GitHub Actions, đặt biến repository `INCLUDE_VOS_BROWSER=0` để bỏ trình duyệt khỏi ISO.
+Có thể đặt `INCLUDE_VOS_BROWSER=0` khi chạy trực tiếp `bash live-build/build.sh` trên WSL Debian 13 để tạo `out/vos-desktop-amd64-no-browser.iso` cho kiểm thử cục bộ.
 
 ## Nâng cấp từ VOS Bookworm
 
