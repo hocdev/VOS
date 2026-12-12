@@ -4116,10 +4116,21 @@ meta_window_move_resize_internal (MetaWindow          *window,
     }
   else if ((flags & META_MOVE_RESIZE_RESIZE_ACTION))
     {
+      const MetaRectangle *start_rect = &window->rect;
+
+      /* Keep the opposite edge anchored throughout a pointer resize, even
+       * if the last constrained geometry moved the frame.
+       */
+      if ((flags & META_MOVE_RESIZE_USER_ACTION) &&
+          window->display->grab_window == window &&
+          meta_grab_op_is_mouse (window->display->grab_op) &&
+          meta_grab_op_is_resizing (window->display->grab_op))
+        start_rect = &window->display->grab_anchor_window_pos;
+
       /* If this is only a resize, then ignore the position given in
        * the parameters and instead calculate the new position from
-       * resizing the old rectangle with the given gravity. */
-      meta_rectangle_resize_with_gravity (&window->rect,
+       * resizing the start rectangle with the given gravity. */
+      meta_rectangle_resize_with_gravity (start_rect,
                                           &unconstrained_rect,
                                           gravity,
                                           frame_rect.width,

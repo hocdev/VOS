@@ -469,10 +469,19 @@ setup_constraint_info (ConstraintInfo      *info,
                 info->entire_monitor.width, info->entire_monitor.height);
 }
 
-static MetaRectangle *
+static const MetaRectangle *
 get_start_rect_for_resize (MetaWindow     *window,
                            ConstraintInfo *info)
 {
+  MetaDisplay *display = window->display;
+
+  if (info->is_user_action &&
+      info->action_type == ACTION_RESIZE &&
+      display->grab_window == window &&
+      meta_grab_op_is_mouse (display->grab_op) &&
+      meta_grab_op_is_resizing (display->grab_op))
+    return &display->grab_anchor_window_pos;
+
   if (!info->is_user_action && info->action_type == ACTION_MOVE_AND_RESIZE)
     return &info->current;
   else
@@ -1369,7 +1378,7 @@ constrain_size_increments (MetaWindow         *window,
   int bh, hi, bw, wi, extra_height, extra_width;
   int new_width, new_height;
   gboolean constraint_already_satisfied;
-  MetaRectangle *start_rect;
+  const MetaRectangle *start_rect;
   MetaRectangle client_rect;
 
   if (priority > PRIORITY_SIZE_HINTS_INCREMENTS)
@@ -1450,7 +1459,7 @@ constrain_size_limits (MetaWindow         *window,
   MetaRectangle min_size, max_size;
   gboolean too_big, too_small, constraint_already_satisfied;
   int new_width, new_height;
-  MetaRectangle *start_rect;
+  const MetaRectangle *start_rect;
 
   if (priority > PRIORITY_SIZE_HINTS_LIMITS)
     return TRUE;
@@ -1501,7 +1510,7 @@ constrain_aspect_ratio (MetaWindow         *window,
   int fudge, new_width, new_height;
   double best_width, best_height;
   double alt_width, alt_height;
-  MetaRectangle *start_rect;
+  const MetaRectangle *start_rect;
   MetaRectangle client_rect;
 
   if (priority > PRIORITY_ASPECT_RATIO)
