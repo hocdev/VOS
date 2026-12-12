@@ -309,6 +309,15 @@ toolbar_create_toolbutton (NemoToolbar *self,
 }
 
 static void
+style_compact_toolbar_control (GtkWidget *control, GtkCssProvider *provider)
+{
+    gtk_widget_set_valign (control, GTK_ALIGN_CENTER);
+    gtk_style_context_add_provider (gtk_widget_get_style_context (control),
+                                    GTK_STYLE_PROVIDER (provider),
+                                    GTK_STYLE_PROVIDER_PRIORITY_APPLICATION + 1);
+}
+
+static void
 nemo_toolbar_constructed (GObject *obj)
 {
 	NemoToolbar *self = NEMO_TOOLBAR (obj);
@@ -318,6 +327,16 @@ nemo_toolbar_constructed (GObject *obj)
     GtkToolItem *tool_box;
     GtkWidget *box;
 	GtkStyleContext *context;
+    g_autoptr(GtkCssProvider) compact_controls = gtk_css_provider_new ();
+
+    gtk_css_provider_load_from_data (compact_controls,
+        "button { min-width: 34px; min-height: 34px; padding: 0; margin: 0 1px;"
+        " border: none; border-radius: 3px; box-shadow: none; background: none; }"
+        "button:hover, button:active, button:checked {"
+        " background-color: alpha(@theme_selected_bg_color, 0.24); }"
+        "entry { min-height: 32px; padding-top: 0; padding-bottom: 0;"
+        " margin-top: 0; margin-bottom: 0; border-width: 1px; }",
+        -1, NULL);
 
 	G_OBJECT_CLASS (nemo_toolbar_parent_class)->constructed (obj);
 
@@ -411,9 +430,10 @@ nemo_toolbar_constructed (GObject *obj)
     self->priv->location_bar = nemo_location_bar_new ();
     gtk_stack_add_named(GTK_STACK (self->priv->stack), GTK_WIDGET (self->priv->location_bar), "location_bar");
 
-    self->priv->searchbar_box = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 0);
+    self->priv->searchbar_box = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 2);
     gtk_style_context_add_class (gtk_widget_get_style_context (self->priv->searchbar_box), "search-box");
     self->priv->search_bar = gtk_search_entry_new ();
+    style_compact_toolbar_control (self->priv->search_bar, compact_controls);
     gtk_entry_set_width_chars (GTK_ENTRY (self->priv->search_bar), 8);
     gtk_style_context_add_class (gtk_widget_get_style_context (self->priv->search_bar), "search-bar");
     gtk_widget_set_events (self->priv->search_bar, GDK_BUTTON_PRESS_MASK);
@@ -422,7 +442,7 @@ nemo_toolbar_constructed (GObject *obj)
     GtkWidget *history = gtk_button_new_from_icon_name ("search-history-symbolic", GTK_ICON_SIZE_BUTTON);
     gtk_widget_set_tooltip_text (history, _("Show search history"));
     gtk_button_set_relief (GTK_BUTTON (history), GTK_RELIEF_NONE);
-    gtk_style_context_add_class (gtk_widget_get_style_context (history), "search-history-button");
+    style_compact_toolbar_control (history, compact_controls);
     g_signal_connect_object (history, "clicked", G_CALLBACK (search_history_clicked), self, 0);
     gtk_box_pack_end (GTK_BOX (self->priv->searchbar_box), history, FALSE, FALSE, 0);
     gtk_stack_add_named (GTK_STACK (self->priv->stack), self->priv->searchbar_box, "search_bar");
@@ -449,7 +469,7 @@ nemo_toolbar_constructed (GObject *obj)
     gtk_container_add (GTK_CONTAINER (box), self->priv->new_folder_button);
 
     self->priv->search_button = toolbar_create_toolbutton (self, TRUE, NEMO_ACTION_SEARCH);
-    gtk_widget_set_size_request (self->priv->search_button, 36, -1);
+    style_compact_toolbar_control (self->priv->search_button, compact_controls);
     gtk_container_add (GTK_CONTAINER (box), self->priv->search_button);
     
     self->priv->show_thumbnails_button = toolbar_create_toolbutton (self, TRUE, NEMO_ACTION_SHOW_THUMBNAILS);
@@ -496,7 +516,7 @@ nemo_toolbar_constructed (GObject *obj)
     gtk_button_set_relief (GTK_BUTTON (self->priv->menu_options_button), GTK_RELIEF_NONE);
     gtk_widget_set_tooltip_text (self->priv->menu_options_button, _("Show menu options"));
     gtk_style_context_add_class (gtk_widget_get_style_context (self->priv->menu_options_button), "toolbar-button");
-    gtk_widget_set_size_request (self->priv->menu_options_button, 36, -1);
+    style_compact_toolbar_control (self->priv->menu_options_button, compact_controls);
     gtk_widget_set_margin_end (self->priv->menu_options_button, 4);
     gtk_container_add (GTK_CONTAINER (box), self->priv->menu_options_button);
 
