@@ -7,6 +7,7 @@
 #include <QTimer>
 #include <QWidget>
 #include <QScreen>
+#include <QScrollArea>
 #include <QSqlDatabase>
 #include <QStandardPaths>
 #include <QDir>
@@ -31,6 +32,60 @@ namespace {
 class LocalStoreUi final : public QObject {
 public:
     using QObject::QObject;
+    static void fitHome(QScrollArea *scroll)
+    {
+        auto *content = scroll->widget();
+        if (!content) return;
+        auto *box = content->findChild<QWidget *>("box_widget");
+        auto *banner = content->findChild<QWidget *>("switcher_widget");
+        if (!box || !banner) return;
+        // Hot Apps uses 26px/16px margins and three 248px cards with two 18px gaps.
+        const int width = scroll->viewport()->width() - 42;
+        if (width < 380) return;
+        const int imageWidth = qMin(width, 780);
+        const int height = imageWidth * 250 / 780;
+        box->setMinimumWidth(0);
+        banner->setMinimumWidth(0);
+        banner->setFixedHeight(height);
+        for (auto *part : banner->findChildren<QWidget *>()) {
+            if (part->objectName() == "switchContent_widget" ||
+                part->objectName() == "image_label" || part->inherits("CarouselImageW"))
+                part->setFixedSize(imageWidth, height);
+        }
+        const int col = qMin(248, (width - 36) / 3);
+        for (auto *card : box->findChildren<QWidget *>("PublicIconWithAppDetailForm")) {
+            card->setFixedWidth(col);
+            for (auto *child : card->findChildren<QWidget *>())
+                if (child->inherits("PublicIconWithDetailPushButton") || child->inherits("QLabel"))
+                    child->setFixedWidth(col);
+        }
+    }
+    static void fitWindow(QWidget *window)
+    {
+        auto *body = window->findChild<QWidget *>("Widget", Qt::FindDirectChildrenOnly);
+        if (!body || !window->screen() || window->isMinimized()) return;
+        const QRect area = window->screen()->availableGeometry();
+        const QSize limit = area.size();
+        if (limit.isEmpty()) return;
+        // Maximizing resets the vendor minimum widths to 1006 and 1016.
+        const QSize minimum = body->minimumSizeHint().boundedTo(limit);
+        if (body->minimumSize() != body->minimumSize().boundedTo(limit))
+            body->setMinimumSize(minimum);
+        if (window->minimumSize() != window->minimumSize().boundedTo(limit))
+            window->setMinimumSize(minimum);
+        if (window->isMaximized()) {
+            if (window->size() != window->size().boundedTo(limit)) {
+                window->resize(limit);
+                window->showMaximized();
+            }
+        } else if (!window->isFullScreen() && !area.contains(window->geometry())) {
+            const QRect inset = area.adjusted(16, 16, -16, -16);
+            const QSize size = window->size().boundedTo(inset.size()).expandedTo(minimum);
+            QRect target(window->pos(), size);
+            if (!area.contains(target)) target.moveCenter(area.center());
+            window->setGeometry(target);
+        }
+    }
     static void adjust(QWidget *widget)
     {
         const auto id = widget->objectName();
@@ -43,6 +98,9 @@ public:
                 widget->setWindowTitle("VOS App Store");
             if (!widget->isVisible() || widget->property("vosSized").toBool()) return;
             widget->setProperty("vosSized", true);
+            if (auto *screen = widget->screen())
+                connect(screen, &QScreen::availableGeometryChanged, widget,
+                        [widget] { fitWindow(widget); }, Qt::QueuedConnection);
             QTimer::singleShot(0, widget, [widget] {
                 auto *body = widget->findChild<QWidget *>("Widget", Qt::FindDirectChildrenOnly);
                 if (!body || !widget->screen()) return;
@@ -61,6 +119,30 @@ public:
     }
     bool eventFilter(QObject *obj, QEvent *event) override
     {
+        if (event->type() == QEvent::Resize || event->type() == QEvent::Show) {
+            auto *w = qobject_cast<QWidget *>(obj);
+            if (w && (w->objectName() == "qt_scrollarea_viewport" ||
+                      w->objectName() == "PublicIconWithAppDetailForm" || w->inherits("CarouselImageW"))) {
+                for (auto *p = w->parentWidget(); p; p = p->parentWidget()) {
+                    auto *scroll = qobject_cast<QScrollArea *>(p);
+                    if (!scroll || !scroll->parentWidget() || !scroll->parentWidget()->inherits("SwHotAppW")) continue;
+                    QTimer::singleShot(0, scroll, [scroll] { fitHome(scroll); });
+                    break;
+                }
+            }
+        }
+        if ((event->type() == QEvent::WindowStateChange || event->type() == QEvent::Resize ||
+             event->type() == QEvent::LayoutRequest || event->type() == QEvent::ScreenChangeInternal)
+            && obj->isWidgetType() && obj->inherits("FramelessWindow")) {
+            auto *window = static_cast<QWidget *>(obj);
+            if (window->property("vosSized").toBool() && !window->property("vosFitPending").toBool()) {
+                window->setProperty("vosFitPending", true);
+                QTimer::singleShot(0, window, [window] {
+                    fitWindow(window);
+                    window->setProperty("vosFitPending", false);
+                });
+            }
+        }
         if ((event->type() == QEvent::Show || event->type() == QEvent::WindowTitleChange)
             && obj->isWidgetType())
             adjust(static_cast<QWidget *>(obj));

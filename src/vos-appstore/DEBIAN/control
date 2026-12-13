@@ -1,5 +1,5 @@
 Package: vos-appstore
-Version: 1.0.1-m50+1vos7
+Version: 1.0.1-m50+1vos8
 Architecture: amd64
 Maintainer: VOS Builder <support@hocdev.com>
 Section: admin
