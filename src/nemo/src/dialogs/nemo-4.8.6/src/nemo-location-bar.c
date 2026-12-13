@@ -420,6 +420,7 @@ nemo_location_bar_init (NemoLocationBar *bar)
     gtk_container_set_border_width (GTK_CONTAINER (event_box), 2);
 
 	entry = nemo_location_entry_new ();
+	gtk_entry_set_width_chars (GTK_ENTRY (entry), 8);
     gtk_style_context_add_class (gtk_widget_get_style_context (entry), "location-bar");
 
 	g_signal_connect_object (entry, "activate",

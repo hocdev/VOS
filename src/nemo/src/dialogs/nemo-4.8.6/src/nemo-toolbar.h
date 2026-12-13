@@ -79,7 +79,7 @@ void nemo_toolbar_set_show_location_entry (NemoToolbar *self,
 void nemo_toolbar_set_show_search_entry (NemoToolbar *self,
 					  gboolean show_search_entry);
 
-void nemo_toolbar_create_menu_options (NemoToolbar *self, 
-                                       NemoWindow *window);
+void nemo_toolbar_create_menu_options (NemoToolbar *self,
+                                       NemoWindow  *window);
 
 #endif /* __NEMO_TOOLBAR_H__ */

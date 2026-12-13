@@ -57,7 +57,6 @@ struct _NemoToolbarPriv {
     GtkWidget *compact_view_button;
     GtkWidget *show_thumbnails_button;
     GtkWidget *menu_options_button;
-    GtkWidget *menu_options_menu;
 
     GtkToolItem *navigation_box;
     GtkToolItem *refresh_box;
@@ -310,6 +309,15 @@ toolbar_create_toolbutton (NemoToolbar *self,
 }
 
 static void
+style_compact_toolbar_control (GtkWidget *control, GtkCssProvider *provider)
+{
+    gtk_widget_set_valign (control, GTK_ALIGN_CENTER);
+    gtk_style_context_add_provider (gtk_widget_get_style_context (control),
+                                    GTK_STYLE_PROVIDER (provider),
+                                    GTK_STYLE_PROVIDER_PRIORITY_APPLICATION + 1);
+}
+
+static void
 nemo_toolbar_constructed (GObject *obj)
 {
 	NemoToolbar *self = NEMO_TOOLBAR (obj);
@@ -319,6 +327,16 @@ nemo_toolbar_constructed (GObject *obj)
     GtkToolItem *tool_box;
     GtkWidget *box;
 	GtkStyleContext *context;
+    g_autoptr(GtkCssProvider) compact_controls = gtk_css_provider_new ();
+
+    gtk_css_provider_load_from_data (compact_controls,
+        "button { min-width: 34px; min-height: 34px; padding: 0; margin: 0 1px;"
+        " border: none; border-radius: 3px; box-shadow: none; background: none; }"
+        "button:hover, button:active, button:checked {"
+        " background-color: alpha(@theme_selected_bg_color, 0.24); }"
+        "entry { min-height: 32px; padding-top: 0; padding-bottom: 0;"
+        " margin-top: 0; margin-bottom: 0; border-width: 1px; }",
+        -1, NULL);
 
 	G_OBJECT_CLASS (nemo_toolbar_parent_class)->constructed (obj);
 
@@ -332,6 +350,7 @@ nemo_toolbar_constructed (GObject *obj)
 	gtk_ui_manager_insert_action_group (self->priv->ui_manager, self->priv->action_group, 0);
 
 	toolbar = gtk_toolbar_new ();
+    gtk_toolbar_set_show_arrow (GTK_TOOLBAR (toolbar), FALSE);
 	self->priv->toolbar = toolbar;
     gtk_box_pack_start (GTK_BOX (self), self->priv->toolbar, TRUE, TRUE, 0);
 	
@@ -393,6 +412,7 @@ nemo_toolbar_constructed (GObject *obj)
 
     /* Container to hold the location and pathbars */
     self->priv->stack = gtk_stack_new();
+    gtk_stack_set_hhomogeneous (GTK_STACK (self->priv->stack), FALSE);
     gtk_stack_set_transition_type (GTK_STACK (self->priv->stack), GTK_STACK_TRANSITION_TYPE_CROSSFADE);
     gtk_stack_set_transition_duration (GTK_STACK (self->priv->stack), 150);
 
@@ -410,21 +430,19 @@ nemo_toolbar_constructed (GObject *obj)
     self->priv->location_bar = nemo_location_bar_new ();
     gtk_stack_add_named(GTK_STACK (self->priv->stack), GTK_WIDGET (self->priv->location_bar), "location_bar");
 
-    self->priv->searchbar_box = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 0);
+    self->priv->searchbar_box = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 2);
     gtk_style_context_add_class (gtk_widget_get_style_context (self->priv->searchbar_box), "search-box");
-    gtk_widget_set_halign (self->priv->searchbar_box, GTK_ALIGN_CENTER);
-    gtk_widget_set_hexpand (self->priv->searchbar_box, FALSE);
     self->priv->search_bar = gtk_search_entry_new ();
-    gtk_entry_set_width_chars (GTK_ENTRY (self->priv->search_bar), 16);
-    gtk_entry_set_max_width_chars (GTK_ENTRY (self->priv->search_bar), 24);
+    style_compact_toolbar_control (self->priv->search_bar, compact_controls);
+    gtk_entry_set_width_chars (GTK_ENTRY (self->priv->search_bar), 8);
     gtk_style_context_add_class (gtk_widget_get_style_context (self->priv->search_bar), "search-bar");
     gtk_widget_set_events (self->priv->search_bar, GDK_BUTTON_PRESS_MASK);
-    gtk_box_pack_start (GTK_BOX (self->priv->searchbar_box), self->priv->search_bar, FALSE, FALSE, 0);
+    gtk_box_pack_start (GTK_BOX (self->priv->searchbar_box), self->priv->search_bar, TRUE, TRUE, 0);
 
     GtkWidget *history = gtk_button_new_from_icon_name ("search-history-symbolic", GTK_ICON_SIZE_BUTTON);
     gtk_widget_set_tooltip_text (history, _("Show search history"));
     gtk_button_set_relief (GTK_BUTTON (history), GTK_RELIEF_NONE);
-    gtk_style_context_add_class (gtk_widget_get_style_context (history), "search-history-button");
+    style_compact_toolbar_control (history, compact_controls);
     g_signal_connect_object (history, "clicked", G_CALLBACK (search_history_clicked), self, 0);
     gtk_box_pack_end (GTK_BOX (self->priv->searchbar_box), history, FALSE, FALSE, 0);
     gtk_stack_add_named (GTK_STACK (self->priv->stack), self->priv->searchbar_box, "search_bar");
@@ -439,7 +457,7 @@ nemo_toolbar_constructed (GObject *obj)
 
     /* Search/Open in Terminal/New Folder/Toggle Location */
     self->priv->tools_box = gtk_tool_item_new ();
-    box = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 6);
+    box = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 0);
 
     self->priv->toggle_location_button = toolbar_create_toolbutton (self, FALSE, NEMO_ACTION_TOGGLE_LOCATION);
     gtk_container_add (GTK_CONTAINER (box), self->priv->toggle_location_button);
@@ -451,6 +469,7 @@ nemo_toolbar_constructed (GObject *obj)
     gtk_container_add (GTK_CONTAINER (box), self->priv->new_folder_button);
 
     self->priv->search_button = toolbar_create_toolbutton (self, TRUE, NEMO_ACTION_SEARCH);
+    style_compact_toolbar_control (self->priv->search_button, compact_controls);
     gtk_container_add (GTK_CONTAINER (box), self->priv->search_button);
     
     self->priv->show_thumbnails_button = toolbar_create_toolbutton (self, TRUE, NEMO_ACTION_SHOW_THUMBNAILS);
@@ -491,11 +510,14 @@ nemo_toolbar_constructed (GObject *obj)
     box = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 0);
 
     self->priv->menu_options_button = gtk_menu_button_new ();
+    gtk_menu_button_set_use_popover (GTK_MENU_BUTTON (self->priv->menu_options_button), FALSE);
     gtk_button_set_image (GTK_BUTTON (self->priv->menu_options_button),
                           gtk_image_new_from_icon_name ("open-menu-symbolic", GTK_ICON_SIZE_BUTTON));
     gtk_button_set_relief (GTK_BUTTON (self->priv->menu_options_button), GTK_RELIEF_NONE);
     gtk_widget_set_tooltip_text (self->priv->menu_options_button, _("Show menu options"));
     gtk_style_context_add_class (gtk_widget_get_style_context (self->priv->menu_options_button), "toolbar-button");
+    style_compact_toolbar_control (self->priv->menu_options_button, compact_controls);
+    gtk_widget_set_margin_end (self->priv->menu_options_button, 4);
     gtk_container_add (GTK_CONTAINER (box), self->priv->menu_options_button);
 
     gtk_style_context_add_class (gtk_widget_get_style_context (GTK_WIDGET (box)), "menu-options-box");
@@ -737,17 +759,32 @@ nemo_toolbar_set_show_search_entry (NemoToolbar *self,
 }
 
 void
-nemo_toolbar_create_menu_options (NemoToolbar *self, 
-                                  NemoWindow *window)
+nemo_toolbar_create_menu_options (NemoToolbar *self, NemoWindow *window)
 {
-    GtkUIManager *ui_manager;
+    static const gchar * const actions[] = {
+        "New Window", "Connect to Server", NULL, "Preferences", NULL,
+        "NemoHelp", "About Nemo", NULL, "Close"
+    };
+    GList *groups = gtk_ui_manager_get_action_groups (nemo_window_get_ui_manager (window));
+    GtkWidget *menu = gtk_menu_new ();
 
-    ui_manager = nemo_window_get_ui_manager (window);
-    gtk_ui_manager_ensure_update (ui_manager);
-    self->priv->menu_options_menu = gtk_ui_manager_get_widget (ui_manager, "/Menu Options");
+    for (guint i = 0; i < G_N_ELEMENTS (actions); i++) {
+        GtkWidget *item = NULL;
 
-    if (self->priv->menu_options_menu != NULL) {
-        gtk_menu_button_set_popup (GTK_MENU_BUTTON (self->priv->menu_options_button),
-                                   self->priv->menu_options_menu);
+        if (actions[i] == NULL) {
+            item = gtk_separator_menu_item_new ();
+        } else {
+            for (GList *group = groups; group != NULL; group = group->next) {
+                GtkAction *action = gtk_action_group_get_action (group->data, actions[i]);
+                if (action != NULL) {
+                    item = gtk_action_create_menu_item (action);
+                    break;
+                }
+            }
+        }
+        if (item != NULL)
+            gtk_menu_shell_append (GTK_MENU_SHELL (menu), item);
     }
+    gtk_widget_show_all (menu);
+    gtk_menu_button_set_popup (GTK_MENU_BUTTON (self->priv->menu_options_button), menu);
 }

@@ -188,7 +188,7 @@ NemoDesktopWindow GtkPaned {
     border-radius: 6px;
     min-width: 36px;
     min-height: 36px;
-    margin-left: 6px;
+    margin-left: 0px;
     outline-style: none;
 }
 
@@ -205,8 +205,7 @@ NemoDesktopWindow GtkPaned {
 }
 
 .menu-options-box {
-    margin-left: 8px;
-    margin-right: 10px;
+    margin-left: 6px;
 }
 
 /* GtkMenu */
@@ -242,12 +241,10 @@ menu menuitem:disabled {
     padding-right: 20px;
 }
 
-.primary-toolbar .search-box {
+.search-box {
     background-color: @theme_bg_color;
     border: none;
     border-radius: 6px;
-    margin-left: 8px;
-    margin-right: 12px;
     padding-right: 10px;
 }
 
@@ -256,7 +253,7 @@ menu menuitem:disabled {
     background-color: @theme_bg_color;
     border: none;
     border-radius: 6px;
-    padding-left: 14px;
+    padding-left: 20px;
     padding-right: 12px;
 }
 

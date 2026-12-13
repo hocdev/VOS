@@ -161,6 +161,51 @@ if command -v gtk-update-icon-cache >/dev/null 2>&1; then
     gtk-update-icon-cache -f /usr/share/icons/Found || true
 fi
 
+# Configure default start page for VOS Browser on first launch
+if dpkg-query -W -f='${Status}\n' vos-browser 2>/dev/null | grep -q "install ok installed"; then
+    START_PAGE="file:///usr/share/vos-browser/start.html"
+    for policy_dir in \
+        /etc/chromium/policies/recommended \
+        /etc/vos-browser/policies/recommended \
+        /etc/opt/chrome/policies/recommended
+    do
+        mkdir -p "$policy_dir"
+        cat > "$policy_dir/vos-startpage.json" <<EOF
+{
+  "HomepageLocation": "$START_PAGE",
+  "HomepageIsNewTabPage": false,
+  "ShowHomeButton": true,
+  "RestoreOnStartup": 4,
+  "RestoreOnStartupURLs": [
+    "$START_PAGE"
+  ]
+}
+EOF
+    done
+
+    browser_bin="$(dpkg-query -L vos-browser 2>/dev/null | grep -E '/(vos-browser|chrome|chromium)$' | head -n 1 || true)"
+    if [ -n "$browser_bin" ]; then
+        browser_dir="$(dirname "$(readlink -f "$browser_bin")")"
+        if [ -d "$browser_dir" ] && [ ! -f "$browser_dir/initial_preferences" ]; then
+            cat > "$browser_dir/initial_preferences" <<EOF
+{
+  "homepage": "$START_PAGE",
+  "homepage_is_newtabpage": false,
+  "first_run_tabs": [
+    "$START_PAGE"
+  ],
+  "session": {
+    "restore_on_startup": 4,
+    "startup_urls": [
+      "$START_PAGE"
+    ]
+  }
+}
+EOF
+        fi
+    fi
+fi
+
 # Rebuild initramfs so Plymouth voslogo theme is embedded
 if command -v update-initramfs >/dev/null 2>&1; then
     update-initramfs -u -k all || true

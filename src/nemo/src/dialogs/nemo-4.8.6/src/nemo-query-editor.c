@@ -1524,25 +1524,29 @@ on_current_button_clicked (GtkButton *button,
 }
 
 static void
-create_condition_row (NemoQueryEditor *editor,
-                      GtkWidget *condition_hbox)
+create_condition_filters (NemoQueryEditor *editor,
+                          GtkWidget *conditions)
 {
     GtkWidget *label;
     GtkWidget *search_current_label;
     GtkWidget *image;
+    GtkWidget *scope_box;
     NemoQueryEditorRow *row;
     NemoQueryEditorRowType type;
     NemoQueryEditorPrivate *priv;
 
     priv = editor->priv;
 
+    scope_box = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 6);
+    gtk_container_add (GTK_CONTAINER (conditions), scope_box);
+
     search_current_label = gtk_label_new (_("Search Scope:"));
     gtk_widget_show (search_current_label);
-    gtk_box_pack_start (GTK_BOX (condition_hbox), search_current_label, FALSE, FALSE, 0);
+    gtk_box_pack_start (GTK_BOX (scope_box), search_current_label, FALSE, FALSE, 0);
 
     priv->search_current_button = gtk_button_new_with_label (_("Current"));
     gtk_widget_show (priv->search_current_button);
-    gtk_box_pack_start (GTK_BOX (condition_hbox), priv->search_current_button, FALSE, FALSE, 0);
+    gtk_box_pack_start (GTK_BOX (scope_box), priv->search_current_button, FALSE, FALSE, 0);
 
     image = gtk_image_new ();
     gtk_button_set_image (GTK_BUTTON (priv->search_current_button), image);
@@ -1556,15 +1560,16 @@ create_condition_row (NemoQueryEditor *editor,
         row = g_new0 (NemoQueryEditorRow, 1);
         row->editor = editor;
         row->type = type;
-        row->hbox = condition_hbox;
+        row->hbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 6);
 
         label = gtk_label_new (NULL);
         row->label = label;
         gtk_label_set_text (GTK_LABEL (label), gettext (row_type[type].name));
         gtk_widget_show (label);
-        gtk_box_pack_start (GTK_BOX(condition_hbox), label, FALSE, FALSE, 0);
+        gtk_box_pack_start (GTK_BOX (row->hbox), label, FALSE, FALSE, 0);
 
         create_type_widgets (row);
+        gtk_container_add (GTK_CONTAINER (conditions), row->hbox);
 
         editor->priv->rows = g_list_append (editor->priv->rows, row);
     }
@@ -1825,7 +1830,7 @@ setup_widgets (NemoQueryEditor *editor,
                GtkWidget *entry)
 {
     GtkWidget *entry_hbox;
-    GtkWidget *condition_hbox;
+    GtkWidget *conditions;
 
     /* Create visible part: */
     entry_hbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 6);
@@ -1843,11 +1848,15 @@ setup_widgets (NemoQueryEditor *editor,
     g_signal_connect_object (editor->priv->entry, "button-press-event",
                              G_CALLBACK (on_button_press_event), editor, 0);
 
-    condition_hbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 6);
-    gtk_widget_show (condition_hbox);
-    gtk_box_pack_start (GTK_BOX (editor->priv->vbox), condition_hbox, FALSE, FALSE, 0);
+    /* Keep each label with its filter and wrap the groups on narrow windows. */
+    conditions = gtk_flow_box_new ();
+    gtk_flow_box_set_selection_mode (GTK_FLOW_BOX (conditions), GTK_SELECTION_NONE);
+    gtk_flow_box_set_column_spacing (GTK_FLOW_BOX (conditions), 6);
+    gtk_flow_box_set_row_spacing (GTK_FLOW_BOX (conditions), 6);
+    gtk_box_pack_start (GTK_BOX (editor->priv->vbox), conditions, FALSE, FALSE, 0);
 
-    create_condition_row (editor, condition_hbox);
+    create_condition_filters (editor, conditions);
+    gtk_widget_show_all (conditions);
 
 #ifdef ENABLE_TRACKER
     g_autoptr (GSettings) settings = g_settings_new ("org.nemo.search");

@@ -166,8 +166,6 @@
 #define NEMO_ACTION_UNFAVORITE_FILE      "Unfavorite File"
 #define NEMO_ACTION_DESKTOP_OVERLAY "Desktop Overlay"
 
-#define NEMO_ACTION_MENU_OPTIONS "Menu Options"
-
 typedef struct
 {
     const gchar  *action_name; // The action's name
