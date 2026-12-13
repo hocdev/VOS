@@ -2,3 +2,4 @@
 Name=org.polkit.cosappstore
 Exec=/usr/bin/cdos-appstore-datesync
 User=root
+SystemdService=appstoredatasync.service

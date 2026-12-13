@@ -77,7 +77,7 @@ if(str_contains($_SERVER['CONTENT_TYPE']??'','application/json')){
     if(!is_array($body)) reply(null,400,'Invalid JSON');
     $input=$body+$input;
 }
-$path=rtrim(parse_url($_SERVER['REQUEST_URI'],PHP_URL_PATH),'/');
+$path=defined('VOS_ENDPOINT') ? VOS_ENDPOINT : rtrim(parse_url($_SERVER['REQUEST_URI'],PHP_URL_PATH),'/');
 if($path==='/softcenter-conf-server/getServerConfig'){
     $conf=parse_ini_file(__DIR__.'/ServerConfig.ini',true,INI_SCANNER_RAW)['ServerConfig1'];
     $conf['repoUrl']='linux.hocdev.com';

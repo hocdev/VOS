@@ -1,75 +1,60 @@
-"""Build both deployment ZIPs from the existing NFS data archive."""
+"""Generate VOS API directory entry points and deterministic ZIP files."""
 import hashlib
-import json
+import re
 import shutil
-import sqlite3
-import subprocess
 import sys
-import tempfile
 from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
-public = Path(__file__).resolve().parent / 'public'
-out = public.parents[2] / 'build'
-data = out / 'linux.hocdev.com-nfs-appstore.zip'
-prefix = 'COS_SoftWareCenter/'
+base = Path(__file__).resolve().parent
+public = base / 'public'
+out = base.parents[1] / 'build'
+out.mkdir(exist_ok=True)
+routes = (base / 'endpoints.txt').read_text().splitlines()
+assert len(routes) == len(set(routes))
+files = ['COS_SoftWareCenter/api.php', 'COS_SoftWareCenter/ServerConfig.ini',
+         'COS_SoftWareCenter/.htaccess', 'softcenter-conf-server/.htaccess']
+for route in routes:
+    assert re.fullmatch(r'[A-Za-z0-9_./-]+',route) and '..' not in route
+    name = route + '/index.php'
+    entry = public / name
+    entry.parent.mkdir(parents=True, exist_ok=True)
+    entry.write_text(f"""<?php
+declare(strict_types=1);
+const VOS_ENDPOINT = '/{route}';
+require dirname(__DIR__, {len(route.split('/'))}) . '/COS_SoftWareCenter/api.php';
+""")
+    files.append(name)
 
+# Optional Apache VirtualHost mapping for clients that don't follow redirects.
+alias = ['# Replace /var/www/linux.hocdev.com with the actual DocumentRoot.',
+         '# Include inside the HTTPS VirtualHost, before any catch-all Alias.']
+for route in routes:
+    pattern = route.replace('.',r'\.')
+    alias.append(f'AliasMatch "^/{pattern}/?$" "/var/www/linux.hocdev.com/{route}/index.php"')
+(out / 'vos-appstore-aliases.conf').write_text('\n'.join(alias)+'\n')
 
-def snapshots():
-    # Run the same handlers as the online API against the deployed catalogue.
-    with tempfile.TemporaryDirectory() as tmp, ZipFile(data) as assets:
-        root = Path(tmp)
-        script = root / prefix / 'api.php'
-        script.parent.mkdir()
-        shutil.copyfile(public / prefix / 'api.php', script)
-        for name in ('cos_softwarecenter', 'softwarecenter2', 'drivecenter2'):
-            assets.extract(prefix + 'db/' + name + '.db', root)
-        db = sqlite3.connect(root / prefix / 'db/cos_softwarecenter.db')
-        try:
-            for img, in db.execute('SELECT img FROM cos_software_advertise WHERE archId=1 AND status=1'):
-                if img and 'images_64/' + img in assets.namelist():
-                    assets.extract('images_64/' + img, root)
-        finally:
-            db.close()
-        for route in ('software/checkNet', 'software/advertise/queryAllList'):
-            path = prefix + route
-            raw = subprocess.check_output([
-                'php', '-r', '$_SERVER["REQUEST_URI"]=$argv[1]; require $argv[2];',
-                '/' + path, str(script)
-            ])
-            obj = json.loads(raw)
-            if obj.get('code') != 200 or not obj.get('success') or not obj.get('result'):
-                raise ValueError(path)
-            if route.endswith('queryAllList'):
-                for ad in obj['result']:
-                    if not ad['img'].startswith('https://linux.hocdev.com/images_64/'):
-                        raise ValueError(ad['img'])
-            dest = public / path
-            dest.parent.mkdir(parents=True, exist_ok=True)
-            dest.write_bytes(raw)
-
-
-snapshots()
 for full in ((False,) if '--api-only' in sys.argv else (False, True)):
-    name = 'linux.hocdev.com-nfs-full.zip' if full else 'linux.hocdev.com-nfs-api.zip'
-    dest = out / name
-    if full:
-        shutil.copyfile(data, dest)
-    with ZipFile(dest, 'a' if full else 'w', compression=ZIP_DEFLATED) as z:
-        for f in sorted(public.rglob('*')):
-            if f.is_file():
-                info = ZipInfo(f.relative_to(public).as_posix(), (2026, 12, 14, 0, 0, 0))
-                info.create_system = 3
-                info.external_attr = 0o100644 << 16
-                z.writestr(info, f.read_bytes(), compress_type=ZIP_DEFLATED)
+    dest = out / ('linux.hocdev.com-nfs-full.zip' if full else 'linux.hocdev.com-nfs-api.zip')
+    with ZipFile(dest, 'w', compression=ZIP_DEFLATED) as z:
+        if full:
+            with ZipFile(out/'linux.hocdev.com-nfs-appstore.zip') as data:
+                for item in data.infolist():
+                    if item.filename in routes or item.filename in files:
+                        continue
+                    with data.open(item) as src, z.open(item.filename,'w') as dst:
+                        shutil.copyfileobj(src,dst)
+        for name in files:
+            info = ZipInfo(name, (2026,12,14,0,0,0))
+            info.create_system = 3
+            info.external_attr = 0o100644 << 16
+            z.writestr(info, (public/name).read_bytes(),compress_type=ZIP_DEFLATED)
     with ZipFile(dest) as z:
         assert not z.testzip()
-        assert len(set(z.namelist())) == len(z.namelist())
-        assert 'softcenter-conf-server/.htaccess' in z.namelist()
-        assert 'COS_SoftWareCenter/.htaccess' in z.namelist()
-        assert json.loads(z.read(prefix+'software/checkNet'))['result'] is True
-        assert json.loads(z.read(prefix+'software/advertise/queryAllList'))['result']
-        print(name, len(z.namelist()), dest.stat().st_size, flush=True)
+        names = set(z.namelist())
+        assert not names.intersection(routes)
+        assert set(files) <= names and len(names) == len(z.namelist())
+        print(dest.name,len(names),dest.stat().st_size,flush=True)
     with dest.open('rb') as stream:
-        digest = hashlib.file_digest(stream, 'sha256').hexdigest()
-    dest.with_suffix('.zip.sha256').write_text(f'{digest}  {name}\n')
+        digest = hashlib.file_digest(stream,'sha256').hexdigest()
+    dest.with_suffix('.zip.sha256').write_text(f'{digest}  {dest.name}\n')

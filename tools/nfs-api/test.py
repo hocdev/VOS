@@ -1,16 +1,23 @@
 """Exercise only the local, disposable Apache fixture. Writes test feedback."""
 import json
+import sys
 import urllib.request as http
 from urllib.error import HTTPError
 from urllib.parse import urlencode, urlsplit
 
-HOST = 'http://127.0.0.1:18622'
+HOST = 'http://127.0.0.1:18623' if '--aliases' in sys.argv else 'http://127.0.0.1:18622'
 ROOT = '/COS_SoftWareCenter/'
 seen = set()
 
 
 def call(route, post=None, expected=200, raw=False):
     path = route if route.startswith('/') else ROOT + route
+    if not path.startswith('/images_64/') and not route.startswith(('api.php','software/unknown')):
+        resource, sep, query = path.partition('?')
+        if '--index' in sys.argv:
+            path = resource + '/index.php' + sep + query
+        elif '--slash' in sys.argv:
+            path = resource + '/' + sep + query
     data = None if post is None else urlencode(post).encode()
     try:
         response = http.urlopen(HOST + path, data=data, timeout=10)

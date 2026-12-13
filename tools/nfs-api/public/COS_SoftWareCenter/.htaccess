@@ -1,11 +1,2 @@
-<FilesMatch "^(checkNet|queryAllList)$">
-    ForceType application/json
-</FilesMatch>
-<IfModule mod_rewrite.c>
-    RewriteEngine On
-    RewriteCond %{REQUEST_FILENAME} -f
-    RewriteRule ^software/(checkNet|advertise/queryAllList)$ - [END]
-    RewriteRule ^(software|drive|category|user)/ api.php [END]
-    RewriteRule ^(db|backupImg)/[0-9]+/cdos/?$ api.php [END]
-    RewriteRule ^sendMac_json\.action$ api.php [END]
-</IfModule>
+# Replaces the legacy rewrite rules. Each endpoint now has its own index.php.
+# For slashless POST requests include vos-appstore-aliases.conf in the vhost.

@@ -1,0 +1,171 @@
+// Qt 5 compatibility for the two prebuilt VOS store executables.
+#include <QApplication>
+#include <QHttpMultiPart>
+#include <QNetworkAccessManager>
+#include <QNetworkReply>
+#include <QRegularExpression>
+#include <QTimer>
+#include <QWidget>
+#include <QSqlDatabase>
+#include <QStandardPaths>
+#include <QDir>
+#include <QUrlQuery>
+#include <sqlite3.h>
+#include <dlfcn.h>
+
+// Supply only the ABI expected by the original UI. No account files or cloud service.
+class Ccaccount {
+public:
+    Ccaccount();
+    const char *getToken(QString);
+    QString getTokenFilePath(QString);
+    void logOut(QString);
+};
+Ccaccount::Ccaccount() = default;
+const char *Ccaccount::getToken(QString) { return nullptr; }
+QString Ccaccount::getTokenFilePath(QString) { return {}; }
+void Ccaccount::logOut(QString) {}
+
+namespace {
+class LocalStoreUi final : public QObject {
+public:
+    using QObject::QObject;
+    static void adjust(QWidget *widget)
+    {
+        const auto id = widget->objectName();
+        if (id == "widgetUser" || id.contains("comment", Qt::CaseInsensitive)
+            || widget->inherits("UserInfoForm") || widget->inherits("CommentForm")) {
+            widget->setEnabled(false);
+            widget->hide();
+        } else if (widget->isWindow() && widget->inherits("FramelessWindow") &&
+                   widget->windowTitle() != "VOS App Store") {
+            widget->setWindowTitle("VOS App Store");
+        }
+    }
+    bool eventFilter(QObject *obj, QEvent *event) override
+    {
+        if ((event->type() == QEvent::Show || event->type() == QEvent::WindowTitleChange)
+            && obj->isWidgetType())
+            adjust(static_cast<QWidget *>(obj));
+        return false;
+    }
+};
+
+void initializeStore()
+{
+    QTimer::singleShot(0, [] {
+        auto *app = qobject_cast<QApplication *>(QCoreApplication::instance());
+        if (!app) return;
+        app->installEventFilter(new LocalStoreUi(app));
+        for (auto *widget : QApplication::allWidgets()) LocalStoreUi::adjust(widget);
+    });
+}
+Q_COREAPP_STARTUP_FUNCTION(initializeStore)
+
+QNetworkRequest routed(QNetworkRequest req)
+{
+    QUrl url = req.url();
+    if (url.host() == "cloudaccount.os.nfschina.com") {
+        req.setUrl(QUrl("data:application/json,%7B%7D"));
+        return req;
+    }
+    QString path = url.path();
+    if (path.startsWith("/COS_SoftWareCenter/"))
+        path.replace(QRegularExpression("/{2,}"), "/");
+    while (path.endsWith('/')) path.chop(1);
+    if (path.endsWith("/index.php")) path.chop(10);
+    if (path.startsWith("/COS_SoftWareCenter/software/comment/") ||
+        path == "/COS_SoftWareCenter/software/causer/getUserInfo" ||
+        path == "/COS_SoftWareCenter/user/installHistory/getInstallData") {
+        // Finish locally, without submitting account or installation data.
+        req.setUrl(QUrl("data:application/json,%7B%22success%22%3Afalse%7D"));
+        return req;
+    }
+    if (url.host() != "linux.hocdev.com" || url.scheme() != "https")
+        return req;
+    QUrlQuery query(url);
+    if (query.hasQueryItem("searchName") && !query.hasQueryItem("keyword")) {
+        query.addQueryItem("keyword", query.queryItemValue("searchName"));
+        url.setQuery(query);
+    }
+    static const QRegularExpression endpoint(
+        R"(^/(?:softcenter-conf-server/getServerConfig|COS_SoftWareCenter/(?:(?:software|category|drive)/[A-Za-z0-9/]+|sendMac_json\.action|(?:db|backupImg)/[0-9]+/cdos))$)");
+    if (!endpoint.match(path).hasMatch()) return req;
+    url.setPath(path + "/index.php");
+    req.setUrl(url);
+    return req;
+}
+
+QNetworkReply *observe(QNetworkReply *reply)
+{
+    if (qEnvironmentVariableIsSet("VOS_STORE_DEBUG") && reply->url().host() == "linux.hocdev.com") {
+        QObject::connect(reply, &QNetworkReply::finished, reply, [reply] {
+            qInfo("VOS HTTP %d %s", reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt(),
+                  qPrintable(reply->url().path()));
+        });
+    }
+    return reply;
+}
+
+template<class Fn> Fn qt(const char *name)
+{
+    auto original = reinterpret_cast<Fn>(dlsym(RTLD_NEXT, name));
+    if (!original) qFatal("Qt5 network method unavailable: %s", name);
+    return original;
+}
+}
+
+// The upstream client and the system service both derive all SQLite paths
+// from applicationDirPath(). Keep the packaged catalogues read-only for users.
+void QSqlDatabase::setDatabaseName(const QString &name)
+{
+    using Fn = void (*)(QSqlDatabase *, const QString &);
+    static const auto original = qt<Fn>("_ZN12QSqlDatabase15setDatabaseNameERK7QString");
+    const QString base = QCoreApplication::applicationDirPath() + "/";
+    QString path = name;
+    if (name.startsWith(base)) {
+        const QString file = name.mid(base.size());
+        if (file == "softwarecenter.db" || file == "drivecenter.db") {
+            path = "/var/lib/vos-appstore/" + file;
+        } else if (file == "softwarecenter3.db" && !QFileInfo::exists(name)) {
+            path = base + "softwarecenter2.db";
+        } else if (file == "data/searchlog.db") {
+            const auto dir = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
+            path = ":memory:";
+            if (QDir().mkpath(dir)) {
+                const QString filename = dir + "/searchlog.db";
+                sqlite3 *db = nullptr;
+                if (sqlite3_open(filename.toUtf8().constData(), &db) == SQLITE_OK &&
+                    sqlite3_exec(db, "CREATE TABLE IF NOT EXISTS cos_searchlog("
+                        "keyword TEXT PRIMARY KEY, modifiedTimestamp INTEGER NOT NULL)",
+                        nullptr, nullptr, nullptr) == SQLITE_OK)
+                    path = filename;
+                sqlite3_close(db);
+            }
+        } else if (file == "data/comment.db" || file == "data/offlineappcomment.db") {
+            path = ":memory:";
+        }
+    }
+    original(this, path);
+}
+
+QNetworkReply *QNetworkAccessManager::get(const QNetworkRequest &request)
+{
+    using Fn = QNetworkReply *(*)(QNetworkAccessManager *, const QNetworkRequest &);
+    static const auto original = qt<Fn>("_ZN21QNetworkAccessManager3getERK15QNetworkRequest");
+    return observe(original(this, routed(request)));
+}
+
+QNetworkReply *QNetworkAccessManager::post(const QNetworkRequest &request, const QByteArray &body)
+{
+    using Fn = QNetworkReply *(*)(QNetworkAccessManager *, const QNetworkRequest &, const QByteArray &);
+    static const auto original = qt<Fn>("_ZN21QNetworkAccessManager4postERK15QNetworkRequestRK10QByteArray");
+    return observe(original(this, routed(request), body));
+}
+
+QNetworkReply *QNetworkAccessManager::post(const QNetworkRequest &request, QHttpMultiPart *body)
+{
+    using Fn = QNetworkReply *(*)(QNetworkAccessManager *, const QNetworkRequest &, QHttpMultiPart *);
+    static const auto original = qt<Fn>("_ZN21QNetworkAccessManager4postERK15QNetworkRequestP14QHttpMultiPart");
+    return observe(original(this, routed(request), body));
+}

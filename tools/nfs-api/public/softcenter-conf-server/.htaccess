@@ -1,4 +1,2 @@
-<IfModule mod_rewrite.c>
-    RewriteEngine On
-    RewriteRule ^getServerConfig/?$ /COS_SoftWareCenter/api.php [END]
-</IfModule>
+# Replaces the legacy rewrite rules. Each endpoint now has its own index.php.
+# For slashless POST requests include vos-appstore-aliases.conf in the vhost.

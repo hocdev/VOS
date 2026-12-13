@@ -1,9 +1,14 @@
 [Unit]
 Description=app store data sync service
-After=multi-user.target
+After=dbus.service
+Requires=dbus.service
  
 [Service]
-Type=idle
+Type=dbus
+BusName=org.polkit.cosappstore
+WorkingDirectory=/usr/share/cdos-appstore
+Restart=on-failure
+RestartSec=10s
 ExecStart=/usr/bin/cdos-appstore-datesync
   
 [Install]

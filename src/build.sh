@@ -112,6 +112,12 @@ build_pkg_archive() (
   case "$name" in
     vos-appstore)
       local app="$stage/usr/share/cdos-appstore"
+      # Keep URL handling private to these vendor Qt clients.
+      local lib=libvos-store-api.so
+      g++ -std=c++17 -Wall -Wextra -O2 -fPIC -shared -Wl,-z,defs,-z,relro,-z,now \
+        "$src_dir/src/store-api.cpp" -o "$app/$lib" $(pkg-config --cflags --libs Qt5Widgets Qt5Network Qt5Sql sqlite3) -ldl
+      patchelf --remove-needed libccaccount.so.1 "$app/cdos-appstore"
+      patchelf --add-needed "\$ORIGIN/$lib" "$app/cdos-appstore" "$app/cdos-appstore-datesync"
       # The Qt client fetches remote iconPath and banner URLs at runtime.
       install -d -m 0755 "$app/data/images"
       # The vendor executables query dpkg by package name. Keep ELF offsets intact.
@@ -377,7 +383,7 @@ readonly -a DESKTOP_PACKAGES=(
   "nemo:nemo_4.8.6-m262+1vos5_amd64.deb"
   "found-icon-theme-dark:found-icon-theme-dark_4.0.6-m10+1vos5_all.deb"
   "vos-installer:vos-installer_1.0.0+1vos6_amd64.deb"
-  "vos-appstore:vos-appstore_1.0.1-m50+1vos3_amd64.deb"
+  "vos-appstore:vos-appstore_1.0.1-m50+1vos5_amd64.deb"
 )
 for entry in "${DESKTOP_PACKAGES[@]}"; do
   build_pkg_from_src "${entry%%:*}" "${entry#*:}"
