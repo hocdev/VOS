@@ -20,7 +20,7 @@ jobs:
   build-iso:
     runs-on: ubuntu-latest
     env:
-      INCLUDE_VOS_BROWSER: ${{ vars.INCLUDE_VOS_BROWSER == '0' && '0' || '1' }}
+      INCLUDE_VOS_BROWSER: "1"
     permissions:
       contents: read
       actions: write

@@ -20,6 +20,8 @@
 
 #include "config.h"
 
+#include <stdlib.h>
+
 #include "cc-wacom-tool.h"
 
 enum {
@@ -156,19 +158,43 @@ cc_wacom_tool_initable_init (GInitable     *initable,
 
 	wacom_db = cc_wacom_device_database_get ();
 
-	if (tool->id == 0 && tool->device) {
-		const gint *ids;
-		gint n_supported;
+	if (tool->device) {
+		const WacomStylus **styli;
+		gint n_supported = 0;
 
-		ids = cc_wacom_device_get_supported_tools (tool->device, &n_supported);
-		if (n_supported > 0)
-			tool->id = ids[0];
+		styli = cc_wacom_device_get_supported_tools (tool->device, &n_supported);
+		if (tool->id == 0 && n_supported > 0) {
+			tool->wstylus = styli[0];
+			tool->id = libwacom_stylus_get_id (tool->wstylus);
+		} else if (tool->id != 0) {
+			for (gint i = 0; i < n_supported; i++) {
+				if (libwacom_stylus_get_id (styli[i]) == (int) tool->id) {
+					tool->wstylus = styli[i];
+					break;
+				}
+			}
+		}
 	}
 
-	if (tool->id == 0)
-		tool->wstylus = libwacom_stylus_get_for_id (wacom_db, 0xfffff);
-	else
-		tool->wstylus = libwacom_stylus_get_for_id (wacom_db, tool->id);
+	if (!tool->wstylus) {
+		const WacomStylus *fallback = NULL;
+		WacomDevice **devices = libwacom_list_devices_from_database (wacom_db, NULL);
+		if (devices) {
+			int target_id = tool->id ? (int) tool->id : 0xfffff;
+			for (int d = 0; devices[d] && !fallback; d++) {
+				int n_styli = 0;
+				const WacomStylus **styli = libwacom_get_styli (devices[d], &n_styli);
+				for (int i = 0; i < n_styli; i++) {
+					if (libwacom_stylus_get_id (styli[i]) == target_id) {
+						fallback = styli[i];
+						break;
+					}
+				}
+			}
+			free (devices);
+		}
+		tool->wstylus = fallback;
+	}
 
 	if (!tool->wstylus) {
 		g_set_error (error, 0, 0, "Stylus description not found");

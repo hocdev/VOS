@@ -8411,9 +8411,7 @@ nemo_file_construct_tooltip (NemoFile *file, NemoFileTooltipFlags flags)
         }
     }
 
-    ret = string->str;
-
-    g_string_free (string, FALSE);
+    ret = g_string_free (string, FALSE);
     g_free (scheme);
 
     return ret;

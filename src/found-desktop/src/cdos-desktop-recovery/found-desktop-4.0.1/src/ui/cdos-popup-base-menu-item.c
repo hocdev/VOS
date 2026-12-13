@@ -283,9 +283,9 @@ cdos_popup_base_menu_item_allocate (ClutterActor           *actor,
     for (i = 0; i < n_vis_children; i++)
         spreading[i] = i;
 
-    g_qsort_with_data (spreading,
-                       n_vis_children, sizeof (guint),
-                       compare_gap, sizes);
+    g_sort_array (spreading,
+                  n_vis_children, sizeof (guint),
+                  compare_gap, sizes);
 
     for (i = n_vis_children - 1; i >= 0 && size > 0; i--)
     {

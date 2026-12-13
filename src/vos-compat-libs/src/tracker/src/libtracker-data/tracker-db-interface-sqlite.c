@@ -210,8 +210,8 @@ function_sparql_string_join (sqlite3_context *context,
 	}
 
 	if (str) {
-		sqlite3_result_text (context, str->str, str->len, g_free);
-		g_string_free (str, FALSE);
+		gsize len = str->len;
+		sqlite3_result_text (context, g_string_free (str, FALSE), len, g_free);
 	} else {
 		sqlite3_result_null (context);
 	}

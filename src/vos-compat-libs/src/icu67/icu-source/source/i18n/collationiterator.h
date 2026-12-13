@@ -100,7 +100,7 @@ private:
 
 public:
     CollationIterator(const CollationData *d, UBool numeric)
-            : trie(d->trie),
+            : trie(d ? d->trie : NULL),
               data(d),
               cesIndex(0),
               skipped(NULL),

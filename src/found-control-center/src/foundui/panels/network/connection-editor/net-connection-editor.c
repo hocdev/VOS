@@ -354,20 +354,13 @@ editor_is_initialized (NetConnectionEditor *self)
 static void
 update_sensitivity (NetConnectionEditor *self)
 {
-        NMSettingConnection *sc;
         gboolean sensitive;
         GSList *l;
 
         if (!editor_is_initialized (self))
                 return;
 
-        sc = nm_connection_get_setting_connection (self->connection);
-
-        if (nm_setting_connection_get_read_only (sc)) {
-                sensitive = FALSE;
-        } else {
-                sensitive = self->can_modify;
-        }
+        sensitive = self->can_modify;
 
         for (l = self->pages; l; l = l->next)
                 gtk_widget_set_sensitive (GTK_WIDGET (l->data), sensitive);

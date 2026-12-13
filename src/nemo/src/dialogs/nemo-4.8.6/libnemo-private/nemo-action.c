@@ -1385,11 +1385,7 @@ default_parent_display_name:
             break; 
     }
 
-    gchar *ret = str->str;
-
-    g_string_free (str, FALSE);
-
-    return ret;
+    return g_string_free (str, FALSE);
 }
 
 static GString *
@@ -1610,9 +1606,7 @@ nemo_action_get_label (NemoAction *action, GList *selection, NemoFile *parent)
 
     DEBUG ("Action Label: %s", str->str);
 
-    gchar *ret = str->str;
-    g_string_free (str, FALSE);
-    return ret;
+    return g_string_free (str, FALSE);
 }
 
 gchar *
@@ -1631,9 +1625,7 @@ nemo_action_get_tt (NemoAction *action, GList *selection, NemoFile *parent)
 
     DEBUG ("Action Tooltip: %s", str->str);
 
-    gchar *ret = str->str;
-    g_string_free (str, FALSE);
-    return ret;
+    return g_string_free (str, FALSE);
 }
 
 static gboolean

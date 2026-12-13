@@ -200,7 +200,8 @@ NemoDesktopWindow GtkPaned {
 
 /* 菜单选项 */
 .menu-options-box {
-    margin-left: 20px;
+    margin-left: 8px;
+    margin-right: 10px;
 }
 
 /* GtkMenu */
@@ -243,11 +244,16 @@ menu menuitem:disabled {
     padding-right: 20px;
 }
 
+.primary-toolbar .search-box {
+    margin-left: 8px;
+    margin-right: 12px;
+}
+
 .search-bar {
     background-color: #F2F2F2;
     border: none;
     border-radius: 6px;
-    padding-left: 20px;
+    padding-left: 14px;
     padding-right: 12px;
 }
 

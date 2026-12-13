@@ -152,9 +152,11 @@ protected:
 };
 
 DataBuilderCollationIterator::DataBuilderCollationIterator(CollationDataBuilder &b)
-        : CollationIterator(&builderData, /*numeric=*/ FALSE),
+        : CollationIterator(NULL, /*numeric=*/ FALSE),
           builder(b), builderData(b.nfcImpl),
           s(NULL), pos(0) {
+    data = &builderData;
+    trie = builderData.trie;
     builderData.base = builder.base;
     // Set all of the jamoCE32s[] to indirection CE32s.
     for(int32_t j = 0; j < CollationData::JAMO_CE32S_LENGTH; ++j) {  // Count across Jamo types.

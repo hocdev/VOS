@@ -442,7 +442,7 @@ net_device_get_valid_connections (NMClient *client, NMDevice *device)
                 if (!s_con)
                         continue;
 
-                if (nm_setting_connection_get_master (s_con) &&
+                if (nm_setting_connection_get_controller (s_con) &&
                     g_strcmp0 (nm_setting_connection_get_uuid (s_con), active_uuid) != 0)
                         continue;
 

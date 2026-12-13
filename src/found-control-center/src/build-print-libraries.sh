@@ -16,7 +16,7 @@ cp -a "$sources/libcupsfilters-2.0.0" "$sources/libppd-2.1.1" .
     autoreconf -fi
     sh ./configure --prefix="$prefix" --disable-mutool --disable-shared --enable-static \
         CFLAGS=-fPIC CXXFLAGS=-fPIC
-    make -j4
+    make -j"${VOS_JOBS:-$(nproc)}"
     make install CUPS_DATADIR="$prefix/share/cups"
 )
 (
@@ -25,6 +25,6 @@ cp -a "$sources/libcupsfilters-2.0.0" "$sources/libppd-2.1.1" .
     export PKG_CONFIG_PATH="$prefix/lib/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
     sh ./configure --prefix="$prefix" --disable-mutool --disable-shared --enable-static \
         CPPFLAGS="-I$prefix/include" CFLAGS=-fPIC CXXFLAGS=-fPIC
-    make -j4
+    make -j"${VOS_JOBS:-$(nproc)}"
     make install
 )

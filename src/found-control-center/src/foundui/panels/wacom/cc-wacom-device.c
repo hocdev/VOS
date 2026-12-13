@@ -242,7 +242,7 @@ cc_wacom_device_get_settings (CcWacomDevice *device)
 	return gsd_device_get_settings (device->device);
 }
 
-const gint *
+const WacomStylus **
 cc_wacom_device_get_supported_tools (CcWacomDevice *device,
 				     gint          *n_tools)
 {
@@ -250,7 +250,7 @@ cc_wacom_device_get_supported_tools (CcWacomDevice *device,
 
 	g_return_val_if_fail (CC_IS_WACOM_DEVICE (device), NULL);
 
-	return libwacom_get_supported_styli (device->wdevice, n_tools);
+	return libwacom_get_styli (device->wdevice, n_tools);
 }
 
 static GnomeRROutput *

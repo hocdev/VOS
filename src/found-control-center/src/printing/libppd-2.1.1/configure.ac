@@ -66,9 +66,6 @@ LT_INIT
 PKG_PROG_PKG_CONFIG([0.20])
 AC_PATH_TOOL([PKGCONFIG], [pkg-config])
 
-AM_GNU_GETTEXT_VERSION([0.18.3])
-AM_GNU_GETTEXT([external])
-
 # ====
 # CUPS
 # ====

@@ -49,8 +49,8 @@ WacomIntegrationFlags
 GsdDevice     * cc_wacom_device_get_device      (CcWacomDevice *device);
 GSettings     * cc_wacom_device_get_settings    (CcWacomDevice *device);
 
-const gint    * cc_wacom_device_get_supported_tools (CcWacomDevice *device,
-						     gint          *n_tools);
+const WacomStylus ** cc_wacom_device_get_supported_tools (CcWacomDevice *device,
+						          gint          *n_tools);
 
 GnomeRROutput * cc_wacom_device_get_output      (CcWacomDevice *device,
 						 GnomeRRScreen *screen);

@@ -1358,8 +1358,8 @@ gnome_get_translated_modifier (const char *modifier,
 {
         char *retval;
         GHashTable *modifiers_map;
-        locale_t loc;
-        locale_t old_locale;
+        locale_t loc = (locale_t) 0;
+        locale_t old_locale = (locale_t) 0;
 
         g_return_val_if_fail (modifier != NULL, NULL);
 
