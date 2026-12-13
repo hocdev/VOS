@@ -18,8 +18,6 @@
 typedef struct _CdosSystemNotificationSource CdosSystemNotificationSource;
 typedef struct _CdosSystemNotificationSourceClass CdosSystemNotificationSourceClass;
 
-// CdosSystemNotificationSource类继承自CdosSource类
-
 struct _CdosSystemNotificationSource
 {
     CdosSource parent_instance;

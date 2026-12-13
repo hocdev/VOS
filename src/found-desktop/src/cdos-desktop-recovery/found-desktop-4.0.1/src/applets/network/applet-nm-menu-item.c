@@ -143,7 +143,6 @@ applet_nm_menu_item_new (NMConnection *connection,
     return item;
 }
 
-
 static void
 applet_nm_menu_item_finalize (GObject *item)
 {
@@ -158,7 +157,6 @@ applet_nm_menu_item_dispose (GObject *item)
     AppletNMMenuItem *self = (AppletNMMenuItem *)item;
     if (self->ap && self->update_id > 0)
     {
-        /* access-point 可能已经被移除 */
         if (NM_IS_ACCESS_POINT (self->ap))
             g_signal_handler_disconnect (self->ap, self->update_id);
         self->update_id = 0L;

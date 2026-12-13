@@ -66,21 +66,6 @@ cdos_screen_grabber_new (void)
     return g_object_new (CDOS_TYPE_SCREEN_GRABBER, NULL);
 }
 
-/**
- * cdos_screen_grabber_grab:
- * x: 捕获矩形框的X坐标
- * y: 捕获矩形框的Y坐标
- * width: 捕获矩形框的宽度
- * height: 捕获矩形框的高度
- *
- * 从屏幕区域上抓取像素数据
- *
- * Return value: 存储在缓冲区捕获数据。用g_free()释放。
- *  buffer holding the grabbed data. The data is stored as 32-bit
- *  words with native-endian xRGB pixels (i.e., the same as CAIRO_FORMAT_RGB24)
- *  with no padding on the rows. So, the size of the buffer is width * height * 4
- *  bytes. Free with g_free().
- **/
 guchar *
 cdos_screen_grabber_grab (CdosScreenGrabber *grabber, int x, int y, int width, int height)
 {

@@ -171,23 +171,6 @@ split_on_whitespace (const gchar *s)
   return (GStrv) g_ptr_array_free (arr, FALSE);
 }
 
-/**
- * st_theme_node_new:
- * @context: 表示主题树全局状态的内容
- * @parent_node: 节点的父节点
- * @theme: 重新由父节点继承的主题
- * @element_type: 在主题树中表示节点的对象类型
- * @element_id: (allow-none): the ID to match CSS rules against
- * @element_class: (allow-none): a whitespace-separated list of classes
- *   to match CSS rules against
- * @pseudo_class: (allow-none): a whitespace-separated list of pseudo-classes
- *   (like 'hover' or 'visited') to match CSS rules against
- *
- * 新建 #StThemeNode 对象。一旦被创建，就不可改变。节点的任何属性被改变，则节点和子节
- * 点都必须释放，并重新创建。
- *
- * Return value: (transfer full): theme节点
- */
 StThemeNode *
 st_theme_node_new (StThemeContext    *context,
                    StThemeNode       *parent_node,
@@ -225,14 +208,6 @@ st_theme_node_new (StThemeContext    *context,
   return node;
 }
 
-/**
- * st_theme_node_get_parent:
- * @node: #StThemeNode 对象
- *
- * 获取主题元素的父节点
- *
- * Return value: (transfer none): #StThemeNode 的父节点，如果是主题元素树的根节点，则返回 %NULL。
- */
 StThemeNode *
 st_theme_node_get_parent (StThemeNode *node)
 {
@@ -241,14 +216,6 @@ st_theme_node_get_parent (StThemeNode *node)
   return node->parent_node;
 }
 
-/**
- * st_theme_node_get_theme:
- * @node: #StThemeNode 对象
- *
- * 获取表示节点样式的主题stylesheet集合
- *
- * Return value: (transfer none): 主题stylesheet的集合
- */
 StTheme *
 st_theme_node_get_theme (StThemeNode *node)
 {
@@ -273,11 +240,6 @@ st_theme_node_get_element_id (StThemeNode *node)
   return node->element_id;
 }
 
-/**
- * st_theme_node_get_element_classes:
- *
- * Returns: (transfer none): 元素的类
- */
 GStrv
 st_theme_node_get_element_classes (StThemeNode *node)
 {
@@ -286,11 +248,6 @@ st_theme_node_get_element_classes (StThemeNode *node)
   return node->element_classes;
 }
 
-/**
- * st_theme_node_get_pseudo_classes:
- *
- * Returns: (transfer none): 元素的pseudo-classes
- */
 GStrv
 st_theme_node_get_pseudo_classes (StThemeNode *node)
 {
@@ -299,34 +256,6 @@ st_theme_node_get_pseudo_classes (StThemeNode *node)
   return node->pseudo_classes;
 }
 
-/**
- * st_theme_node_equal:
- * @node_a: 第一个 #StThemeNode 对象
- * @node_b: 第二个 #StThemeNode 对象
- *
- * 比较两个StThemeNodes节点。
- * Compare two #StThemeNodes. Two nodes which compare equal will match
- * the same CSS rules and have the same style properties. However, two
- * nodes that have ended up with identical style properties do not
- * necessarily compare equal.
- * In detail, @node_a and @node_b are considered equal iff
- * <itemizedlist>
- *   <listitem>
- *     <para>they share the same #StTheme and #StThemeContext</para>
- *   </listitem>
- *   <listitem>
- *     <para>they have the same parent</para>
- *   </listitem>
- *   <listitem>
- *     <para>they have the same element type</para>
- *   </listitem>
- *   <listitem>
- *     <para>their id, class, pseudo-class and inline-style match</para>
- *   </listitem>
- * </itemizedlist>
- *
- * Returns: 如果node_a 和node_b相等，则返回TRUE。
- */
 gboolean
 st_theme_node_equal (StThemeNode *node_a, StThemeNode *node_b)
 {
@@ -619,21 +548,6 @@ get_color_from_term (StThemeNode  *node,
   return VALUE_FOUND;
 }
 
-/**
- * st_theme_node_lookup_color:
- * @node: StThemeNode节点
- * @property_name: 颜色属性的名称
- * @inherit: 如果节点上的属性值没被发现，则要查找父节点，然后是父节点的父节点，等等。
- *   注意，如果inherit的属性有值，即使是FALSE，inherit将继承;这只影响继承的默认行为。
- * @color: 存储限定颜色的地址。如果该属性没被发现，则存储值的地址不变。
- *
- * 通常情况下，查找含有颜色值的属性。当指定的getters存在时，属性应该被代替。因为它们是缓
- * 存的，因此更高效，有快捷属性和CSS其它细节的处理。
- *
- * 参考st_theme_node_get_color()，这提供一个简单的API。
- *
- * Return value: 如果该节点的属性在属性集合中被发现，则返回 %TRUE。
- */
 gboolean
 st_theme_node_lookup_color (StThemeNode  *node,
                             const char   *property_name,
@@ -672,19 +586,6 @@ st_theme_node_lookup_color (StThemeNode  *node,
   return FALSE;
 }
 
-/**
- * st_theme_node_get_color:
- * @node: StThemeNode节点
- * @property_name: 颜色属性的名称
- * @color: 存储检测到的颜色的地址
- *
- * 通常情况下，查找含有颜色值的属性。当指定的getters存在时，属性应该被代替。因为它们是缓
- * 存的，因此更高效，有快捷属性和CSS其它细节的处理。
- *
- * 如果property_name为被发现，记录警告并返回默认的color。
- *
- * 参见st_theme_node_lookup_color()，提供更过的选项，处理主题未指定指示颜色的情况。
- */
 void
 st_theme_node_get_color (StThemeNode  *node,
                          const char   *property_name,
@@ -697,20 +598,6 @@ st_theme_node_get_color (StThemeNode  *node,
     }
 }
 
-/**
- * st_theme_node_lookup_double:
- * @node: StThemeNode节点
- * @property_name: 数字属性的名称
- * @inherit: 如果节点上的属性值没被发现，则要查找父节点，然后是父节点的父节点，等等。
- *   注意，如果inherit的属性有值，即使是FALSE，inherit将继承;这只影响继承的默认行为。
- * @value: 存储检测到的值的类型。如果属性未被发现，则地址的值不被改变。
- *
- * 通常情况下，查找包含单一值且没有units的属性。
- *
- * 参见st_theme_node_get_double()，提供相似的API。
- *
- * Return value: 如果主题节点的属性在属性池中发现，则返回TRUE。
- */
 gboolean
 st_theme_node_lookup_double (StThemeNode *node,
                              const char  *property_name,
@@ -806,18 +693,6 @@ st_theme_node_lookup_time (StThemeNode *node,
   return result;
 }
 
-/**
- * st_theme_node_get_double:
- * @node: StThemeNode节点
- * @property_name: 数字属性名称
- *
- * 通常情况下，查找包含单一值且没有units的属性。
- *
- * 参见st_theme_node_lookup_double()，为列获取更多的选项，并处理主题并为指定
- * 指示值的情况。
- *
- * Return value: 查找到的值。如果property_name没发现，打印一条警告并返回0。
- */
 gdouble
 st_theme_node_get_double (StThemeNode *node,
                           const char  *property_name)
@@ -1127,21 +1002,6 @@ get_length_internal (StThemeNode *node,
   return VALUE_NOT_FOUND;
 }
 
-/**
- * st_theme_node_lookup_length:
- * @node: StThemeNode节点
- * @property_name: 属性名称
- * @inherit: 如果节点上的属性值没被发现，则要查找父节点，然后是父节点的父节点，等等。
- *   注意，如果inherit的属性有值，即使是FALSE，inherit将继承;这只影响继承的默认行为。
- * @length: 存储查找的长度地址。如果属性没发现，则地址的值不被改变。返回的长度被解析为像素。
- *
- * 通常情况下，查找含有长度值的属性。当指定的getters存在时，该属性应该被替代。它们是缓存的，
- * 因此更高效，并有快捷属性和CSS其它细节的处理。
- *
- * 参见st_theme_node_get_length()，提供一个相似的API。
- *
- * Return value: 如果主题节点的属性在属性池中发现，则返回TRUE。
- */
 gboolean
 st_theme_node_lookup_length (StThemeNode *node,
                              const char  *property_name,
@@ -1160,20 +1020,6 @@ st_theme_node_lookup_length (StThemeNode *node,
   return FALSE;
 }
 
-/**
- * st_theme_node_get_length:
- * @node: StThemeNode节点
- * @property_name: 属性名称的长度
- *
- * 通常情况下，查找含有长度值的属性。当指定getters存在，该属性应该被替代。因为它们时
- * 缓存的，因此更高效，有快捷属性和其它CSS细节的处理。
- *
- * 不像st_theme_node_get_color()和st_theme_node_get_double()，如果属性没发现，不打印警告，只是返回0。
- *
- * 查找更多选项，参见st_theme_node_lookup_length()。
- *
- * Return value: 像素上的长度；如果属性没被发现，则为0。
- */
 gdouble
 st_theme_node_get_length (StThemeNode *node,
                           const char  *property_name)
@@ -1801,13 +1647,6 @@ st_theme_node_get_outline_width (StThemeNode  *node)
   return node->outline_width;
 }
 
-/**
- * st_theme_node_get_outline_color:
- * @node: StThemeNode节点
- * @color: 存储color的地址
- *
- * 返回node的outline的颜色
- */
 void
 st_theme_node_get_outline_color (StThemeNode  *node,
                                  ClutterColor *color)
@@ -2102,11 +1941,6 @@ _st_theme_node_ensure_background (StThemeNode *node)
     }
 }
 
-/**
- * st_theme_node_get_background_color:
- * @node: #StThemeNode 对象
- * @color: (out caller-allocates): 存储color的地址
- */
 void
 st_theme_node_get_background_color (StThemeNode  *node,
                                     ClutterColor *color)
@@ -2118,12 +1952,6 @@ st_theme_node_get_background_color (StThemeNode  *node,
   *color = node->background_color;
 }
 
-/**
- * st_theme_node_get_background_image:
- * @node: #StThemeNode 节点
- *
- * Returns: (transfer none): 返回 @node 的背景图片
- */
 GFile *
 st_theme_node_get_background_image (StThemeNode *node)
 {
@@ -2134,13 +1962,6 @@ st_theme_node_get_background_image (StThemeNode *node)
   return node->background_image;
 }
 
-/**
- * st_theme_node_get_foreground_color:
- * @node: #StThemeNode 节点
- * @color: (out caller-allocates): 存储color的地址
- *
- * node的前景色
- */
 void
 st_theme_node_get_foreground_color (StThemeNode  *node,
                                     ClutterColor *color)
@@ -2179,16 +2000,6 @@ st_theme_node_get_foreground_color (StThemeNode  *node,
   *color = node->foreground_color;
 }
 
-
-/**
- * st_theme_node_get_background_gradient:
- * @node: StThemeNode节点
- * @type: 梯度类型
- * @start: 梯度开始色
- * @end: 梯度结束色
- *
- * 如果type不是ST_GRADIENT_NONE时，start和end参数才被设置。
- */
 void
 st_theme_node_get_background_gradient (StThemeNode    *node,
                                        StGradientType *type,
@@ -2207,14 +2018,6 @@ st_theme_node_get_background_gradient (StThemeNode    *node,
     }
 }
 
-/**
- * st_theme_node_get_border_color:
- * @node: StThemeNode节点
- * @side: StSide对象
- * @color: 存储颜色的地址
- *
- * 返回side的node边界的颜色
- */
 void
 st_theme_node_get_border_color (StThemeNode  *node,
                                 StSide        side,
@@ -2252,14 +2055,6 @@ st_theme_node_get_margin (StThemeNode *node,
   return node->margin[side];
 }
 
-/**
- * st_theme_node_get_transition_duration:
- * @node: tThemeNode节点
- *
- * 获取transition-duration属性值，该属性值指示StThemeNode节点到node节点的传输时间。
- *
- * Returns: 毫秒内的节点传输时间
- */
 int
 st_theme_node_get_transition_duration (StThemeNode *node)
 {
@@ -2945,15 +2740,6 @@ st_theme_node_get_font_features (StThemeNode *node)
   return node->parent_node ? st_theme_node_get_font_features (node->parent_node) : NULL;
 }
 
-/**
- * st_theme_node_get_border_image:
- * @node: StThemeNode节点
- *
- * 获取border-image样式属性值
- *
- * Return value: (transfer none): border image;如果没有border image，
- * 则返回 %NULL。
- */
 StBorderImage *
 st_theme_node_get_border_image (StThemeNode *node)
 {
@@ -3084,14 +2870,6 @@ st_theme_node_get_border_image (StThemeNode *node)
   return NULL;
 }
 
-/**
- * st_theme_node_get_horizontal_padding:
- * @node: StThemeNode节点
- *
- * 获取总的水平填充（left+right填充）
- *
- * Return value: 总的水平填充像素
- */
 double
 st_theme_node_get_horizontal_padding (StThemeNode *node)
 {
@@ -3102,14 +2880,6 @@ st_theme_node_get_horizontal_padding (StThemeNode *node)
   return padding;
 }
 
-/**
- * st_theme_node_get_vertical_padding:
- * @node: StThemeNode节点
- *
- * 获取总的垂直填充（top + bottom填充）
- *
- * Return value: 总的垂直填充像素
- */
 double
 st_theme_node_get_vertical_padding (StThemeNode *node)
 {
@@ -3250,24 +3020,6 @@ parse_shadow_property (StThemeNode       *node,
     return VALUE_NOT_FOUND;
 }
 
-/**
- * st_theme_node_lookup_shadow:
- * @node: StThemeNode节点
- * @property_name: shadown属性的名称
- * @inherit: 如果节点上的属性值没被发现，则要查找父节点，然后是父节点的父节点，等等。
- *   注意，如果inherit的属性有值，即使是FALSE，inherit将继承;这只影响继承的默认行为。
- * @shadow: 存储shadow的地址
- *
- * 如果属性没被发现，则shadow变量的值不被改变。
- *
- * 通常情况下，查找一属性，该属性包含一系列的shadow值。当指定的getters存在时，它们应
- * 该被替代使用。属性是基于缓存的，因此更高效，有快捷属性和其它CSS的细节处理。
- *
- * 参见st_theme_node_get_shadow()，提供列相似的API。
- *
- *
- * Return value: 如果主题节点的属性在属性池中找到，则返回TRUE。
- */
 gboolean
 st_theme_node_lookup_shadow (StThemeNode  *node,
                              const char   *property_name,
@@ -3334,21 +3086,6 @@ st_theme_node_lookup_shadow (StThemeNode  *node,
   return FALSE;
 }
 
-/**
- * st_theme_node_get_shadow:
- * @node: StThemeNode节点
- * @property_name: shadow属性的名称
- *
- * 通常情况下，查看含有一系列shadow值的属性。当指定的getters存在时，这些getters被替
- * 换。因为它们时缓存的，所有更高效，有快捷方式属性的处理和其它的CSS细节。
-
- *
- * 像st_theme_get_length()，如果属性没发现，则不打印警告，而只是返回 %NULL。
- *
- * 查看更多选项，参见st_theme_node_lookup_shadow ()。
- *
- * Return value: (transfer full): shadow；如果没发现属性，则返回 %NULL。
- */
 StShadow *
 st_theme_node_get_shadow (StThemeNode  *node,
                           const char   *property_name)
@@ -3361,14 +3098,6 @@ st_theme_node_get_shadow (StThemeNode  *node,
     return NULL;
 }
 
-/**
- * st_theme_node_get_box_shadow:
- * @node: StThemeNode节点
- *
- * 获取box-shadow样式属性值
- *
- * Return value: 节点的shadow,如果节点没有shadow，则返回NULL。
- */
 StShadow *
 st_theme_node_get_box_shadow (StThemeNode *node)
 {
@@ -3393,14 +3122,6 @@ st_theme_node_get_box_shadow (StThemeNode *node)
   return NULL;
 }
 
-/**
- * st_theme_node_get_background_image_shadow:
- * @node: StThemeNode节点
- *
- * 获取-st-background-image-shadow样式属性值
- *
- * Return value: 节点的背景图像shadow，如果节点没有shadow，则为NULL。
- */
 StShadow *
 st_theme_node_get_background_image_shadow (StThemeNode *node)
 {
@@ -3433,14 +3154,6 @@ st_theme_node_get_background_image_shadow (StThemeNode *node)
   return NULL;
 }
 
-/**
- * st_theme_node_get_text_shadow:
- * @node: StThemeNode节点
- *
- * 获取text-shadow样式属性值
- *
- * Return value: 节点的text-shadow，如果节点没有text-shadow，则返回NULL。
- */
 StShadow *
 st_theme_node_get_text_shadow (StThemeNode *node)
 {
@@ -3477,14 +3190,6 @@ st_theme_node_get_text_shadow (StThemeNode *node)
   return result;
 }
 
-/**
- * st_theme_node_get_icon_colors:
- * @node: StThemeNode节点
- *
- * 获取用于象征性图标着色的颜色。
- *
- * Return value: (transfer none): 用于主题节点的icon颜色
- */
 StIconColors *
 st_theme_node_get_icon_colors (StThemeNode *node)
 {
@@ -3612,14 +3317,6 @@ get_height_inc (StThemeNode *node)
           (int)(0.5 + node->border_width[ST_SIDE_BOTTOM]) + node->padding[ST_SIDE_BOTTOM]);
 }
 
-/**
- * st_theme_node_adjust_for_height:
- * @node: StThemeNode节点
- * @for_height: (inout): 调整的for_height
- *
- * 自适应的for_height传递到clutter_actor_get_preferred_width()，以计算边框和填
- * 充。ClutterActor子类的get_preferred_width()方法调用该函数时方便的。
- */
 void
 st_theme_node_adjust_for_height (StThemeNode  *node,
                                  float        *for_height)
@@ -3634,15 +3331,6 @@ st_theme_node_adjust_for_height (StThemeNode  *node,
     }
 }
 
-/**
- * st_theme_node_adjust_preferred_width:
- * @node: StThemeNode节点
- * @min_width_p: (inout) (nullable): 自适应的最小宽度
- * @natural_width_p: (inout): 自适应的原始宽度
- *
- * 通过为边框和填充添加必要的空间，actor自适应最小和原始宽度值的计算。对
- * #ClutterActor 子类的get_preferred_width()方法的调用更方便。
- */
 void
 st_theme_node_adjust_preferred_width (StThemeNode  *node,
                                       float        *min_width_p,
@@ -3673,15 +3361,6 @@ st_theme_node_adjust_preferred_width (StThemeNode  *node,
     }
 }
 
-/**
- * st_theme_node_adjust_for_width:
- * @node: StThemeNode节点
- * @for_width: (inout): 自适应的for_width
- *
- * 自适应的for_width，传递到clutter_actor_get_preferred_height()用于计算边框和
- * 填充。这函数用于 #ClutterActor 子类的get_preferred_height()方法调用。自适应后的值
- * 时actor背景的合适宽度。
- */
 void
 st_theme_node_adjust_for_width (StThemeNode  *node,
                                 float        *for_width)
@@ -3696,15 +3375,6 @@ st_theme_node_adjust_for_width (StThemeNode  *node,
     }
 }
 
-/**
- * st_theme_node_adjust_preferred_height:
- * @node: StThemeNode节点
- * @min_height_p: (inout) (nullable): 自适应的最小高度
- * @natural_height_p: (inout): 自适应的原始高度
- *
- * 通过为边框和填充添加必要的空间，actor自适应最小和原始高度计算。这方便函数
- * 用于ClutterActor子类的get_preferred_height()方法。
- */
 void
 st_theme_node_adjust_preferred_height (StThemeNode  *node,
                                        float           *min_height_p,
@@ -3734,15 +3404,6 @@ st_theme_node_adjust_preferred_height (StThemeNode  *node,
     }
 }
 
-/**
- * st_theme_node_get_content_box:
- * @node: #StThemeNode 节点
- * @allocation: 分配 #ClutterActor 的box
- * @content_box: (out caller-allocates): 计算分配给actor背景的box
- *
- * 获取actor分配actor背景的box。这方便的函数用于ClutterActor子类的allocate()
- * 或者paint()方法。
- */
 void
 st_theme_node_get_content_box (StThemeNode           *node,
                                const ClutterActorBox *allocation,
@@ -3777,14 +3438,6 @@ st_theme_node_get_content_box (StThemeNode           *node,
   content_box->y2 = (int)(0.5 + content_box->y1 + content_height);
 }
 
-/**
- * st_theme_node_get_background_paint_box:
- * @node: StThemeNode对象
- * @allocation: 给 #ClutterActor 分配空间的box
- * @paint_box: (out caller-allocates): 当绘制actor背景时，计算box空间
- *
- * 获取用于绘制actor背景的box，包括绘制actor分配空间外边的属性占据区域。
- */
 void
 st_theme_node_get_background_paint_box (StThemeNode           *node,
                                         const ClutterActorBox *actor_box,
@@ -3812,15 +3465,6 @@ st_theme_node_get_background_paint_box (StThemeNode           *node,
   paint_box->y2 = MAX (paint_box->y2, shadow_box.y2);
 }
 
-/**
- * st_theme_node_get_paint_box:
- * @node: StThemeNode节点
- * @allocation: ClutterActor box
- * @paint_box: (out caller-allocates): 当绘制actor时，计算box的空间
- *
- * 获取用于绘制actor的box，包含属性占据的区域。当绘制offscreen缓存的node
- * 时，该函数用于检测缓存的必要大小。
- */
 void
 st_theme_node_get_paint_box (StThemeNode           *node,
                              const ClutterActorBox *actor_box,
@@ -3858,13 +3502,6 @@ st_theme_node_get_paint_box (StThemeNode           *node,
     }
 }
 
-/**
- * st_theme_node_geometry_equal:
- * @node: StThemeNode节点
- * @other: 另一个StThemeNode节点
- *
- * 测试两个主题节点是否有相同的边界和填充。
- */
 gboolean
 st_theme_node_geometry_equal (StThemeNode *node,
                               StThemeNode *other)
@@ -3902,16 +3539,6 @@ st_theme_node_geometry_equal (StThemeNode *node,
   return TRUE;
 }
 
-/**
- * st_theme_node_paint_equal:
- * @node: (nullable): a #StThemeNode
- * @other: (nullable): a different #StThemeNode
- *
- * 检查st_theme_node_paint()是否绘制node和other一样。注意，在一些情况下，即使在绘制
- * 上没有没有明显的不同，函数返回TRUE。
- *
- * Return value: 如果两个主题节点的着色相同，则返回  %TRUE；如果两个节点潜在着色不同，则返回FALSE。
- */
 gboolean
 st_theme_node_paint_equal (StThemeNode *node,
                            StThemeNode *other)

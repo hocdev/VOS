@@ -83,7 +83,6 @@
 #define FREE_FILL_G  0.623529412
 #define FREE_FILL_B  0.811764706
 
-
 #define PREVIEW_IMAGE_WIDTH 96
 
 #define STACK_INNER_BORDER 12
@@ -411,7 +410,6 @@ get_image_for_properties_window (NemoPropertiesWindow *window,
 	nemo_icon_info_unref (icon);
 }
 
-
 static void
 update_properties_window_icon (NemoPropertiesWindow *window)
 {
@@ -458,7 +456,6 @@ uri_is_local_image (const char *uri)
 	return TRUE;
 }
 
-
 static void
 reset_icon (NemoPropertiesWindow *properties_window)
 {
@@ -481,7 +478,6 @@ reset_icon (NemoPropertiesWindow *properties_window)
 	}
 }
 
-
 static void
 nemo_properties_window_drag_data_received (GtkWidget *widget, GdkDragContext *context,
 					       int x, int y,
@@ -498,7 +494,6 @@ nemo_properties_window_drag_data_received (GtkWidget *widget, GdkDragContext *co
 
 	uris = g_strsplit ((const gchar *) gtk_selection_data_get_data (selection_data), "\r\n", 0);
 	exactly_one = uris[0] != NULL && (uris[1] == NULL || uris[1][0] == '\0');
-
 
 	if (!exactly_one) {
 		eel_show_error_dialog
@@ -1140,7 +1135,6 @@ file_list_get_string_attribute (GList *file_list,
 	}
 }
 
-
 static gboolean
 file_list_all_directories (GList *file_list)
 {
@@ -1563,7 +1557,6 @@ tree_model_get_entry_index (GtkTreeModel *model,
 
 	return -1;
 }
-
 
 static void
 synch_groups_combo_box (GtkComboBox *combo_box, NemoFile *file)
@@ -2433,7 +2426,6 @@ should_show_file_type (NemoPropertiesWindow *window)
 		return FALSE;
 	}
 
-
 	return TRUE;
 }
 
@@ -2687,7 +2679,6 @@ paint_pie_chart (GtkWidget *widget,
 	}
 }
 
-
 /* Copied from gtk/gtkstyle.c */
 
 static void
@@ -2873,7 +2864,6 @@ _pie_style_shade (GdkRGBA *a,
   b->blue = blue;
   b->alpha = a->alpha;
 }
-
 
 static GtkWidget*
 create_pie_widget (NemoPropertiesWindow *window)
@@ -3398,7 +3388,6 @@ files_has_changable_permissions_directory (NemoPropertiesWindow *window)
 	return FALSE;
 }
 
-
 static gboolean
 files_has_file (NemoPropertiesWindow *window)
 {
@@ -3679,7 +3668,6 @@ permission_button_update (NemoPropertiesWindow *window,
 		sensitive |= window->details->has_recursive_apply;
 	}
 
-
 	g_signal_handlers_block_by_func (G_OBJECT (button),
 					 G_CALLBACK (permission_button_toggled),
 					 window);
@@ -3839,7 +3827,6 @@ permission_to_vfs (PermissionType type, PermissionValue perm)
 
 	return vfs_perm;
 }
-
 
 static PermissionValue
 permission_from_vfs (PermissionType type, guint32 vfs_perm)
@@ -4175,7 +4162,6 @@ add_permissions_combo_box (NemoPropertiesWindow *window, GtkGrid *grid,
 	gtk_grid_attach_next_to (grid, combo, GTK_WIDGET (label),
 				 GTK_POS_RIGHT, 1, 1);
 }
-
 
 static GtkWidget *
 append_special_execution_checkbox (NemoPropertiesWindow *window,
@@ -4535,7 +4521,6 @@ create_advanced_permissions (NemoPropertiesWindow *window, GtkGrid *page_grid)
 		create_permission_checkboxes (window, page_grid, TRUE);
 	}
 
-
 	if (has_file || window->details->has_recursive_apply) {
 		if (has_directory) {
 			attach_title_field (page_grid, _("File Permissions:"));
@@ -4563,7 +4548,6 @@ set_recursive_permissions_done (gboolean success,
 
 	g_object_unref (window);
 }
-
 
 static void
 apply_recursive_clicked (GtkWidget *recursive_button,
@@ -4989,7 +4973,6 @@ create_open_with_page (NemoPropertiesWindow *window)
 				  vbox, "open_with", _("Open With"));
 }
 
-
 static NemoPropertiesWindow *
 create_properties_window (StartupData *startup_data)
 {
@@ -5262,7 +5245,6 @@ is_directory_ready_callback (NemoFile *file,
 
 	if (is_computer_directory (file))
 	{
-		//计算机的属性直接调用系统设置->系统信息
 		g_spawn_command_line_async ("found-control-center info-overview", NULL);
 		remove_pending (startup_data, TRUE, TRUE, TRUE);
 		return;	
@@ -5280,7 +5262,6 @@ is_directory_ready_callback (NemoFile *file,
 		gtk_window_present (GTK_WINDOW (new_window));
 	}
 }
-
 
 void
 nemo_properties_window_present (GList       *original_files,
@@ -5318,7 +5299,6 @@ nemo_properties_window_present (GList       *original_files,
 		gtk_window_present (existing_window);
 		return;
 	}
-
 
 	pending_key = get_pending_key (original_files);
 
@@ -5537,7 +5517,6 @@ set_icon (const char* icon_string, NemoPropertiesWindow *properties_window)
         icon_uri = g_file_get_uri (icon_file);
 
         g_object_unref (icon_file);
-
 
 		for (l = properties_window->details->original_files; l != NULL; l = l->next) {
 			file = NEMO_FILE (l->data);

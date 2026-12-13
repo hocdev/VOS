@@ -23,7 +23,6 @@
 #define APPLET_MENU_SEARCH_GET_PRIVATE(obj)      \
 (applet_menu_search_get_instance_private ((obj)))
 
-
 struct _AppletMenuSearchPrivate
 {
     StEntry         *entry; 
@@ -338,7 +337,6 @@ static gboolean
 menu_search_on_key_release (ClutterActor *entry, ClutterKeyEvent *event, AppletMenuSearch *self)
 {
     AppletMenuSearchPrivate *priv = self->priv;
-    //此处不能使用clutter_actor_has_key_focus进行判断
     if (st_widget_has_style_pseudo_class ((StWidget *)entry, "focus"))
     {   
         /*if (event->keyval == CLUTTER_KEY_Return)

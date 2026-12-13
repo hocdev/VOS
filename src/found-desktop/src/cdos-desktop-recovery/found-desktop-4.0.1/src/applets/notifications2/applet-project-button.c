@@ -20,8 +20,6 @@
 #include "cdos-util.h"
 #include "cdos-monitor-switcher.h"
 
-/*屏幕投射按钮*/
-
 struct _AppletProjectButtonPrivate
 {
     gulong monitors_changed_id;
@@ -46,7 +44,6 @@ applet_project_button_activate (AppletSettingsButton *button)
 static void
 on_monitors_changed (MetaMonitorManager *monitor_manager, AppletProjectButton *self)
 {
-    /*默认扩展模式，若已经连接多个显示器，则需将屏幕投影的图标更新为扩展模式图标*/
     gboolean can_switch = meta_monitor_manager_can_switch_config (monitor_manager);
 
     if (can_switch)

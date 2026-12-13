@@ -14,11 +14,6 @@ G_BEGIN_DECLS
 
 typedef struct _AppletCalendarItemPrivate AppletCalendarItemPrivate;
 
-/**
- * AppletCalendarItem:
- *
- * AppletCalendarItem结构体的内容是私有的，只能通过公共API访问。
- */
 typedef struct _AppletCalendarItem
 {
     StWidget parent;

@@ -373,7 +373,6 @@ pp_details_dialog_new (gchar   *printer_name,
   gtk_label_set_text (GTK_LABEL (self->printer_location_label), printer_location);
   gtk_label_set_text (GTK_LABEL (self->printer_model_label), printer_make_and_model);
 
-  /* 隐藏具体的设置功能，转移到system-config-printer入口内 */
   gtk_widget_set_sensitive (GTK_WIDGET (self->printer_name_entry), FALSE);
   gtk_widget_set_sensitive (GTK_WIDGET (self->printer_location_entry), FALSE);
   gtk_widget_hide (GTK_WIDGET (self->driver_buttons));

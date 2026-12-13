@@ -1,6 +1,4 @@
-<!--
-    同 org.gnome.ShellKeyGrabber.xml 差不多
--->
+
 <node>
   <interface name="org.freedesktop.KeyGrabber">
     <method name="GrabAccelerator">

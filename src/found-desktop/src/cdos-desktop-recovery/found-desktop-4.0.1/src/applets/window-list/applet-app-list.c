@@ -739,7 +739,7 @@ applet_app_list_get_preferred_width (ClutterActor *actor,
     clutter_actor_get_preferred_width ((ClutterActor *)priv->actor, for_height, &sv_min_width, &sv_nat_width);
 
     if (min_width_p)
-        *min_width_p = favs_min_width + 100; /* 暂时设为100 */
+        *min_width_p = favs_min_width + 100;
     if (natural_width_p)
         *natural_width_p = favs_nat_width + sv_nat_width;
 
@@ -882,7 +882,6 @@ applet_app_list_init (AppletAppList *self)
 
     priv->app_system = cdos_app_system_get_default ();
     g_signal_connect (priv->app_system, "installed-changed", G_CALLBACK (system_on_installed_changed), self);
-    //为了兼顾开始菜单“最常使用”和“最近添加”功能，将原来“installed-changed”信号拆分成和“installed-changed”和“removed-changed”
     g_signal_connect (priv->app_system, "removed-changed", G_CALLBACK (system_on_installed_changed), self);
     priv->display = cdos_global_get_display (global);
     priv->workspace_manager = meta_display_get_workspace_manager (priv->display);
@@ -1373,11 +1372,10 @@ applet_app_list_button_prev_set_state (AppletAppList *self, gboolean state)
     AppletAppListPrivate *priv = self->priv;
     if (state)
     {
-        //激活
         st_widget_remove_style_pseudo_class ((StWidget *)priv->button_prev, "disable");
     }
     else
-    { //冻结
+    {
         st_widget_add_style_pseudo_class ((StWidget *)priv->button_prev, "disable");
     }
     clutter_actor_set_reactive (priv->button_prev, state);
@@ -1389,11 +1387,11 @@ applet_app_list_button_next_set_state (AppletAppList *self, gboolean state)
 {
     AppletAppListPrivate *priv = self->priv;
     if (state == TRUE)
-    { //激活
+    {
         st_widget_remove_style_pseudo_class ((StWidget *)priv->button_next, "disable");
     }
     else
-    { //冻结
+    {
         st_widget_add_style_pseudo_class ((StWidget *)priv->button_next, "disable");
     }
     clutter_actor_set_reactive (priv->button_next, state);

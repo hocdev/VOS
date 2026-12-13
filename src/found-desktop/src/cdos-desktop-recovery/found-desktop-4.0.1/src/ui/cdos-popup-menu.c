@@ -5,15 +5,6 @@
 
 #include <sys/time.h>
 
-
-/**
- * SECTION: cdos-popup-menu.c
- * @Title: CdosPopupMenu
- * @short_description: 继承自CdosPopupMenuBase, 可以创建一个menu实例。
- *　 你可以往menu里添加menuitem.
- *
- * CdosPopupMenu 实现一个菜单功能
- */
 struct _CdosPopupMenuPrivate
 {
   gfloat               arrow_alignment;
@@ -83,7 +74,6 @@ cdos_popup_menu_constructed (GObject *gobject)
     CdosPopupMenu *self = CDOS_POPUP_MENU (gobject);
     CdosPopupMenuPrivate *priv = self->priv;
 
-    /* FIXME: 绘制border会导致菜单出现随机颜色的背景,所以暂时隐藏边框 */
     if (priv->is_popup)
         clutter_actor_hide (CLUTTER_ACTOR (priv->box_pointer->border));
 
@@ -209,14 +199,6 @@ cdos_popup_menu_init (CdosPopupMenu *self)
     priv->is_popup = TRUE;
 }
 
-/**
- * cdos_popup_menu_get_arrow_alignment:
- * @self: A #CdosPopupMenu
- *
- * 获取self的arrow_alignment属性
- *
- * Returns: ＃gint
- */
 gfloat
 cdos_popup_menu_get_arrow_alignment (CdosPopupMenu *self)
 {
@@ -224,14 +206,6 @@ cdos_popup_menu_get_arrow_alignment (CdosPopupMenu *self)
     return self->priv->arrow_alignment;
 }
 
-/**
- * cdos_popup_menu_set_arrow_alignment:
- * @self: A #CdosPopupMenu
- * @alignment: alignment
- *
- * 设置self的arrow_alignment
- *
- */
 void
 cdos_popup_menu_set_arrow_alignment (CdosPopupMenu *self, gfloat alignment)
 {
@@ -241,14 +215,6 @@ cdos_popup_menu_set_arrow_alignment (CdosPopupMenu *self, gfloat alignment)
   priv->arrow_alignment = alignment;
 }
 
-/**
- * cdos_popup_menu_get_arrow_side:
- * @self: A #CdosPopupMenu
- *
- * 获取self的arrow_side成员
- *
- * Returns: ＃gint
- */
 gint
 cdos_popup_menu_get_arrow_side (CdosPopupMenu *self)
 {
@@ -256,14 +222,6 @@ cdos_popup_menu_get_arrow_side (CdosPopupMenu *self)
     return self->priv->arrow_side;
 }
 
-/**
- * cdos_popup_menu_set_arrow_side:
- * @self: A #CdosPopupMenu
- * @side: 方向
- *
- * 设置self的arrow_side的值
- *
- */
 void
 cdos_popup_menu_set_arrow_side (CdosPopupMenu *self, gint side)
 {
@@ -275,13 +233,6 @@ cdos_popup_menu_set_arrow_side (CdosPopupMenu *self, gint side)
     cdos_box_pointer_set_arrow_side (priv->box_pointer, side);
 }
 
-/**
- * cdos_popup_menu_new:
- *
- * 新建一个 #CdosPopupMenu 类的实例。
- *
- * Returns: 返回一个 #CdosPopupMenu 的实例。
- */
 CdosPopupMenu *
 cdos_popup_menu_new (ClutterActor *source)
 {
@@ -293,16 +244,6 @@ cdos_popup_menu_new (ClutterActor *source)
     return self;
 }
 
-/**
- * cdos_popup_menu_new:
- * @source_actor:  #ClutterActor
- * @arrow_alignment: #gfloat
- * @arrow_side:      #gint
- *
- * 新建一个 #CdosPopupMenu 类的实例。
- *
- * Returns: 返回一个 #CdosPopupMenu 的实例。
- */
 CdosPopupMenu *
 cdos_popup_menu_new_with_params (ClutterActor *source_actor,
                                  gfloat        arrow_alignment,
@@ -318,14 +259,6 @@ cdos_popup_menu_new_with_params (ClutterActor *source_actor,
     return self;
 }
 
-/**
- * cdos_popup_menu_set_source_alignment:
- * @self: A #CdosPopupMenu
- * @alignment:　对其方式
- *
- * 设置menu的对其方式
- *
- */
 void
 cdos_popup_menu_set_source_alignment (CdosPopupMenu *self, gfloat alignment)
 {
@@ -334,15 +267,6 @@ cdos_popup_menu_set_source_alignment (CdosPopupMenu *self, gfloat alignment)
     cdos_box_pointer_set_source_alignment(priv->box_pointer, alignment);
 }
 
-
-/**
- * cdos_popup_menu_open:
- * @obj: A #CdosPopupMenuBase
- * @animate: 是否显示boxpointer中的actor
- *
- * 将menu显示出来
- *
- */
 void
 cdos_popup_menu_open (CdosPopupMenuBase *obj, gboolean animate)
 {
@@ -366,16 +290,6 @@ cdos_popup_menu_open (CdosPopupMenuBase *obj, gboolean animate)
     }
 }
 
-/**
- * cdos_popup_menu_open_to_x_y:
- * @obj: A #CdosPopupMenuBase
- * @animate: 是否显示boxpointer中的actor
-　* @x: 新位置的x坐标
- * @y: 新位置的y坐标
- *
- * 将一个弹出的menu显示在你指定的位置
- *
- */
 void
 cdos_popup_menu_open_to_x_y (CdosPopupMenuBase *obj,
                              gboolean animate,
@@ -398,14 +312,6 @@ cdos_popup_menu_open_to_x_y (CdosPopupMenuBase *obj,
     }
 }
 
-/**
- * cdos_popup_menu_close:
- * @obj: A #CdosPopupMenuBase
- * @animate: ？？
- *
- * 将popupmenu隐藏起来
- *
- */
 void
 cdos_popup_menu_close (CdosPopupMenuBase *obj, gboolean animate)
 {
@@ -426,13 +332,6 @@ cdos_popup_menu_close (CdosPopupMenuBase *obj, gboolean animate)
     }
 }
 
-/**
- * cdos_popup_menu_set_max_height:
- * @self: A #CdosPopupMenu
- *
- * 设置self的最大的高度
- *
- */
 void
 cdos_popup_menu_set_max_height (CdosPopupMenu *self)
 {
@@ -470,19 +369,10 @@ cdos_popup_menu_set_max_height (CdosPopupMenu *self)
     st_widget_set_style ((StWidget *)self->actor, style);
 }
 
-/**
- * cdos_popup_menu_get_box_pointer:
- * @menu: A #CdosPopupMenu
- *
- * 获取self的box_pointer成员
- *
- * Returns: #CdosBoxPointer
- */
 CdosBoxPointer *
 cdos_popup_menu_get_box_pointer (CdosPopupMenu *menu)
 {
     CdosPopupMenuPrivate *priv = CDOS_POPUP_MENU(menu)->priv;
-    // panel 右键菜单需要定位弹出菜单的位置
     return priv->box_pointer;
 }
 

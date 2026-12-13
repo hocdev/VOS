@@ -21,7 +21,6 @@
 #include "ui/cdos-popup-separator-menu-item.h"
 #include "cdos-scale.h"
 
-
 #define APPLET_TYPE_SOUND (applet_sound_get_type ())
 
 #define APPLET_SOUND(obj) (G_TYPE_CHECK_INSTANCE_CAST ((obj), APPLET_TYPE_SOUND, AppletSound))
@@ -34,7 +33,6 @@
 
 #define APPLET_SOUND_GET_CLASS(obj) (G_TYPE_INSTANCE_GET_CLASS ((obj), APPLET_TYPE_SOUND, AppletSoundClass))
 
-
 typedef struct _AppletSound AppletSound;
 typedef struct _AppletSoundClass AppletSoundClass;
 
@@ -43,12 +41,11 @@ struct _AppletSound
 {
     CdosIconApplet parent_instance;
 
-    /*成员变量*/
     MetaData *metadata;
     gboolean *hide_systray;
     CdosPopupMenuManager *menu_manager;
     CdosPopupMenu *menu; /*cdos_applet_get_popupmenu in applet.h*/
-    StWidget *mute_out_switch;//StButton，toogled事件接收
+    StWidget *mute_out_switch;
     StWidget *mute_in_switch;
     StWidget *output_box;
     StWidget *input_box;
@@ -57,7 +54,6 @@ struct _AppletSound
     gboolean show_album;
     guint truncate_text;
 
-    /*私有变量*/
     GvcMixerControl *p_control; /*gvc_mixer_control_new                 (const char *name);*/
     GvcMixerStream *p_output; /*1409:gvc_mixer_control_get_default_source   (GvcMixerControl *control);*/
     GvcMixerStream *p_input;
@@ -78,7 +74,7 @@ struct _AppletSound
     StIcon *output_icon;//StIcon insert into StButton
     StIcon *input_icon;
     StWidget *input_item_class;
-    StWidget *output_item_class;//容纳slider，StBoxLayout 
+    StWidget *output_item_class;
     CdosPopupSubmenuMenuItem *p_select_device_item;
     gboolean p_show_input;
     CdosPopupMenu *applet_context_menu_p;
@@ -98,7 +94,6 @@ struct _AppletSoundClass
 {
     CdosIconAppletClass parent_class;
 
-    /*信号*/
     void (*players_loaded) (AppletSound *self, gpointer user_data);
 };
 
@@ -112,12 +107,10 @@ void applet_sound_set_icon_name (AppletSound *self, const gchar *actor);
 void applet_sound_register_systray_icons (AppletSound *self);
 void applet_sound_unregister_systray_icons (AppletSound *self);
 
-/*FIXME:暂时不写!*/
 void applet_sound_set_applet_icon (AppletSound *self, GObject *player, gchar *path);
 void applet_sound_set_applet_text (AppletSound *self, GObject *player);
 void applet_sound_set_applet_text_icon (AppletSound *self, GObject *player, gchar *path);
 
-/*不确定*/
 CdosApplet *applet_sound_main (MetaData *metadata, StSide orientation, guint panel_height, gchar *instanceId);
 
 #endif

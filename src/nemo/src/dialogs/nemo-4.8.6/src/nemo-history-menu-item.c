@@ -22,7 +22,6 @@ typedef struct
     gboolean pressed_clear_all;
 } NemoHistoryMenuItemPrivate;
 
-
 struct _NemoHistoryMenuItem
 {
     GtkMenuItem parent_object;
@@ -170,7 +169,6 @@ nemo_history_menu_item_init (NemoHistoryMenuItem *item)
     priv->label = gtk_label_new (NULL);
     gtk_widget_set_halign (priv->label, GTK_ALIGN_FILL);
     gtk_label_set_single_line_mode (GTK_LABEL (priv->label), TRUE);
-    //文字左对齐
     gtk_label_set_xalign (GTK_LABEL (priv->label), 0.0);
     gtk_box_pack_start (GTK_BOX (priv->hbox), priv->label, TRUE, TRUE, 0);
 

@@ -940,7 +940,6 @@ nemo_desktop_manager_get_margins (NemoDesktopManager *manager,
         *bottom = panel_bottom_hight;
     }
 
-    //上外边距24, 下外边距24，左外边距42,右外边距42
     if (*left == 0) {
         *left += 42;
     }

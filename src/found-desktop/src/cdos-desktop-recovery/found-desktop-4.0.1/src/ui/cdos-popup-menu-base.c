@@ -9,16 +9,6 @@
 #include "cdos-util.h"
 #include "cdos-marshal.h"
 
-/**
- * SECTION: cdos-popup-menu-base.c
- * @Title: CdosPopupMenuBase
- * @short_description: 菜单控件的一个抽象基类，我们不可以直接创建一个这样的对象。
- *　
- *
- * CdosPopupImageMenuItem 实现菜单控件的基本功能
- */
-
-
 struct _CdosPopupMenuBasePrivate
 {
     ClutterActor *source_actor;
@@ -266,14 +256,6 @@ cdos_popup_menu_base_init (CdosPopupMenuBase * self)
     priv->child_menus = NULL;
 }
 
-/**
- * cdos_popup_menu_base_set_source_actor:
- * @self: A #CdosPopupMenuBase
- * @actor: 设置的source_actor
- *
- * 设置self的source_actor
- *
- */
 void
 cdos_popup_menu_base_set_source_actor (CdosPopupMenuBase *self, ClutterActor *actor)
 {
@@ -293,14 +275,6 @@ cdos_popup_menu_base_set_source_actor (CdosPopupMenuBase *self, ClutterActor *ac
         priv->source_actor = NULL;
 }
 
-/**
- * cdos_popup_menu_base_get_source_actor:
- * @self: A #CdosPopupMenuBase
- *
- * 获取self的source_actor
- *
- * Returns: ＃StWidget
- */
 ClutterActor *
 cdos_popup_menu_base_get_source_actor (CdosPopupMenuBase *self)
 {
@@ -308,14 +282,6 @@ cdos_popup_menu_base_get_source_actor (CdosPopupMenuBase *self)
   return self->priv->source_actor;
 }
 
-/**
- * cdos_popup_menu_base_set_box:
- * @self: A #CdosPopupMenuBase
- * @box: 需要设置的box
- *
- * 设置self的box
- *
- */
 static void
 cdos_popup_menu_base_set_box (CdosPopupMenuBase *self, StBoxLayout *box)
 {
@@ -338,14 +304,6 @@ cdos_popup_menu_base_set_box (CdosPopupMenuBase *self, StBoxLayout *box)
   }
 }
 
-/**
- * cdos_popup_menu_base_get_box:
- * @self: A #CdosPopupMenuBase
- *
- * 获取self的box成员
- *
- * Returns: #StBoxLayout
- */
 StBoxLayout *
 cdos_popup_menu_base_get_box(CdosPopupMenuBase *self)
 {
@@ -353,13 +311,6 @@ cdos_popup_menu_base_get_box(CdosPopupMenuBase *self)
   return self->priv->box;
 }
 
-/**
- * cdos_popup_menu_base_new:
- *
- * 新建一个 #CdosPopupMenuBase 类的实例。
- *
- * Returns: 返回一个 #CdosPopupMenuBase 的实例。
- */
 CdosPopupMenuBase *
 cdos_popup_menu_base_new (void)
 {
@@ -464,7 +415,6 @@ static void
 menu_item_destroy_callback (CdosPopupBaseMenuItem *menu_item, CdosPopupMenuBase *self)
 {
     CdosPopupMenuBasePrivate *priv = self->priv;
-  //原JS判断 menu_item->menu
   /*
   if (CDOS_IS_POPUP_SUBMENU_MENU_ITEM(menu_item)) {
       gulong sub_menu_activate_id,
@@ -570,14 +520,6 @@ cdos_popup_menu_base_update_separator_visibility (CdosPopupMenuBase *self,
     clutter_actor_show (actor);
 }
 
-/**
- * cdos_popup_menu_base_get_menu_items:
- * @self: A #CdosPopupMenuBase
- *
- * 获取self的所有子控件
- *
- * Returns: ＃GList
- */
 GList *
 cdos_popup_menu_base_get_menu_items (CdosPopupMenuBase *self)
 {
@@ -597,18 +539,6 @@ cdos_popup_menu_base_get_menu_items (CdosPopupMenuBase *self)
     return result;
 }
 
-/**
- * cdos_popup_menu_base_add_action:
- * @self: A #CdosPopupMenuBase
- * @title: 添加的menuitem显示的text
-　* @callback: 点击时回调的函数
-　* @data: 传递给回调函数的数据
- *
- * 为CdosPopupMenuBase添加一个可以点击的item，我们可以指定显示item的信息，还有
- *　就是点击之后响应的动作
- *
- * Returns: $CdosPopupMenuItem
- */
 CdosPopupMenuItem *
 cdos_popup_menu_base_add_action (CdosPopupMenuBase *self,
                                  const gchar *title,
@@ -638,17 +568,6 @@ add_commandline_action_callback (CdosPopupBaseMenuItem *item,
   cdos_util_spawn_command_line (cmd);
 }
 
-/**
- * cdos_popup_menu_base_add_settings_action:
- * @self: A #CdosPopupMenuBase
- * @title: 添加的menuitem显示的text
-　* @cmd:　你期望执行的命令
- *
- * 当我们希望为CdosPopupMenuBase中添加一个item,并且这个item点击的目的
- *　是执行一个命令时，这个函数就能满足你的需求
- *
- * Returns: $CdosPopupMenuItem
- */
 CdosPopupMenuItem *
 cdos_popup_menu_base_add_commandline_action (CdosPopupMenuBase *self,
                                              const gchar *title,
@@ -664,15 +583,6 @@ cdos_popup_menu_base_add_commandline_action (CdosPopupMenuBase *self,
     return item;
 }
 
-/**
- * cdos_popup_menu_base_is_child_menu:
- * @self: A #CdosPopupMenuBase
- * @menu: 需要判断是否是子控件的CdosPopupMenuBase
- *
- * 判断一个CdosPopupMenuBase是否是另一个CdosPopupMenuBase的子控件
- *
- * Returns: gboolean 　True 是子控件，False 则不是
- */
 gboolean
 cdos_popup_menu_base_is_child_menu (CdosPopupMenuBase *self, CdosPopupMenuBase *menu)
 {
@@ -681,14 +591,6 @@ cdos_popup_menu_base_is_child_menu (CdosPopupMenuBase *self, CdosPopupMenuBase *
     return (g_list_index (priv->child_menus, menu) != -1);
 }
 
-/**
- * cdos_popup_menu_base_remove_child_menu:
- * @self: A #CdosPopupMenuBase
- * @menu: 需要添加到父控件CdosPopupMenuBase中的menu
- *
- * 将一个CdosPopupMenuBase添加到另一个CdosPopupMenuBase中
- *
- */
 void
 cdos_popup_menu_base_add_child_menu (CdosPopupMenuBase *self, CdosPopupMenuBase *menu)
 {
@@ -706,14 +608,6 @@ cdos_popup_menu_base_add_child_menu (CdosPopupMenuBase *self, CdosPopupMenuBase 
     g_signal_emit (self, cdos_popup_menu_base_signals[CHILD_MENU_ADDED], 0, menu);
 }
 
-/**
- * cdos_popup_menu_base_remove_child_menu:
- * @self: A #CdosPopupMenuBase
- * @menu: 需要从 父控件CdosPopupMenuBase中移除的menu
- *
- * 将一个CdosPopupMenuBase控件从其父控件CdosPopupMenuBase中移除
- *
- */
 void
 cdos_popup_menu_base_remove_child_menu (CdosPopupMenuBase *self, CdosPopupMenuBase *menu)
 {
@@ -771,15 +665,6 @@ on_separator_destroy (CdosPopupBaseMenuItem *item,
     g_signal_handlers_disconnect_by_data (self, item);
 }
 
-/**
- * cdos_popup_menu_base_add_menu_item:
- * @self: A #CdosPopupMenuBase
- * @menu_item: 要添加到menu中的item #CdosPopupBaseMenuItem
- * @position: 添加的位置，-1为默认不指定
- *
- * 将CdosPopupBaseMenuItem添加到CdosPopupMenuBase中，并且可以指定添加的位置
- *
- */
 void
 cdos_popup_menu_base_add_menu_item (CdosPopupMenuBase     *self,
                                     CdosPopupBaseMenuItem *menu_item,
@@ -801,8 +686,6 @@ cdos_popup_menu_base_add_menu_item (CdosPopupMenuBase     *self,
     }
     else
     {
-        //cdos_popup_menu_base_get_menu_items 返回glist
-        // 其中包括两种类型，CDOS_POPUP_MENU_SECTION 和 CDOS_IS_POPUP_BASE_MENU_ITEM
         //items = cdos_popup_menu_base_get_menu_items(self);
         if(CDOS_IS_POPUP_BASE_MENU_ITEM(menu_item))
         {
@@ -853,14 +736,6 @@ cdos_popup_menu_base_add_menu_item (CdosPopupMenuBase     *self,
     self->length++;
 }
 
-/**
- * cdos_popup_menu_base_add_actor:
- * @self: A #CdosPopupMenuBase
- * @actor: 需要添加的ClutterActor
- *
- * 将一个ClutterActor添加到CdosPopupMenuBase对象的box中
- *
- */
 void
 cdos_popup_menu_base_add_actor (CdosPopupMenuBase *self, ClutterActor *actor)
 {
@@ -869,13 +744,6 @@ cdos_popup_menu_base_add_actor (CdosPopupMenuBase *self, ClutterActor *actor)
     clutter_actor_add_child ((ClutterActor *)self->priv->box, actor);
 }
 
-/**
- * cdos_popup_menu_base_remove_all:
- * @self: A #CdosPopupMenuBase
- *
- * 移除CdosPopupMenuBase中所有的控件
- *
- */
 void
 cdos_popup_menu_base_remove_all (CdosPopupMenuBase *self)
 {
@@ -884,14 +752,6 @@ cdos_popup_menu_base_remove_all (CdosPopupMenuBase *self)
     clutter_actor_destroy_all_children (CLUTTER_ACTOR (priv->box));
 }
 
-/**
- * cdos_popup_menu_base_toggle:
- * @self: A #CdosPopupMenuBase
- *
- * 改变一个CdosPopupMenuBase的打开和关闭状态
- * 如果CdosPopupMenuBase是打开的，函数则会将CdosPopupMenuBase关闭
- *　反之亦然
- */
 void
 cdos_popup_menu_base_toggle (CdosPopupMenuBase *self)
 {
@@ -902,16 +762,6 @@ cdos_popup_menu_base_toggle (CdosPopupMenuBase *self)
         obj_class->open (self, TRUE);
 }
 
-/**
- * cdos_popup_menu_base_toggle:
- * @self: A #CdosPopupMenuBase
- * @animate: ??
- * @onComplete:  ??
- *
- * 改变一个CdosPopupMenuBase的打开和关闭状态
- * 如果CdosPopupMenuBase是打开的，函数则会将CdosPopupMenuBase关闭
- *　反之亦然
- */
 void
 cdos_popup_menu_base_toggle_with_options (CdosPopupMenuBase *self,
                                           gboolean animate,
@@ -924,13 +774,6 @@ cdos_popup_menu_base_toggle_with_options (CdosPopupMenuBase *self,
         obj_class->open (self, animate);
 }
 
-/**
- * cdos_popup_menu_base_destroy:
- * @self: A #CdosPopupMenuBase
- *
- * 销毁CdosPopupMenuBase
- *
- */
 void
 cdos_popup_menu_base_destroy (CdosPopupMenuBase *self)
 {

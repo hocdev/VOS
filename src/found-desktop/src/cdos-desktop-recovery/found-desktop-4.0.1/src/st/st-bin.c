@@ -18,15 +18,6 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-/**
- * SECTION:st-bin
- * @short_description: 包含一个actor的简单container
- *
- * StBin是一个简单的container，其只有一个子对象ClutterActor。
- *
- * StBin继承自StWidget，因此这是完全可主题化的。
- */
-
 #ifdef HAVE_CONFIG_H
 #include "config.h"
 #endif
@@ -319,11 +310,6 @@ st_bin_class_init (StBinClass *klass)
 
   widget_class->navigate_focus = st_bin_navigate_focus;
 
-  /**
-   * StBin:child:
-   *
-   * StBin container的子对象ClutterActor。
-   */
   props[PROP_CHILD] =
     g_param_spec_object ("child",
                          "Child",
@@ -331,11 +317,6 @@ st_bin_class_init (StBinClass *klass)
                          CLUTTER_TYPE_ACTOR,
                          ST_PARAM_READWRITE);
 
-  /**
-   * StBin:x-fill:
-   *
-   * 子对象是否应该填充水平区域
-   */
   props[PROP_X_FILL] =
     g_param_spec_boolean ("x-fill",
                           "X Fill",
@@ -344,11 +325,6 @@ st_bin_class_init (StBinClass *klass)
                           FALSE,
                           ST_PARAM_READWRITE | G_PARAM_DEPRECATED);
 
-  /**
-   * StBin:y-fill:
-   *
-   * 子对象是否应该填充垂直区域
-   */
   props[PROP_Y_FILL] =
     g_param_spec_boolean ("y-fill",
                           "Y Fill",
@@ -365,28 +341,12 @@ st_bin_init (StBin *bin)
 {
 }
 
-/**
- * st_bin_new:
- *
- * 新建StBin对象，只有一个子对象的container。
- *
- * Return value: 新建的StBin actor。
- */
 StWidget *
 st_bin_new (void)
 {
   return g_object_new (ST_TYPE_BIN, NULL);
 }
 
-/**
- * st_bin_set_child:
- * @bin: StBin对象
- * @child: ClutterActor对象，或者NULL
- *
- * 设置child作为bin的子对象
- *
- * 如果bin有子对象，则先前的子对象被移除。
- */
 void
 st_bin_set_child (StBin        *bin,
                   ClutterActor *child)
@@ -430,14 +390,6 @@ st_bin_set_child (StBin        *bin,
   g_object_notify_by_pspec (G_OBJECT (bin), props[PROP_CHILD]);
 }
 
-/**
- * st_bin_get_child:
- * @bin: %StBin对象
- *
- * 返回bin子对象的指针
- *
- * Return value: (transfer none): %ClutterActor对象，或者为NULL。
- */
 ClutterActor *
 st_bin_get_child (StBin *bin)
 {
@@ -446,14 +398,6 @@ st_bin_get_child (StBin *bin)
   return ((StBinPrivate *)st_bin_get_instance_private (bin))->child;
 }
 
-/**
- * st_bin_set_fill:
- * @bin: %StBin对象
- * @x_fill: 如果子对象水平填充bin对象，则返回TRUE。
- * @y_fill: 如果子对象垂直填充bin对象，则返回TRUE。
- *
- * 设置bin的子对象是否应该填充父对象的水平和垂直对齐
- */
 void
 st_bin_set_fill (StBin   *bin,
                  gboolean x_fill,
@@ -490,14 +434,6 @@ st_bin_set_fill (StBin   *bin,
   g_object_thaw_notify (G_OBJECT (bin));
 }
 
-/**
- * st_bin_get_fill:
- * @bin: StBin对齐
- * @x_fill: 返回水平填充地址，或者为NULL。
- * @y_fill: 返回垂直填充地址，或者为NULL。
- *
- * 返回水平和垂直填充设置。
- */
 void
 st_bin_get_fill (StBin    *bin,
                  gboolean *x_fill,

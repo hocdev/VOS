@@ -79,7 +79,6 @@ get_icon_view (NemoIconContainer *container)
 	return ((NemoIconViewContainer *)container)->view;
 }
 
-
 static NemoIconInfo *
 nemo_icon_view_container_get_icon_images (NemoIconContainer *container,
                                           NemoIconData      *data,
@@ -778,7 +777,7 @@ lay_down_icons_horizontal (NemoIconContainer *container,
             max_text_width = MAX (max_text_width, ceil (text_bounds.x1 - text_bounds.x0));
         }
 
-        grid_width = max_icon_width + max_text_width + column_gap + 20;// 平铺视图图标左右间距加大
+        grid_width = max_icon_width + max_text_width + column_gap + 20;
     } else {
         num_columns = device_canvas_width / use_size;
         /* Minimum of one column */
@@ -1088,7 +1087,6 @@ lay_down_icons_vertical_desktop (NemoIconContainer *container, GList *icons)
 
             should_snap = container->details->keep_aligned;
 
-
             y = GET_VIEW_CONSTANT (container, desktop_pad_vertical);
 
             max_width = 0;
@@ -1208,7 +1206,6 @@ nemo_icon_view_container_lay_down_icons (NemoIconContainer *container, GList *ic
     }
 }
 
-
 static void
 get_max_icon_dimensions (GList *icon_start,
              GList *icon_end,
@@ -1293,7 +1290,6 @@ snap_position (NemoIconContainer *container,
     if (nemo_icon_container_is_layout_rtl (container)) {
         *x = nemo_icon_container_get_mirror_x_position (container, icon, *x);
     }
-
 
     /* Find the grid position vertically and place on the proper baseline */
     baseline_y = *y + icon_height;
@@ -1536,7 +1532,6 @@ nemo_icon_view_container_update_icon (NemoIconContainer *container,
                            &pinned,
                            &fav_unavailable,
                            FALSE);
-
 
     /* If name of icon being renamed was changed from elsewhere, end renaming mode.
      * Alternatively, we could replace the characters in the editable text widget

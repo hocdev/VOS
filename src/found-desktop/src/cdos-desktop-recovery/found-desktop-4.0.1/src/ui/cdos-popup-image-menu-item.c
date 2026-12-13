@@ -1,15 +1,5 @@
 #include "cdos-popup-image-menu-item.h"
 
-/**
- * SECTION: cdos-popup-image-menu-item.c
- * @Title: CdosPopupImageMenuItem
- * @short_description: 继承自CdosPopupBaseMenuItem，这个控件为我们做了一定的封装，如果你
- *　 希望在你的item里不仅仅显示文字，那么你可以使用这个控件。这个控件为我们添加了显示图片的功能。
- *
- * CdosPopupImageMenuItem 提供了一个可以显示图片的menuItem。
- */
-
-
 struct  _CdosPopupImageMenuItemPrivate
 {
 	StLabel  *label;
@@ -40,29 +30,12 @@ cdos_popup_image_menu_item_class_init(CdosPopupImageMenuItemClass *klass)
 {
 }
 
-/**
- * cdos_popup_image_menu_item_new:
- *
- * 新建一个 #CdosPopupImageMenuItem 类的实例。
- *
- * Returns: 返回一个 #CdosPopupImageMenuItem 的实例。
- */
 CdosPopupImageMenuItem *
 cdos_popup_image_menu_item_new (void)
 {
 	return g_object_new (CDOS_TYPE_POPUP_IMAGE_MENU_ITEM, NULL);
 }
 
-/**
- * cdos_popup_image_menu_item_new_icon:
- * @text: 显示的text
- * @iconName: 显示图片的iconName
- * @params: 初始化基类所需要的基本数据
- *
- * 新建一个 #CdosPopupImageMenuItem 类的实例。
- *
- * Returns: 返回一个 #CdosPopupImageMenuItem 的实例。
- */
 CdosPopupImageMenuItem *
 cdos_popup_image_menu_item_new_with_params (const gchar *icon_name,const gchar *text)
 {
@@ -73,14 +46,6 @@ cdos_popup_image_menu_item_new_with_params (const gchar *icon_name,const gchar *
 	return gobject;
 }
 
-/**
- * cdos_popup_image_menu_item_set_icon:
- * @item: A #CdosPopupImageMenuItem
- * @icon_name: item的icon名称
- *
- * 设置item的icon
- *
- */
 void
 cdos_popup_image_menu_item_set_icon(CdosPopupImageMenuItem *item, const gchar *icon_name)
 {
@@ -89,14 +54,6 @@ cdos_popup_image_menu_item_set_icon(CdosPopupImageMenuItem *item, const gchar *i
 	st_icon_set_icon_name (priv->icon, icon_name);
 }
 
-/**
- * cdos_popup_image_menu_item_set_label:
- * @item: A #CdosPopupImageMenuItem
- * @icon_name: item的label
- *
- * 设置item的label
- *
- */
 void
 cdos_popup_image_menu_item_set_label (CdosPopupImageMenuItem *item,
 				                      const gchar            *text)

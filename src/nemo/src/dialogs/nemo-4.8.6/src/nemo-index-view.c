@@ -245,12 +245,6 @@ nemo_index_view_update_subview_size (NemoView *subview)
     {
         NemoIconContainer *icon_container = nemo_icon_view_get_icon_container (NEMO_ICON_VIEW (subview));
         guint icon_container_h = get_subview_container_height (subview);
-        /*gboolean is_compact = nemo_icon_view_is_compact (subview);
-        //当紧凑视图时，设置为固定高度；
-        if (is_compact)
-        {
-            icon_container_h = ICON_VIEW_DEFAULT_COMPACT_HEIGHT;
-        } */
         gtk_widget_set_size_request (GTK_WIDGET (icon_container), -1, (int)icon_container_h);
         gtk_widget_set_size_request (GTK_WIDGET (subview), -1, (int)icon_container_h);
     }
@@ -323,7 +317,6 @@ static void
 index_box_on_size_allocate (NemoIndexView *index_view,
                GdkRectangle *allocation)
 {
-    //expander位置和尺寸需要更新；
     nemo_index_view_reallocate_expanders (index_view);
 }
 
@@ -444,55 +437,32 @@ nemo_index_do_update_menus (NemoIndexView *index_view, NemoView *subview)
 
     if (action_group != NULL) {
 
-    //重命名
         nemo_index_view_update_action (action_group, NEMO_ACTION_RENAME, FALSE);
-    //打开
         nemo_index_view_update_action (action_group, NEMO_ACTION_OPEN, TRUE);
-    //新标签打开
         nemo_index_view_update_action (action_group, NEMO_ACTION_OPEN_IN_NEW_TAB, TRUE);
-    //新窗口打开
         nemo_index_view_update_action (action_group, NEMO_ACTION_LOCATION_OPEN_ALTERNATE, TRUE);
-    //打开方式
         nemo_index_view_update_action (action_group, "Open With", FALSE);
-    //删除
         nemo_index_view_update_action (action_group, NEMO_ACTION_DELETE, FALSE);
-    //回收站
         nemo_index_view_update_action (action_group, NEMO_ACTION_TRASH, FALSE);
-    //粘贴
         nemo_index_view_update_action (action_group, NEMO_ACTION_PASTE, FALSE);
-    //剪切
         nemo_index_view_update_action (action_group, NEMO_ACTION_CUT, FALSE);
-    //移动到
         nemo_index_view_update_action (action_group, "MoveToMenu", FALSE);
-    //复制到
         nemo_index_view_update_action (action_group, "CopyToMenu", FALSE);
-    //粘贴到文件夹
         nemo_index_view_update_action (action_group, NEMO_ACTION_PASTE_FILES_INTO, FALSE);
-    //就地复制
         nemo_index_view_update_action (action_group, NEMO_ACTION_DUPLICATE, FALSE);
-    //创建链接
         nemo_index_view_update_action (action_group, NEMO_ACTION_CREATE_LINK, FALSE);
-    //创建桌面快捷方式
         // nemo_index_view_update_action (action_group, NEMO_ACTION_CREATE_DESKTOP_LINK, TRUE);
-    //创建文件夹
         nemo_index_view_update_action (action_group, NEMO_ACTION_NEW_FOLDER, FALSE);
-    //创建文件
         nemo_index_view_update_action (action_group, NEMO_ACTION_NEW_DOCUMENTS, FALSE);
-    //在终端打开
         nemo_index_view_update_action (action_group, NEMO_ACTION_OPEN_IN_TERMINAL, FALSE);
-    //全选
         nemo_index_view_update_action (action_group, NEMO_ACTION_SELECT_ALL, FALSE);
-    //反选
         nemo_index_view_update_action (action_group, NEMO_ACTION_INVERT_SELECTION, FALSE);
-    //选择匹配的
         nemo_index_view_update_action (action_group, NEMO_ACTION_SELECT_PATTERN, FALSE);
-    //关闭卸载
         nemo_index_view_update_action (action_group, NEMO_ACTION_UNMOUNT_VOLUME, FALSE);
     }
 
     action_group_name = "ShellActions";
     action_group = nemo_index_view_get_action_group (index_view, action_group_name);
-    //显示隐藏文件
     if (action_group != NULL) {
         nemo_index_view_update_action (action_group, NEMO_ACTION_SHOW_HIDDEN_FILES, FALSE);
     }
@@ -524,7 +494,6 @@ nemo_index_view_on_popup_context_menu (NemoView *view, GdkEventButton *event, gp
     NemoIndexView *index_view = NEMO_INDEX_VIEW (user_data);
     //NemoIndexViewDetails *details = index_view->details;
     GList *selection = nemo_view_get_selection (NEMO_VIEW (index_view));
-    //无选择项时，相当于点击空白背景；
     if (!selection)
     {
         nemo_view_set_disable_menus (view, TRUE);
@@ -624,7 +593,6 @@ nemo_index_view_subview_setup (NemoIndexView *index_view, IndexViewCategory cate
     if (details->view_mode == INDEX_VIEW_ICON || details->view_mode == INDEX_VIEW_COMPACT)
     {
         NemoIconContainer *icon_container = nemo_icon_view_get_icon_container (NEMO_ICON_VIEW (view));
-        //点击子视图内的空白处，退出选择
         g_signal_connect (icon_container,
                           "button-press-event",
                           G_CALLBACK (subview_on_button_press_callback),
@@ -664,12 +632,10 @@ nemo_index_view_subview_setup (NemoIndexView *index_view, IndexViewCategory cate
                           "end_loading",
                           G_CALLBACK (nemo_index_view_end_loading),
                           index_view);
-        //选择互斥
         g_signal_connect (view,
                           "selection-changed",
                           G_CALLBACK (nemo_index_view_on_selection_changed),
                           index_view);
-        //zoom同步
         g_signal_connect (view,
                           "zoom-level-changed",
                           G_CALLBACK (nemo_index_view_on_zoom_level_changed),
@@ -818,7 +784,6 @@ nemo_index_view_create_list_header (NemoIndexView *index_view)
                         "sort_column_changed",
                         G_CALLBACK (sort_column_changed_callback),
                         index_view);
-    //列序变化;
     g_signal_connect (tree_view,
                       "columns-changed",
                       G_CALLBACK (tree_view_on_columns_changed),
@@ -999,7 +964,6 @@ nemo_index_view_get_selection (NemoView *view)
     }
 	return selection;
 }
-
 
 static GList *
 nemo_index_view_get_selection_for_file_transfer (NemoView *view)
@@ -1236,7 +1200,6 @@ nemo_index_view_compare_files (NemoView *view, NemoFile *file1, NemoFile *file2)
     char *display_name1, *display_name2;
     gchar volume_symbol1, volume_symbol2;
 
-    //如果文件名称中含有盘符，按照盘符顺序排列
     display_name1 = nemo_file_get_display_name (file1);
     display_name2 = nemo_file_get_display_name (file2);
     volume_symbol1 = nemo_get_volume_symbol (display_name1);
@@ -1245,12 +1208,10 @@ nemo_index_view_compare_files (NemoView *view, NemoFile *file1, NemoFile *file2)
     g_free (display_name2);
 
     if (volume_symbol1 && volume_symbol2) {
-        //盘符小的排在前面
         if (volume_symbol1 < volume_symbol2) {
             return -1;
         }
 
-        //盘符大的排在后面
         if (volume_symbol1 > volume_symbol2) {
             return +1;
         }
@@ -1285,7 +1246,6 @@ nemo_index_view_end_loading (NemoView *view, gboolean all_files_seen, gpointer u
     {
         details->done_loading = TRUE;
         nemo_view_display_selection_info (NEMO_VIEW (index_view));
-        //子视图与独立视图存在关联性，需要将其统一重置。
         NemoZoomLevel zoom_level = nemo_view_get_zoom_level (details->computer_view);
         nemo_view_zoom_to_level (NEMO_VIEW (index_view), zoom_level);
     }
@@ -1587,7 +1547,6 @@ button_press_callback (GtkWidget *widget, GdkEventButton *event, gpointer user_d
     NemoView *selection_view = NULL;
     selection_view = nemo_index_view_get_selection_view (index_view);
 
-    //点击子视图外的空白处，退出选择
     nemo_index_view_unselect_subview (index_view, selection_view);
     gtk_widget_grab_focus (widget);
     if (event->button == 3)

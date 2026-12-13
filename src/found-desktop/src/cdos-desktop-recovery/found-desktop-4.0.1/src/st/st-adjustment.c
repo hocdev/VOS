@@ -18,13 +18,6 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-/**
- * SECTION:st-adjustment
- * @short_description: 表示可调节边界值的GObject对象
- *
- * StAdjustment对象表示有最小和最大值界定的值的范围，有步长、页增长和页大小。
- */
-
 #ifdef HAVE_CONFIG_H
 #include "config.h"
 #endif
@@ -317,11 +310,6 @@ st_adjustment_class_init (StAdjustmentClass *klass)
 
   g_object_class_install_properties (object_class, N_PROPS, props);
 
-  /**
-   * StAdjustment::changed:
-   *
-   * 当有自适应值改变，发送该信号。
-   */
   signals[CHANGED] =
     g_signal_new ("changed",
                   G_TYPE_FROM_CLASS (klass),
@@ -576,18 +564,6 @@ st_adjustment_set_values (StAdjustment *adjustment,
   g_object_thaw_notify (G_OBJECT (adjustment));
 }
 
-/**
- * st_adjustment_get_values:
- * @adjustment: StAdjustment对象
- * @value: (out): 当前值
- * @lower: (out): 下界
- * @upper: (out): 上界
- * @step_increment: 增长的步长
- * @page_increment: 增长的页数
- * @page_size: (out): 页大小
- *
- * 一次获取所有的自适应值
- */
 void
 st_adjustment_get_values (StAdjustment *adjustment,
                           gdouble      *value,

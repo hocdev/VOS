@@ -40,11 +40,6 @@ typedef struct _StBina                 StBina;
 typedef struct _StBinaPrivate          StBinaPrivate;
 typedef struct _StBinaClass            StBinaClass;
 
-/**
- * StBina:
- *
- * 只含私有数据的StBina结构体
- */
 struct _StBina
 {
   /*< private >*/
@@ -53,11 +48,6 @@ struct _StBina
   StBinaPrivate *priv;
 };
 
-/**
- * StBinaClass:
- *
- * 只含私有数据的StBinaClass结构体
- */
 struct _StBinaClass
 {
   /*< private >*/

@@ -17,7 +17,6 @@
 #include "applet-favorites.h"
 #include "applet-menu-private.h"
 
-
 #define APPLET_FAVORITES_GET_PRIVATE(obj) (applet_favorites_get_instance_private (APPLET_FAVORITES (obj)))
 
 struct _AppletFavoritesPrivate {
@@ -482,7 +481,6 @@ applet_favorites_add_group (AppletFavorites *self, const gchar *group_label)
     return tmp;
 }
 
-//添加组到指定位置
 GroupData *
 applet_favorites_add_group_at_position (AppletFavorites *self,
                                         const gchar *group_label,
@@ -703,7 +701,6 @@ applet_favorites_remove_app (AppletFavorites *self,
         GList *tmp = g_hash_table_lookup (priv->group_apps, group_data);
         items = g_list_remove (tmp, item_data);
         applet_favorites_replace_hash_table_value (priv->group_apps, group_data, items);
-        //更新缓存数据，如果全部移除，则移除组；
         if (items)
         {
             // don't use the g_hash_table_replace. it will call the destroy functions, which can't be destroyed.
@@ -820,13 +817,11 @@ applet_favorites_app_move (AppletFavorites *self,
         source_data = applet_favorites_get_group_by_app_id (self, source_app_id);
         dest_data = applet_favorites_get_group_by_app_id (self, dest_app_id);
         source_items = g_hash_table_lookup (priv->group_apps, source_data);
-        //更新缓存数据：
         source_item->item_node = new_node;
         GList *new_source_items, *new_dest_items;
         //for source group;
         new_source_items = g_list_remove (source_items, source_item);
         applet_favorites_replace_hash_table_value (priv->group_apps, source_data, new_source_items);
-        //for dest group: "dest_items"的数据必须放在source更新完成之后获取，防止source和dest是同一组产生的问题。
         dest_items = g_hash_table_lookup (priv->group_apps, dest_data);
         dest_link = g_list_find (dest_items, dest_item);
         if (mode == MOVE_AFTER)
@@ -998,7 +993,6 @@ applet_favorites_get_group_by_label (AppletFavorites *self, const gchar *group_l
     return NULL;
 }
 
-//通过label判断group是否存在
 gboolean
 applet_favorites_query_group_exist_by_label (AppletFavorites *self, const gchar *group_label)
 {
@@ -1022,7 +1016,6 @@ applet_favorites_query_group_exist_by_label (AppletFavorites *self, const gchar 
     return FALSE;
 }
 
-//通过label获取组名
 gchar *
 applet_favorites_get_group_name_by_label (AppletFavorites *self, const gchar *group_label)
 {
@@ -1044,7 +1037,6 @@ applet_favorites_get_group_name_by_label (AppletFavorites *self, const gchar *gr
     return NULL;
 }
 
-//设置group label是否可以被汉化，值为"yes"或"no"
 gboolean
 applet_favorites_set_group_label_translatable (AppletFavorites *self,
                                                const gchar *group_name,

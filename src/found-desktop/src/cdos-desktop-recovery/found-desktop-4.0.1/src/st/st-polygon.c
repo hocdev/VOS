@@ -18,17 +18,6 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-/**
- * SECTION:st-polygon
- * @short_description: A dynamically-sized Cairo drawing area
- *
- * 在通过Cairo允许绘制时，StDrawingArea和ClutterCairoTexture是相似
- * 的;主要的不同是StDrawingArea是动态大小。使用时，连接到
- * StDrawingArea::repaint信号，并在信号句柄内调用call st_drawing_area_get_context()
- * 以获得Cairo的内容为列绘制。当区域大小重设或者CSS样式改变时，StDrawingArea::repaint
- * 信号默认发出;也可以使用st_drawing_area_queue_repaint()。
- */
-
 #include "st-polygon.h"
 
 #include <cairo.h>
@@ -202,7 +191,6 @@ st_polygon_paint (ClutterActor *self)
     }
 }
 
-
 static void
 st_polygon_pick (ClutterActor       *self,
                  const ClutterColor *pick_color)
@@ -360,14 +348,6 @@ st_polygon_init (StPolygon *area)
   area->priv->debug = FALSE;
 }
 
-/**
- * st_polygon_queue_repaint:
- * @area: StPolygon对象
- *
- * 导致在下一个scene被绘制前，actor会发送::repaint信号。如果绘制区域的参
- * 数（除列大小和样式）变化时，将使用。注意，clutter_actor_queue_redraw()
- * 将导致相同的内容被再次绘制到scene上。
- */
 void
 st_polygon_queue_repaint (StPolygon *area)
 {

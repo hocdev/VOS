@@ -1,15 +1,4 @@
 // Created by zhangtao on 16-4-16.
-/**
- * SECTION: applet-window-list
- * @short_description: 任务栏中的应用窗口列表管理器。
- * @title: AppletWindowList
- * @include: applet-window-list.h
- *
- * #AppletWindowList是为桌面任务栏提供应用窗口列表的相关管理，为用户提供应用的相关打开，关闭，应用切换，窗口预览等操作，同时提供部分应用的快捷启动操作。
- * 应用窗口列表管理器托管在任务栏中部区域，默认靠左侧对齐，功能分为两个部分：1.快捷启动应用列表；2.应用窗口列表。
- * 应用窗口列表管理器在当前工作区的任务栏中唯一存在，生命周期同当前工作区。
- *
- */
 #include <stdlib.h>
 #include <meta/workspace.h>
 #include <meta/meta-workspace-manager.h>
@@ -21,7 +10,6 @@
 #include "applet-window-list.h"
 #include "applet-app-list.h"
 #include "applet-app-group.h"
-
 
 struct _AppletWindowListPrivate
 {
@@ -224,16 +212,6 @@ applet_window_list_get_panel_height (void)
     return panel_height;
 }
 
-/**
- * applets_window_list_main:
- * @metadata: window-list基本信息，由配置文件读取
- * @orientation: 对齐方式，StSide类型成员
- * @panel_height: 面板高度
- * @instance_id: 当前实例在面板中的位置序号
- *
- * 创建一个应用窗口列表管理器。
- *
- */
 CdosApplet *
 applets_window_list_main (MetaData *metadata, StSide orientation, gfloat panel_height, gchar *instance_id)
 {
@@ -247,14 +225,6 @@ applets_window_list_main (MetaData *metadata, StSide orientation, gfloat panel_h
     return (CdosApplet *)applet;
 }
 
-/**
- * applet_window_list_get_settings:
- * @self: 当前实例对象
- *
- * 获取当前实例对象的配置实例对象，通过该实例对象可以获取，修改配置项，并监听配置文件的变化。
- *
- * Returns: #CdosAppletSettings类型的实例对象。
- */
 GSettings *
 applet_window_list_get_settings (void)
 {

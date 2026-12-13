@@ -35,15 +35,6 @@ typedef struct _CdosNotificationDaemonSource CdosNotificationDaemonSource;
 typedef struct _CdosNotificationDaemonSourceClass CdosNotificationDaemonSourceClass;
 typedef struct _CdosNotificationDaemonSourcePrivate CdosNotificationDaemonSourcePrivate;
 
-/**
- * NotificationDaemonSourceLevel: 
- * @CLEAN: 无横幅无声音
- * @DND: Do not Disturb, 勿扰模式
- * @SILENT: 静音模式
- * @DEFAULT: 默认级别，表示有提示音和提示横幅
- * 
- * CdosNotification 来源的应用在通知中的级别
- */
 typedef enum _CdosNotificationDaemonSourceLevel
 {
     CDOS_NOTIFICATION_DAEMON_SOURCE_BLOCK,
@@ -73,7 +64,6 @@ struct _CdosNotificationDaemonSourceClass
 
 GType cdos_notification_daemon_source_get_type (void);
 
-/*接口*/
 //gboolean cdos_notification_daemon_source_handle_summary_click(CdosNotificationDaemonSource *self);
 void cdos_notification_daemon_source_process_notification (CdosNotificationDaemonSource *self, CdosNotification *notification);
 

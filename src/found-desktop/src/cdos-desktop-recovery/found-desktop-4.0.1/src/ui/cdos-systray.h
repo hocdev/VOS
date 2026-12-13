@@ -18,14 +18,12 @@
 #define CDOS_SYSTRAY_MANAGER_GET_CLASS(obj)                                                                            \
     (G_TYPE_INSTANCE_GET_CLASS ((obj), CDOS_TYPE_SYSTRAY_MANAGER, CdosSystrayManagerClass))
 
-
 typedef struct _CdosSystrayManager CdosSystrayManager;
 typedef struct _CdosSystrayManagerClass CdosSystrayManagerClass;
 
 /* instance structure */
 struct _CdosSystrayManager
 {
-    /*父类*/
     GObject parent_instance;
 
     GList *roles;
@@ -33,13 +31,10 @@ struct _CdosSystrayManager
 /* class structure */
 struct _CdosSystrayManagerClass
 {
-    /*父类*/
     GObjectClass parent_class;
 
-    /*信号*/
     void (*systray_changed) (CdosSystrayManager *self);
 
-    /*私有变量*/
 };
 
 GType cdos_systray_manager_get_type (void);

@@ -25,7 +25,6 @@ panel_item_tooltip_set_position (CdosTooltip *tooltip)
     layout_manager = cdos_layout_manager_get_default ();
     monitor = cdos_layout_manager_get_primary_monitor (layout_manager);
 
-    /* FIXME 当 applets 在 group-applet 中时，tooltip 位置不正确 */
     if (self->orientation == ST_SIDE_BOTTOM)
     {
         tooltip_top = (float)(monitor->y + monitor->height - tooltip_height - panel_height);

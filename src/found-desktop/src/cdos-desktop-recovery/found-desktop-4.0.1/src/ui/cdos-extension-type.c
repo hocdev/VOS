@@ -86,18 +86,9 @@ cdos_extension_type_class_init (CdosExtensionTypeClass *klass)
 
     g_object_class_install_properties (object_class, NUM_TYPE_PROP, properties);
 
-
     // TODO: signal
 }
 
-/**
- * cdos_extension_type_new:
- * @type: extension type
- *
- * 新建一个 #CdosExtensionType 类的实例。
- *
- * Returns: 返回一个 #CdosExtensionType 的实例。
- */
 CdosExtensionType *
 cdos_extension_type_new (gint type)
 {

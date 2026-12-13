@@ -21,13 +21,6 @@
 
 #include "st-icon-colors.h"
 
-/**
- * st_icon_colors_new:
- *
- * 新建StIconColors对象。所有的颜色都被初始化为透明的黑色。
- *
- * Return value: 新建的StIconColor对象。用st_icon_colors_unref()释放。
- */
 StIconColors *
 st_icon_colors_new (void)
 {
@@ -39,14 +32,6 @@ st_icon_colors_new (void)
   return colors;
 }
 
-/**
- * st_icon_colors_ref:
- * @colors: StIconColors对象
- *
- * colors的应用计数自增1。
- *
- * Returns: StIconColors对象
- */
 StIconColors *
 st_icon_colors_ref (StIconColors *colors)
 {
@@ -57,12 +42,6 @@ st_icon_colors_ref (StIconColors *colors)
   return colors;
 }
 
-/**
- * st_icon_colors_unref:
- * @colors: StIconColors对象
- *
- * colors的应用计数自减1。如果引用计数降为0，StIconColors分配的所有内存都被释放。
- */
 void
 st_icon_colors_unref (StIconColors *colors)
 {
@@ -73,15 +52,6 @@ st_icon_colors_unref (StIconColors *colors)
     g_slice_free (StIconColors, colors);
 }
 
-/**
- * st_icon_colors_copy:
- * @colors: StIconColors对象
- *
- * 新建StIconColors结构，该结构体是colors内传输的副本。如果计划在结果中改变colors,
- * 应该用该函数代替st_icon_colors_ref()
- *
- * Returns: 新建的StIconColors对象。
- */
 StIconColors *
 st_icon_colors_copy (StIconColors *colors)
 {

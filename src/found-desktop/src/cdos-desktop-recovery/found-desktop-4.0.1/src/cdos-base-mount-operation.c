@@ -154,36 +154,18 @@ cdos_base_mount_operation_new (void)
     return g_object_new (CDOS_TYPE_BASE_MOUNT_OPERATION, NULL);
 }
 
-/**
- * cdos_base_mount_operation_get_show_processes_pids:
- * @self: CdosBaseMountOperation对象
- *
- * Returns: GArray数组
- */
 GArray *
 cdos_base_mount_operation_get_show_processes_pids (CdosBaseMountOperation *self)
 {
     return g_array_ref (self->priv->pids);
 }
 
-/**
- * cdos_base_mount_operation_get_show_processes_choices:
- * @self: CdosBaseMountOperation对象
- *
- * Returns: (transfer full):
- */
 GStrv
 cdos_base_mount_operation_get_show_processes_choices (CdosBaseMountOperation *self)
 {
     return self->priv->choices;
 }
 
-/**
- * cdos_base_mount_operation_get_show_processes_message:
- * @self: CdosBaseMountOperation对象
- *
- * Returns: (transfer full):
- */
 gchar *
 cdos_base_mount_operation_get_show_processes_message (CdosBaseMountOperation *self)
 {

@@ -6,7 +6,6 @@
 #include "st.h"
 #include "cdos-source.h"
 
-
 GType applet_nm_message_tray_source_get_type (void);
 
 #define APPLET_TYPE_NM_MESSAGE_TRAY_SOURCE		(applet_nm_message_tray_source_get_type ())
@@ -29,9 +28,6 @@ struct _AppletNMMessageTraySourceClass
 {
     CdosSourceClass parent_class;
 };
-
-
-/* NmMessageTraySource 公有函数 */
 
 AppletNMMessageTraySource *applet_nm_message_tray_source_new (void);
 

@@ -29,7 +29,7 @@ struct _CdosProgressBarPrivate
     gdouble trough_width;
     ClutterColor trough_normal_color;
     ClutterColor trough_active_color;
-    ClutterColor trough_fill_color; //表示音乐播放器下载缓冲进度等
+    ClutterColor trough_fill_color;
 
     ClutterInputDevice *device;
     ClutterEventSequence *sequence;
@@ -126,7 +126,6 @@ on_trough_repaint (StDrawingArea *trough, CdosProgressBar *self)
 
     cairo_t *cr = st_drawing_area_get_context (priv->trough);
     st_drawing_area_get_surface_size (priv->trough, &width, &height);
-
 
     ClutterTextDirection dir = priv->direction;
     gboolean is_rtl = dir == CLUTTER_TEXT_DIRECTION_RTL;

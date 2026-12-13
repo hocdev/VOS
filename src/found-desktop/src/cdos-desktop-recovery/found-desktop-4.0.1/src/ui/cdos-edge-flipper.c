@@ -1,27 +1,15 @@
-/**
- * SECTION: cdos-edge-flipper
- * @short_description: source:edgeFlip.js
- * @include: cdos-edge-flipper.h
- *
- * 没有用到,暂时不写.
- */
-//添加依赖库;
 #include <glib.h>
 #include <clutter/clutter.h>
 
-
-//添加本地依赖
 #include "st.h"
 #include "cdos-edge-flipper.h"
 #include "cdos-monkey-plugin.h"
 #include "cdos-window-manager.h"
 
-/*-----------------信号枚举-------------------*/
 enum
 {
     LAST_SIGNAL
 };
-/*-----------------实例私有结构体-------------------*/
 struct _CdosEdgeFlipperPrivate
 {
     gint side;
@@ -56,11 +44,6 @@ static MonkeyPlugin *main;
 static MetaScreen *globalScreen;
 /*-------functions-------------*/
 
-/**
- * 注册类；
- *
- *
- * */
 GType
 cdos_edge_flipper_get_type (void)
 {
@@ -76,7 +59,6 @@ cdos_edge_flipper_get_type (void)
                                                          sizeof (CdosEdgeFlipper),
                                                          0,
                                                          (GInstanceInitFunc)cdos_edge_flipper_init};
-        //类注册
         cdos_edge_flipper_type = g_type_register_static (G_TYPE_OBJECT, "CdosEdgeFlipper", &cdos_edge_flipper_info, 0);
         // g_type_add_class_private(cdos_edge_flipper_type, sizeof(CdosEdgeFlipperClassPrivate));
         CdosEdgeFlipper_private_offset =
@@ -84,27 +66,18 @@ cdos_edge_flipper_get_type (void)
     }
     return cdos_edge_flipper_type;
 }
-/**
- *  获取实例的私有属性结构
- * */
 static inline gpointer
 cdos_edge_flipper_get_instance_private (CdosEdgeFlipper *self)
 {
     return (G_STRUCT_MEMBER_P (self, CdosEdgeFlipper_private_offset));
 }
 
-
-/**
- * 实例初始化；
- *
- * */
 static void
 cdos_edge_flipper_init (CdosEdgeFlipper *self)
 {
     CdosEdgeFlipperPrivate *priv;
     self->priv = cdos_edge_flipper_get_instance_private (self);
     priv = self->priv;
-    /*--------------实例初始化（构造实例）-------------*/
     priv->enabled = TRUE;
     priv->delay = 1000;
     priv->entered = FALSE;
@@ -117,38 +90,23 @@ cdos_edge_flipper_init (CdosEdgeFlipper *self)
     cdos_edge_flipper_check_over (self);
 }
 
-/**
- *
- * 类结构初始化；
- *
- * */
 static void
 cdos_edge_flipper_class_init (CdosEdgeFlipperClass *klass)
 {
-    //转换为gobject；
     GObjectClass *gobject_class = G_OBJECT_CLASS (klass);
     g_type_class_adjust_private_offset (klass, &CdosEdgeFlipper_private_offset);
     cdos_edge_flipper_parent_class = g_type_class_peek_parent (klass);
-    /*-------------重写父类的虚方法---------------*/
     // gobject_class->constructed=cdos_edge_flipper_constructed;
     gobject_class->dispose = cdos_edge_flipper_dispose;
     gobject_class->finalize = cdos_edge_flipper_finalize;
 
-
-    /*-------------类方法注册---------------*/
-
-    /*-------------信号注册---------------*/
 }
-
-/*------------类方法定义-----------*/
 
 static void
 cdos_edge_flipper_dispose (GObject *object)
 {
     CdosEdgeFlipper *self = CDOS_EDGE_FLIPPER (object);
     CdosEdgeFlipperPrivate *priv = self->priv;
-
-
 
     G_OBJECT_CLASS (cdos_edge_flipper_parent_class)->dispose (object);
 };
@@ -159,11 +117,9 @@ cdos_edge_flipper_finalize (GObject *object)
     CdosEdgeFlipper *self = CDOS_EDGE_FLIPPER (object);
     CdosEdgeFlipperPrivate *priv = self->priv;
 
-
     G_OBJECT_CLASS (cdos_edge_flipper_parent_class)->finalize (object);
 };
 
-/*------私有方法-----*/
 static void
 cdos_edge_flipper_check (CdosEdgeFlipper *self)
 {
@@ -265,12 +221,6 @@ cdos_edge_flipper_on_mouse_leave (CdosEdgeFlipper *self)
     priv->activated = FALSE;
 };
 
-/**
- * 创建一个新的实例对象；
- *  @func   执行函数，
- *  @data   传入@func的参数；
- *
- * */
 CdosEdgeFlipper *
 cdos_edge_flipper_new (StSide side)
 {

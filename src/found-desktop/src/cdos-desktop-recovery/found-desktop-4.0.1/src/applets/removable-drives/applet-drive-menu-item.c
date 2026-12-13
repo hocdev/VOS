@@ -3,21 +3,12 @@
 #include "cdos-util.h"
 #include "applet-drive-menu-item.h"
 
-/**
- * SECTION: applet-drive-menu-item.c
- * @Title: CdosDriveMenuItem
- * @short_description: description
- * 
- * CdosDriveMenuItem类是可移动磁盘里的一个项,当我们为某个可移动磁盘创建item时，可以使用这个类
- */
-
 struct _CdosDriveMenuItemPrivate
 {
     ClutterActor *label;
     GMount *mount;
     MountAction action;
 };
-
 
 G_DEFINE_TYPE_WITH_PRIVATE (CdosDriveMenuItem, cdos_drive_menu_item, CDOS_TYPE_POPUP_BASE_MENU_ITEM);
 
@@ -47,14 +38,6 @@ cdos_drive_menu_item_init (CdosDriveMenuItem *item)
     priv->label = NULL;
 }
 
-/**
- * cdos_drive_menu_item_new:
- * @place: param1_description 
- * 
- * 新建一个 #CdosDriveMenuItem 类的实例。
- *
- * Returns: 返回一个 #CdosDriveMenuItem 的实例。
- */
 CdosDriveMenuItem *
 cdos_drive_menu_item_new (GMount *mount, MountAction action)
 {
@@ -171,7 +154,6 @@ cdos_drive_menu_item_set_params (CdosDriveMenuItem   *item,
 
     st_bin_set_child ((StBin *)ejectButton, (ClutterActor *)ejectIcon);
 
-    //可移动磁盘优化：点击菜单项直接弹出或卸载，取消点击卷标名称打开功能，仍保留打开功能代码
     // g_signal_connect (ejectButton, "clicked",
     //                   G_CALLBACK(on_button_clicked), item);
 

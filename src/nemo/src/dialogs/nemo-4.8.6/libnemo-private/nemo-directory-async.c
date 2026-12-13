@@ -1962,7 +1962,6 @@ nemo_directory_has_active_request_for_file (NemoDirectory *directory,
 	return FALSE;
 }
 
-
 /* This checks if there's a request for monitoring the file list. */
 gboolean
 nemo_directory_is_anyone_monitoring_file_list (NemoDirectory *directory)
@@ -2059,7 +2058,6 @@ more_files_callback (GObject *source_object,
 	for (l = files; l != NULL; l = l->next) {
 		info = l->data;
 
-		//ZD从根目录点击home目录进入显示所有用户主目录，从home分区只能打开当前用户家目录
 		if (is_special_version && is_home_dir && !state->open_home_from_root) {
 			user_name = g_get_user_name ();
 			display_name = g_file_info_get_display_name (info);
@@ -2130,7 +2128,6 @@ enumerate_children_callback (GObject *source_object,
 						    state);
 	}
 }
-
 
 /* Start monitoring the file list if it isn't already. */
 static void
@@ -2221,7 +2218,6 @@ nemo_file_invalidate_count_and_mime_list (NemoFile *file)
 	
 	nemo_file_invalidate_attributes (file, attributes);
 }
-
 
 /* Reset count and mime list. Invalidating deep counts is handled by
  * itself elsewhere because it's a relatively heavyweight and
@@ -2571,7 +2567,6 @@ directory_count_start (NemoDirectory *directory,
 	
 	directory->details->count_in_progress = state;
 	
-	//确保收藏夹中的最近和回收站可以获取正确的数量
 	if (nemo_file_is_trash (file)) {
 		location = g_file_new_for_uri ("trash:///");
 	}
@@ -2831,7 +2826,6 @@ deep_count_callback (GObject *source_object,
 	}
 }
 
-
 static void
 deep_count_load (DeepCountState *state, GFile *location)
 {
@@ -2994,7 +2988,6 @@ mime_list_state_free (MimeListState *state)
 	nemo_directory_unref (state->directory);
 	g_free (state);
 }
-
 
 static void
 mime_list_done (MimeListState *state, gboolean success)
@@ -3185,7 +3178,6 @@ mime_list_start (NemoDirectory *directory,
 	if (!async_job_start (directory, "MIME list")) {
 		return;
 	}
-
 
 	state = g_new0 (MimeListState, 1);
 	state->mime_list_file = file;
@@ -3975,7 +3967,6 @@ get_pixbuf_for_content (goffset file_len,
 	return pixbuf;
 }
 
-
 static void
 thumbnail_read_callback (GObject *source_object,
 			 GAsyncResult *res,
@@ -4472,7 +4463,6 @@ finish_info_provider (NemoDirectory *directory,
     nemo_directory_async_state_changed (directory);
 }
 
-
 static gboolean
 info_provider_idle_callback (gpointer user_data)
 {
@@ -4813,7 +4803,6 @@ cancel_link_info_for_file (NemoDirectory *directory,
 	}
 }
 
-
 static void
 cancel_loading_attributes (NemoDirectory *directory,
 			   NemoFileAttributes file_attributes)
@@ -4915,7 +4904,6 @@ nemo_directory_add_file_to_work_queue (NemoDirectory *directory,
 				     file);
 }
 
-
 static void
 add_all_files_to_work_queue (NemoDirectory *directory)
 {
@@ -4940,7 +4928,6 @@ nemo_directory_remove_file_from_work_queue (NemoDirectory *directory,
 	nemo_file_queue_remove (directory->details->extension_queue,
 				    file);
 }
-
 
 static void
 move_file_to_low_priority_queue (NemoDirectory *directory,

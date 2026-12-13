@@ -98,7 +98,6 @@
 #define DEBUG_FLAG NEMO_DEBUG_DIRECTORY_VIEW
 #include <libnemo-private/nemo-debug.h>
 
-
 /* Minimum starting update inverval */
 #define UPDATE_INTERVAL_MIN 200
 /* Maximum update interval */
@@ -893,7 +892,6 @@ typedef struct {
 	char *dest_uri;
 } BookmarkCallbackData;
 
-
 static BookmarkCallbackData *
 bookmark_callback_data_new (NemoView *view,
 							   gchar *uri)
@@ -959,7 +957,6 @@ file_and_directory_list_to_files (GList *fad_list)
 	return g_list_reverse (res);
 }
 
-
 static GList *
 file_and_directory_list_from_files (NemoDirectory *directory, GList *files)
 {
@@ -983,7 +980,6 @@ file_and_directory_free (FileAndDirectory *fad)
 	nemo_file_unref (fad->file);
 	g_free (fad);
 }
-
 
 static void
 file_and_directory_list_free (GList *list)
@@ -1017,9 +1013,6 @@ file_and_directory_hash  (gconstpointer  v)
 	fad = v;
 	return GPOINTER_TO_UINT (fad->file) ^ GPOINTER_TO_UINT (fad->directory);
 }
-
-
-
 
 static ScriptLaunchParameters *
 script_launch_parameters_new (NemoFile *file,
@@ -1304,7 +1297,6 @@ action_open_close_parent_callback (GtkAction *action,
 				      TRUE);
 	nemo_file_list_free (selection);
 }
-
 
 static void
 action_open_alternate_callback (GtkAction *action,
@@ -1867,7 +1859,6 @@ action_reset_to_defaults_callback (GtkAction *action,
 	nemo_view_reset_to_defaults (callback_data);
 }
 
-
 static void
 hidden_files_mode_changed (NemoWindow *window,
 			   gpointer callback_data)
@@ -1910,7 +1901,6 @@ query_name_entry_changed_cb  (GtkWidget *entry, GtkWidget *button)
 
 	gtk_widget_set_sensitive (button, sensitive);
 }
-
 
 static void
 action_save_search_as_callback (GtkAction *action,
@@ -2019,7 +2009,6 @@ action_save_search_as_callback (GtkAction *action,
 	}
 }
 
-
 static void
 action_empty_trash_callback (GtkAction *action,
 			     gpointer callback_data)
@@ -2069,7 +2058,6 @@ delayed_rename_file_hack_removed (RenameData *data)
 	nemo_file_unref (data->new_file);
 	g_free (data);
 }
-
 
 static void
 rename_file (NemoView *view, NemoFile *new_file)
@@ -2131,7 +2119,6 @@ typedef struct {
 	GHashTable *added_locations;
 } NewFolderData;
 
-
 static void
 track_newly_added_locations (NemoView *view, NemoFile *new_file,
 			     NemoDirectory *directory, gpointer user_data)
@@ -2173,7 +2160,6 @@ new_folder_done (GFile *new_folder,
 	screen = gtk_widget_get_screen (GTK_WIDGET (directory_view));
 	g_snprintf (screen_string, sizeof (screen_string), "%d", gdk_screen_get_number (screen));
 
-
 	file = nemo_file_get (new_folder);
 
 	if (g_hash_table_lookup_extended (data->added_locations, new_folder, NULL, NULL)) {
@@ -2203,7 +2189,6 @@ new_folder_done (GFile *new_folder,
 
 	g_free (data);
 }
-
 
 static NewFolderData *
 new_folder_data_new (NemoView *directory_view)
@@ -3704,7 +3689,6 @@ remove_not_really_moved_files (gpointer key,
 	return TRUE;
 }
 
-
 /* When this function is invoked, the file operation is over, but all
  * the icons may not have been added to the directory view yet, so
  * we can't select them yet.
@@ -4947,7 +4931,6 @@ escape_action_path (const char *action_path)
 	return g_string_free (s, FALSE);
 }
 
-
 static void
 add_submenu (GtkUIManager *ui_manager,
 	     GtkActionGroup *action_group,
@@ -5223,7 +5206,6 @@ reset_open_with_menu (NemoView *view, GList *selection, gboolean filter_default)
 		add_x_content_apps (view, NEMO_FILE (selection->data), &applications);
 	}
 
-
 	num_applications = g_list_length (applications);
 
 	if (file_list_all_are_folders (selection)) {
@@ -5276,12 +5258,12 @@ reset_open_with_menu (NemoView *view, GList *selection, gboolean filter_default)
 		g_list_length (selection) == 1;
 
 	action = gtk_action_group_get_action (view->details->dir_action_group, "Open With");
-	gtk_action_set_visible (action, !is_in_trash);//回收站中不显示"打开方式(H)..."
+	gtk_action_set_visible (action, !is_in_trash);
 
 	if (submenu_visible) {
 		action = gtk_action_group_get_action (view->details->dir_action_group,
 						      NEMO_ACTION_OTHER_APPLICATION1);
-		gtk_action_set_visible (action, open_with_chooser_visible && !is_in_trash);//回收站中不显示"其他程序(A)..."
+		gtk_action_set_visible (action, open_with_chooser_visible && !is_in_trash);
 		action = gtk_action_group_get_action (view->details->dir_action_group,
 						      NEMO_ACTION_OTHER_APPLICATION2);
 		gtk_action_set_visible (action, FALSE);
@@ -5291,7 +5273,7 @@ reset_open_with_menu (NemoView *view, GList *selection, gboolean filter_default)
 		gtk_action_set_visible (action, FALSE);
 		action = gtk_action_group_get_action (view->details->dir_action_group,
 						      NEMO_ACTION_OTHER_APPLICATION2);
-		gtk_action_set_visible (action, open_with_chooser_visible && !is_in_trash);//回收站中不显示"用其他程序打开(A)"
+		gtk_action_set_visible (action, open_with_chooser_visible && !is_in_trash);
 	}
 }
 
@@ -5861,7 +5843,6 @@ typedef struct
 	GList *selection;
 	GtkAction *action;
 } ExtensionActionCallbackData;
-
 
 static void
 extension_action_callback_data_free (ExtensionActionCallbackData *data)
@@ -7061,8 +7042,6 @@ update_directory_in_templates_menu (NemoView *view,
 	return any_templates;
 }
 
-
-
 static void
 update_templates_menu (NemoView *view)
 {
@@ -7120,7 +7099,6 @@ update_templates_menu (NemoView *view)
 	g_free (templates_directory_uri);
 }
 
-/* “查看”菜单 */
 static void
 update_view_menu (NemoView *view)
 {
@@ -7178,7 +7156,6 @@ update_view_menu (NemoView *view)
 	gtk_action_set_label (action, _("Small Icons"));
 	gtk_action_set_visible (action, !is_desktop_view);
 
-	//平铺只显示在计算机页面
 	gtk_ui_manager_add_ui (ui_manager, 
 	                       merge_id, 
 	                       NEMO_VIEW_POPUP_PATH_BACKGROUND_VIEW_PLACEHOLDER, 
@@ -9203,7 +9180,6 @@ clipboard_targets_received (GtkClipboard     *clipboard,
 		}
 	}
 
-
 	selection = nemo_view_get_selection (view);
 	count = g_list_length (selection);
 
@@ -10239,7 +10215,6 @@ real_update_menus (NemoView *view)
 					  nemo_view_can_rename_file (view, selection->data));
 	}
 
-	//回收站、user xdg目录中不显示"重命名(R)..."
 	gtk_action_set_visible (action, !selection_contains_recent && 
                                     !selection_contains_special_link && 
 									!selection_contains_trash && 
@@ -10256,7 +10231,7 @@ real_update_menus (NemoView *view)
 
     action = gtk_action_group_get_action (view->details->dir_action_group,
                                          NEMO_ACTION_OPEN_IN_TERMINAL);
-    gtk_action_set_visible (action, no_selection_or_one_dir && !selection_contains_trash && !selection_contains_recent);//回收站中不显示"在终端中打开",最近中不显示
+    gtk_action_set_visible (action, no_selection_or_one_dir && !selection_contains_trash && !selection_contains_recent);
 
 	action = gtk_action_group_get_action (view->details->dir_action_group,
 					      NEMO_ACTION_NEW);
@@ -10317,14 +10292,13 @@ real_update_menus (NemoView *view)
                           NEMO_ACTION_OPEN);
     gtk_action_set_sensitive (action, selection_count != 0);
 
-	// 打开选项不显示用...打开
 	label_with_underscore = NULL;
     g_object_set (action, "label",
               label_with_underscore ? label_with_underscore : _("_Open"),
               NULL);
 
     gtk_action_set_gicon (action, app_icon);
-    gtk_action_set_visible (action, can_open && !selection_contains_trash);//回收站中不显示"打开"
+    gtk_action_set_visible (action, can_open && !selection_contains_trash);
 
     g_object_unref (app_icon);
     g_free (label_with_underscore);
@@ -10343,7 +10317,7 @@ real_update_menus (NemoView *view)
 					      NEMO_ACTION_OPEN_ALTERNATE);
 
 	gtk_action_set_sensitive (action,  selection_count != 0);
-	gtk_action_set_visible (action, show_open_alternate && !selection_contains_trash);//回收站中不显示"在新窗口打开"
+	gtk_action_set_visible (action, show_open_alternate && !selection_contains_trash);
 
 	if (selection_count == 0 || selection_count == 1) {
 		label_with_underscore = g_strdup (_("Open in New _Window"));
@@ -10363,7 +10337,7 @@ real_update_menus (NemoView *view)
 	action = gtk_action_group_get_action (view->details->dir_action_group,
 					      NEMO_ACTION_OPEN_IN_NEW_TAB);
 	gtk_action_set_sensitive (action, selection_count != 0);
-	gtk_action_set_visible (action, show_open_in_new_tab && !selection_contains_trash);//回收站中不显示"在新标签中打开"
+	gtk_action_set_visible (action, show_open_in_new_tab && !selection_contains_trash);
 
 	if (selection_count == 0 || selection_count == 1) {
 		label_with_underscore = g_strdup (_("Open in New _Tab"));
@@ -10389,7 +10363,7 @@ real_update_menus (NemoView *view)
 		tip = _("Delete all selected items permanently");
 		show_separate_delete_command = FALSE;
 	} else {
-		label = _("_Delete"); //移动到回收站改为删除
+		label = _("_Delete");
 		tip = _("Move each selected item to the Trash");
 		show_separate_delete_command = g_settings_get_boolean (nemo_preferences, NEMO_PREFERENCES_ENABLE_DELETE);
 	}
@@ -10452,7 +10426,6 @@ real_update_menus (NemoView *view)
     gtk_action_set_sensitive (action, can_link_files && !selection_has_target_file);
 	gtk_action_set_visible (action, !selection_contains_recent && !selection_contains_favorites && !selection_contains_trash && !selection_contains_special_link);
 
-
 	action = gtk_action_group_get_action (view->details->dir_action_group,
 					      NEMO_ACTION_PROPERTIES);
 
@@ -10507,7 +10480,6 @@ real_update_menus (NemoView *view)
 					      NEMO_ACTION_SAVE_SEARCH_AS);
 	gtk_action_set_visible (action, show_save_search_as);
 
-
 	action = gtk_action_group_get_action (view->details->dir_action_group,
 					      NEMO_ACTION_SELECT_ALL);
 	gtk_action_set_sensitive (action, !nemo_view_is_empty (view));
@@ -10519,7 +10491,6 @@ real_update_menus (NemoView *view)
 	action = gtk_action_group_get_action (view->details->dir_action_group,
 					      NEMO_ACTION_INVERT_SELECTION);
 	gtk_action_set_sensitive (action, !nemo_view_is_empty (view));
-	//回收站中不显示"反选"
     gtk_action_set_visible (action, !selection_contains_trash);
 
 	action = gtk_action_group_get_action (view->details->dir_action_group,
@@ -10527,7 +10498,6 @@ real_update_menus (NemoView *view)
 	gtk_action_set_sensitive (action, can_delete_files);
     gtk_action_set_visible (action, !selection_contains_recent && !selection_contains_favorites);
 
-	//回收站中不显示"复制"
 	if (selection_contains_trash)
 	{
 		can_copy_files = FALSE;
@@ -10536,7 +10506,6 @@ real_update_menus (NemoView *view)
 	action = gtk_action_group_get_action (view->details->dir_action_group,
 					      NEMO_ACTION_COPY);
 	// gtk_action_set_sensitive (action, can_copy_files);
-	//最近、回收站、计算机页面中不显示"复制"
 	gtk_action_set_visible (action, can_copy_files && !selection_contains_trash && !selection_contains_recent &&
 	                        !selection_contains_computer);
 
@@ -10631,7 +10600,6 @@ real_update_menus (NemoView *view)
     gtk_action_set_visible (action,
                             selection_count == 1 &&
                             (selection_contains_recent || selection_contains_favorites || showing_search));
-
 
     action = gtk_action_group_get_action (view->details->dir_action_group,
                                           NEMO_ACTION_PIN_FILE);
@@ -10736,7 +10704,6 @@ nemo_view_pop_up_background_context_menu (NemoView *view,
 	update_menus_if_pending (view);
 
 	update_context_menu_position_from_event (view, event);
-
 
 	eel_pop_up_context_menu (create_popup_menu
 				 (view, NEMO_VIEW_POPUP_PATH_BACKGROUND),
@@ -11594,15 +11561,12 @@ nemo_view_scroll_to_next_view_and_level (NemoView *view,
 		if (g_strcmp0 (view_id, NEMO_ICON_VIEW_ID) == 0) {
 			switch (zoom_level)
 			{
-				//大图标
 				case NEMO_ZOOM_LEVEL_LARGER:
 					zoom_level = NEMO_ZOOM_LEVEL_LARGER;
 					break;
-				//中等图标
 				case NEMO_ZOOM_LEVEL_STANDARD:
 					zoom_level = NEMO_ZOOM_LEVEL_LARGER;
 					break;
-				//小图标
 				case NEMO_ZOOM_LEVEL_SMALLER:
 					zoom_level = NEMO_ZOOM_LEVEL_STANDARD;
 					break;
@@ -11614,7 +11578,6 @@ nemo_view_scroll_to_next_view_and_level (NemoView *view,
 			view_id = NEMO_ICON_VIEW_ID;
 			need_to_set_view_selection = TRUE;
 		} else if (g_strcmp0 (view_id, NEMO_LIST_VIEW_ID) == 0) {
-			//小图标
 			zoom_level = NEMO_ZOOM_LEVEL_SMALLER;
 			view_id = NEMO_ICON_VIEW_ID;
 			need_to_set_view_selection = FALSE;
@@ -11624,21 +11587,17 @@ nemo_view_scroll_to_next_view_and_level (NemoView *view,
 		if (g_strcmp0 (view_id, NEMO_ICON_VIEW_ID) == 0) {
 			switch (zoom_level)
 			{
-				//大图标
 				case NEMO_ZOOM_LEVEL_LARGER:
 					view_id = NEMO_ICON_VIEW_ID;
 					zoom_level = NEMO_ZOOM_LEVEL_STANDARD;
 					need_to_set_view_selection = TRUE;
 					break;
-				//中等图标
 				case NEMO_ZOOM_LEVEL_STANDARD:
 					view_id = NEMO_ICON_VIEW_ID;
 					zoom_level = NEMO_ZOOM_LEVEL_SMALLER;
 					need_to_set_view_selection = TRUE;
 					break;
-				//小图标
 				case NEMO_ZOOM_LEVEL_SMALLER:
-					//详细信息
 					zoom_level = g_settings_get_enum (nemo_list_view_preferences,
 					                                  NEMO_PREFERENCES_LIST_VIEW_DEFAULT_ZOOM_LEVEL);
 					view_id = NEMO_LIST_VIEW_ID;
@@ -11649,7 +11608,6 @@ nemo_view_scroll_to_next_view_and_level (NemoView *view,
 					break;
 			}
 		} else if (g_strcmp0 (view_id, NEMO_LIST_VIEW_ID) == 0) {
-			//详细信息
 			zoom_level = g_settings_get_enum (nemo_list_view_preferences,
 			                                  NEMO_PREFERENCES_LIST_VIEW_DEFAULT_ZOOM_LEVEL);
 			view_id = NEMO_LIST_VIEW_ID;
@@ -11734,7 +11692,6 @@ nemo_view_scroll_event (GtkWidget *widget,
 
 	return GTK_WIDGET_CLASS (parent_class)->scroll_event (widget, event);
 }
-
 
 static void
 nemo_view_parent_set (GtkWidget *widget,

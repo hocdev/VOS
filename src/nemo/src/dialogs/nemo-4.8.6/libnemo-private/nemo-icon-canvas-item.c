@@ -835,7 +835,6 @@ in_single_click_mode (void)
 	return click_policy == NEMO_CLICK_POLICY_SINGLE;
 }
 
-
 /* Keep these for a bit while we work on performance of draw_or_measure_label_text. */
 /*
   #define PERFORMANCE_TEST_DRAW_DISABLE
@@ -1171,7 +1170,6 @@ draw_disk_bar (NemoIconCanvasItem *item,
     height = rect.y1 - rect.y0;
     radius = details->disk_size_bar_radius / pixels_per_unit;
 
-    //绘制容量条边框
     cairo_save (cr);
 
     cairo_radius_rect (cr,
@@ -1192,7 +1190,6 @@ draw_disk_bar (NemoIconCanvasItem *item,
     gdk_cairo_set_source_rgba (cr, &details->disk_size_bar_border_color);
     cairo_stroke (cr);
 
-    //绘制容量条背景色
     gdk_cairo_set_source_rgba (cr, &details->disk_size_bg_color);
     cairo_rectangle (cr,
                      rect.x0 + details->disk_size_bar_border,
@@ -1211,7 +1208,6 @@ draw_disk_bar (NemoIconCanvasItem *item,
         gdk_cairo_set_source_rgba (cr, &details->disk_size_full_color);
     }
 
-    //绘制容量条进度
     cairo_rectangle (cr,
                      rect.x0 + details->disk_size_bar_border,
                      rect.y0 + details->disk_size_bar_border + details->disk_size_bar_padding,
@@ -1347,7 +1343,6 @@ draw_label_text (NemoIconCanvasItem *item,
 		gtk_style_context_save (context);
 		gtk_style_context_set_state (context, state);
 
-		// 绘制名称文本
 		gtk_render_layout (context, cr,
 				   x, text_rect.y0 + TEXT_BACK_PADDING_Y,
 				   editable_layout);
@@ -1371,7 +1366,6 @@ draw_label_text (NemoIconCanvasItem *item,
 		gtk_style_context_set_state (context, state);
 		gtk_style_context_add_class (context, "dim-label");
 
-		// 绘制容量文本
 		gtk_render_layout (context, cr,
 							x,
 							text_rect.y0 + details->editable_text_height +
@@ -1462,7 +1456,6 @@ nemo_icon_canvas_item_invalidate_label (NemoIconCanvasItem     *item)
 		item->details->additional_text_layout = NULL;
 	}
 }
-
 
 static GdkPixbuf *
 get_knob_pixbuf (void)
@@ -1664,7 +1657,6 @@ nemo_icon_canvas_item_draw (EelCanvasItem *item,
 
 #define ZERO_WIDTH_SPACE "\xE2\x80\x8B"
 
-
 static PangoLayout *
 create_label_layout (NemoIconCanvasItem *item,
 		     const char *text)
@@ -1791,7 +1783,6 @@ nemo_icon_canvas_item_event (EelCanvasItem *item, GdkEvent *event)
 
 	icon_item = NEMO_ICON_CANVAS_ITEM (item);
 	cursor_window = ((GdkEventAny *)event)->window;
-
 
     if (event->type == GDK_ENTER_NOTIFY) {
         nemo_icon_container_update_tooltip_text (NEMO_ICON_CONTAINER (item->canvas), icon_item);
@@ -2115,7 +2106,6 @@ nemo_icon_canvas_item_get_text_rectangle (NemoIconCanvasItem *item,
 
         return ret;
 }
-
 
 /* Get the rectangle of the icon only, in canvas coordinates. */
 void
@@ -2496,7 +2486,6 @@ nemo_icon_canvas_item_class_init (NemoIconCanvasItemClass *class)
 				      "highlighted as keyboard focus",
 				      "whether we are highlighted to render keyboard focus",
 				      FALSE, G_PARAM_READWRITE));
-
 
         g_object_class_install_property (
 		object_class,

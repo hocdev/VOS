@@ -36,11 +36,6 @@ G_DECLARE_FINAL_TYPE (StFocusManager, st_focus_manager, ST, FOCUS_MANAGER, GObje
 typedef struct _StFocusManager                 StFocusManager;
 typedef struct _StFocusManagerPrivate          StFocusManagerPrivate;
 
-/**
- * StFocusManager:
- *
- * StFocusManager结构体只含有私有数据。
- */
 struct _StFocusManager
 {
   /*< private >*/

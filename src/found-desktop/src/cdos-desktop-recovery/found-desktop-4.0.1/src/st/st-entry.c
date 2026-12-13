@@ -19,31 +19,6 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-/**
- * SECTION:st-entry
- * @short_description: 用于显示文本的窗口部件
- *
- * StEntry是显示文本的简单窗口部件。
- * #StEntry is a simple widget for displaying text. It derives from
- * #StWidget to add extra style and placement functionality over
- * #ClutterText. The internal #ClutterText is publicly accessibly to allow
- * applications to set further properties.
- *
- * #StEntry supports the following pseudo style states:
- * <itemizedlist>
- *  <listitem>
- *   <para>focus: the widget has focus</para>
- *  </listitem>
- *  <listitem>
- *   <para>indeterminate: the widget is showing the hint text</para>
- *  </listitem>
- *  <listitem>
- *   <para>hover: the widget is showing the hint text and is underneath the
- *                pointer</para>
- *  </listitem>
- * </itemizedlist>
- */
-
 #ifdef HAVE_CONFIG_H
 #include "config.h"
 #endif
@@ -70,7 +45,6 @@
 #include "st-widget-accessible.h"
 
 #define HAS_FOCUS(actor) (clutter_actor_get_stage (actor) && clutter_stage_get_key_focus ((ClutterStage *) clutter_actor_get_stage (actor)) == actor)
-
 
 /* properties */
 enum
@@ -724,7 +698,6 @@ st_entry_reset_blink_time (StEntry *entry)
   priv->blink_time = 0;
 }
 
-
 static void
 clutter_text_focus_in_cb (ClutterText  *text,
                           ClutterActor *actor)
@@ -923,7 +896,6 @@ st_entry_key_press_event (ClutterActor    *actor,
       return TRUE;
     }
 
-
   /* cut */
   if ((event->modifier_state & CLUTTER_CONTROL_MASK)
       && (event->keyval == CLUTTER_KEY_x || event->keyval == CLUTTER_KEY_X) &&
@@ -1070,11 +1042,6 @@ st_entry_class_init (StEntryClass *klass)
   g_object_class_install_properties (gobject_class, N_PROPS, props);
 
   /* signals */
-  /**
-   * StEntry::primary-icon-clicked:
-   *
-   * 当主控件单击时，发送该信号
-   */
   entry_signals[PRIMARY_ICON_CLICKED] =
     g_signal_new ("primary-icon-clicked",
                   G_TYPE_FROM_CLASS (klass),
@@ -1083,11 +1050,6 @@ st_entry_class_init (StEntryClass *klass)
                   NULL, NULL,
                   NULL,
                   G_TYPE_NONE, 0);
-  /**
-   * StEntry::secondary-icon-clicked:
-   *
-   * 当辅控制被单击时，发送该信号
-   */
   entry_signals[SECONDARY_ICON_CLICKED] =
     g_signal_new ("secondary-icon-clicked",
                   G_TYPE_FROM_CLASS (klass),
@@ -1140,14 +1102,6 @@ st_entry_init (StEntry *entry)
   clutter_text_set_cursor_visible ((ClutterText *) priv->entry, FALSE);
 }
 
-/**
- * st_entry_new:
- * @text: 设置为entry的文本
- *
- * 新建特定entry的StEntry对象
- *
- * Returns: 新的StEntry对象
- */
 StWidget *
 st_entry_new (const gchar *text)
 {
@@ -1161,14 +1115,6 @@ st_entry_new (const gchar *text)
   return entry;
 }
 
-/**
- * st_entry_get_text:
- * @entry: StEntry对象
- *
- * 获取entry上的文本显示
- *
- * Returns: entry的文本。禁止由应用程序释放。
- */
 const gchar *
 st_entry_get_text (StEntry *entry)
 {
@@ -1181,13 +1127,6 @@ st_entry_get_text (StEntry *entry)
     return clutter_text_get_text (CLUTTER_TEXT (priv->entry));
 }
 
-/**
- * st_entry_set_text:
- * @entry: StEntry对象
- * @text: 设置entry的文本
- *
- * 设置entry的文本显示
- */
 void
 st_entry_set_text (StEntry     *entry,
                    const gchar *text)
@@ -1203,14 +1142,6 @@ st_entry_set_text (StEntry     *entry,
   g_object_notify (G_OBJECT (entry), "text");
 }
 
-/**
- * st_entry_get_clutter_text:
- * @entry: %StEntry对象
- *
- * 为另外部参数被设置，返回内部%ClutterText对象
- *
- * Returns: (transfer none): %StEntry使用的%ClutterText。该entry为%StEntry拥有，不能被应用程序释放。
- */
 ClutterActor*
 st_entry_get_clutter_text (StEntry *entry)
 {
@@ -1220,14 +1151,6 @@ st_entry_get_clutter_text (StEntry *entry)
   return priv->entry;
 }
 
-/**
- * st_entry_set_hint_text:
- * @entry: StEntry对象
- * @text: 设置作为entry hint的文本
- *
- * 设置当entry为空且没被聚焦的要显示文本。当entry在显示hint时，有indeterminate的
- * 伪类。hint不能为NULL。
- */
 void
 st_entry_set_hint_text (StEntry     *entry,
                         const gchar *text)
@@ -1240,14 +1163,6 @@ st_entry_set_hint_text (StEntry     *entry,
   st_entry_set_hint_actor (ST_ENTRY (entry), CLUTTER_ACTOR (label));
 }
 
-/**
- * st_entry_get_hint_text:
- * @entry: StEntry对象
- *
- * 当entry为空且为聚焦时，获取要显示的文本
- *
- * Returns: hint属性的当前值。该字符串值被StEntry用，不能被修改或释放。
- */
 const gchar *
 st_entry_get_hint_text (StEntry *entry)
 {
@@ -1391,13 +1306,6 @@ _st_entry_set_icon (StEntry       *entry,
   clutter_actor_queue_relayout (CLUTTER_ACTOR (entry));
 }
 
-/**
- * st_entry_set_primary_icon:
- * @entry: StEntry对象
- * @icon: ClutterActor对象
- *
- * 为icon设置entry的主控件
- */
 void
 st_entry_set_primary_icon (StEntry      *entry,
                            ClutterActor *icon)
@@ -1409,13 +1317,6 @@ st_entry_set_primary_icon (StEntry      *entry,
   _st_entry_set_icon (entry, &priv->primary_icon, icon);
 }
 
-/**
- * st_entry_set_secondary_icon:
- * @entry: StEntry对象
- * @icon:  ClutterActor对象
- *
- * 为icon设置entry的辅控件
- */
 void
 st_entry_set_secondary_icon (StEntry      *entry,
                              ClutterActor *icon)
@@ -1563,7 +1464,6 @@ st_entry_accessible_ref_child (AtkObject *obj,
 
   return result;
 }
-
 
 static void
 st_entry_accessible_class_init (StEntryAccessibleClass *klass)

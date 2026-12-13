@@ -133,10 +133,6 @@ cdos_drag_action_new (ClutterActor *actor)
  *
  */
 
-/*
- * 复制自 clutter-drop-action.c, on_stage_capture 做了一些修改。
- */
-
 struct _CdosDropActionPrivate
 {
     ClutterActor *stage;
@@ -592,7 +588,6 @@ cdos_drop_action_class_init (CdosDropActionClass *klass)
                   CLUTTER_TYPE_ACTOR,
                   G_TYPE_FLOAT,
                   G_TYPE_FLOAT);
-
 
   /**
    * CdosDropAction::drop-cancel:

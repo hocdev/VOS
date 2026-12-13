@@ -1,12 +1,3 @@
-/**
- * SECTION:applet-calendar-main
- * @short_description: 日历applet总入口
- *
- * 提供给applet-manager调用。
- *
- * 实现日期与时间的显示，系统“日期和时间”的设置入口。
- *
- */
 #include "common.h"
 #include "applet-calendar-main.h"
 #include "cdos-popup-menu-manager.h"
@@ -68,7 +59,6 @@ static const gchar *calendar_background[] =
     "applet-calendar-bg-94",
     "applet-calendar-bg-94"
 };
-
 
 G_DEFINE_TYPE_WITH_PRIVATE (AppletCalendarMain, applet_calendar_main, CDOS_TYPE_APPLET)
 
@@ -339,7 +329,6 @@ applet_calendar_main_init (AppletCalendarMain *self)
 
     apply_settings (self);
 
-
     g_dbus_proxy_new_for_bus (G_BUS_TYPE_SESSION,
                           G_DBUS_PROXY_FLAGS_NONE,
                           NULL,
@@ -351,31 +340,12 @@ applet_calendar_main_init (AppletCalendarMain *self)
                           self);
 }
 
-/**
- * applet_calendar_main_new:
- * @orientation:（未使用）
- * @panel_height:任务栏的高度
- *
- * 构建日历applet对象，用于在任务栏中显示日期和时间。
- *
- * Returns: 日历applet对象
- */
 CdosApplet *
 applet_calendar_main_new (StSide orientation)
 {
     return g_object_new (APPLET_TYPE_CALENDAR_MAIN, "orientation", orientation, NULL);
 }
 
-/**
-  * applets_calendar_main:
-  * @{meta}:(未使用)
-  * @orientation:(未使用)
-  * @panel_height:任务栏高度
-  *
-  * 外部模块调用applet-calendar模块入口。
-  *
-  * Return value:日历applet对象
-  */
 CdosApplet *
 applets_calendar_main (MetaData *meta, StSide orientation, gfloat panel_height)
 {

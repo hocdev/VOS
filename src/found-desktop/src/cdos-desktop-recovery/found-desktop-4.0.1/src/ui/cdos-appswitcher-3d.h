@@ -20,7 +20,6 @@ struct _AppSwitcher3D {
 
     ClutterActor *preview_actor;
 
-    /* hash table 保存target_height, target_width, 及preview.metaWindow */
     GHashTable   *preview_table;
 
     gboolean monitor_fix;

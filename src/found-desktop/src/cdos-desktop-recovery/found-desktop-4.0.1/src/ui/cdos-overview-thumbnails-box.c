@@ -18,16 +18,6 @@
 
 #include "cdos-global.h"
 
-
-/**
- * SECTION:cdos-overview-thumbnails-box
- * @Title: CdosOverviewThumbnailsBox
- * @Short_description: 存放工作区缩略图的容器
- *
- * CdosOverviewThumbnailsBox 用于工作区的展示方式，目前工作区默认按横排显示，
- * 通过修改 org.cdos.workspace-overview-view-as-grid 的值，可以网格显示工作区缩略图
- * 成员 thumnbnails 保存系统中所有的 CdosOverviewWorkspaceThumbnail 对象，默认有四个工作区，也就是四个工作区缩略图
- */
 typedef struct
 {
     gpointer param1;
@@ -54,7 +44,7 @@ struct _CdosOverviewThumbnailsBox
 {
     StWidget parent;
 
-    GPtrArray *thumbnails;        //类型為CdosOverviewWorkspaceThumbnail
+    GPtrArray *thumbnails;
     ClutterActorBox box;
     MetaRectangle porthole;
     ClutterActor *add_workspace_box;
@@ -255,31 +245,6 @@ allocate (CdosOverviewThumbnailsBox *self, ClutterActorBox *box, ClutterAllocati
     }
 }
 
-//尚未完成 source类型未知
-/*
-static gboolean background_acceptDrop (CdosOverviewThumbnailsBox *self, void *source, ClutterActor *actor, gint x, gint y, guint time) {
-    MetaWindow *metaWindow = source->metaWindow;
-
-    //这句不懂
-    if (background_handleDragOver (self, source, actor, x, y, time) == DRAG_MOTION_RESULT_MOVE_DROP) {
-                CdosDraggable *draggable = source._draggable;
-
-                ClutterActor *parent = clutter_actor_get_parent (actor);
-        clutter_actor_remove_child (parent, actor);
-
-                draggable._dragOrigParent.add_actor(actor);
-        clutter_actor_add_child ();
-
-                clutter_actor_set_opacity (actor, draggable._dragOrigOpacity);
-
-                meta_window_stick (metaWindow);
-
-                return TRUE;
-    }
-    return FALSE;
-}
-*/
-
 static void
 onScrollEvent (GObject *gobject, ClutterEvent *event, gpointer user_data)
 {
@@ -378,7 +343,6 @@ activeWorkspaceChanged (CdosBaseWM *cdos_base_wm,
     self->kb_thumbnail_index = to;
 }
 
-//判断是否為内部事件
 static gboolean
 isInternalEvent (CdosOverviewWorkspaceThumbnail *thumbnail, ClutterActor *actor, ClutterEvent *event)
 {
@@ -706,7 +670,7 @@ cdos_overview_thumbnails_box_post_init (CdosOverviewThumbnailsBox *self)
 {
     st_widget_add_style_class_name (ST_WIDGET (self), "workspace-thumbnails");
     clutter_actor_set_reactive ((ClutterActor *)self, TRUE);
-    clutter_actor_set_request_mode ((ClutterActor *)self, CLUTTER_REQUEST_HEIGHT_FOR_WIDTH /* 横向排列工作区缩略图 */);
+    clutter_actor_set_request_mode ((ClutterActor *)self, CLUTTER_REQUEST_HEIGHT_FOR_WIDTH );
 
     g_signal_connect (self, "scroll-event", G_CALLBACK (onScrollEvent), self);
 

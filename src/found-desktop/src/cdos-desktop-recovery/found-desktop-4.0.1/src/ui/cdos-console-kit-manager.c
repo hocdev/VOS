@@ -1,12 +1,4 @@
-/**
- * SECTION: cdos-console-kit-manager
- * @short_description: 管理ConsolKit
- * @include: cdos-console-kit-manager.h
- *
- * CdosConsoleKitManagerClass 类用来管理 ConsoleKit
- */
 #include "cdos-console-kit-manager.h"
-
 
 G_DEFINE_TYPE (CdosConsoleKitManager, cdos_console_kit_manager, G_TYPE_OBJECT);
 
@@ -18,7 +10,6 @@ on_active_changed (GObject *gobject, gboolean is_active, gpointer user_data)
     // save is_active from singal
     self->session_active = is_active;
 }
-
 
 static void
 get_is_active_cb (GObject *source_object, GAsyncResult *res, gpointer user_data)
@@ -43,7 +34,6 @@ get_is_active_cb (GObject *source_object, GAsyncResult *res, gpointer user_data)
     // save the query result of dbus is_active method.
     self->session_active = is_active;
 }
-
 
 static void
 onCurrentSession_cb (GObject *source_object, GAsyncResult *res, gpointer user_data)
@@ -89,15 +79,12 @@ onCurrentSession_cb (GObject *source_object, GAsyncResult *res, gpointer user_da
     // listen to ActiveChanged signal of dbus proxy
     g_signal_connect (self->ck_session, "ActiveChanged", G_CALLBACK (on_active_changed), self);
 
-    // 调用dbus的IsActive方法
     g_dbus_proxy_call (self->ck_session, "IsActive", NULL, G_DBUS_CALL_FLAGS_NONE, -1, NULL, get_is_active_cb, NULL);
 }
-
 
 static void
 onManagerAppeared_cb (GDBusConnection *connection, const gchar *name, const gchar *name_owner, gpointer user_data)
 {
-    //调用dbus的GetCurrentSession方法
     g_dbus_connection_call (connection,
                             "org.freedesktop.ConsoleKit",
                             "/org/freedesktop/ConsoleKit/Manager",
@@ -111,7 +98,6 @@ onManagerAppeared_cb (GDBusConnection *connection, const gchar *name, const gcha
                             onCurrentSession_cb,
                             NULL);
 }
-
 
 static void
 onManagerVanished_cb (GDBusConnection *connection, const gchar *name, gpointer user_data)
@@ -158,7 +144,6 @@ cdos_console_kit_manager_class_init (CdosConsoleKitManagerClass *klass)
     gobject_class->dispose = cdos_console_kit_manager_dispose;
 }
 
-
 static void
 cdos_console_kit_manager_init (CdosConsoleKitManager *self)
 {
@@ -166,7 +151,6 @@ cdos_console_kit_manager_init (CdosConsoleKitManager *self)
     self->session_active = TRUE;
     self->proxy = NULL;
     self->watch_id = 0;
-
 
     self->proxy = g_dbus_proxy_new_for_bus_sync (G_BUS_TYPE_SYSTEM,
                                                  0,
@@ -193,13 +177,6 @@ cdos_console_kit_manager_init (CdosConsoleKitManager *self)
                                       NULL);
 }
 
-/**
- * cdos_console_kit_manager_new:
- *
- * 新建一个 #CdosConsoleKitManager 类的实例。
- *
- * Returns: 返回一个 #CdosConsoleKitManager 的实例。
- */
 CdosConsoleKitManager *
 cdos_console_kit_manager_new (void)
 {

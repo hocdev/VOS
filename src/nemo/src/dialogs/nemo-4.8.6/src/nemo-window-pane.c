@@ -724,7 +724,6 @@ action_show_hide_search_callback (GtkAction *action,
 	} else {
 		/* Do nothing if the query editor is not visible to begin with,
 		   i.e. if toggle action was due to switching from a search tab */
-		//还在搜索状态
 		if (gtk_revealer_get_reveal_child (GTK_REVEALER (slot->query_editor_revealer))) {
 			GFile *location = NULL;
 
@@ -745,7 +744,6 @@ action_show_hide_search_callback (GtkAction *action,
 			nemo_window_slot_set_query_editor_visible (slot, FALSE);
 		}
 
-		//退出搜索
 		nemo_toolbar_set_show_search_entry (NEMO_TOOLBAR (slot->pane->tool_bar), FALSE);
 	}
 }

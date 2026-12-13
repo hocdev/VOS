@@ -295,7 +295,6 @@ nemo_window_sync_allow_stop (NemoWindow *window,
 			update_cursor (window);
 		}
 
-
 		notebook = NEMO_NOTEBOOK (slot->pane->notebook);
 		nemo_notebook_sync_loading (notebook, slot);
 	}
@@ -661,7 +660,6 @@ nemo_window_constructed (GObject *self)
 	gtk_window_set_titlebar (GTK_WINDOW (window), header_bar);
 	gtk_widget_show (header_bar);
 
-
 	/* Set up the toolbar place holder */
 	toolbar_holder = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 0);
 
@@ -727,7 +725,6 @@ nemo_window_constructed (GObject *self)
                       nemo_window_disable_chrome_mapping, NULL,
                       window, NULL);
 
-	// 彻底去掉菜单栏，原来默认不显示，但按Alt或右键单击菜单栏会显示出来
 	// gtk_container_add (GTK_CONTAINER (grid), menu);
 
 	/* Register to menu provider extension signal managing menu updates */
@@ -751,7 +748,6 @@ nemo_window_constructed (GObject *self)
 	window->details->panes = g_list_prepend (window->details->panes, pane);
 
 	gtk_paned_pack1 (GTK_PANED (hpaned), GTK_WIDGET (pane), TRUE, FALSE);
-
 
     nemo_statusbar = nemo_status_bar_new (window);
     window->details->nemo_status_bar = nemo_statusbar;
@@ -1614,7 +1610,6 @@ zoom_level_changed_callback (NemoView *view,
 	nemo_window_sync_zoom_widgets (window);
 }
 
-
 /* These are called
  *   A) when switching the view within the active slot
  *   B) when switching the active slot
@@ -1740,7 +1735,6 @@ nemo_window_get_next_pane (NemoWindow *window)
        return next_pane;
 }
 
-
 void
 nemo_window_slot_set_viewed_file (NemoWindowSlot *slot,
 				      NemoFile *file)
@@ -1837,7 +1831,6 @@ nemo_window_get_extra_slot (NemoWindow *window)
 	GList *node;
 
 	g_assert (NEMO_IS_WINDOW (window));
-
 
 	/* return NULL if there is only one pane */
 	if (window->details->panes == NULL ||
@@ -2023,7 +2016,6 @@ use_extra_mouse_buttons_changed (gpointer callback_data)
 {
 	mouse_extra_buttons = g_settings_get_boolean (nemo_preferences, NEMO_PREFERENCES_MOUSE_USE_EXTRA_BUTTONS);
 }
-
 
 /*
  * Main API

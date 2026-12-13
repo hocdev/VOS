@@ -9,8 +9,6 @@
 //#include "cdos-expo-thumbnail-private.h"
 #include "cdos-expo-workspace-thumbnail.h"
 
-
-
 GType cdos_expo_thumbnails_box_get_type (void);
 
 #define CDOS_TYPE_EXPO_THUMBNAILS_BOX (cdos_expo_thumbnails_box_get_type ())
@@ -28,12 +26,11 @@ typedef struct _CdosExpoThumbnailsBoxClass CdosExpoThumbnailsBoxClass;
 
 typedef struct _ExpoThumbnailPorthole ExpoThumbnailPorthole;
 
-
 struct _CdosExpoThumbnailsBox
 {
     CdosGenericContainer parent;
 
-    GList *thumbnails; //类型為CdosExpoWorkspaceThumbnail
+    GList *thumbnails;
     ClutterActorBox *box;
     ExpoThumbnailPorthole *porthole;
     StBin *background;
@@ -43,7 +40,7 @@ struct _CdosExpoThumbnailsBox
 
     gfloat targetScale;
     gboolean pendingScaleUpdate;
-    gdouble scale; //内部私有变量
+    gdouble scale;
     CdosExpoWorkspaceThumbnail *lastHovered;
     gboolean stateUpdateQueued;
 
@@ -56,12 +53,10 @@ struct _CdosExpoThumbnailsBox
     guint workspaceRemovedId;
 };
 
-
 struct _CdosExpoThumbnailsBoxClass
 {
     CdosGenericContainerClass parent_class;
 };
-
 
 struct _ExpoThumbnailPorthole
 {
@@ -70,10 +65,6 @@ struct _ExpoThumbnailPorthole
     gint width;
     gint height;
 };
-
-
-
-// 公有函数
 
 CdosExpoThumbnailsBox *cdos_expo_thumbnails_box_new (void);
 

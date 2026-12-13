@@ -154,7 +154,6 @@ static const UDateFormatField kTimeFields[] = {
     UDAT_TIMEZONE_LOCALIZED_GMT_OFFSET_FIELD };
 static const int8_t kTimeFieldsCount = 10;
 
-
 // This is a pattern-of-last-resort used when we can't load a usable pattern out
 // of a resource.
 static const UChar gDefaultPattern[] =
@@ -239,7 +238,6 @@ SimpleDateFormat::NSOverride::~NSOverride() {
         snf->removeRef();
     }
 }
-
 
 void SimpleDateFormat::NSOverride::free() {
     NSOverride *cur = this;
@@ -862,7 +860,6 @@ SimpleDateFormat::initialize(const Locale& locale,
     parsePattern(); // Need this before initNumberFormatters(), to set fHasHanYearChar
 
     // Simple-minded hack to force Gannen year numbering for ja@calendar=japanese
-    // if format is non-numeric (includes 年) and fDateOverride is not already specified.
     // Now this does get updated if applyPattern subsequently changes the pattern type.
     if (fDateOverride.isBogus() && fHasHanYearChar &&
             fCalendar != nullptr && uprv_strcmp(fCalendar->getType(),"japanese") == 0 &&
@@ -1262,7 +1259,6 @@ void SimpleDateFormat::freeFastNumberFormatters() {
     fFastNumberFormatters[SMPDTFMT_NF_4x10] = nullptr;
     fFastNumberFormatters[SMPDTFMT_NF_2x2] = nullptr;
 }
-
 
 void
 SimpleDateFormat::initNumberFormatters(const Locale &locale,UErrorCode &status) {
@@ -2387,7 +2383,6 @@ SimpleDateFormat::parse(const UnicodeString& text, Calendar& cal, ParsePosition&
                 if (hourOfDay == 0) { hourOfDay = 12; }
             }
             U_ASSERT(0 <= hourOfDay && hourOfDay <= 23);
-
 
             // If hour-of-day is 0 or 13 thru 23 then input time in unambiguously in 24-hour format.
             if (hourOfDay == 0 || (13 <= hourOfDay && hourOfDay <= 23)) {
@@ -3904,7 +3899,6 @@ SimpleDateFormat::applyPattern(const UnicodeString& pattern)
     parsePattern();
 
     // Hack to update use of Gannen year numbering for ja@calendar=japanese -
-    // use only if format is non-numeric (includes 年) and no other fDateOverride.
     if (fCalendar != nullptr && uprv_strcmp(fCalendar->getType(),"japanese") == 0 &&
             uprv_strcmp(fLocale.getLanguage(),"ja") == 0) {
         if (fDateOverride==UnicodeString(u"y=jpanyear") && !fHasHanYearChar) {
@@ -4006,7 +4000,6 @@ SimpleDateFormat::setTimeZoneFormat(const TimeZoneFormat& newTimeZoneFormat)
 
 //----------------------------------------------------------------------
 
-
 void SimpleDateFormat::adoptCalendar(Calendar* calendarToAdopt)
 {
   UErrorCode status = U_ZERO_ERROR;
@@ -4024,9 +4017,7 @@ void SimpleDateFormat::adoptCalendar(Calendar* calendarToAdopt)
   initializeDefaultCentury();  // we need a new century (possibly)
 }
 
-
 //----------------------------------------------------------------------
-
 
 // override the DateFormat implementation in order to
 // lazily initialize fCapitalizationBrkIter
@@ -4049,15 +4040,12 @@ SimpleDateFormat::setContext(UDisplayContext value, UErrorCode& status)
 #endif
 }
 
-
 //----------------------------------------------------------------------
-
 
 UBool
 SimpleDateFormat::isFieldUnitIgnored(UCalendarDateFields field) const {
     return isFieldUnitIgnored(fPattern, field);
 }
-
 
 UBool
 SimpleDateFormat::isFieldUnitIgnored(const UnicodeString& pattern,

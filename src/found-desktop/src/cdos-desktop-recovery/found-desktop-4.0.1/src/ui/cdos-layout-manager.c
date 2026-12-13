@@ -6,16 +6,6 @@
 #include "cdos-layout-manager.h"
 #include "cdos-screen-saver.h"
 
-/**
- * SECTION:cdos-layout-manager
- * @Title: CdosLayoutManager
- * @Short_description: 桌面布局管理器
- *
- * CdosLayoutManager 负责桌面上所有组件的显示与输入区域更新，比如面板、弹出菜单等，
- * 桌面上有控件显示，如果这个控件需要与用户交互，必须要获取这个控件的起始位置和宽高，
- * 将它添加到 CdosLayoutManager 的 chrome 中，并实时更新输入区域。
- */
-
 #define DESKTOPS_ON_PRIMARY "true::false"
 #define DESKTOPS_ON_ALL "true::true"
 #define DESKTOPS_ON_NON_PRIMARY "false::true"
@@ -92,26 +82,17 @@ cdos_layout_manager_finalize (GObject *gobject)
     CdosLayoutManagerPrivate *priv = self->priv;
 
     g_free (priv->primarymonitor);
-    /* 调用父类的 finalize() 方法 */
     G_OBJECT_CLASS (cdos_layout_manager_parent_class)->finalize (gobject);
 }
 
 static void
 cdos_layout_manager_class_init (CdosLayoutManagerClass *klass)
 {
-    GObjectClass *gobject_class = G_OBJECT_CLASS (klass); // 自己的父类型是什么？
+    GObjectClass *gobject_class = G_OBJECT_CLASS (klass);
 
     gobject_class->finalize = cdos_layout_manager_finalize;
     gobject_class->dispose = cdos_layout_manager_dispose;
 
-    /**
-     * CdosLayoutManager::monitors-changed:
-     * @actor: 接受这个信号的对象
-     *
-     * CdosLayoutManager 监听桌面 MetaDisplay 的 monitors-changed 信号并转发
-     *
-     * Since: 1.0.0
-     */
     cdos_layout_manager_signals[MONITORS_CHANGED] = g_signal_new ("monitors-changed",
                                                                   CDOS_TYPE_LAYOUT_MANAGER,
                                                                   G_SIGNAL_RUN_LAST,
@@ -247,13 +228,6 @@ cdos_layout_manager_update_monitors (CdosLayoutManager *self)
     priv->primarymonitor = priv->monitors->pdata[priv->primaryindex];
 }
 
-/**
- * cdos_layout_manager_update_boxes:
- * @self: #CdosLayoutManager 对象
- *
- * 这个函数用于实时更新显示，例如分辨率发生变化的时候，更改 panel 的显示位置等，
- * 更新桌面上所有控件的接受输入的状态
- */
 void
 cdos_layout_manager_update_boxes (CdosLayoutManager *self)
 {
@@ -351,9 +325,6 @@ cdos_layout_manager_relayout (CdosLayoutManager *self)
     cdos_layout_manager_update_visibility (self);
     cdos_layout_manager_queue_update_regions (NULL, NULL, self);
 }
-/*
- * 处理 screen 的 monitors-changed 信号
- */
 static void
 on_monitors_changed (MetaWorkspaceManager *workspace_manager, CdosLayoutManager *self)
 {
@@ -402,52 +373,25 @@ cdos_layout_manager_init (CdosLayoutManager *self)
     cdos_layout_manager_relayout (self);
 }
 
-/**
- * cdos_layout_manager_get_panelbox:
- * @self: #CdosLayoutManager 对象
- *
- * 获取 CdosLayoutManager 对象的 panelbox
- *
- * Returns: (transfer full): 返回 #StWidget 对象.
- */
 StWidget *
 cdos_layout_manager_get_panelbox (CdosLayoutManager *self)
 {
-    // 同上
     g_return_val_if_fail (CDOS_IS_LAYOUT_MANAGER (self), NULL);
 
     return self->priv->panelbox;
 }
 
-/**
- * cdos_layout_manager_get_keyboardbox:
- * @self: #CdosLayoutManager 对象
- *
- * 获取 CdosLayoutManager的 keyboardBox 属性
- *
- * Returns: (transfer full): 返回 #StBoxLayout.
- */
 StBoxLayout *
 cdos_layout_manager_get_keyboardbox (CdosLayoutManager *self)
 {
-    // 同上
     g_return_val_if_fail (CDOS_IS_LAYOUT_MANAGER (self), NULL);
 
     return (StBoxLayout *)self->priv->keyboardbox;
 }
 
-/**
- * cdos_layout_manager_get_primary_monitor:
- * @self: #CdosLayoutManager 对象
- *
- * 获取 CdosLayoutManager 的屏幕属性
- *
- * Returns: (transfer full): 返回 #MetaRectangle 结构数据
- */
 const MetaRectangle *
 cdos_layout_manager_get_primary_monitor (CdosLayoutManager *self)
 {
-    // 同上
     CdosLayoutManagerPrivate *priv;
     g_return_val_if_fail (CDOS_IS_LAYOUT_MANAGER (self), NULL);
 
@@ -508,7 +452,6 @@ cdos_layout_manager_get_monitor_geometry (CdosLayoutManager *self, gint monitor_
 GPtrArray *
 cdos_layout_manager_get_monitors (CdosLayoutManager *self)
 {
-    // 同上
     g_return_val_if_fail (CDOS_IS_LAYOUT_MANAGER (self), NULL);
 
     CdosLayoutManagerPrivate *priv = self->priv;
@@ -549,16 +492,6 @@ cdos_layout_manager_queue_update_regions (ClutterActor *actor, gpointer unused, 
     }
 }
 
-/**
- * cdos_layout_manager_add_chrome:
- * @self:  #CdosLayoutManager 对象
- * @actor: #ClutterActor 对象
- *
- * 将 #ClutterActor 对象添加到显示容器 uiGroup 之中，并修改它的的 input region，
- * 只有给这个对象设置了合适的输入区域后，这个 actor 才会对鼠标等输入事件做响应
- *
- * Returns: none
- */
 void
 cdos_layout_manager_add_chrome (CdosLayoutManager *self, ClutterActor *actor, gint flags)
 {
@@ -611,16 +544,6 @@ cdos_layout_manager_add_chrome (CdosLayoutManager *self, ClutterActor *actor, gi
     cdos_layout_manager_queue_update_regions (actor, NULL, self);
 }
 
-
-/**
- * cdos_layout_manager_remove_chrome:
- * @self: #CdosLayoutManager 对象
- * @actor: #ClutterActor 对象
- *
- * 当这个 actor 不需要再现实，将它从 chrome 中移除，不再接受输入事件
- *
- * Returns: none
- */
 void
 cdos_layout_manager_remove_chrome (CdosLayoutManager *self, ClutterActor *actor)
 {
@@ -651,14 +574,6 @@ cdos_layout_manager_remove_chrome (CdosLayoutManager *self, ClutterActor *actor)
     cdos_layout_manager_queue_update_regions (actor, NULL, self);
 }
 
-/**
- * cdos_layout_manager_update_regions:
- * @self: a #CdosLayoutManager
- *
- * 设置输入区域，这里先获取所有添加到 #CdosLayoutManager 中的 actors，再一一设置
- *
- * Returns: success
- */
 gboolean
 cdos_layout_manager_update_regions (CdosLayoutManager *self)
 {

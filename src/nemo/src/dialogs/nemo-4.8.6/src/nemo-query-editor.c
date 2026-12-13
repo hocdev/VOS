@@ -348,7 +348,6 @@ entry_activate_cb (GtkWidget *entry, NemoQueryEditor *editor)
 
     text = get_sanitized_query_string (editor);
 
-    //搜索文字不能为空
     if (g_strcmp0 (text, "") == 0) {
         return;
     }
@@ -389,7 +388,6 @@ entry_changed_cb (GtkWidget *entry, NemoQueryEditor *editor)
 
     text = get_sanitized_query_string (editor);
 
-    //删除搜索文本时，更新搜索结果
     if (strlen (text) == 0)
     {
         editor->priv->typing_timeout_id = g_timeout_add (TYPING_TIMEOUT,
@@ -421,11 +419,9 @@ struct
     char *name;
     char *mimetypes[35];
 } mime_type_groups[] = {
-    //文件夹
     {(char *)N_("Folders"),
      {(char *)"inode/directory",
       NULL}},
-    //图片
     {(char *)N_("Picture"),
      {(char *)"application/vnd.oasis.opendocument.image",
       (char *)"application/x-krita",
@@ -444,7 +440,6 @@ struct
       (char *)"image/x-tga",
       (char *)"image/x-xcf",
       NULL}},
-    //音频
     {(char *)N_("Audio"),
      {(char *)"application/ogg",
       (char *)"application/x-cda",
@@ -470,7 +465,6 @@ struct
       (char *)"audio/x-ms-asx",
       (char *)"audio/x-pn-realaudio",
       NULL}},
-    //视频
     {(char *)N_("Video"),
      {(char *)"video/mp4",
       (char *)"video/3gpp",
@@ -485,7 +479,6 @@ struct
       (char *)"video/x-nsv",
       (char *)"video/x-real-video",
       NULL}},
-    //压缩文件
     {(char *)N_("Compressed Archives"),
      {(char *)"application/x-7z-compressed",
       (char *)"application/x-cdisplay",
@@ -519,7 +512,6 @@ struct
       (char *)"application/x-ms-dos-executable",
       (char *)"application/x-cd-image",
       NULL}},
-    //程序
     {(char *)N_("Programs"),
      {(char *)"text/x-java-source",
       (char *)"text/javascript",
@@ -545,11 +537,9 @@ struct
       (char *)"application/vnd.sqlite3",
       (char *)"application/x-sqlite3",
       NULL}},
-    //文本文档
     {(char *)N_("Text Documents"),
      {(char *)"text/plain",
       NULL}},
-    //文本文件
     {(char *)N_("Text File"),
      {(char *)"application/rtf",
       (char *)"application/msword",
@@ -573,7 +563,6 @@ struct
       (char *)"application/wps-office.docx",
       (char *)"text/vnd.graphviz",
       NULL}},
-    //演示文件
     {(char *)N_("Presentation"),
      {(char *)"application/vnd.ms-powerpoint",
       (char *)"application/vnd.openxmlformats-officedocument.presentationml.presentation",
@@ -587,12 +576,10 @@ struct
       (char *)"application/wps-office.ppt",
       (char *)"application/wps-office.pot",
       NULL}},
-    //PDF文档
     {(char *)N_("PDF Documents"),
      {(char *)"application/pdf",
       (char *)"application/x-pdf",
       NULL}},
-    //图形
     #if 0
     {(char *)N_("Illustration"),
      {(char *)"application/illustrator",
@@ -607,7 +594,6 @@ struct
       (char *)"application/x-wpg",
       NULL}},
     #endif
-    //电子表格
     {(char *)N_("Spreadsheet"),
      {(char *)"application/vnd.lotus-1-2-3",
       (char *)"application/vnd.ms-excel",
@@ -996,7 +982,6 @@ date_combo_changed (GtkComboBox *combo_box, NemoQueryEditorRow *row)
     nemo_query_editor_changed (row->editor);
 }
 
-//获取任何的起始和终止时间
 static void
 get_any_date_times (GDateTime **initial_date, GDateTime **end_date)
 {
@@ -1014,7 +999,6 @@ get_any_date_times (GDateTime **initial_date, GDateTime **end_date)
     g_time_zone_unref (time_zone);
 }
 
-//获取今天的起始和终止时间
 static void
 get_today_date_times (GDateTime **initial_date, GDateTime **end_date)
 {
@@ -1032,7 +1016,6 @@ get_today_date_times (GDateTime **initial_date, GDateTime **end_date)
     g_time_zone_unref (time_zone);
 }
 
-//获取本周的起始和终止时间
 static void
 get_this_week_date_times (GDateTime **initial_date, GDateTime **end_date)
 {
@@ -1059,7 +1042,6 @@ get_this_week_date_times (GDateTime **initial_date, GDateTime **end_date)
     g_time_zone_unref (time_zone);
 }
 
-//获取本月的起始和终止时间
 void get_this_month_date_times (GDateTime **initial_date, GDateTime **end_date)
 {
     GTimeVal time;
@@ -1087,7 +1069,6 @@ void get_this_month_date_times (GDateTime **initial_date, GDateTime **end_date)
     g_time_zone_unref (time_zone);
 }
 
-//获取今年的起始和终止时间
 void get_this_year_date_times (GDateTime **initial_date, GDateTime **end_date)
 {
     GTimeVal time;
@@ -1117,7 +1098,6 @@ void get_this_year_date_times (GDateTime **initial_date, GDateTime **end_date)
     g_time_zone_unref (time_zone);
 }
 
-//获取今年以前的起始和终止时间
 void get_before_this_year_date_times (GDateTime **initial_date, GDateTime **end_date)
 {
     GTimeVal time;
@@ -1165,36 +1145,29 @@ modified_date_row_create_widgets (NemoQueryEditorRow *row)
                                           type_separator_func,
                                           NULL, NULL);
 
-    //“任何”选项
     gtk_list_store_append (store, &iter);
     get_any_date_times (&initial_date, &end_date);
     gtk_list_store_set (store, &iter, 0, _("Any"), 1, initial_date, 2, end_date, -1);
 
-    //分隔线
     gtk_list_store_append (store, &iter);
     gtk_list_store_set (store, &iter, 0, "---", -1);
 
-    //“今天”选项
     gtk_list_store_append (store, &iter);
     get_today_date_times (&initial_date, &end_date);
     gtk_list_store_set (store, &iter, 0, _("Today"), 1, initial_date, 2, end_date, -1);
 
-    //“本周”选项
     gtk_list_store_append (store, &iter);
     get_this_week_date_times (&initial_date, &end_date);
     gtk_list_store_set (store, &iter, 0, _("This Week"), 1, initial_date, 2, end_date, -1);
 
-    //“本月”选项
     gtk_list_store_append (store, &iter);
     get_this_month_date_times (&initial_date, &end_date);
     gtk_list_store_set (store, &iter, 0, _("This Month"), 1, initial_date, 2, end_date, -1);
 
-    //“今年”选项
     gtk_list_store_append (store, &iter);
     get_this_year_date_times (&initial_date, &end_date);
     gtk_list_store_set (store, &iter, 0, _("This Year"), 1, initial_date, 2, end_date, -1);
 
-    //“今年以前”选项
     gtk_list_store_append (store, &iter);
     get_before_this_year_date_times (&initial_date, &end_date);
     gtk_list_store_set (store, &iter, 0, _("Before This Year"), 1, initial_date, 2, end_date, -1);
@@ -1307,17 +1280,14 @@ size_row_create_widgets (NemoQueryEditorRow *row)
                                           type_separator_func,
                                           NULL, NULL);
 
-    //“任何”选项
     gtk_list_store_append (store, &iter);
     initial_size = 0;
     end_size = G_MAXOFFSET;
     gtk_list_store_set (store, &iter, 0, _("Any"), 1, initial_size, 2, end_size, -1);
 
-    //分隔线
     gtk_list_store_append (store, &iter);
     gtk_list_store_set (store, &iter, 0, "---", -1);
 
-    //“0~100KB”，size单位为字节
     gtk_list_store_append (store, &iter);
     gtk_list_store_set (store, &iter, 0, _("0~100KB"), -1);
     initial_size = 0;
@@ -1366,7 +1336,6 @@ size_row_create_widgets (NemoQueryEditorRow *row)
     end_size = 1000000000;
     gtk_list_store_set (store, &iter, 1, initial_size, 2, end_size, -1);
 
-    //“超过1GB”
     gtk_list_store_append (store, &iter);
     gtk_list_store_set (store, &iter, 0, _("1GB~"), -1);
     initial_size = 1000000000;
@@ -1625,7 +1594,6 @@ on_menu_item_activated (GtkMenuItem *item,
         history_entry = g_object_get_data (G_OBJECT (item),
                                         "history-entry");
 
-        //更新列表，从搜索记录中填充的搜索文本放置到列表第一位
         add_key_to_histories (editor, history_entry);
 
         query = nemo_query_new ();
@@ -1676,7 +1644,6 @@ on_menu_item_closed (NemoHistoryMenuItem *item,
         gtk_menu_popdown (GTK_MENU (editor->priv->menu));
     }
 
-    //搜索记录不足10条时自动补全
     children = gtk_container_get_children (GTK_CONTAINER (editor->priv->menu));
     child_num = g_list_length (children);
     real_item_num = child_num - 2;
@@ -1731,7 +1698,6 @@ popup_histories_menu (NemoQueryEditor *editor,
 
     for (i = 0; i < g_strv_length (histories); i++) {
         ++count;
-        //只显示10条记录
         if (count > 10)
             break;
 
@@ -1759,7 +1725,6 @@ popup_histories_menu (NemoQueryEditor *editor,
     gtk_widget_show (separator);
     gtk_menu_shell_append (GTK_MENU_SHELL (menu), separator);
 
-    //删除全部搜索历史
     item = nemo_history_menu_item_new (_("Delete all search histories"), TRUE);
     gtk_menu_shell_append (GTK_MENU_SHELL (menu), item);
 

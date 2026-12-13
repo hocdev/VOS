@@ -1,16 +1,6 @@
 #include "cdos-popup-sub-menu.h"
 #include "cdos-popup-menu.h"
 
-/**
- * SECTION: cdos-popup-sub-menu.c
- * @Title: CdosPopupSubMenu
- * @short_description: 提供一个子菜单控件。
- *　
- *
- * CdosPopupSubMenu 提供一个子菜单的控件
- */
-
-
 struct _CdosPopupSubMenuPrivate
 {
     ClutterActor *source_actor;
@@ -90,15 +80,6 @@ cdos_popup_sub_menu_on_key_press_event (ClutterActor *actor, ClutterEvent *event
     return FALSE;
 }
 
-/**
- * cdos_popup_sub_menu_new:
- * @source_actor: source_actor
- * @source_arrow: source_arrow
- *
- * 新建一个 #CdosPopupSubMenu 类的实例。
- *
- * Returns: 返回一个 #CdosPopupSubMenu 的实例。
- */
 CdosPopupSubMenu *
 cdos_popup_sub_menu_new (ClutterActor *source_actor, ClutterActor *source_arrow)
 {
@@ -148,14 +129,6 @@ cdos_popup_sub_menu_new (ClutterActor *source_actor, ClutterActor *source_arrow)
     return self;
 }
 
-/**
- * cdos_popup_sub_menu_get_top_menu:
- * @self: A #CdosPopupSubMenu
- *
- * 获取CdosPopupMenuBase的顶端menu
- *
- * Returns: #CdosPopupMenuBase
- */
 CdosPopupMenuBase *
 cdos_popup_sub_menu_get_top_menu (CdosPopupSubMenu *self)
 {
@@ -170,14 +143,6 @@ cdos_popup_sub_menu_get_top_menu (CdosPopupSubMenu *self)
     return NULL;
 }
 
-/**
- * cdos_popup_sub_menu_needs_scrollbar:
- * @self: A #CdosPopupSubMenu
- *
- * 获取CdosPopupMenuBase是否需要scrollbar
- *
- * Returns: #gboolean 是否需要scrollbar 1需要　0不需要
- */
 static gboolean
 cdos_popup_sub_menu_needs_scrollbar (CdosPopupSubMenu *self)
 {
@@ -193,14 +158,6 @@ cdos_popup_sub_menu_needs_scrollbar (CdosPopupSubMenu *self)
     return top_max_height >= 0 && top_natural_height >= top_max_height;
 }
 
-/**
- * cdos_popup_sub_menu_open:
- * @obj: A #CdosPopupMenuBase
- * @animate: 是否显示
- *
- *　打开menu
- *
- */
 void
 cdos_popup_sub_menu_open (CdosPopupMenuBase *obj, gboolean animate)
 {
@@ -264,14 +221,6 @@ on_close_completed (ClutterActor *actor,
     g_signal_handler_disconnect (actor, self->priv->close_id);
 }
 
-/**
- * cdos_popup_sub_menu_close:
- * @obj: A #CdosPopupMenuBase
- * @animate: ??
- *
- *　关闭menu
- *
- */
 void
 cdos_popup_sub_menu_close (CdosPopupMenuBase *obj, gboolean animate)
 {

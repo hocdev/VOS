@@ -14,11 +14,6 @@ G_BEGIN_DECLS
 
 typedef struct _AppletCalendarClockPrivate AppletCalendarClockPrivate;
 
-/**
- * AppletCalendarClock:
- *
- * AppletCalendarClock结构体的内容是私有的，只能通过公共API访问。
- */
 typedef struct _AppletCalendarClock
 {
     GObject parent;

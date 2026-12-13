@@ -1,14 +1,6 @@
 //
 // Created by cdos on 16-5-13.
 //
-/**
- * SECTION: AppletPopupSliderVMenuItem
- * @short_description: 声音应用的滑块部分
- * @include: applet-popup-slider-v-menu-item.h
- *
- * AppletPopupSliderVMenuItemClass 类用来构建声音applet的滑块，
- * 包括响应点击，拖动，滚轮事件。
- */
 #include "applet-popup-slider-v-menu-item.h"
 #include <math.h>
 #include <clutter/clutter.h>
@@ -17,10 +9,8 @@
 // #include "applet-text-image-menu-item.h"
 
 /* ========== BASE ========== */
-/* 注册函数 */
 G_DEFINE_TYPE (AppletPopupSliderVMenuItem, applet_popup_slider_v_menu_item, CDOS_TYPE_POPUP_BASE_MENU_ITEM);
 
-/* 全局变量 */
 static gfloat PX = 0;
 static gboolean is_scroll_end = FALSE;
 
@@ -86,7 +76,6 @@ callback_start_dragging (GObject *obj, ClutterEvent *event, gpointer user_data)
     if (self->p_release_id == 0)
     {
     }
-    // FIXME:参数可能要调整
     self->p_release_id =
         g_signal_connect (self->p_slider, "button-release-event", G_CALLBACK (callback_end_dragging), self);
     if (self->p_montion_id == 0)
@@ -94,7 +83,6 @@ callback_start_dragging (GObject *obj, ClutterEvent *event, gpointer user_data)
     }
     self->p_montion_id = g_signal_connect (self->p_slider, "motion-event", G_CALLBACK (callback_motion_event), self);
     gfloat abs_x, abs_y;
-    // TODO:获取坐标系
     clutter_event_get_coords (event, &abs_x, &abs_y);
 
     applet_popup_slider_v_menu_item_move_handle (self, abs_x, abs_y);
@@ -134,12 +122,10 @@ callback_on_scroll_event (GObject *obj, GdkEvent *event, gpointer user_data)
         self->p_value = (gfloat) (MIN (1, self->p_value + SLIDER_SCROLL_STEP));
     }
 
-    // this._slider.queue_repaint();原代码已被注销
     // FIXME
     g_signal_emit_by_name (self, "value-changed", self->p_value);
     // g_signal_emit_by_name (self, "drag-end");
 
-    // 造成重复播放原因是 clutter 的 "scroll-event" 会调用两次回调，设置标志位，单次播放
     if (!is_scroll_end)
     {
         cdos_sound_manager_play ("volume");
@@ -218,7 +204,6 @@ applet_popup_slider_v_menu_item_dispose (GObject *obj)
 static void
 applet_popup_slider_v_menu_item_class_init (AppletPopupSliderVMenuItemClass *klass)
 {
-    /*继承*/
     GObjectClass *gobject_class = G_OBJECT_CLASS (klass);
 
     gobject_class->finalize = applet_popup_slider_v_menu_item_finalize;
@@ -244,7 +229,6 @@ applet_popup_slider_v_menu_item_init (AppletPopupSliderVMenuItem *self)
     cdos_popup_base_menu_item_add_actor (CDOS_POPUP_BASE_MENU_ITEM (self), CLUTTER_ACTOR (self->p_box), NULL);
     cdos_popup_base_menu_item_set_actor_align (
         CDOS_POPUP_BASE_MENU_ITEM (self), CLUTTER_ACTOR (self->p_box), ST_ALIGN_MIDDLE);
-
 
     st_widget_add_style_class_name (self->p_container, "sound-slider-container");
     clutter_container_add_actor (CLUTTER_CONTAINER (self->p_box), CLUTTER_ACTOR (self->p_container));
@@ -278,14 +262,6 @@ applet_popup_slider_v_menu_item_init (AppletPopupSliderVMenuItem *self)
     st_widget_add_style_class_name (actor, "sound-slider");
 }
 
-/**
- * applet_popup_slider_v_menu_item_new:
- * @float: 音量
- *
- * 新建一个 #AppletPopupSliderVMenuItem 类的实例。
- *
- * Returns: 返回一个 #AppletPopupSliderVMenuItem 的实例。
- */
 AppletPopupSliderVMenuItem *
 applet_popup_slider_v_menu_item_new (gfloat value)
 {
@@ -294,21 +270,9 @@ applet_popup_slider_v_menu_item_new (gfloat value)
     return self;
 }
 
-/**
- * applet_popup_slider_v_menu_item_set_value:
- * @self: A #AppletPopupSliderVMenuItem
- * @value: 音量
- *
- * 设置声音滑块音量
- *
- */
 void
 applet_popup_slider_v_menu_item_set_value (AppletPopupSliderVMenuItem *self, gfloat value)
 {
-    /* FIXME:
-     * self->p_value = round (MAX(MIN (value, 1), 0) * 100) / 100;
-     * 这句出问题了,无法理解
-     */
     if (value > 1)
     {
         self->p_value = 1;
@@ -324,7 +288,6 @@ applet_popup_slider_v_menu_item_set_value (AppletPopupSliderVMenuItem *self, gfl
     callback_update_slider_bar (NULL, 0, self);
 }
 
-
 static void
 applet_popup_slider_v_menu_item_move_handle (AppletPopupSliderVMenuItem *self, float abs_X, float abs_Y)
 {
@@ -332,7 +295,7 @@ applet_popup_slider_v_menu_item_move_handle (AppletPopupSliderVMenuItem *self, f
     gfloat width, height;
     gfloat pw_size, pwmin, pwmax;
     gfloat ph_rel_top, ph_rel_bottom, phmin, phmax, new_value;
-    gfloat tmp; //暂存变量
+    gfloat tmp;
 
     CdosGenericContainer *actor = cdos_popup_base_menu_item_get_actor (CDOS_POPUP_BASE_MENU_ITEM (self));
 
@@ -389,13 +352,6 @@ applet_popup_slider_v_menu_item_move_handle (AppletPopupSliderVMenuItem *self, f
     g_signal_emit_by_name (self, "value-changed", self->p_value);
 }
 
-/**
- * applet_popup_slider_v_menu_item_get_value:
- * @self: A #AppletPopupSliderVMenuItem
- *
- * 获取声音滑块音量
- *
- */
 gfloat
 applet_popup_slider_v_menu_item_get_value (AppletPopupSliderVMenuItem *self)
 {

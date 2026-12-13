@@ -272,7 +272,6 @@ cdos_applet_manager_save_applets_positions (void)
     g_strfreev(strv_applets);
 }
 
-
 /**
  * cdos_applet_manager_remove_applet_from_panel:
  * @obj: CdosApplet Object
@@ -359,7 +358,7 @@ cdos_applet_manager_in_grouped_applets (gchar *uuid)
 static void
 cdos_applet_manager_load_group_applets (CdosExtension *extension, AppletDefinition *definition, CdosApplet *applet)
 {
-    cdos_applet_set_order (applet, definition->order); // 此order并不是针对grouped-applets的，并不是必要
+    cdos_applet_set_order (applet, definition->order);
     cdos_applet_set_extension (applet, extension);
     ClutterActor *org_location = cdos_applet_get_panel_location (applet);
     if (org_location != NULL)
@@ -428,8 +427,7 @@ cdos_applet_manager_add_applet_to_panels (CdosExtension *extension, AppletDefini
             g_hash_table_insert (add_to_group, extension, definition);
             return ;
         }
-    } // code for grouped-applets 与下文代码有重复，后续可进行优化整合，目前保证算法逻辑正常，以供测试
-
+    }
 
     cdos_applet_set_order (applet, definition->order);
     cdos_applet_set_extension (applet, extension);
@@ -593,7 +591,6 @@ cdos_applet_manager_on_grouped_applets_changed (GSettings *settings, gchar *key,
   grouped_applets = cdos_applet_manager_get_grouped_applets ();
 
   gchar **enabled_applets_tmp = g_settings_get_strv (settings, "enabled-applets");
-  /* 暂且通过cdos_applet_manager_on_enabled_applets_changed 来做grouped-applets的显示更新（实际上是更新panel） */
 //  cdos_applet_manager_on_enabled_applets_changed ();
   applet_group_remove_all_applets ((AppletGroup *)applets_group);
 

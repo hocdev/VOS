@@ -10,23 +10,12 @@
 
 #include <math.h>
 
-/**
- * SECTION:cdos-expo-window-clone
- * @Title: CdosExpoWindowClone
- * @Short_description: 工作区中打开窗口的克隆窗口
- *
- * CdosExpoWindowClone 就是每个工作区内，窗口的克隆体。我们通过组合键进入工作区缩略图模式，
- * 除了每个工作区的缩略图，还需要显示这个工作区内所有打开的窗口的缩略图（同 CdosOverview 的工作，不过是缩小版的），
- * 这个对象就是每个窗口的克隆体，由于是克隆体，关闭这个窗口时，需要将这个克隆对象销毁，
- * 更改窗口大小时，需要刷新 clone 的大小坐标鼠标等。
- */
 #define ICON_OPACITY 230 /* round(255 * 0.9) */
 #define DRAGGING_WINDOW_OPACITY 204 /* round(255 * 0.8) */
 #define WINDOW_DND_SIZE 256
 #define ICON_SIZE 128
 
 #define DEMANDS_ATTENTION_CLASS_NAME "window-list-item-demands-attention"
-
 
 /*signal*/
 
@@ -45,9 +34,7 @@ enum
 
 static guint cdos_expo_window_clone_signals[LAST_SIGNAL] = {0};
 
-
 G_DEFINE_TYPE (CdosExpoWindowClone, cdos_expo_window_clone, CLUTTER_TYPE_ACTOR);
-
 
 static void cdos_expo_window_clone_demand_attention (CdosExpoWindowClone *self);
 
@@ -80,7 +67,6 @@ onSizeChanged (MetaWindowActor *rw, gpointer user_data)
     clutter_actor_set_size ((ClutterActor *)self, width, height);
 }
 
-
 static void
 onRealWindowDestroyed (GObject *gobject, gpointer user_data)
 {
@@ -89,7 +75,6 @@ onRealWindowDestroyed (GObject *gobject, gpointer user_data)
     self->orphaned = TRUE;
 }
 
-// function(w, oldws)  oldws类型不确定
 static void
 onWorkspaceChanged (GObject *gobject, guint oldws, gpointer user_data)
 {
@@ -98,7 +83,6 @@ onWorkspaceChanged (GObject *gobject, guint oldws, gpointer user_data)
     // this.emit('workspace-changed', oldws);
     g_signal_emit_by_name (self, "workspace-changed", oldws);
 }
-
 
 static void
 disconnectWindowSignalsFunc (GObject *gobject, gpointer user_data)
@@ -109,7 +93,6 @@ disconnectWindowSignalsFunc (GObject *gobject, gpointer user_data)
         g_signal_handler_disconnect (self->metaWindow, self->workspaceChangedId);
         self->workspaceChangedId = 0L;
     }
-
 
     if (self->orphaned)
         return;
@@ -130,7 +113,6 @@ disconnectWindowSignalsFunc (GObject *gobject, gpointer user_data)
     }
 }
 
-
 static gboolean
 onButtonPressEvent (GObject *gobject, ClutterEvent *event, gpointer user_data)
 {
@@ -141,7 +123,6 @@ onButtonPressEvent (GObject *gobject, ClutterEvent *event, gpointer user_data)
     self->lastButtonPressTime = clutter_event_get_time (event);
     return TRUE;
 }
-
 
 static gboolean
 onButtonReleaseEvent (GObject *gobject, ClutterEvent *event, gpointer user_data)
@@ -157,7 +138,6 @@ onButtonReleaseEvent (GObject *gobject, ClutterEvent *event, gpointer user_data)
     return TRUE;
 }
 
-
 static gboolean
 onMotionEvent (ClutterActor *actor, ClutterEvent *event)
 {
@@ -165,7 +145,6 @@ onMotionEvent (ClutterActor *actor, ClutterEvent *event)
 
     if (cdos_pointer_tracker_has_moved (self->pointerTracker))
     {
-        //发送hovering表示现在是hover状态
         g_signal_emit_by_name (self, "hovering", TRUE);
     }
     return FALSE;
@@ -177,13 +156,11 @@ onLeaveEvent (ClutterActor *actor, ClutterEvent *event, gpointer user_data)
     CdosExpoWindowClone *self = CDOS_EXPO_WINDOW_CLONE (actor);
     if (cdos_pointer_tracker_has_moved (self->pointerTracker))
     {
-        //现在不是hovering状态
         g_signal_emit_by_name (self, "hovering", FALSE);
     }
 
     return FALSE;
 }
-
 
 static void
 onDestroy (GObject *gobject, gpointer user_data)
@@ -200,7 +177,6 @@ onDestroy (GObject *gobject, gpointer user_data)
         g_signal_emit_by_name (self, "drag-end");
     }
 
-    // this.disconnectAll(); 尚未实现
 }
 
 // void cdos_expo_window_clone_on_drag_begin (CdosExpoWindowClone *self,gboolean draggable,gint64 time)
@@ -219,7 +195,6 @@ onDragBegin (GObject *gobject, guint32 time, gpointer user_data)
     g_signal_emit_by_name (self, "drag-begin");
 }
 
-
 static void
 onDragEnd (GObject *gobject, guint32 time, gpointer user_data)
 {
@@ -230,7 +205,6 @@ onDragEnd (GObject *gobject, guint32 time, gpointer user_data)
     g_signal_emit_by_name (self, "drag-end");
 }
 
-
 static void
 onDragCancelled (GObject *gobject, guint32 time, gpointer user_data)
 {
@@ -239,7 +213,6 @@ onDragCancelled (GObject *gobject, guint32 time, gpointer user_data)
     self->dragCancelled = TRUE;
     g_signal_emit_by_name (self, "drag-cancelled");
 }
-
 
 static void
 disconnectAttentionSignalsFunc (GObject *gobject, gpointer user_data)
@@ -270,8 +243,6 @@ onWindowDemandsAttention (GObject *gobject, MetaWindow *metaWindow, gpointer use
     cdos_expo_window_clone_demand_attention (self);
 }
 
-
-//固定的类方法
 static void
 cdos_expo_window_clone_dispose (GObject *object)
 {
@@ -314,7 +285,6 @@ cdos_expo_window_clone_finalize (GObject *object)
     self->disconnectAttentionSignals = NULL;
     self->disconnectWindowSignals = NULL;
 
-
     G_OBJECT_CLASS (cdos_expo_window_clone_parent_class)->finalize (object);
 }
 
@@ -339,7 +309,6 @@ cdos_expo_window_clone_get_property (GObject *object, guint prop_id, GValue *val
             break;
     }
 }
-
 
 static void
 cdos_expo_window_clone_class_init (CdosExpoWindowCloneClass *klass)
@@ -436,23 +405,18 @@ cdos_expo_window_clone_class_init (CdosExpoWindowCloneClass *klass)
                                                                           G_TYPE_UINT);
 }
 
-
-/* 实例初始化 */
 static void
 cdos_expo_window_clone_init (CdosExpoWindowClone *self)
 {
 }
-
 
 static void
 cdos_expo_window_clone_post_init (CdosExpoWindowClone *self, MetaWindowActor *realWindow)
 {
     MetaDisplay *display = cdos_global_get_display (global);
 
-    // this.actor._delegate = this; 尚未处理
     self->realWindow = realWindow;
     self->metaWindow = meta_window_actor_get_meta_window (self->realWindow);
-
 
     cdos_expo_window_clone_refresh_clone (self, FALSE); // withTransient
 
@@ -484,7 +448,6 @@ cdos_expo_window_clone_post_init (CdosExpoWindowClone *self, MetaWindowActor *re
     g_signal_connect (self, "leave-event", G_CALLBACK (onLeaveEvent), self);
     g_signal_connect (self, "destroy", G_CALLBACK (onDestroy), self);
 
-    //让物件可以被dnd
     self->draggable = cdos_make_draggable ((ClutterActor *)self,
                                            NULL, // target
                                            0,
@@ -543,14 +506,6 @@ cdos_expo_window_clone_post_init (CdosExpoWindowClone *self, MetaWindowActor *re
     self->urgencyTimeout = 0;
 }
 
-/**
- * cdos_expo_window_clone_new:
- * @windowActor: #MetaWindowActor 对象
- *
- * 根据传递过来的 #MetaWindowActor，也就是实际的窗口对象，创建克隆体
- *
- * Return value: #CdosExpoWindowClone 对象
- */
 CdosExpoWindowClone *
 cdos_expo_window_clone_new (MetaWindowActor *windowActor)
 {
@@ -560,21 +515,6 @@ cdos_expo_window_clone_new (MetaWindowActor *windowActor)
     return instance;
 }
 
-/**
- * cdos_expo_window_clone_refresh_clone:
- * @self: #CdosExpoWindowClone 对象
- * @with_transient: 是否包含临时窗口
- *
- * 不同于 #CdosWindowClone （每个 clone 对应一个实际的窗口）， #CdosExpoWindowClone
- * 存放的是当前工作区窗口以及这个窗口打开的临时窗口的克隆列表，
- * 它的 clone 是个 group 容器。 本函数是在每次进入退出缩略图时，刷新工作区中窗口调用的。如果已经有了 clone
- * 链表，需要先销毁。
- * #CdosExpoWorkspaceThumbnail 对象初始化时，需要先获取工作区的所有窗口，如下：
- *        1、先获取所有 window actors
- *        2、过滤这个链表，先过滤非本工作区的，再过滤非普通窗口的，获取符合工作区显示条件的那些窗口
- * 	  3、遍历这个链表，获取每个窗口（以及窗口的临时窗口）的克隆体
- * 重新设置每个克隆体的大小和位置。
- */
 void
 cdos_expo_window_clone_refresh_clone (CdosExpoWindowClone *self, gboolean with_transients)
 {
@@ -583,14 +523,11 @@ cdos_expo_window_clone_refresh_clone (CdosExpoWindowClone *self, gboolean with_t
     GList *clones;
     // gint i, num_clones;
 
-
-    //如果self->clone已存在，先销毁
     if (self->clone)
     {
         clutter_actor_destroy (self->clone);
     }
 
-    //创建新的clone
     // self->clone = st_group_new ();
     self->clone = clutter_actor_new ();
     clutter_actor_set_reactive (self->clone, FALSE);
@@ -600,7 +537,6 @@ cdos_expo_window_clone_refresh_clone (CdosExpoWindowClone *self, gboolean with_t
     pwidth = clutter_actor_get_width (CLUTTER_ACTOR (self->realWindow));
     pheight = clutter_actor_get_height (CLUTTER_ACTOR (self->realWindow));
 
-    //调用window_utils中的createWindowClone创建
     clones = cdos_create_window_clone (self->metaWindow, 0, 0, with_transients, FALSE);
 
     GList *iter;
@@ -615,12 +551,6 @@ cdos_expo_window_clone_refresh_clone (CdosExpoWindowClone *self, gboolean with_t
     }
 }
 
-/**
- * cdos_expo_window_clone_kill_urgency_timeout:
- * @self: #CdosExpoWindowClone 对象
- *
- * 停止回调函数 cdos_expo_window_clone_show_urgency_state
- */
 void
 cdos_expo_window_clone_kill_urgency_timeout (CdosExpoWindowClone *self)
 {
@@ -632,7 +562,6 @@ cdos_expo_window_clone_kill_urgency_timeout (CdosExpoWindowClone *self)
     self->urgencyTimeout = 0;
 }
 
-
 static gboolean
 onTimeoutFunc (gpointer user_data)
 {
@@ -642,12 +571,6 @@ onTimeoutFunc (gpointer user_data)
     return FALSE;
 }
 
-/**
- * cdos_expo_window_clone_show_urgency_state:
- * @self: #CdosExpoWindowClone 对象
- *
- * 未知
- */
 void
 cdos_expo_window_clone_show_urgency_state (CdosExpoWindowClone *self, gboolean param_showUrgent, guint param_reps)
 {
@@ -703,7 +626,7 @@ cdos_expo_window_clone_show_urgency_state (CdosExpoWindowClone *self, gboolean p
     {
         cdos_expo_window_clone_kill_urgency_timeout (self);
 
-        self->temp_param_reps = param_reps; //当成参数传递
+        self->temp_param_reps = param_reps;
 
         self->urgencyTimeout = g_timeout_add (750, (GSourceFunc)onTimeoutFunc, self);
     }
@@ -719,13 +642,6 @@ cdos_expo_window_clone_demand_attention (CdosExpoWindowClone *self)
     g_signal_emit_by_name (self, "demanding-attention");
 }
 
-/**
- * cdos_expo_window_clone_set_stack_above:
- * @self: #CdosExpoWindowClone 对象
- * @actor: 需要放在窗口栈顶的 #ClutterActor 对象
- *
- * 将 actor 置顶（同一 parent 的所有 actor 控件）
- */
 void
 cdos_expo_window_clone_set_stack_above (CdosExpoWindowClone *self, ClutterActor *actor)
 {
@@ -746,12 +662,6 @@ cdos_expo_window_clone_set_stack_above (CdosExpoWindowClone *self, ClutterActor 
                                        self->stackAbove);
 }
 
-/**
- * cdos_expo_window_clone_destroy:
- * @self: #CdosExpoWindowClone 对象
- *
- * 销毁 #CdosExpoWindowClone 对象，比如当关闭窗口后，他的 clone 需要销毁掉，在工作区缩略图中不可再显示
- */
 void
 cdos_expo_window_clone_destroy (CdosExpoWindowClone *self)
 {
@@ -759,13 +669,6 @@ cdos_expo_window_clone_destroy (CdosExpoWindowClone *self)
     clutter_actor_destroy ((ClutterActor *)self);
 }
 
-/**
- * cdos_expo_window_clone_on_button_release:
- * @self: #CdosExpoWindowClone 对象
- * @event: 鼠标点击事件
- *
- * 缩略图中的窗口对鼠标点击事件做出响应，比如单击滚轮关闭当前窗口等（然而未做）
- */
 gboolean
 cdos_expo_window_clone_on_button_release (CdosExpoWindowClone *self, ClutterEvent *event)
 {

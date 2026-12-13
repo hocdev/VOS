@@ -30,17 +30,7 @@
 # endif
 #endif
 
-/**
- * SECTION:cdos-panel
- * @title: CdosPanel
- * @short_description: 任务栏
- *
- * 任务栏分为三部分：左侧，中间，右侧。左侧放menu、scale,
- * 中间为window-list，
- * 右侧放grouped-applets、可移动磁盘、网络、声音、systray、showdesktop等
- */
 #define AUTOHIDE_ANIMATION_TIME  200
-// 添加右键菜单
 //
 
 typedef struct _SettingsLauncher
@@ -52,7 +42,6 @@ typedef struct _SettingsLauncher
     GCallback callback;
     gpointer user_data;
 } SettingsLauncher;
-
 
 struct _CdosPanel
 {
@@ -95,14 +84,6 @@ static GParamSpec *pspecs[NUM_PROPERTIES] = { NULL, };
 
 static void cdos_panel_set_primary (CdosPanel *self, gboolean is_primary);
 
-/**
- * cdos_panel_get_leftbox:
- * @panel: #CdosPanel类的一个对象
- *
- * 获取左侧的box
- *
- * Returns:左侧的box
- */
 ClutterActor *
 cdos_panel_get_leftbox (CdosPanel *panel)
 {
@@ -110,15 +91,6 @@ cdos_panel_get_leftbox (CdosPanel *panel)
     return (ClutterActor *)panel->left_box;
 }
 
-
-/**
- * cdos_panel_get_centerbox:
- * @panel: #CdosPanel类的一个对象
- *
- * 获取中间的box
- *
- * Returns:中间的box
- */
 ClutterActor *
 cdos_panel_get_centerbox (CdosPanel *panel)
 {
@@ -126,14 +98,6 @@ cdos_panel_get_centerbox (CdosPanel *panel)
     return (ClutterActor *)panel->center_box;
 }
 
-/**
- * cdos_panel_get_rightbox:
- * @panel: #CdosPanel类的一个对象
- *
- * 获取右侧的box
- *
- * Returns:右侧的box
- */
 ClutterActor *
 cdos_panel_get_rightbox (CdosPanel *panel)
 {
@@ -414,16 +378,6 @@ cdos_panel_on_enter (ClutterActor *actor,
     return FALSE;
 }
 
-/**
- * cdos_panel_on_button_press:
- * @actor: #ClutterActor
- * @event: #ClutterEvent
- * @data: user data
- *
- * 点击出现右键菜单
- *
- * Returns: TRUE,出现右键菜单
- */
 gboolean
 cdos_panel_on_button_press (ClutterActor *actor,
                             ClutterEvent *event,
@@ -709,7 +663,6 @@ panel_get_context_menu (CdosPanel *self, guint orientation)
     clutter_actor_add_child (ui_group, menu_actor);
     st_widget_add_style_class_name (ST_WIDGET (menu_actor),"popup-contextmenu");
 
-    // 显示桌面
 #ifdef HAVE_META_WORKSPACE_MANAGER_SHOW_DESKTOP
     SettingsLauncher *show_desktop_item = panel_new_settings_launcher (self,
                                                                        _("Show desktop"),
@@ -722,7 +675,6 @@ panel_get_context_menu (CdosPanel *self, guint orientation)
     cdos_popup_menu_base_add_menu_item (CDOS_POPUP_MENU_BASE (menu), CDOS_POPUP_BASE_MENU_ITEM (s1), -1);
 #endif
 
-    // 系统
     SettingsLauncher *menu_settings_item = panel_new_settings_launcher (self,
                                                                         _("Open the system monitor"),
                                                                         NULL,
@@ -778,9 +730,6 @@ panel_get_context_menu (CdosPanel *self, guint orientation)
     return menu;
 }
 
-/* class init: 类的继承关系，将子类自己的方法绑定到父类,
- * 定义属性和信号
- */
 static void
 cdos_panel_class_init (CdosPanelClass *klass)
 {
@@ -815,7 +764,6 @@ cdos_panel_class_init (CdosPanelClass *klass)
                                                  "the panel is primary or not",
                                                  TRUE,
                                                  G_PARAM_READWRITE);
-
 
     g_object_class_install_properties (gobject_class, NUM_PROPERTIES, pspecs);
 }
@@ -980,12 +928,6 @@ cdos_panel_leave_panel (CdosPanel *self, gint delay)
     self->hide_timer = g_timeout_add (delay, (GSourceFunc)cdos_panel_hide_panel, self);
 }
 
-/**
- * cdos_panel_enable:
- * @self: #CdosPanel 类的对象
- *
- * 显示面板
- */
 void
 cdos_panel_enable (CdosPanel *self)
 {
@@ -997,13 +939,6 @@ cdos_panel_enable (CdosPanel *self)
     cdos_panel_show_panel (self);
 }
 
-/**
- * cdos_panel_disable:
- * @self: #CdosPanel 类的对象
- * @delay: #gint
- *
- * 隐藏面板
- */
 void
 cdos_panel_disable (CdosPanel *self, gint delay)
 {
@@ -1020,13 +955,6 @@ cdos_panel_get_disabled (CdosPanel  *self)
     return self->disabled;
 }
 
-/**
- * cdos_panel_set_bottom_position:
- * @self: #CdosPanel的一个类
- * @bottom: 是否把panel放到底部
- *
- * 设置panel的位置，是否把面板放到底部
- */
 void
 cdos_panel_set_bottom_position (CdosPanel *self,
                                 gboolean bottom)
@@ -1040,14 +968,6 @@ cdos_panel_set_bottom_position (CdosPanel *self,
     }
 }
 
-/**
- * cdos_panel_set_hideable:
- * @self: #CdosPanel类的一个对象
- * @hideable: 是否隐藏panel的boolean值
- *
- * 设置隐藏panel的boolean值
- *
- */
 void
 cdos_panel_set_hideable (CdosPanel  *self,
                          gboolean    hideable)
@@ -1073,14 +993,6 @@ cdos_panel_set_primary (CdosPanel   *self,
     self->is_primary = is_primary;
 }
 
-/**
- * cdos_panel_get_bottom_position:
- * @self: #CdosPanel的一个类
- *
- * 获取是否把面板放到底部的boolean值
- *
- * Returns: 获取是否把panel放到底部的boolean值
- */
 gboolean
 cdos_panel_get_bottom_position (CdosPanel *self)
 {
@@ -1171,15 +1083,6 @@ on_drop_cancel (ClutterDropAction *action,
     g_debug ("drop-candel");
     drag_drop_successfull = FALSE;
 }
-/**
- * cdos_panel_new:
- * @bottom_position: 是否把panel放到底部的boolean值
- * @is_primary: TRUE
- *
- * 新建一个面板
- *
- * Returns: panel
- */
 CdosPanel *
 cdos_panel_new (gboolean bottom_position, gboolean is_primary)
 {

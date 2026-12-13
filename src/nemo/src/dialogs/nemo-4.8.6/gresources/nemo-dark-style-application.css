@@ -41,7 +41,6 @@ NemoDesktopWindow GtkPaned {
     color: #f5f5f5;
 }
 
-
 /* EelEditableLabel (icon labels) */
 .nemo-desktop.view .entry,
 .nemo-desktop.view .entry:active,
@@ -93,22 +92,18 @@ NemoDesktopWindow GtkPaned {
 	background-color: #303030;
 }
 
-
 /** nemo index view end **/
 
 .nemo-window {
 	background-color: #202020;
 }
 
-.sidebar, /* 侧边栏: nemo-places-sidebar 和 sidebar-name 的父容器*/
-.nemo-window-paned > separator /* 侧边栏与右侧的分隔线 */{
+.sidebar,
+.nemo-window-paned > separator {
     background: none;
     background-color: #202020;
 }
 
-
-
-/*tree-view 的父容器 */
 .nemo-places-sidebar {
     padding-left: 11px;
     padding-right: 15px;
@@ -116,7 +111,6 @@ NemoDesktopWindow GtkPaned {
     border: none;
 }
 
-/* 侧边栏鼠标操作区 */
 .tree-view {
     background: none;
     padding: 5px;
@@ -140,7 +134,6 @@ NemoDesktopWindow GtkPaned {
     color: white;
 }
 
-/* 状态栏 */
 .statusbar {
 	background-color: #2d2d2d;
     font-weight: 400;
@@ -158,12 +151,10 @@ NemoDesktopWindow GtkPaned {
 }
 
 .nemo-window-headerbar button.titlebutton {
-    margin-left: 5px;
-    margin-right: 5px;
+    margin-left: 4px;
+    margin-right: 4px;
 }
 
-/* 工具栏 */
-/* 去除工具栏中所有默认padding和margin */
 .primary-toolbar,
 .primary-toolbar * {
     padding: 0px;
@@ -176,7 +167,6 @@ background-color: #202020;
     margin-bottom: 6px;
 }
 
-/* 图标及名称 */
 .name-box{
     padding-left: 18px;
 }
@@ -187,7 +177,6 @@ background-color: #202020;
     margin-right: 10px;
 }
 
-/* 工具栏按钮 (image-button 也是) */
 .toolbar-button {
     background: none;
     border: none;
@@ -204,7 +193,6 @@ background-color: #202020;
 .toolbar-button.toggle:checked {
 }
 
-/* 菜单选项 */
 .menu-options-box {
     margin-left: 20px;
 }
@@ -215,14 +203,12 @@ menu {
     border-radius: 6px;
 }
 
-/* 菜单分割线 */
 menu separator {
 	background-color: #666666;
     margin-left: 6px;
     margin-right: 6px;
 }
 
-/* 菜单项 */
 menu menuitem {
     font-weight: 400;
     min-height: 20px;
@@ -241,7 +227,6 @@ menu menuitem:disabled {
 	color:#666666;
 }
 
-/* 编辑栏，搜索栏 */
 .location-bar {
     background-color: #202020;
     border: none;
@@ -258,7 +243,6 @@ menu menuitem:disabled {
     padding-right: 12px;
 }
 
-/* 地址栏 */
 .path-bar {
     background-color: #2d2d2d;
     border: 1px solid #2d2d2d;
@@ -269,7 +253,6 @@ menu menuitem:disabled {
     border: none;
 }
 
-/* 地址栏按钮 */
 .path-bar .text-button {
     background: none;
     margin-top: 4px;
@@ -286,43 +269,36 @@ menu menuitem:disabled {
     background-color: #363636;
 }
 
-/* 地址栏slider按钮 */
 .slider-button {
     margin: 4px;
 }
 
-/* 地址栏图像显示按钮 */
 .pathbar-image-button {
     background: none;
     margin-left: 18px;
     margin-right: 12px;
 }
 
-/* 前进、后退所在的box */
 .navigation-box {
     padding-right: 10px;
 }
 
-/* 设置界面主窗口 */
 .file-management-dialog {
 	background-color: #2d2d2d;
     border-radius:0px 0px 6px 6px;
 }
 
-/* 设置界面侧边栏的父容器 */
 .file-management-sidebar-box {
     border-radius: 0px 0px 0px 6px;
 	background-color: #202020;
 }
 
-/* 设置界面侧边栏 */
 stacksidebar.sidebar:dir(ltr) list,
 stacksidebar.sidebar.left list,
 stacksidebar.sidebar.left:dir(ltr) list {
     border-style: none;
 }
 
-/* 设置界面侧边栏中的每一行 */
 stacksidebar row:hover{
     border-radius: 4px;
 	background-color: #ADD8E6;
@@ -335,7 +311,6 @@ stacksidebar row:selected label {
     border-radius: 4px;
 }
 
-/* 下拉列表 */
 combobox .combo {
     border-style: none;
     border-radius: 4px;
@@ -348,7 +323,6 @@ combobox .combo {
     padding-right: 30px;
 }
 
-/* 设置界面-列表列:box */
 .setting-column-chooser {
     padding-top: 22px;
     padding-left: 23px;
@@ -356,7 +330,6 @@ combobox .combo {
 
 }
 
-/* 设置界面-列表列:treeview */
 .list-column-treeview {
     padding: 4px;
     margin-right: 20px;
@@ -391,7 +364,6 @@ background-color: #1f1f26;
 
 }
 
-/* 搜索历史记录 */
 .search-history-label {
     margin-left: 26px;
 }
@@ -408,12 +380,10 @@ background-color: #1f1f26;
     margin: 0px;
 }
 
-/* 内容区 */
 .nemo-content-hpaned{
  	background-color: #202020;
 }
 
-/* 详细信息模式treeview */
 .nemo-list-treeview *{
     border: none;
 }

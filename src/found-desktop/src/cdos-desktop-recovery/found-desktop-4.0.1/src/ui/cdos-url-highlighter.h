@@ -11,11 +11,6 @@
 #ifndef __CDOS_URL_HIGHLIGHTER_H__
 #define __CDOS_URL_HIGHLIGHTER_H__
 
-/**
- * 用于对通知的URL进行高亮显示
- * Inherits: #GObject
- */
-
 #include <glib.h>
 #include <glib-object.h>
 #include <clutter/clutter.h>
@@ -38,7 +33,7 @@ struct _CdosUrlHighlighter
 
     gchar *text;
     gchar *link_color;
-    gchar *url; //不确定
+    gchar *url;
     GList *urls;
     gboolean cursor_changed;
 

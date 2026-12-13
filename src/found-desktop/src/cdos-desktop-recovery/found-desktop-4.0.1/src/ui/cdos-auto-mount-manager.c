@@ -1,16 +1,8 @@
-/**
- * SECTION: cdos-auto-mount-manager
- * @short_description: 管理自动挂载
- * @include: cdos-auto-mount-manager.h
- *
- * CdosAutoMountManagerClass 类用来管理自动挂载
- */
 #include "cdos-auto-mount-manager.h"
 #include "cdos-mount-operation.h"
 #include "cdos-sound-manager.h"
 
 G_DEFINE_TYPE (CdosAutoMountManager, cdos_auto_mount_manager, G_TYPE_OBJECT);
-
 
 #define SETTINGS_SCHEMA "org.cdos.desktop.media-handling"
 #define SETTING_ENABLE_AUTOMOUNT "automount"
@@ -29,7 +21,6 @@ vol_timeout_cb (GVolume *volume)
     // volume.allowAutorun = false;
     return FALSE;
 }
-
 
 static void
 allowAutorunExpire (GVolume *volume)
@@ -105,7 +96,6 @@ checkAndMountVolume (CdosAutoMountManager *self, GVolume *volume, gboolean check
         return;
     }
     // mountVolume (volume, NULL);
-    // notice:暂时关闭掉自动挂载打弹窗，由文件管理器入口处进行相关的检测和处理;
     // if (useMountOp) {
     // //operation = new CdosBaseMountOperation.CdosBaseMountOperation(volume);
     //     	//mountVolume ( volume, operation.mountOp);
@@ -121,7 +111,6 @@ checkAndMountVolume (CdosAutoMountManager *self, GVolume *volume, gboolean check
     mountVolume (volume, NULL);
 }
 
-
 static void
 vol_iter_func (gpointer data, gpointer user_data)
 {
@@ -131,7 +120,6 @@ vol_iter_func (gpointer data, gpointer user_data)
 
     checkAndMountVolume (self, volume, 0, 1);
 }
-
 
 static void
 screenSaverActiveChanged (GObject *gobject, gboolean isActive, gpointer user_data)
@@ -181,7 +169,6 @@ onVolumeRemoved (GObject *gobject, GVolume *volume, gpointer user_data)
     self->volumeQueue = temp;
 }
 
-
 static void
 onDriveConnected (GObject *gobject, GDrive *drive, gpointer user_data)
 {
@@ -191,7 +178,6 @@ onDriveConnected (GObject *gobject, GDrive *drive, gpointer user_data)
 
     cdos_sound_manager_play ("plug");
 }
-
 
 static void
 onDriveDisconnected (GObject *gobject, GDrive *drive, gpointer user_data)
@@ -204,7 +190,6 @@ onDriveDisconnected (GObject *gobject, GDrive *drive, gpointer user_data)
     cdos_sound_manager_play ("unplug");
 }
 
-
 static void
 drive_stop_cb (GObject *source_object, GAsyncResult *res, gpointer user_data)
 {
@@ -214,7 +199,6 @@ drive_stop_cb (GObject *source_object, GAsyncResult *res, gpointer user_data)
         g_warning ("Unable to stop the drive after drive-eject-button");
 }
 
-
 static void
 drive_eject_cb (GObject *source_object, GAsyncResult *res, gpointer user_data)
 {
@@ -223,7 +207,6 @@ drive_eject_cb (GObject *source_object, GAsyncResult *res, gpointer user_data)
     if (!g_drive_stop_finish (drive, res, NULL))
         g_warning ("Unable to eject the drive after drive-eject-button");
 }
-
 
 static void
 onDriveEjectButton (GObject *gobject, GDrive *drive, gpointer user_data)
@@ -254,7 +237,6 @@ iter_func_mountall (gpointer data, gpointer user_data)
     //                                        useMountOp: false });
     checkAndMountVolume (self, volume, 0, 0);
 }
-
 
 static gboolean
 startupMountAll (gpointer user_data)
@@ -298,8 +280,6 @@ cdos_auto_mount_manager_finalize (GObject *gobject)
     G_OBJECT_CLASS (cdos_auto_mount_manager_parent_class)->finalize (gobject);
 }
 
-
-
 static void
 cdos_auto_mount_manager_class_init (CdosAutoMountManagerClass *klass)
 {
@@ -308,7 +288,6 @@ cdos_auto_mount_manager_class_init (CdosAutoMountManagerClass *klass)
     gobject_class->finalize = cdos_auto_mount_manager_finalize;
     gobject_class->dispose = cdos_auto_mount_manager_dispose;
 }
-
 
 static void
 cdos_auto_mount_manager_init (CdosAutoMountManager *self)
@@ -331,13 +310,6 @@ cdos_auto_mount_manager_init (CdosAutoMountManager *self)
     g_idle_add ((GSourceFunc)startupMountAll, self);
 }
 
-/**
- * cdos_auto_mount_manager_new:
- *
- * 新建一个 #CdosAutoMountManager 类的实例。
- *
- * Returns: 返回一个 #CdosAutoMountManager 的实例。
- */
 CdosAutoMountManager *
 cdos_auto_mount_manager_new (void)
 {

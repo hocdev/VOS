@@ -40,22 +40,12 @@ typedef struct _StGroup                 StGroup;
 typedef struct _StGroupPrivate          StGroupPrivate;
 typedef struct _StGroupClass            StGroupClass;
 
-/**
- * StGroup:
- *
- * StGroup结构体只含有私有数据。
- */
 struct _StGroup
 {
   /*< private >*/
   StContainer parent_instance;
 };
 
-/**
- * StGroupClass:
- *
- * StGroupClass结构体只含有私有数据。
- */
 struct _StGroupClass
 {
   /*< private >*/

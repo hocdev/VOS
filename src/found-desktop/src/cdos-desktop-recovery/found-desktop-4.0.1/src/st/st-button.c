@@ -19,13 +19,6 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-/**
- * SECTION:st-button
- * @short_description: Button widget
- *
- * 有文本控件或图标支持的按钮控件，在状态间的模式和过渡效果的切换
- */
-
 #ifdef HAVE_CONFIG_H
 #include "config.h"
 #endif
@@ -414,7 +407,6 @@ st_button_set_property (GObject      *gobject,
       st_button_set_checked (button, g_value_get_boolean (value));
       break;
 
-
     default:
       G_OBJECT_WARN_INVALID_PROPERTY_ID (gobject, prop_id, pspec);
       break;
@@ -446,7 +438,6 @@ st_button_get_property (GObject    *gobject,
     case PROP_PRESSED:
       g_value_set_boolean (value, priv->pressed != 0);
       break;
-
 
     default:
       G_OBJECT_WARN_INVALID_PROPERTY_ID (gobject, prop_id, pspec);
@@ -554,16 +545,6 @@ st_button_class_init (StButtonClass *klass)
 
   g_object_class_install_properties (gobject_class, N_PROPS, props);
 
-
-  /**
-   * StButton::clicked:
-   * @button: 接收信号的对象
-   * @clicked_button: 使用的鼠标按钮
-   *
-   * 用户激活按钮，鼠标或键盘的按压和释放。
-   * Emitted when the user activates the button, either with a mouse press and
-   * release or with the keyboard.
-   */
   button_signals[CLICKED] =
     g_signal_new ("clicked",
                   G_TYPE_FROM_CLASS (klass),
@@ -587,41 +568,18 @@ st_button_init (StButton *button)
   st_widget_set_track_hover (ST_WIDGET (button), TRUE);
 }
 
-/**
- * st_button_new:
- *
- * 新建按钮
- *
- * Returns: 新建StButton对象
- */
 StWidget *
 st_button_new (void)
 {
   return g_object_new (ST_TYPE_BUTTON, NULL);
 }
 
-/**
- * st_button_new_with_label:
- * @text: 设置给label的文本
- *
- * 创建有特定标签的StButton对象
- *
- * Returns: 新的StButton对象
- */
 StWidget *
 st_button_new_with_label (const gchar *text)
 {
   return g_object_new (ST_TYPE_BUTTON, "label", text, NULL);
 }
 
-/**
- * st_button_get_label:
- * @button: StButton对象
- *
- * 获取按钮上的文本显示
- *
- * Returns: 按钮的文本。不能由应用程序释放。
- */
 const gchar *
 st_button_get_label (StButton *button)
 {
@@ -630,13 +588,6 @@ st_button_get_label (StButton *button)
   return ((StButtonPrivate *)st_button_get_instance_private (button))->text;
 }
 
-/**
- * st_button_set_label:
- * @button: Stbutton对象
- * @text: 设置label的文本
- *
- * 设置按钮上的文本显示
- */
 void
 st_button_set_label (StButton    *button,
                      const gchar *text)
@@ -680,14 +631,6 @@ st_button_set_label (StButton    *button,
   g_object_notify_by_pspec (G_OBJECT (button), props[PROP_LABEL]);
 }
 
-/**
- * st_button_get_button_mask:
- * @button: StButton对象
- *
- * 获取button发送StButton::clicked信号时的鼠标按钮mask。
- *
- * Returns: button发送StButton::clicked信号时的鼠标按钮mask。
- */
 StButtonMask
 st_button_get_button_mask (StButton *button)
 {
@@ -696,13 +639,6 @@ st_button_get_button_mask (StButton *button)
   return ((StButtonPrivate *)st_button_get_instance_private (button))->button_mask;
 }
 
-/**
- * st_button_set_button_mask:
- * @button: Stbutton对象
- * @mask: button响应的鼠标按钮mask。
- *
- * 设置button发送StButton::clicked信号时的鼠标按钮
- */
 void
 st_button_set_button_mask (StButton     *button,
                            StButtonMask  mask)
@@ -717,14 +653,6 @@ st_button_set_button_mask (StButton     *button,
   g_object_notify_by_pspec (G_OBJECT (button), props[PROP_BUTTON_MASK]);
 }
 
-/**
- * st_button_get_toggle_mode:
- * @button: StButton对象
- *
- * 获取按钮的切换模式状态
- *
- * Returns: 如果切换模式被设置，则返回TRUE；其它则返回FALSE。
- */
 gboolean
 st_button_get_toggle_mode (StButton *button)
 {
@@ -733,13 +661,6 @@ st_button_get_toggle_mode (StButton *button)
   return ((StButtonPrivate *)st_button_get_instance_private (button))->is_toggle;
 }
 
-/**
- * st_button_set_toggle_mode:
- * @button: Stbutton对象
- * @toggle: TRUE 或 FALSE
- *
- * 设置或取消按钮的切换模式。在切换模式，当用户点击按钮时，激活状态是toggled。
- */
 void
 st_button_set_toggle_mode (StButton *button,
                            gboolean  toggle)
@@ -754,14 +675,6 @@ st_button_set_toggle_mode (StButton *button,
   g_object_notify_by_pspec (G_OBJECT (button), props[PROP_TOGGLE_MODE]);
 }
 
-/**
- * st_button_get_checked:
- * @button: StButton对象
- *
- * 获取切换模式时按钮的状态
- *
- * Returns: 如果按钮被检查，则返回TRUE；如果没被检查，则返回FALSE。
- */
 gboolean
 st_button_get_checked (StButton *button)
 {
@@ -770,13 +683,6 @@ st_button_get_checked (StButton *button)
   return ((StButtonPrivate *)st_button_get_instance_private (button))->is_checked;
 }
 
-/**
- * st_button_set_checked:
- * @button: Stbutton对象
- * @checked: TRUE 或 FALSE
- *
- * 设置按钮的按压状态。在按钮时toggle-mode模式被设置为TRUE时，才有用。
- */
 void
 st_button_set_checked (StButton *button,
                        gboolean  checked)
@@ -799,16 +705,6 @@ st_button_set_checked (StButton *button,
   g_object_notify_by_pspec (G_OBJECT (button), props[PROP_CHECKED]);
 }
 
-/**
- * st_button_fake_release:
- * @button: StButton对象
- *
- * 如果窗口正在拥有指针捕获，则函数将释放，并且重置按压状态。这个效果和用
- * 户释放鼠标按钮但没释放点击按钮的效果相似。
- *
- * 该函数在下列情况下是有用的，例如你想在用户拥有鼠标按钮的时间内做一些事情，
- * 破坏捕获。
- */
 void
 st_button_fake_release (StButton *button)
 {

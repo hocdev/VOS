@@ -1,11 +1,3 @@
-/**
- * SECTION:applet-calendar-clock
- * @short_description: 时钟的显示
- *
- * 时钟表盘的描画，时针分针秒针的描画，时间刻度的
- * 描画，表针的动态显示以及时间的实时更新。
- *
- */
 
 
 #include <math.h>
@@ -122,13 +114,6 @@ applet_calendar_clock_init (AppletCalendarClock *self)
     g_timeout_add (DEFAULT_REPAINT_INTERVAL, callRepaint, self);
 }
 
-/**
- * applet_calendar_clock_new:
- *
- * 新建时钟
- *
- * Returns: 新建时钟对象
- */
 AppletCalendarClock *
 applet_calendar_clock_new (void)
 {

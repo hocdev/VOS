@@ -116,11 +116,6 @@ st_theme_context_class_init (StThemeContextClass *klass)
   object_class->get_property = st_theme_context_get_property;
   object_class->finalize = st_theme_context_finalize;
 
-/**
-   * StThemeContext:scale-factor:
-   *
-   * 缩放因子或高dpi缩放。
-   */
   g_object_class_install_property (object_class,
                                    PROP_SCALE_FACTOR,
                                    g_param_spec_int ("scale-factor",
@@ -210,13 +205,6 @@ st_theme_context_get_property (GObject    *object,
     }
 }
 
-/**
- * st_theme_context_new:
- *
- * 新建和ClutterStage无关的主题背景。该主题背景能用于测试方案，或者用
- * 于StThemeContext，不用于ClutterActor对象，但是，通常情况下可以
- * 用st_theme_context_get_for_stage()代替。
- */
 StThemeContext *
 st_theme_context_new (void)
 {
@@ -305,14 +293,6 @@ on_custom_stylesheets_changed (StTheme        *theme,
     _st_theme_node_reset_for_stylesheet_change (node);
 }
 
-/**
- * st_theme_context_get_for_stage:
- * @stage: #ClutterStage 对象
- *
- * 获取和状态相关的单例模式主题背景
- *
- * Return value: (transfer none): 状态相关的单例模式主题背景
- */
 StThemeContext *
 st_theme_context_get_for_stage (ClutterStage *stage)
 {
@@ -332,13 +312,6 @@ st_theme_context_get_for_stage (ClutterStage *stage)
   return context;
 }
 
-/**
- * st_theme_context_set_theme:
- * @context: #StThemeContext对象
- *
- * 为背景设置默认的主题stylesheets。该主题用于根节点和继承自根节点的节点，除非其它样
- * 式被显示指定。
- */
 void
 st_theme_context_set_theme (StThemeContext          *context,
                             StTheme                 *theme)
@@ -365,14 +338,6 @@ st_theme_context_set_theme (StThemeContext          *context,
     }
 }
 
-/**
- * st_theme_context_get_theme:
- * @context: #StThemeContext对象
- *
- * 获取背景的默认主题。参考st_theme_context_set_theme()。
- *
- * Return value: (transfer none): 背景的默认主题。
- */
 StTheme *
 st_theme_context_get_theme (StThemeContext *context)
 {
@@ -381,14 +346,6 @@ st_theme_context_get_theme (StThemeContext *context)
   return context->theme;
 }
 
-/**
- * st_theme_context_set_font:
- * @context: #StThemeContext对象
- * @font: 主题背景的默认字体
- *
- * 设置主题背景的默认字体。该字体继承主题节点树的根节点。如果该字体不被重写，
- * 那么该字体就被使用。如果该字体被部分更改，那么更改是基于该字体的。
- */
 void
 st_theme_context_set_font (StThemeContext             *context,
                            const PangoFontDescription *font)
@@ -405,14 +362,6 @@ st_theme_context_set_font (StThemeContext             *context,
   st_theme_context_changed (context);
 }
 
-/**
- * st_theme_context_get_font:
- * @context: #StThemeContext对象
- *
- * 获取主题背景的默认字体，参考st_theme_context_set_font()。
- *
- * Return value: 主题背景的默认字体。
- */
 const PangoFontDescription *
 st_theme_context_get_font (StThemeContext *context)
 {
@@ -421,15 +370,6 @@ st_theme_context_get_font (StThemeContext *context)
   return context->font;
 }
 
-/**
- * st_theme_context_get_root_node:
- * @context: #StThemeContext对象
- *
- * 获取和背景相关的主题样式节点树的根节点。为了和stage的节点树关联，
- * 该节点表示的样式用于stage本身。
- *
- * Return value: (transfer none): 背景样式树的根节点
- */
 StThemeNode *
 st_theme_context_get_root_node (StThemeContext *context)
 {
@@ -440,15 +380,6 @@ st_theme_context_get_root_node (StThemeContext *context)
   return context->root_node;
 }
 
-/**
- * st_theme_context_intern_node:
- * @context: #StThemeContext对象
- * @node: #StThemeNode节点
- *
- * 返回一个和node匹配的存在的节点，如果不能成功返回这样的节点，则返回node本省。
- *
- * Return value: (transfer none): 和node有相同属性的节点。
- */
 StThemeNode *
 st_theme_context_intern_node (StThemeContext *context,
                               StThemeNode    *node)

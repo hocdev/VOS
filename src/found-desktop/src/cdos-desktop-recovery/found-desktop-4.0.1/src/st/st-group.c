@@ -18,22 +18,6 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-/**
- * SECTION:st-group
- * SECTION:clutter-group
- * @short_description: 固定布局容器
- *
- * StGroup是一个actor，该actor含有多个子actor，这些子actor和StGroup的位置相关。
- * 其它的组操作，例如缩放、旋转和剪切，将应用于子actor。
- *
- * StGroup的大小由其子对象的大小和位置确定。最小的非负尺寸覆盖所有子对象的右和底的边缘。
- *
- * 使用ClutterActor方法像clutter_actor_set_size()设置的大小，该大小覆盖
- * Group的原始大小，然而，这并不影响子对象的大小，并且这些子对象由group的外部
- * 分配绘制。明确设置StGroup的大小，然后使用ClutterActor:clip-to-allocation
- * 属性是制约StGroup可视区域到指定区域的一种方式。
- */
-
 #ifdef HAVE_CONFIG_H
 #include "config.h"
 #endif
@@ -225,7 +209,6 @@ st_group_hide_all (ClutterActor *actor)
                              NULL);
 }
 
-
 static void
 st_group_class_init (StGroupClass *klass)
 {
@@ -245,14 +228,6 @@ st_group_init (StGroup *self)
 {
 }
 
-/**
- * st_group_new:
- *
- * 新建StGroup对象
- * Create a new  #StGroup.
- *
- * Return value: 新建的StGroup actor
- */
 StWidget *
 st_group_new (void)
 {

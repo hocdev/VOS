@@ -5,14 +5,6 @@
 #include "cdos-settings-manager.h"
 #include "cdos-base-util.h"
 #include "cdos-global.h"
-/**
- * SECTION: cdos-provider.c
- * @Title: CdosProvider
- * @short_description: 当我们修改桌面显示的配置时，我们会将每个applet配置
- *　 新建一个对象
- *
- * CdosProvider　为监听桌面config改变而进行画面更新的功能。
- */
 
 #define SETTING_SCHEMA_FILE "setting_schema.ini"
 
@@ -71,19 +63,6 @@ static void cdos_provider_class_init (CdosProviderClass *klass);
 static void cdos_provider_finalize (GObject *gobject);
 static void cdos_provider_dispose (GObject *gobject);
 
-
-/**
- * cdos_provider_new_with_params:
- * @xlet: xlet 对象
- * @uuid: 对象的uuid
- * @instancedId: 对象的实例id
- * @type: 类型
- * @string: 描述的字符串
- *
- * 新建一个 #CdosProvider 类的实例。
- *
- * Returns: 返回一个 #CdosProvider 的实例。
- */
 CdosProvider *
 cdos_provider_new_with_params (GObject *xlet, gchar *uuid, gchar *instancedId, CdosExtensionType *type, gchar *string)
 {
@@ -93,18 +72,6 @@ cdos_provider_new_with_params (GObject *xlet, gchar *uuid, gchar *instancedId, C
     return CDOS_PROVIDER (object);
 }
 
-/**
- * cdos_provider_set_params:
- * @provider: A #CdosProvider
- * @xlet: xlet对象
- * @uuid: uuid
- * @instancedId: 对象的id
- * @type: 类型
- * @string: 描述对象的字符串
- *
- * 设置provider对象的属性，当我们用cdos_provider_new创建一个对象时，还需要用此方法设置属性
- *
- */
 void
 cdos_provider_set_params (CdosProvider *provider,
                           GObject *xlet,
@@ -114,7 +81,6 @@ cdos_provider_set_params (CdosProvider *provider,
                           gchar *string)
 {
     g_return_if_fail (CDOS_IS_PROVIDER (provider));
-    // notice:此处传过来的值不知道是什么？但是在cdos_setting_set_params中需要是GHashTable.
     CdosProviderPrivate *priv = provider->priv;
 
     if ((type != NULL) && (string != NULL))
@@ -208,13 +174,6 @@ cdos_provider_set_params (CdosProvider *provider,
     cdos_settings_manager_register (manager, priv->uuid, priv->instancedId, G_OBJECT (provider));
 }
 
-/**
- * cdos_provider_new:
- *
- * 新建一个 #CdosProvider 类的实例，还需要使用cdos_provider_set_params设置属性。
- *
- * Returns: 返回一个 #CdosProvider 的实例。
- */
 CdosProvider *
 cdos_provider_new (void)
 {
@@ -524,13 +483,6 @@ cdos_provider_remote_set (CdosProvider *provider, const gchar *key, const gchar 
     //        cdos_setting_obj_set_node_from_dbus(priv->settings_obj, key, payload);
 }
 
-/**
- * cdos_provider_setting_file_changed_notify:
- * @provider: A #CdosProvider
- *
- * 当配置文件发生改变时，调用该函数发出信号
- *
- */
 void
 cdos_provider_setting_file_changed_notify (CdosProvider *provider)
 {
@@ -538,16 +490,6 @@ cdos_provider_setting_file_changed_notify (CdosProvider *provider)
     g_signal_emit_by_name (provider, "setting-changed");
 }
 
-/**
- * cdos_provider_value_changed_notify:
- * @provider: A #CdosProvider
- * @key: key字符串
- * @oldval: key对应的修改之前的值
- * @newval: key对应的修改之后的值
- *
- * 当我们对某个key的值进行更改之后可以发出信号
- *
- */
 void
 cdos_provider_value_changed_notify (CdosProvider *provider, const gchar *key, const gchar *oldval, const gchar *newval)
 {
@@ -581,19 +523,6 @@ compare (gchar **group1, gchar **group2, gchar **group3, gsize len1, gsize len2,
     return FALSE;
 }
 
-/**
- * cdos_provider_bind_property:
- * @provider: A #CdosProvider
- * @sync_type: 绑定目录类型
-　* @key_name: key名字
-　* @applet_var: applet变量
-　* @applet_callback: 回调函数
-　* @user_data: 传递的参数
- *
- * 为applet绑定，当自定义的配置改变可以进行更新
- *
- * Returns: $goboolean 是否绑定成功
- */
 gboolean
 cdos_provider_bind_property (CdosProvider *provider,
                              BINDINGDIRECTION sync_type,
@@ -650,15 +579,6 @@ cdos_provider_bind_property (CdosProvider *provider,
     }
 }
 
-/**
- * cdos_provider_unbind_property:
- * @provider: A #CdosProvider
- * @key_name: 解绑的key名字
- *
- * 通过key_name对applet进行解绑
- *
- * Returns: $goboolean 是解绑定成功
- */
 gboolean
 cdos_provider_unbind_property (CdosProvider *provider, const gchar *key_name)
 {
@@ -724,15 +644,6 @@ cdos_provider_finalize (GObject *gobject)
     G_OBJECT_CLASS (cdos_provider_parent_class)->finalize (gobject);
 }
 
-/**
- * cdos_provider_get_value:
- * @provider: A #CdosProvider
- * @key_name: key名字
- *
- * 获取provider的key_name对应的值
- *
- * Returns: 当返回值为空时返回NULL，使用完成之后调用g_free()予以释放。
- */
 gchar *
 cdos_provider_get_value (CdosProvider *provider, const gchar *key_name)
 {
@@ -747,15 +658,6 @@ cdos_provider_get_value (CdosProvider *provider, const gchar *key_name)
     return result;
 }
 
-/**
- * cdos_provider_set_value:
- * @provider: A #CdosProvider
- * @key_name: 配置key的名字
-　* @value: 需要设置的值
- *
- * 设置provider对应的配置的值
- *
- */
 void
 cdos_provider_set_value (CdosProvider *provider, const gchar *key_name, const gchar *value)
 {
@@ -932,16 +834,6 @@ cdos_provider_sanity_check (GKeyFile *key, const gchar *val, const gchar *group)
     return result;
 }
 
-/**
- * cdos_provider_get_string:
- * @provider: A #CdosProvider
- * @group_name: 配置.ini中的[group-name]
-　* @key: key key=value
- *
- * 通过group名字和key的名字获取对应的value,如果key值为空，默认key="value"
- *
- * Returns: $gchar* 使用完成之后，调用g_free()予以释放。
- */
 gchar *
 cdos_provider_get_string (CdosProvider *provider, gchar *group_name, gchar *key)
 {
@@ -963,16 +855,6 @@ cdos_provider_get_string (CdosProvider *provider, gchar *group_name, gchar *key)
     return result;
 }
 
-/**
- * cdos_provider_get_string:
- * @provider: A #CdosProvider
- * @group_name: 配置.ini中的[group-name]
-　* @key: key key=value
- *
- * 通过group名字和key的名字获取对应的value,如果key值为空，默认key="value"
- *
- * Returns: $gboolean
- */
 gboolean
 cdos_provider_get_boolean (CdosProvider *provider, gchar *group_name, gchar *key)
 {
@@ -994,16 +876,6 @@ cdos_provider_get_boolean (CdosProvider *provider, gchar *group_name, gchar *key
     return result;
 }
 
-/**
- * cdos_provider_get_string:
- * @provider: A #CdosProvider
- * @group_name: 配置.ini中的[group-name]
-　* @key: key key=value
- *
- * 通过group名字和key的名字获取对应的value,如果key值为空，默认key="value"
- *
- * Returns: $gint
- */
 gint
 cdos_provider_get_int (CdosProvider *provider, gchar *group_name, gchar *key)
 {
@@ -1026,16 +898,6 @@ cdos_provider_get_int (CdosProvider *provider, gchar *group_name, gchar *key)
     return result;
 }
 
-/**
- * cdos_provider_get_string:
- * @provider: A #CdosProvider
- * @group_name: 配置.ini中的[group-name]
-　* @key: key key=value
- *
- * 通过group名字和key的名字获取对应的value,如果key值为空，默认key="value"
- *
- * Returns: $gchar**,使用完成之后，调用g_free(),予以销毁。
- */
 gchar **
 cdos_provider_get_array (CdosProvider *provider, gchar *group_name, gchar *key, gsize length)
 {
@@ -1057,15 +919,6 @@ cdos_provider_get_array (CdosProvider *provider, gchar *group_name, gchar *key, 
     return result;
 }
 
-/**
- * cdos_provider_set_string:
- * @provider: A #CdosProvider
- * @group_name: 配置.ini中的[group-name]
-　* @key: key key=value
- *
- * 通过group名字和key的名字设置对应的value,如果key值为空，默认key="value"
- *
- */
 void
 cdos_provider_set_string (CdosProvider *provider, gchar *group_name, gchar *key, gchar *value)
 {
@@ -1085,15 +938,6 @@ cdos_provider_set_string (CdosProvider *provider, gchar *group_name, gchar *key,
     }
 }
 
-/**
- * cdos_provider_set_string:
- * @provider: A #CdosProvider
- * @group_name: 配置.ini中的[group-name]
-　* @key: key key=value
- *
- * 通过group名字和key的名字设置对应的value,如果key值为空，默认key="value"
- *
- */
 void
 cdos_provider_set_boolean (CdosProvider *provider, gchar *group_name, gchar *key, gboolean value)
 {
@@ -1113,15 +957,6 @@ cdos_provider_set_boolean (CdosProvider *provider, gchar *group_name, gchar *key
     }
 }
 
-/**
- * cdos_provider_set_string:
- * @provider: A #CdosProvider
- * @group_name: 配置.ini中的[group-name]
-　* @key: key key=value
- *
- * 通过group名字和key的名字设置对应的value,如果key值为空，默认key="value"
- *
- */
 void
 cdos_provider_set_int (CdosProvider *provider, gchar *group_name, gchar *key, gint value)
 {
@@ -1141,16 +976,6 @@ cdos_provider_set_int (CdosProvider *provider, gchar *group_name, gchar *key, gi
     }
 }
 
-/**
- * cdos_provider_set_string:
- * @provider: A #CdosProvider
- * @group_name: 配置.ini中的[group-name]
-　* @key: key key=value
-　* @value: GList
- *
- * 通过group名字和key的名字设置对应的value Glist,如果key值为空，默认key="value"
- *
- */
 void
 cdos_provider_set_array (CdosProvider *provider, gchar *group_name, gchar *key, GList *value)
 {

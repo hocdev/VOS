@@ -7,15 +7,6 @@
 #include "cdos-window-manager.h"
 #include "cdos-layout-manager.h"
 
-/**
- * SECTION:cdos-workspace
- * @Title: CdosWorkspace
- * @Short_description: 工作区
- *
- * CdosWorkspace 就是单个工作区，不同于工作区缩略图，这个对象与 CdosWorkspaceMonitor 一起
- * 管理应用窗口缩略图。
- */
-
 G_DEFINE_TYPE (CdosWorkspaceMonitor, cdos_workspace_monitor, CLUTTER_TYPE_ACTOR);
 
 #define DEFAULT_SLOT_FRACTION 0.825
@@ -76,7 +67,7 @@ static void cdos_workspace_monitor_do_window_added (CdosWorkspaceMonitor *obj, M
 
 struct _CdosWorkspacePrivate
 {
-    GList *monitors; //成员为 CdosWorkspaceMonitor
+    GList *monitors;
     CdosWindowClone *activeClone;
     guint currentMonitorIndex;
     gulong restack_id;
@@ -349,7 +340,6 @@ on_window_added (MetaWorkspace *workspace, MetaWindow *window, CdosWorkspaceMoni
 static void
 on_window_removed (MetaWorkspace *workspace, MetaWindow *window, CdosWorkspaceMonitor *self)
 {
-    // 这个回调函数发生在： overview 中关闭窗口
     cdos_workspace_monitor_do_remove_window (self, window);
 }
 
@@ -374,17 +364,6 @@ calc_new_index (guint itemCount, guint curRow, guint numCols, guint numRows, gui
     }
 }
 
-/**
- * grid_navigator_next_index:
- * @itemCount: 总数
- * @numCols: 列数
- * @currentIndex: 索引值
- * @symbol: 上下左右键
- *
- * 在网格模式中计算键盘按上下左右键切换到窗口或者工作区缩略图的索引值
- *
- * Return value: 索引值
- */
 guint
 grid_navigator_next_index (guint itemCount, guint numCols, guint currentIndex, guint symbol)
 {
@@ -454,14 +433,6 @@ initial_position_idle (CdosWorkspaceMonitor *cwm)
     return FALSE;
 }
 
-/**
- * cdos_workspace_monitor_on_initial_position_windows:
- * @cwm: #CdosWorkspaceMonitor 对象
- *
- * 初始化时调用，设置默认选中的
- *
- *
- */
 static void
 cdos_workspace_monitor_on_initial_position_windows (CdosWorkspaceMonitor *cwm)
 {
@@ -519,7 +490,7 @@ cdos_workspace_monitor_new (MetaWorkspace *meta_workspace,
     cwm->initial_position_idle_id = 0;
     if (hasFocus)
     {
-        cwm->on_initial_position_windows = TRUE; //对应的函数只执行一次
+        cwm->on_initial_position_windows = TRUE;
     }
 
     return cwm;
@@ -539,9 +510,6 @@ typedef struct _AnimateCompleteData
     CdosWindowClone *clone;
 } AnimateCompleteData;
 
-/*
- * 计算出每个 window clone 位置的相对系数，比如 0.75,0.25 之类的数值
- */
 static graphene_point3d_t *
 compute_all_window_slots (CdosWorkspaceMonitor *cwm, guint window_count)
 {
@@ -738,9 +706,6 @@ sort_by_stable_sequence (void *a, void *b, GList *windows)
     }
 
     // js: return minimizedDiff || (index_a - index_b );
-    /*
-     * C 里 (-1||*) 返回值为1, js里返回 -1.
-     */
     return index_a - index_b;
 }
 
@@ -951,13 +916,6 @@ cdos_workspace_init (CdosWorkspace *self)
     priv->activeClone = NULL;
 }
 
-/**
- * cdos_workspace_zoom_to_overview:
- * @self: #CdosWorkspace 对象
- *
- * 进入窗口缩略图模式
- *
- */
 void
 cdos_workspace_zoom_to_overview (CdosWorkspace *self, guint avail_height)
 {
@@ -971,13 +929,6 @@ cdos_workspace_zoom_to_overview (CdosWorkspace *self, guint avail_height)
     }
 }
 
-/**
- * cdos_workspace_zoom_from_overview:
- * @self: #CdosWorkspace 对象
- *
- * 从窗口缩略图模式退出，回到正常桌面
- *
- */
 void
 cdos_workspace_zoom_from_overview (CdosWorkspace *self)
 {
@@ -992,14 +943,6 @@ cdos_workspace_zoom_from_overview (CdosWorkspace *self)
     }
 }
 
-/**
- * cdos_workspace_position_windows:
- * @self: #CdosWorkspace 对象
- * @flag: 是否第一次设置
- *
- * 获取当前工作区的所有窗口的克隆列表，根据屏幕宽高、窗口个数计算出每个克隆窗口的起始坐标和缩放比例，
- * 并设置显示的位置
- */
 void
 cdos_workspace_position_windows (CdosWorkspace *self, guint flag)
 {
@@ -1035,14 +978,6 @@ cdos_workspace_sync_stacking (MetaDisplay *display, CdosWorkspace *self)
     }
 }
 
-/**
- * cdos_workspace_on_key_press:
- * @self: #CdosWorkspace 对象
- * @actor: 可空
- * @event: 键盘事件
- *
- * 对键盘事件做出响应，空格、回车键激活选中的窗口，并退出缩略图模式回到正常桌面
- */
 gboolean
 cdos_workspace_on_key_press (CdosWorkspace *self, ClutterEvent *event)
 {
@@ -1084,13 +1019,6 @@ cdos_workspace_select_active_clone (CdosWorkspace *workspace, CdosWindowClone *c
     g_signal_emit_by_name (workspace, "selection-changed");
 }
 
-/**
- * cdos_workspace_new:
- * @meta_workspace: #MetaWorkspace 对象
- * @view: #CdosWorkspacesView 对象
- *
- * 新建 #CdosWorkspace 对象
- */
 CdosWorkspace *
 cdos_workspace_new (MetaWorkspace *meta_workspace, CdosWorkspacesView *view)
 {
@@ -1155,7 +1083,6 @@ cdos_workspace_monitor_dispose (GObject *object)
 
     if (cwm->windows)
     {
-        /* 确保CdowWindowClone在CdosWindowOverlay之前释放 */
         for (GList *iter = cwm->windows; iter; iter = iter->next)
         {
             ClutterActor *clone = iter->data;

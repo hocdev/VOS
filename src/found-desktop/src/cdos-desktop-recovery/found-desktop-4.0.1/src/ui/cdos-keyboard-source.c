@@ -11,16 +11,6 @@
 //
 // Created by zhangtao on 16-7-5.
 // source:keyboard.js:KeyboardSource
-/**
- * SECTION: cdos-keyboard-source
- * @short_description: 在托盘区创建虚拟键盘快捷操作标识。
- * @title: CdosKeyboardSource
- * @include: cdos-keyboard-source.h
- *
- * #CdosKeyboardSource继承自#CdosSource, 当激活虚拟键盘后，将在托盘区创建对应的标识图标，提供相关的快捷操作。
- *
- * #CdosKeyboardSource仅供#CdosKeyboard使用，在其内部实例化，不推荐在外部实例化。
- */
 
 #include <glib/gi18n.h>
 
@@ -125,15 +115,6 @@ cdos_keyboard_source_finalize (GObject *object)
     G_OBJECT_CLASS (cdos_keyboard_source_parent_class)->finalize (object);
 }
 
-
-/**
- * cdos_keyboard_source_new:
- * @keyboard:虚拟键盘实例对象
- *
- * 创建一个托管在托盘区的虚拟键盘快捷操作方式。
- *
- * Returns:当前实例对象
- * */
 CdosKeyboardSource*
 cdos_keyboard_source_new (CdosKeyboard *keyboard)
 {
@@ -151,14 +132,6 @@ cdos_keyboard_source_new (CdosKeyboard *keyboard)
     return self;
 }
 
-/**
- * cdos_keyboard_source_create_notification_icon:
- * @self:当前实例对象
- *
- * 创建快捷操作方式的图标
- *
- * Returns:返回一个#StWidget图标控件
- */
 StWidget*
 cdos_keyboard_source_create_notification_icon (CdosKeyboardSource *self)
 {
@@ -168,16 +141,6 @@ cdos_keyboard_source_create_notification_icon (CdosKeyboardSource *self)
     st_icon_set_icon_size (ST_ICON (icon), SOURCE_ICON_SIZE);
     return icon;
 }
-/**
- * cdos_keyboard_source_handle_summary_click:
- * @self:当前实例对象
- *
- * 控制当前点击事件的响应和传递。
- *
- * 改方法是对父类方法的重写。
- *
- * Returns:TRUE-当前事件将不再继续传播，FALSE-当前事件将继续传播。
- */
 gboolean
 cdos_keyboard_source_handle_summary_click (CdosKeyboardSource *self)
 {
@@ -190,14 +153,6 @@ cdos_keyboard_source_handle_summary_click (CdosKeyboardSource *self)
     cdos_keyboard_source_open (CDOS_KEYBOARD_SOURCE (self));
     return TRUE;
 }
-/**
- * cdos_keyboard_source_open:
- * @self:当前实例对象
- *
- * 显示虚拟键盘。
- *
- * 改方法是对父类方法的重写。
- */
 void
 cdos_keyboard_source_open (CdosKeyboardSource *self)
 {

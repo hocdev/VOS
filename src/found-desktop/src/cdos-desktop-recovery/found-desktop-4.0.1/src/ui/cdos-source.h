@@ -53,7 +53,7 @@ struct _CdosSource
     gboolean is_transient;
     char *category;
 
-    GList *notifications; //指向CdosNotification
+    GList *notifications;
 
     /*<private>*/
     ClutterActor *icon_bin;
@@ -62,8 +62,6 @@ struct _CdosSource
     ClutterActor *time;
     StWidget *close;
 };
-
-/* Source 公有函数 */
 
 void cdos_source_set_transient (CdosSource *self, gboolean isTransient);
 

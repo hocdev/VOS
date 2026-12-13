@@ -18,7 +18,6 @@
    Boston, MA 02110-1335, USA.
 */
 
-
 #include "math.h"
 
 #include <eel/eel-art-extensions.h>
@@ -62,7 +61,6 @@ nemo_centered_placement_grid_new (NemoIconContainer *container, gboolean horizon
 
     icon_size = nemo_get_desktop_icon_size_for_zoom_level (container->details->zoom_level);
 
-    //屏幕除去left_margin、right_margin、top_margin、bottom_margin后的尺寸
     width  = nemo_icon_container_get_canvas_width (container, allocation);
     height = nemo_icon_container_get_canvas_height (container, allocation);
     width = (width >= 0) ? width : 0;
@@ -425,20 +423,12 @@ nemo_centered_placement_grid_get_next_position_rect (NemoCenteredPlacementGrid *
     out_rect->width = grid->real_snap_x;
     out_rect->height = grid->real_snap_y;
 
-    /*
-     *每一行的第一个rect，保留左外边距，next_index_x从0~行数-1
-     *每一行从第二个rect开始，与上前一个rect之间的间距为grid->borders->left
-     */
     if (next_index_x == 0) {
         out_rect->x += left_margin;
     } else {
         out_rect->x +=  next_index_x * grid->borders->left + left_margin;
     }
 
-    /*
-     *每一列的第一个rect，保留上外边距，next_index_y从0~列数-1
-     *每一列从第二个rect开始，与上一个rect之间的间距为grid->borders->top
-     */
     if (next_index_y == 0) {
         out_rect->y += top_margin;
     } else {
@@ -504,20 +494,12 @@ nemo_centered_placement_grid_get_current_position_rect (NemoCenteredPlacementGri
     rect->width = grid->real_snap_x;
     rect->height = grid->real_snap_y;
 
-    /*
-     *每一行的第一个rect，保留左外边距，index_x从0~行数-1
-     *每一行从第二个rect开始，与上前一个rect之间的间距为grid->borders->left
-     */
     if (index_x == 0) {
         rect->x += left_margin;
     } else {
         rect->x +=  index_x * grid->borders->left + left_margin;
     }
 
-    /*
-     *每一列的第一个rect，保留上外边距，index_y从0~列数-1
-     *每一列从第二个rect开始，与上一个rect之间的间距为grid->borders->top
-     */
     if (index_y == 0) {
         rect->y += top_margin;
     } else {

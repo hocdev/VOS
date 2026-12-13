@@ -113,7 +113,6 @@ nemo_search_engine_set_query (NemoSearchEngine *engine, NemoQuery *query)
 	g_return_if_fail (NEMO_IS_SEARCH_ENGINE (engine));
 	g_return_if_fail (NEMO_SEARCH_ENGINE_GET_CLASS (engine)->set_query != NULL);
 
-	//计算机页面搜索根目录
 	char *location = nemo_query_get_location (query);
 	if (g_strcmp0 (location, "computer:///") == 0) {
 		nemo_query_set_location (query, "file:///");
@@ -132,7 +131,6 @@ nemo_search_engine_start (NemoSearchEngine *engine)
 	NEMO_SEARCH_ENGINE_GET_CLASS (engine)->start (engine);
 }
 
-
 void
 nemo_search_engine_stop (NemoSearchEngine *engine)
 {
@@ -150,7 +148,6 @@ nemo_search_engine_hits_added (NemoSearchEngine *engine, GList *hits)
 	g_signal_emit (engine, signals[HITS_ADDED], 0, hits);
 }
 
-
 void	       
 nemo_search_engine_hits_subtracted (NemoSearchEngine *engine, GList *hits)
 {
@@ -158,7 +155,6 @@ nemo_search_engine_hits_subtracted (NemoSearchEngine *engine, GList *hits)
 
 	g_signal_emit (engine, signals[HITS_SUBTRACTED], 0, hits);
 }
-
 
 void	       
 nemo_search_engine_finished (NemoSearchEngine *engine)

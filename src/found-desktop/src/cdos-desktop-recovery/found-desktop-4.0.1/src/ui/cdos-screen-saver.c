@@ -8,13 +8,6 @@
  * by email <support_os@cpu-os.ac.cn>
  *
  **/
-/*
- *      CdosScreenSaver                 CdosUserVerifier
- *      -----> BeginVerification      ----->.
- *                                          |
- *              <------------------发送AskSecretQuery信号，循环等待
- *        --->AnswerQuery返回密码   --->  验证
- **/
 
 #include <time.h>
 #include <stddef.h>
@@ -44,10 +37,10 @@
 #include "cdos-util.h"
 #include <grp.h>
 
-#define MAX_RETRIES 5   /* 最大尝试次数 */
+#define MAX_RETRIES 5
 #define FPRINT_MAX_RETRIES 3
-#define ADD_LOCK_TIME 15 /*超过错误次数后每次错误增加时间*/
-#define LOCK_TIME 60  /* 超过错误次数后等待时间 */
+#define ADD_LOCK_TIME 15
+#define LOCK_TIME 60
 
 typedef enum
 {
@@ -197,8 +190,6 @@ G_DEFINE_AUTOPTR_CLEANUP_FUNC (CdosScreenSaver, g_object_unref)
 
 static CdosScreenSaver *global_screensaver = NULL;
 
-/* cdos-session 需要用到GetActive, ActiveChanged */
-
 //"            <arg type=\"u\" name=\"return_id\" direction=\"out\" />"
 
 #define SCREESAVER_DBUS_NAME    "org.freedesktop.ScreenSaver"
@@ -269,7 +260,6 @@ static void on_cancel_clicked (StButton *btn,
                                CdosScreenSaver *self);
 
 static gboolean user_in_nopasswdlogin_group(const char *name);
-
 
 static const GDBusInterfaceVTable interface_vtable =
 {
@@ -761,10 +751,6 @@ answer_query (CdosScreenSaver *self)
     g_clear_pointer (&self->cached_password, g_free);
 }
 
-/*
- * 缓存剪切板内容。
- * 将剪切板清空，防止剪切板被粘贴到密码框
- */
 static void
 cache_clipboard_text (StClipboard *clipboard,
                       const gchar *text,
@@ -1702,10 +1688,6 @@ on_user_changed (ActUser *user,
     }
 }
 
-/*
- * TODO
- * 鼠标按下并移动时渐变动画
- */
 static gboolean
 on_gesture_begin (ClutterGestureAction *gesture,
                   ClutterActor *actor,
@@ -2112,7 +2094,7 @@ emulate_key_release_event (ClutterActor *actor,
         if (self->contents_state == CS_HIDE)
         {
             if (user_in_nopasswdlogin_group(self->username))
-            { //添加免密登录，跳过显示密码输入框
+            {
                 cs_unlock_screen(self);
             }
             else 

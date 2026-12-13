@@ -29,7 +29,6 @@
     } \
 } UPRV_BLOCK_MACRO_END
 
-
 static UnicodeString escape( const UnicodeString&src)
 {
   UnicodeString dst;
@@ -50,7 +49,6 @@ static UnicodeString escape( const UnicodeString&src)
     return dst;
 }
 
-
 #include "incaltst.h"
 #include "unicode/gregocal.h"
 #include "unicode/smpdtfmt.h"
@@ -64,9 +62,7 @@ static UnicodeString escape( const UnicodeString&src)
 // Turn this on to dump the calendar fields 
 #define U_DEBUG_DUMPCALS  
 
-
 #define CASE(id,test) case id: name = #test; if (exec) { logln(#test "---"); logln((UnicodeString)""); test(); } break
-
 
 void IntlCalendarTest::runIndexedTest( int32_t index, UBool exec, const char* &name, char* /*par*/ )
 {
@@ -90,7 +86,6 @@ void IntlCalendarTest::runIndexedTest( int32_t index, UBool exec, const char* &n
 #undef CASE
 
 // ---------------------------------------------------------------------------------
-
 
 /**
  * Test various API methods for API completeness.
@@ -142,8 +137,6 @@ IntlCalendarTest::TestTypes()
     delete c;
   }
 }
-
-
 
 /**
  * Run a test of a quasi-Gregorian calendar.  This is a calendar
@@ -302,11 +295,9 @@ void IntlCalendarTest::TestBuddhist() {
     }
     // end sanity check
 
-
     quasiGregorianTest(*cal,Locale("th_TH@calendar=gregorian"),data);
     delete cal;
 }
-
 
 /**
  * Verify that TaiWanCalendar shifts years to Minguo Era but otherwise
@@ -353,12 +344,9 @@ void IntlCalendarTest::TestTaiwan() {
     }
     // end sanity check
 
-
     quasiGregorianTest(*cal,Locale("en_US"),data);
     delete cal;
 }
-
-
 
 /**
  * Verify that JapaneseCalendar shifts years to Japanese Eras but otherwise
@@ -408,8 +396,6 @@ void IntlCalendarTest::TestJapanese() {
     quasiGregorianTest(*cal,Locale("ja_JP"),data);
     delete cal;
 }
-
-
 
 void IntlCalendarTest::TestBuddhistFormat() {
     UErrorCode status = U_ZERO_ERROR;
@@ -483,7 +469,6 @@ void IntlCalendarTest::TestBuddhistFormat() {
 }
 
 // TaiwanFormat has been moved to testdata/format.txt
-
 
 void IntlCalendarTest::TestJapaneseFormat() {
     LocalPointer<Calendar> cal;
@@ -585,7 +570,7 @@ void IntlCalendarTest::TestJapaneseFormat() {
         simpleTest(loc, expect, expectDate, status);    
         
     }
-    {   // 1989 Jan 9 Monday = Heisei 1; full is Gy年M月d日EEEE => 平成元年1月9日月曜日
+    {
         UnicodeString expect = CharsToUnicodeString("\\u5E73\\u6210\\u5143\\u5E741\\u67089\\u65E5\\u6708\\u66DC\\u65E5");
         UDate         expectDate = 600336000000.0;
         Locale        loc("ja_JP@calendar=japanese");
@@ -913,7 +898,6 @@ void IntlCalendarTest::TestPersianFormat() {
 
     CHECK(status, "Error occured testing Persian Calendar in English "); 
 }
-
 
 void IntlCalendarTest::simpleTest(const Locale& loc, const UnicodeString& expect, UDate expectDate, UErrorCode& status)
 {

@@ -47,12 +47,6 @@ typedef struct
     gboolean window_sort_stale : 1;
 } CdosAppRunningState;
 
-/**
- * SECTION:cdos-app
- * @short_description: 应用程序对象
- *
- * 该对象包括GMenuTreeEntry对象，提供主要用于运行应用程序的方法和信号。
- */
 struct _CdosApp
 {
     GObject parent;
@@ -167,13 +161,6 @@ window_backed_app_get_icon (CdosApp *app, int size)
     return actor;
 }
 
-/**
- * cdos_app_create_icon_texture:
- *
- * 为应用程序查找icon，并按给定大小值创建ClutterTexture对象
- *
- * Return value: ClutterActor对象。
- */
 ClutterActor *
 cdos_app_create_icon_texture (CdosApp *app, int size)
 {
@@ -225,11 +212,6 @@ cdos_app_get_description (CdosApp *app)
         return NULL;
 }
 
-/**
- * cdos_app_is_window_backed:
- *
- * 窗口后退是打开一个窗口，例如没有相关的.desktop文件，因此我们不知道怎样再次加载它。
- */
 gboolean
 cdos_app_is_window_backed (CdosApp *app)
 {
@@ -298,17 +280,6 @@ find_most_recent_transient_on_same_workspace (MetaDisplay *display, MetaWindow *
     return result;
 }
 
-/**
- * cdos_app_activate_window:
- * @app: CdosApp对象
- * @window: 聚焦的窗口
- * @timestamp: 时间戳事件
- *
- * 将所有窗口设为前景，但确保window在顶部。如果window是NULL，
- * 则最后打开的窗口作为当前窗口。
- *
- * 如果app没有运行，则这个函数是没作用的。
- */
 void
 cdos_app_activate_window (CdosApp *app, MetaWindow *window, guint32 timestamp)
 {
@@ -360,7 +331,6 @@ cdos_app_activate_window (CdosApp *app, MetaWindow *window, guint32 timestamp)
                    display, meta_window_get_user_time (window), meta_window_get_user_time (most_recent_transient)))
             window = most_recent_transient;
 
-
         if (!cdos_window_tracker_is_window_interesting (window))
         {
             /* We won't get notify::user-time signals for uninteresting windows,
@@ -377,27 +347,12 @@ cdos_app_activate_window (CdosApp *app, MetaWindow *window, guint32 timestamp)
     }
 }
 
-/**
- * cdos_app_activate:
- * @app: CdosApp对象
- *
- * 和cdos_app_activate_full()相似，但是使用默认的工作区间和时间戳事件。
- */
 void
 cdos_app_activate (CdosApp *app)
 {
     return cdos_app_activate_full (app, -1, 0);
 }
 
-/**
- * cdos_app_activate_full:
- * @app: CdosApp对象
- * @workspace: 开始工作区间，如果是-1,则为默认；如果正在激活存在窗口，则忽略。
- * @timestamp: 时间戳事件
- *
- * 依据应用程序的当前状态，实现的适当默认行为。例如，如果应用没运行，加载它；
- * 如果运行了，激活最近使用的NORMAL窗口（或者如果窗口是临时的，激活多数的临时窗口）。
- */
 void
 cdos_app_activate_full (CdosApp *app, int workspace, guint32 timestamp)
 {
@@ -428,13 +383,6 @@ cdos_app_activate_full (CdosApp *app, int workspace, guint32 timestamp)
     }
 }
 
-/**
- * cdos_app_open_new_window:
- * @app: CdosApp对象
- * @workspace: 打开工作区间，如果是-1,则为默认。
- *
- * 请求该应用创建一个新的窗口
- */
 gboolean
 cdos_app_open_new_window (CdosApp *app, int workspace)
 {
@@ -519,12 +467,6 @@ cdos_app_can_open_new_window (CdosApp *app)
   */
   return TRUE;
 }
-/**
- * cdos_app_get_state:
- * @app: CdosApp对象
- *
- * Returns:应用程序的状态
- */
 CdosAppState
 cdos_app_get_state (CdosApp *app)
 {
@@ -565,14 +507,6 @@ cdos_app_compare_windows (gconstpointer a, gconstpointer b, gpointer datap)
     return meta_window_get_user_time (win_b) - meta_window_get_user_time (win_a);
 }
 
-/**
- * cdos_app_get_windows:
- * @app: CdosApp对象
- *
- * 获取该应用所有窗口的级别排序。返回值列表以是否为活动区间，是否可见，最近打开的时间为顺序排序。
- *
- * Returns: 窗口列表
- */
 GSList *
 cdos_app_get_windows (CdosApp *app)
 {
@@ -647,20 +581,6 @@ cdos_app_is_on_workspace (CdosApp *app, MetaWorkspace *workspace)
     return FALSE;
 }
 
-/**
- * cdos_app_compare:
- * @app: CdosApp对象
- * @other: CdosApp对象
- *
- * 以下面的方式，比较CdosApp对象app和other的区别：
- *   - 该
- * Compare one #CdosApp instance to another, in the following way:
- *   - Running applications sort before not-running applications.
- *   - If one of them has visible windows and the other does not, the one
- *     with visible windows is first.
- *   - Finally, the application which the user interacted with most recently
- *     compares earlier.
- */
 int
 cdos_app_compare (CdosApp *app, CdosApp *other)
 {
@@ -837,12 +757,6 @@ _cdos_app_remove_window (CdosApp *app, MetaWindow *window)
     g_signal_emit (app, cdos_app_signals[WINDOWS_CHANGED], 0);
 }
 
-/**
- * cdos_app_get_pids:
- * @app: CdosApp对象
- *
- * Returns: 应用相关的无序进程列表。
- */
 GSList *
 cdos_app_get_pids (CdosApp *app)
 {
@@ -893,17 +807,6 @@ _cdos_app_handle_startup_sequence (CdosApp *app, MetaStartupSequence *sequence)
     }
 }
 
-/**
- * cdos_app_request_quit:
- * @app: CdosApp对象
- *
- * 初始化应用程序退出的异步请求。这个应用程序和用户相关，用户可以通过
- * 应用程序接口取消退出请求。
- *
- * 该操作并不支持所有的应用程序。
- *
- * Returns: 应用的退出请求成功，则返回TRUE。
- */
 gboolean
 cdos_app_request_quit (CdosApp *app)
 {
@@ -963,14 +866,6 @@ _gather_pid_callback (GDesktopAppInfo *gapp, GPid pid, gpointer data)
     _cdos_window_tracker_add_child_process_app (tracker, pid, app);
 }
 
-/**
- * cdos_app_launch:
- * @timestamp: 时间戳事件，0是当前时间戳事件
- * @uris: 传递到应用程序的uris列表
- * @workspace: 开启工作区间，-1为默认
- * @startup_id: 返回启动通知ID，如果没有启动，则返回NULL
- * @error: GError对象
- */
 gboolean
 cdos_app_launch (CdosApp *app,
                  guint timestamp,
@@ -1090,24 +985,12 @@ cdos_app_launch_action (CdosApp        *app,
   g_object_unref (context);
 }
 
-/**
- * cdos_app_get_app_info:
- * @app: CdosApp对象
- *
- * Returns: 应用程序的GDesktopAppInfo对象，如果回退窗口，则返回NULL
- */
 GDesktopAppInfo *
 cdos_app_get_app_info (CdosApp *app)
 {
     return app->info;
 }
 
-/**
- * cdos_app_get_tree_entry:
- * @app: CdosApp对象
- *
- * Returns: 应用程序的GMenuTreeEntry对象，如果回退窗口，则返回NULL
- */
 GMenuTreeEntry *
 cdos_app_get_tree_entry (CdosApp *app)
 {
@@ -1184,15 +1067,6 @@ cdos_app_init_search_data (CdosApp *app)
     g_free (normalized_exec);
 }
 
-/**
- * cdos_app_compare_by_name:
- * @app: CdosApp对象
- * @other: CdosApp对象
- *
- * 根据名字排序两个应用程序
- *
- * Returns: -1, 0, or 1; suitable for use as a comparison function for e.g. g_slist_sort()
- */
 int
 cdos_app_compare_by_name (CdosApp *app, CdosApp *other)
 {
@@ -1343,11 +1217,6 @@ cdos_app_class_init (CdosAppClass *klass)
                                                       G_TYPE_NONE,
                                                       0);
 
-    /**
-   * CdosApp:state:
-   *
-   * 应用程序的高级状态，无论是否运行，或着状态之间转换。
-   */
     g_object_class_install_property (
         gobject_class,
         PROP_STATE,

@@ -1,13 +1,5 @@
 #include "cdos-coverflow-switcher.h"
 
-/**
- * SECTION: cdos-coverflow-switcher
- * @Title: CoverflowSwitcher
- * @Short_description: 3d 模式切换应用程序
- *
- * 在应用程序及工作区间进行切换，关闭窗口、显示桌面
- */
-
 #define TRANSITION_TYPE CLUTTER_EASE_OUT_QUAD
 #define SIDE_ANGLE 60
 #define BLEND_OUT_ANGLE 30
@@ -76,14 +68,6 @@ static void coverflow_switcher_flip_stack (CoverflowSwitcher *self, int directio
 static void coverflow_switcher_on_flip_in (ClutterTimeline *tml, FlipData *flip);
 static void coverflow_switcher_on_flip_complete (ClutterTimeline *tml, FlipData *flip);
 
-/**
- * cdos_coverflow_switcher_new:
- * @binding: MetaKeyBinding
- *
- * 创建一个 CoverflowSwitcher.
- *
- * @Returns: CoverflowSwitcher.
- */
 AppSwitcher *
 cdos_coverflow_switcher_new (MetaKeyBinding *binding)
 {
@@ -105,9 +89,6 @@ cdos_coverflow_switcher_new (MetaKeyBinding *binding)
         self->x_offset_center = monitor->width / 2.0;
     }
 
-    /* setup_modal() 由 cdos_appswitcher3d_init() 移到这里，
-     * offset 设置完成后再显示动画
-     */
     return appswitcher_setup_modal (switcher) ? switcher : NULL;
 }
 
@@ -220,11 +201,6 @@ coverflow_switcher_on_flip_in (ClutterTimeline *tml, FlipData *flip)
 
     if (flip->direction == -1)
     {
-        /* left -> right
-         *
-         *  / -后-> \
-         *  \ <-前- /
-         * */
         if (switcher->active_monitor)
             x_offset_start = switcher->active_monitor->width + self->x_offset_left;
         else

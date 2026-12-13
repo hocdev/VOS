@@ -24,9 +24,6 @@
  *  along with this program; if not, write to the Free Software
  *
  */
-/*
- * 参考 http://github.com/matiasdelellis/libmpris2client.git
- */
 
 #ifndef __CDOS_MPRIS2_PLAYER_H__
 #define __CDOS_MPRIS2_PLAYER_H__

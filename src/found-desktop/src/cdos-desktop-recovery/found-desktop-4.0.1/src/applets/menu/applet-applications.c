@@ -24,7 +24,6 @@
 #define APPLET_APPLICATIONS_GET_PRIVATE(obj)                                                                           \
     (applet_applications_get_instance_private ((obj)))
 
-
 static AppletApplications *applications = NULL;
 
 enum {
@@ -33,7 +32,6 @@ enum {
 };
 
 static guint signals[LAST_SIGNAL] = {0};
-
 
 struct _AppletApplicationsPrivate
 {
@@ -199,7 +197,6 @@ static gboolean
 is_cdos_settings_app (CdosApp *app)
 {
     GDesktopAppInfo *app_info = cdos_app_get_app_info (app);
-    // 设置类程序，包括一些mate不能在CDOS显示
     if (app_info)
     {
         const char *filename = g_desktop_app_info_get_filename (app_info);
@@ -245,7 +242,6 @@ is_not_show_app (CdosApp *app)
 static gboolean
 should_show_app (CdosApp *app)
 {
-    //过滤掉系统设置中的应用，如：电源管理、声音、网络、显示等
     if (is_cdos_settings_app (app))
     {
         return FALSE;
@@ -558,7 +554,6 @@ applet_applications_search (AppletApplications *self, const gchar *keyword)
         if (!match && exec)
             match = cdos_pinyin_match (exec, keyword, 0);
         */
-        //查找到指定字符串
         if (match)
         {
             results = g_list_prepend (results, app);

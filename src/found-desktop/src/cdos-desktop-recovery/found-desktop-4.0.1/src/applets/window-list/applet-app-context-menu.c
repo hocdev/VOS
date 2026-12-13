@@ -137,7 +137,6 @@ static void applet_app_context_menu_item_on_nemo_property (CdosPopupBaseMenuItem
                                                             gboolean keep_menu,
                                                            AppletAppContextMenu *self);
 
-
 static void applet_app_context_menu_add_items (AppletAppContextMenu *self);
 
 /*
@@ -407,8 +406,6 @@ applet_app_context_menu_item_on_close_all_windows (CdosPopupBaseMenuItem *item,
     while (windows)
     {
         guint32 current_time = cdos_global_get_current_time (global);
-        // 此处如果传入参数如果不正确，会造成 mutter CRITICAL 崩溃
-        // 发生的场景是设置中心的弹出窗口在关闭时，没有通知到窗口管理器
         if (META_IS_WINDOW (windows->data)) {
             meta_window_delete (windows->data, current_time);
         }
@@ -564,7 +561,6 @@ applet_app_context_menu_item_on_move_to_left_workspace (CdosPopupBaseMenuItem *i
     if (neighbor_left)
     {
         meta_window_change_workspace (priv->meta_window, neighbor_left);
-        // notice:此处需要main下的checkWorkspaces ();
     }
 }
 
@@ -581,7 +577,6 @@ applet_app_context_menu_item_on_move_to_right_workspace (CdosPopupBaseMenuItem *
     if (neighbor_right)
     {
         meta_window_change_workspace (priv->meta_window, neighbor_right);
-        // notice:此处需要main下的checkWorkspaces ();
     }
 }
 
@@ -858,7 +853,6 @@ applet_app_context_menu_setup (AppletAppContextMenu *self)
     items->separator = cdos_popup_separator_menu_item_new ();
     items->separator1 = cdos_popup_separator_menu_item_new ();
 
-//注册菜单项目
 #define ADD_NEW_ITEM(item, label)           \
     do                                      \
     {                                       \
@@ -884,7 +878,6 @@ applet_app_context_menu_setup (AppletAppContextMenu *self)
     ADD_NEW_ITEM (launch, "New Window");
     ADD_NEW_ITEM (move_window, "Move");
 #undef ADD_NEW_ITEM
-
 
     gboolean show_pinned = TRUE;
     // show_pinned = cdos_provider_get_boolean (CDOS_PROVIDER (applet_settings), "show-pinned", NULL);
@@ -937,7 +930,6 @@ applet_app_context_menu_setup (AppletAppContextMenu *self)
 
     applet_app_context_menu_add_items (self);
 }
-
 
 static gboolean
 applet_app_context_menu_has_mata_window (AppletAppContextMenu *self)

@@ -18,8 +18,6 @@ static gboolean cdos_setting_obj_on_file_changed_timeout (CdosSettingObj *obj);
 
 static void cdos_setting_obj_on_file_changed (CdosSettingObj *obj);
 
-
-
 struct _CdosSettingObjPrivate
 {
     CdosProvider *provider;
@@ -36,18 +34,6 @@ struct _CdosSettingObjPrivate
     (cdos_setting_obj_get_instance_private ((obj)))
 
 G_DEFINE_TYPE_WITH_PRIVATE (CdosSettingObj, cdos_setting_obj, G_TYPE_OBJECT);
-
-/**
- * cdos_setting_obj_new:
- * @provider: 一个#CdosProvider对象
- * @file: 一个#GFile对象，一般由路径构成
- * @uuid: 通用唯一识别码。例如：/home目录下.cdos/configs/cdos-menu@cdos.org.cdos-menu@cdos.org是uuid。
- * @instanceId: 实例ID
- *
- * 创建#CdosSettingObj对象，同时根据传入的参数设置对应的属性。
- *
- * Returns: 一个#CdosSettingObj对象
- */
 
 CdosSettingObj *
 cdos_setting_obj_new (CdosProvider *provider, GFile *file, const gchar *uuid, const gchar *instanceId)
@@ -111,18 +97,9 @@ cdos_setting_obj_class_init (CdosSettingObjClass *klass)
     GObjectClass *gobject_class = G_OBJECT_CLASS (klass);
     //     GParamSpec *pspec;
 
-
     gobject_class->dispose = cdos_setting_obj_dispose;
     gobject_class->finalize = cdos_setting_obj_finalize;
 }
-
-/**
- * cdos_setting_obj_save:
- * @obj: 一个#CdosSettingObj对象
- *
- * 通过调用g_key_file_save_to_file将文件路径内容写入到file属性。
- *
- */
 
 void
 cdos_setting_obj_save (CdosSettingObj *obj)
@@ -149,17 +126,6 @@ cdos_setting_obj_save (CdosSettingObj *obj)
         priv->setting_file_monitor, "changed", G_CALLBACK (cdos_setting_obj_on_file_changed), priv->provider);
 }
 
-/**
- * cdos_setting_obj_get_data:
- * @obj: 一个#CdosSettingObj对象
- * @group: 一个组名
- * @key: 一个键
- *
- * 返回在组名下与键相关联的字符串的值，该方法调用g_key_file_get_string。
- *
- * Returns: 一个新分配的字符串;如果指定的键没有找到，则返回NULL,使用之后调用g_free()予以释放。
- */
-
 gchar *
 cdos_setting_obj_get_data (CdosSettingObj *obj, const gchar *group, const gchar *key)
 {
@@ -170,16 +136,6 @@ cdos_setting_obj_get_data (CdosSettingObj *obj, const gchar *group, const gchar 
     return g_key_file_get_string (obj->priv->key, group, key, NULL);
 }
 
-/**
- * cdos_setting_obj_get_key_exists_and_type:
- * @obj: 一个#CdosSettingObj对象
- * @group: 一个组名
- *
- * 返回在组名下与键“type”相关联的字符串的值，该方法调用g_key_file_get_string。
- *
- * Returns: 一个新分配的字符串;如果指定的键没有找到，则返回NULL，使用之后调用g_free()予以释放。
- */
-
 gchar *
 cdos_setting_obj_get_key_exists_and_type (CdosSettingObj *obj, const gchar *group)
 {
@@ -188,16 +144,6 @@ cdos_setting_obj_get_key_exists_and_type (CdosSettingObj *obj, const gchar *grou
 
     return g_key_file_get_string (obj->priv->key, group, "type", NULL);
 }
-
-/**
- * cdos_setting_obj_set_value:
- * @obj: 一个#CdosSettingObj对象
- * @group: 一个组名
- * @value: 一个新的字符串
- *
- * 将一个新的字符串值与组名下的键“value”相关联，该方法调用g_key_file_set_string。
- *
- */
 
 void
 cdos_setting_obj_set_value (CdosSettingObj *obj, const gchar *group, const gchar *value)
@@ -209,14 +155,6 @@ cdos_setting_obj_set_value (CdosSettingObj *obj, const gchar *group, const gchar
     g_key_file_set_string (obj->priv->key, group, "value", value);
     cdos_setting_obj_save (obj);
 }
-
-/**
- * cdos_setting_obj_set_node_from_dbus:
- * @obj: 一个#CdosSettingObj对象
- *
- * FIXME
- *
- */
 
 void
 cdos_setting_obj_set_node_from_dbus (CdosSettingObj *obj, const gchar *group_key, const gchar *group_node)
@@ -255,14 +193,6 @@ cdos_setting_obj_finalize (GObject *gobject)
     G_OBJECT_CLASS (cdos_setting_obj_parent_class)->finalize (gobject);
 }
 
-/**
- * cdos_setting_obj_on_file_changed:
- * @obj: 一个#CdosSettingObj对象
- *
- * 当GFileMonitor捕获到“changed”信号时，触发该函数
- *
- */
-
 static void
 cdos_setting_obj_on_file_changed (CdosSettingObj *obj)
 {
@@ -274,15 +204,6 @@ cdos_setting_obj_on_file_changed (CdosSettingObj *obj)
     }
     priv->file_changed_timeout = g_timeout_add (300, (GSourceFunc)cdos_setting_obj_on_file_changed_timeout, NULL);
 }
-
-/**
- * cdos_setting_obj_on_file_changed_timeout:
- * @obj: 一个#CdosSettingObj对象
- * @eventType: #GFileMonitorEvent事件
- *
- * 当定时器超时时，触发该函数
- *
- */
 
 static gboolean
 cdos_setting_obj_on_file_changed_timeout (CdosSettingObj *obj)
@@ -321,7 +242,6 @@ cdos_setting_obj_on_file_changed_timeout (CdosSettingObj *obj)
     return FALSE;
 }
 
-
 static void
 cdos_setting_obj_dispose (GObject *gobject)
 {
@@ -354,15 +274,6 @@ cdos_setting_obj_dispose (GObject *gobject)
 
     G_OBJECT_CLASS (cdos_setting_obj_parent_class)->dispose (gobject);
 }
-
-/**
- * cdos_setting_obj_get_key:
- * @obj: 一个#CdosSettingObj对象
- *
- * 获取#CdosSettingObj对象的key属性值
- *
- * Returns: key属性
- */
 
 GKeyFile *
 cdos_setting_obj_get_key (CdosSettingObj *obj)

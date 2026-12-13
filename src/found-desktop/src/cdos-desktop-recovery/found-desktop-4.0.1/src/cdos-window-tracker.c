@@ -28,14 +28,6 @@
  * Copyright Red Hat, Inc. 2006-2008
  */
 
-/**
- * SECTION:cdos-window-tracker
- * 简述：和应用程序相关的窗口
- *
- * 保持从窗口到应用程序的影射。依据WM_CLASS X11属性的一些启发实现该功能；在未
- * 来，通过启动通知实现。
- */
-
 struct _CdosWindowTracker
 {
     GObject parent;
@@ -128,19 +120,6 @@ cdos_window_tracker_class_init (CdosWindowTrackerClass *klass)
                                                      0);
 }
 
-/**
- * cdos_window_tracker_is_window_interesting:
- *
- * The CdosWindowTracker associates certain kinds of windows with
- * applications; however, others we don't want to
- * appear in places where we want to give a list of windows
- * for an application, such as the alt-tab dialog.
- *
- * 想要显示的窗口例子是根桌面窗口。我们跳过所有的覆盖重定向类型，也排除其他的窗口
- * 类型，尽管这些的多数都是覆盖重定向的。
- *
- * Returns: 如果窗口是interesting，则返回TRUE。
- */
 gboolean
 cdos_window_tracker_is_window_interesting (MetaWindow *window)
 {
@@ -207,13 +186,6 @@ get_app_from_gapplication_id (MetaWindow *window)
     return get_app_from_id (window, id);
 }
 
-/**
- * get_app_from_window_wmclass:
- *
- * 在给定的窗口中查找，并尝试检测基于WM_CLASS的应用。如果没有检测到，则返回NULL。
- *
- * Return value: 新的CdosApp对象，或者为NULL。
- */
 static CdosApp *
 get_app_from_window_wmclass (MetaWindow *window)
 {
@@ -304,15 +276,6 @@ get_app_from_sandboxed_app_id (MetaWindow  *window)
   return get_app_from_id (window, id);
 }
 
-/**
- * get_app_from_window_group:
- * @monitor: CdosWindowTracker对象
- * @window: MetaWindow对象
- *
- * 检查MetaWindow对象组内的其它窗口，看该应用是否是这些窗口中的一个。
- *
- * Return value: 新建的CdosApp对象，或者为NULL。
- */
 static CdosApp *
 get_app_from_window_group (CdosWindowTracker *tracker, MetaWindow *window)
 {
@@ -350,15 +313,6 @@ get_app_from_window_group (CdosWindowTracker *tracker, MetaWindow *window)
     return result;
 }
 
-/**
- * get_app_from_window_pid:
- * @tracker: CdosWindowTracker对象
- * @window: MetaWindow对象
- *
- * 检查和加载应用相关的窗口进程ID
- *
- * Return value: 新的CdosApp对象，或者为NULL。
- */
 static CdosApp *
 get_app_from_window_pid (CdosWindowTracker *tracker, MetaWindow *window)
 {
@@ -380,14 +334,6 @@ get_app_from_window_pid (CdosWindowTracker *tracker, MetaWindow *window)
     return result;
 }
 
-/**
- * get_app_for_window:
- *
- * 查找和该窗口相关的应用程序，使用所有可用的信息(如窗口的MetaGroup),
- * 和我们知道的其他窗口信息。
- *
- * Returns: CdosApp对象，如果没有发现，则返回NULL。
- */
 static CdosApp *
 get_app_for_window (CdosWindowTracker *tracker, MetaWindow *window)
 {
@@ -669,7 +615,6 @@ cdos_window_tracker_init (CdosWindowTracker *self)
 
     self->launched_pid_to_app = g_hash_table_new_full (NULL, NULL, NULL, (GDestroyNotify)g_object_unref);
 
-
     g_signal_connect (sn, "changed", G_CALLBACK (on_startup_sequence_changed), self);
 
     load_initial_windows (self);
@@ -687,13 +632,6 @@ cdos_window_tracker_finalize (GObject *object)
     G_OBJECT_CLASS (cdos_window_tracker_parent_class)->finalize (object);
 }
 
-/**
- * cdos_window_tracker_get_window_app:
- * @tracker: 监控对象
- * @metawin: MetaWindow对象
- *
- * Returns: 和窗口相关的应用程序
- */
 CdosApp *
 cdos_window_tracker_get_window_app (CdosWindowTracker *tracker, MetaWindow *metawin)
 {
@@ -711,16 +649,6 @@ cdos_window_tracker_get_window_app (CdosWindowTracker *tracker, MetaWindow *meta
     return app;
 }
 
-
-/**
- * cdos_window_tracker_get_app_from_pid:
- * @self; CdosAppSystem对象
- * @pid: Unix进程标识
- *
- * 查找和该进程相关的应用
- *
- * Returns: CdosApp对象，如果没有，则返回NULL。
- */
 CdosApp *
 cdos_window_tracker_get_app_from_pid (CdosWindowTracker *self, int pid)
 {
@@ -810,13 +738,6 @@ cdos_window_tracker_get_focus_app (CdosWindowTracker *tracker)
     return tracker->focus_app;
 }
 
-/**
- * cdos_window_tracker_get_startup_sequences:
- * @tracker:CdosWindowTracke对象
- *
- *
- * Returns: 当前激活的启动序列
- */
 GSList *
 cdos_window_tracker_get_startup_sequences (CdosWindowTracker *self)
 {
@@ -826,12 +747,6 @@ cdos_window_tracker_get_startup_sequences (CdosWindowTracker *self)
     return meta_startup_notification_get_sequences (sn);
 }
 
-/**
- * cdos_startup_sequence_get_app:
- * @sequence: CdosStartupSequence对象
- *
- * Returns: 启动的应用程序，如果未知，则为NULL。
- */
 CdosApp *
 cdos_startup_sequence_get_app (MetaStartupSequence *sequence)
 {
@@ -848,11 +763,6 @@ cdos_startup_sequence_get_app (MetaStartupSequence *sequence)
     return app;
 }
 
-/**
- * cdos_window_tracker_get_default:
- *
- * Return Value: 全局CdosWindowTracker实例
- */
 CdosWindowTracker *
 cdos_window_tracker_get_default (void)
 {

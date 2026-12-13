@@ -4,17 +4,6 @@
 #include "st.h"
 #include "cdos-lightbox.h"
 
-/**
- * ModalState:
- * @MODAL_CLOSED: 关闭
- * @MODAL_CLOSING: 正在关闭
- * @MODAL_OPENED: 打开
- * @MODAL_OPENING: 正在打开
- * @MODAL_FADED_OUT: 渐隐
- *
- * #ModalDialog 的当前状态
- *
- */
 typedef enum {
     MODAL_CLOSED,
     MODAL_OPENED,
@@ -23,33 +12,10 @@ typedef enum {
     MODAL_FADED_OUT
 }ModalState;
 
-/**
- * MAX_KEY_SYM
- *
- * #ModalDialog 上支持的最大快捷键数目
- *
- */
 #define MAX_KEY_SYM 256
 
-/**
- * KeyPressAction:
- * @userdata: user data
- * @modal: #ModalDialog
- *
- * 按键回调函数
- *
- */
 typedef void (*KeyPressAction) (void *userdata, void *modal);
 
-/**
- * ButtonCallback:
- * @button: StWidget
- * @button_event: 鼠标事件
- * @modal: @ModalDialog
- *
- * button 被点击时的回调函数
- *
- */
 typedef void (*ButtonCallback) (void *button, gint button_event, void *modal);
 typedef struct _ModalDialog ModalDialog;
 struct _ModalDialog{
@@ -88,17 +54,6 @@ void cdos_modal_dialog_destroy (ModalDialog *modal);
 void cdos_modal_dialog_close (ModalDialog *modal, guint32 timestamp);
 gboolean cdos_modal_dialog_open (ModalDialog *modal, guint32 timestamp);
 
-
-/**
- * ButtonInfo:
- * @label: 在该按钮上显示的字符串
- * @action: 按键回调函数
- * @callback: 按钮被点击时的回调函数
- * @key: 快捷键
- * @focused: 是否有焦点
- * @userdata: @callback 回调函数的参数
- *
- */
 typedef struct _ButtonInfo ButtonInfo;
 struct _ButtonInfo {
     char *label;

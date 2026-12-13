@@ -30,7 +30,6 @@ applet_nm_message_tray_source_init (AppletNMMessageTraySource *self)
     cdos_source_set_summary_icon (CDOS_SOURCE(self), self->icon);
 }
 
-/*公有函数定义*/
 AppletNMMessageTraySource *
 applet_nm_message_tray_source_new (void)
 {

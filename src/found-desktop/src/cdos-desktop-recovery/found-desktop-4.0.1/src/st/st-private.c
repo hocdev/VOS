@@ -24,17 +24,6 @@
 
 #include "st-private.h"
 
-/**
- * _st_actor_get_preferred_width:
- * @actor: ClutterActor对象
- * @for_height: 用于clutter_actor_get_preferred_width()
- * @y_fill: 如果actor被填充垂直分配，则为TRUE
- * @min_width_p: 用于clutter_actor_get_preferred_width()
- * @natural_width_p: 用于clutter_actor_get_preferred_width()
- *
- * 如果y_fill是FALSE，那么clutter_actor_get_preferred_width()将
- * 基于一个假设计算宽度，该假设是给一个不比自然高度高的分配。
- */
 void
 _st_actor_get_preferred_width  (ClutterActor *actor,
                                 gfloat        for_height,
@@ -59,17 +48,6 @@ _st_actor_get_preferred_width  (ClutterActor *actor,
   clutter_actor_get_preferred_width (actor, for_height, min_width_p, natural_width_p);
 }
 
-/**
- * _st_actor_get_preferred_height:
- * @actor: ClutterActor对象
- * @for_width: 用于clutter_actor_get_preferred_height()
- * @x_fill: 如果actor将用于填充水平分配，则为TRUE。
- * @min_height_p: 用于clutter_actor_get_preferred_height()
- * @natural_height_p: 用于clutter_actor_get_preferred_height()
- *
- * 如果x_fill是FALSE，那么clutter_actor_get_preferred_height()将
- * 基于假设计算高度，该假设是actor给予不宽于本身宽度的分配。
- */
 void
 _st_actor_get_preferred_height (ClutterActor *actor,
                                 gfloat        for_width,
@@ -94,13 +72,6 @@ _st_actor_get_preferred_height (ClutterActor *actor,
   clutter_actor_get_preferred_height (actor, for_width, min_height_p, natural_height_p);
 }
 
-/**
- * _st_set_text_from_style:
- * @text: ClutterText对象
- * @theme_node: StThemeNode对象
- *
- * 设置text对象的多种GObject属性，该属性用于theme_node的CSS信息。
- */
 void
 _st_set_text_from_style (ClutterText *text,
                          StThemeNode *theme_node)
@@ -172,12 +143,6 @@ _st_set_text_from_style (ClutterText *text,
     }
 }
 
-/**
- * _st_create_texture_pipeline:
- * @src_texture: Tmaterial的CoglTexture
- *
- * 创建含有已知纹理的简单material，作为单个层。
- */
 CoglPipeline *
 _st_create_texture_pipeline (CoglTexture *src_texture)
 {
@@ -507,23 +472,6 @@ _st_create_shadow_pipeline_from_actor (StShadow     *shadow_spec,
   return shadow_pipeline;
 }
 
-/**
- * _st_create_shadow_cairo_pattern:
- * @shadow_spec: shadow的定义
- * @src_pattern: 创建shadow的表面样式
- *
- * 这是st-theme-node.c用于创建shadows的工具函数。
- * This is a utility function for creating shadows used by
- * st-theme-node.c; it's in this file to share the gaussian
- * blur implementation. The usage of this function is quite different
- * depending on whether shadow_spec->inset is %TRUE or not. If
- * shadow_spec->inset is %TRUE, the caller should pass in a @src_pattern
- * which is the <i>inverse</i> of what they want shadowed, and must take
- * care of the spread and offset from the shadow spec themselves. If
- * shadow_spec->inset is %FALSE then the caller should pass in what they
- * want shadowed directly, and this function takes care of the spread and
- * the offset.
- */
 cairo_pattern_t *
 _st_create_shadow_cairo_pattern (StShadow        *shadow_spec_in,
                                  cairo_pattern_t *src_pattern)

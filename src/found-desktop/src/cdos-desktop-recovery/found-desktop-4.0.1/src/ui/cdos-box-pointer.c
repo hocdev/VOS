@@ -1,24 +1,3 @@
-/**
- * SECTION: cdos-box-pointer
- * @short_description: 为弹出框提供了带有明显指向标识（如指向关联元素的小三角）的外加容器。
- * @title: CdosBoxPointer
- * @include: cdos-box-pointer.h
- *
- * #CdosBoxPointer为弹出框(#CdosPopupMenu)提供带有小三角标识的外围容器元素，通常作为PopupMenu的包裹元素。
- *
- * CdosBoxPointer的结构成员包括：actor,container,bin,border。
- *
- * CdosBoxPointer结构关系:
- *
- * |__ actor:StBin:主容器元素，不显示
- *
- * |____ container:CdosGernerContainer:子容器元素，不显示
- *
- * |________ bin:StBin:包裹容器元素
- *
- * |________ border:StDrawingArea:标识元素
- *
- */
 #include <math.h>
 //#include <meta/meta-blur-effect.h>
 #include <st.h>
@@ -170,9 +149,6 @@ cdos_box_pointer_reposition (CdosBoxPointer *self, ClutterActorBox *box)
         case ST_SIDE_BOTTOM:
             res_x = source_center_x - (half_margin + (nat_width - margin) * alignment);
             //res_x = MAX(res_x, monitor.x + 10);
-            /*
-             *调整CdosBoxPointer在x轴方向的偏移量为2 pix。如果偏移量<2，开始菜单在显示时会挤开屏幕上已经全屏显示的应用程序
-             */
             if (monitor != NULL)
             {
                 res_x = MAX(res_x, monitor->x + 2);
@@ -628,14 +604,6 @@ cdos_box_pointer_init (CdosBoxPointer *self)
     priv->pos = NULL;
 }
 
-/**
- * cdos_box_pointer_new:
- * @arrow_side: 锚点所在的方位，取值为StSide类型成员
- *
- * 创建#CdosBoxPointer实例对象
- *
- * Returns:返回一个#CdosBoxPointer实例。
- */
 CdosBoxPointer *
 cdos_box_pointer_new (gint arrow_side)
 {
@@ -645,13 +613,6 @@ cdos_box_pointer_new (gint arrow_side)
     return self;
 }
 
-/**
- * cdos_box_pointer_show:
- * @self: 当前实例对象
- * @animate: 是否使用过渡动画，TRUE-使用，FALSE-不使用
- *
- * 显示当前实例主容器元素。
- */
 void
 cdos_box_pointer_show (CdosBoxPointer *self, gboolean animate)
 {
@@ -708,28 +669,13 @@ cdos_box_pointer_show (CdosBoxPointer *self, gboolean animate)
     }
 }
 
-/**
- * cdos_box_pointer_hide:
- * @self: 当前实例对象
- * @animate: 是否使用过渡动画，TRUE-使用，FALSE-不使用
- *
- * 隐藏当前实例主容器元素。
- */
 void
 cdos_box_pointer_hide (CdosBoxPointer *self, gboolean animate)
 {
-    /* TODO: 动画 */
     g_return_if_fail (CDOS_IS_BOX_POINTER (self));
     clutter_actor_hide (CLUTTER_ACTOR (self));
 }
 
-/**
- * cdos_box_pointer_set_arrow_side:
- * @self: 当前实例对象；
- * @side: 方位值，取值为StSide枚举成员
- *
- * 设置当前实例锚点所在方位；
- */
 void
 cdos_box_pointer_set_arrow_side (CdosBoxPointer *self, StSide side)
 {
@@ -742,14 +688,6 @@ cdos_box_pointer_set_arrow_side (CdosBoxPointer *self, StSide side)
     clutter_actor_queue_relayout (CLUTTER_ACTOR (self));
 }
 
-/**
- *  cdos_box_pointer_set_position:
- *  @self: 当前实例对象
- *  @source_actor: 给定元素
- *  @alignment: 对齐方式
- *
- *  根据给定元素和对齐方式，重置当前实例元素相对给定元素的位置。
- */
 gboolean
 cdos_box_pointer_set_position (CdosBoxPointer *self, ClutterActor *source_actor, gfloat alignment)
 {
@@ -767,16 +705,6 @@ cdos_box_pointer_set_position (CdosBoxPointer *self, ClutterActor *source_actor,
     return TRUE;
 }
 
-/**
- *  cdos_box_pointer_set_position_x_y:
- *  @self: 当前实例对象
- *  @source_actor: 给定元素
- *  @alignment: 对齐方式
- *  @x: x方向的位置偏移量
- *  @y: y方向的位置偏移量
- *
- *  根据给定元素，对齐方式和相对偏移量，重置当前实例元素和给定元素之间的位置。
- */
 void
 cdos_box_pointer_set_position_x_y (CdosBoxPointer *self,
                                    ClutterActor *source_actor,
@@ -802,13 +730,6 @@ cdos_box_pointer_set_position_x_y (CdosBoxPointer *self,
     clutter_actor_queue_relayout (CLUTTER_ACTOR (self));
 }
 
-/**
- * cdos_box_pointer_set_source_alignment:
- * @self:当前实例对象
- * @alignmentz:对其方式
- *
- * 根据给定的对其方式，重置当前实例元素和关联元素之间的位置。
- */
 void
 cdos_box_pointer_set_source_alignment (CdosBoxPointer *self, gfloat alignment)
 {
@@ -823,13 +744,6 @@ cdos_box_pointer_set_source_alignment (CdosBoxPointer *self, gfloat alignment)
     cdos_box_pointer_set_position (self, priv->source_actor, priv->arrow_alignment);
 }
 
-/**
- * cdos_box_pointer_set_arrow_origin:
- * @self: 当前实例对象
- * @origin: 原点位置
- *
- * 统一设置原点所在的偏移距离
- */
 void
 cdos_box_pointer_set_arrow_origin (CdosBoxPointer *self, gfloat origin)
 {

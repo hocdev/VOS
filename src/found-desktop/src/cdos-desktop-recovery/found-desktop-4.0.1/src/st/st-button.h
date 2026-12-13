@@ -57,14 +57,6 @@ gboolean     st_button_get_checked     (StButton     *button);
 
 void         st_button_fake_release    (StButton     *button);
 
-/**
- * StButtonMask:
- * @ST_BUTTON_ONE: button 1 (左)
- * @ST_BUTTON_TWO: button 2 (中)
- * @ST_BUTTON_THREE: button 3 (右)
- *
- * StButton响应的鼠标按钮标识。
- */
 typedef enum {
   ST_BUTTON_ONE   = (1 << 0),
   ST_BUTTON_TWO   = (1 << 1),

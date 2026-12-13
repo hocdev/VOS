@@ -5,14 +5,6 @@
 
 G_DEFINE_TYPE (CdosLightbox, cdos_lightbox, ST_TYPE_WIDGET);
 
-/**
- * SECTION:cdos-lightbox
- * @title: CdosLightbox
- * @short_description: 设置lightbox
- *
- * 对lightbox显示,隐藏和创建,设置lightbox的变暗时间
- */
-
 static void
 cdos_lightbox_dispose (GObject *gobject)
 {
@@ -65,14 +57,6 @@ transition_complete_show (ClutterTimeline *tml, CdosLightbox *box)
     clutter_actor_show (box->actor);
 }
 
-/**
- * cdos_lightbox_show:
- * @box: 作为其他actor的一个容器
- *
- * 显示lightbox
- *
- * Returns: void
- */
 void
 cdos_lightbox_show (CdosLightbox *box)
 {
@@ -113,15 +97,6 @@ transition_complete_hide (ClutterTimeline *tml, CdosLightbox *box)
     clutter_actor_hide (box->actor);
 }
 
-
-/**
- * cdos_lightbox_hide:
- * @box: 作为其他actor的一个容器
- *
- * 隐藏lightbox
- *
- * Returns: void
- */
 void
 cdos_lightbox_hide (CdosLightbox *box)
 {
@@ -152,16 +127,6 @@ cdos_lightbox_hide (CdosLightbox *box)
     }
 }
 
-
-/**
- * cdos_lightbox_highlight:
- * @box: 作为其他actor的一个容器
- * @window: 一个clutter的actor
- *
- * 设置lightbox的highlight
- *
- * Returns: void
- */
 void
 cdos_lightbox_highlight (CdosLightbox *box, ClutterActor *window)
 {
@@ -214,15 +179,6 @@ cdos_lightbox_class_init (CdosLightboxClass *klass)
     gobject_class->dispose = cdos_lightbox_dispose;
 }
 
-/**
- * cdos_lightbox_set_fade_time:
- * @box: 作为其他actor的一个容器
- * @msec: 设置的时间
- *
- * 设置lightbox的变暗时间
- *
- * Returns: void
- */
 void
 cdos_lightbox_set_fade_time(CdosLightbox *box, guint msec)
 {
@@ -231,18 +187,6 @@ cdos_lightbox_set_fade_time(CdosLightbox *box, guint msec)
     box->fade_time = msec;
 }
 
-
-/**
- * cdos_lightbox_new:
- * @container: 作为其他actor的一个容器
- * @width: lightbox的宽度
- * @height: lightbox的高度
- * @inhibit_events: 是否允许容器的事件发生
- *
- * 新建lightbox
- *
- * Returns: lightbox
- */
 CdosLightbox *
 cdos_lightbox_new (ClutterActor    *container,
                    gfloat           width,

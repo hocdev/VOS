@@ -19,15 +19,6 @@ cdos_extension_settings_init (CdosExtensionSettings *settings)
     /*do nothing*/
 }
 
-/**
- * func_name:
- * @xlet: GObject * xlet
- * @uuid: uuid
- *
- * 新建一个 #CdosExtensionSettings 类的实例。
- *
- * Returns: 返回一个 #CdosExtensionSettings 的实例。
- */
 CdosExtensionSettings *
 cdos_extension_settings_new (GObject *xlet, const gchar *uuid)
 {

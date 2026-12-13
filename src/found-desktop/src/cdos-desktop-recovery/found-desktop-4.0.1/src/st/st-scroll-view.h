@@ -36,11 +36,6 @@ G_DECLARE_FINAL_TYPE (StScrollView, st_scroll_view, ST, SCROLL_VIEW, StBin)
 
 typedef struct _StScrollViewPrivate   StScrollViewPrivate;
 
-/**
- * StScrollView:
- *
- * 该结构体的内容是私有的，只能通过公共API访问。
- */
 struct _StScrollView
 {
   /*< private >*/

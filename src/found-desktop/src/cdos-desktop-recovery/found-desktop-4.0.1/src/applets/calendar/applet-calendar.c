@@ -1,13 +1,3 @@
-/**
- * SECTION:st-applet-calendar
- * @short_description: 日期的显示
- *
- * 按照用户点击需求显示具体的年月日：
- *      当选项为月份时，点击显示该月份的天数；
- *      当选项为年时，显示该年的12个月份；
- *      当选项为年的区间时，显示该区间的年份。
- *
- */
 
 #include <glib.h>
 #include "st.h"
@@ -444,13 +434,6 @@ applet_calendar_init (AppletCalendar *self)
     // g_print("%s --> end!\n", __func__);
 }
 
-/**
- * applet_calendar_new:
- *
- * 新建日历
- *
- * Returns: 新建日历对象
- */
 AppletCalendar *
 applet_calendar_new (void)
 {

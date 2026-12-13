@@ -10,7 +10,6 @@
  **/
 #include "applet-parser.h"
 
-
 // clang-format off
 #define APPLET_PARSER_GET_PRIVATE(obj) (applet_parser_get_instance_private (APPLET_PARSER (obj)))
 static const gchar *encoding = "UTF-8";
@@ -30,12 +29,6 @@ enum {
   PROP_FILE_URI
 };
 
-// 参数为文件名、编码类型和枚举变量(下面一个或多个的组合）
-// XML_PARSE_RECOVER = 1<<0, recover on errors 尝试修复错误语法
-// XML_PARSE_NOERROR = 1<<5, suppress error reports 不输出错误日志
-// XML_PARSE_NOWARNING = 1<<6, suppress warning reports 不输出警告日志
-// XML_PARSE_PEDANTIC = 1<<7, pedantic error reporting 输出详细的错误日志
-// XML_PARSE_NOERROR和XML_PARSE_NOWARNING的功能是“当运行命令行程序时不输出错误/警告日志”。
 const int options = XML_PARSE_PEDANTIC | XML_PARSE_RECOVER;
 
 static void
@@ -46,7 +39,6 @@ static xmlXPathObjectPtr
 applet_parser_get_node_set (AppletParser *self, const xmlChar *xpath);
 static gboolean 
 applet_parser_save_doc (AppletParser *self);
-
 
 static void
 applet_parser_set_file_uri (AppletParser *self, const gchar *uri)
@@ -119,20 +111,17 @@ applet_parser_get_node_set (AppletParser *self, const xmlChar *xpath)
 {
     AppletParserPrivate *priv = self->priv;
     xmlXPathContextPtr context;
-    xmlXPathObjectPtr result = NULL;  // 存储查询结果
-    // 创建一个xpath上下文
+    xmlXPathObjectPtr result = NULL;
     context = xmlXPathNewContext (priv->doc);
     if (context)
     {
-        // 查询XPath表达式
         result = xmlXPathEvalExpression (xpath, context);
-        xmlXPathFreeContext (context);  // 释放上下文
+        xmlXPathFreeContext (context);
         if (result)
         {
-            // 检查结果集是否为空
             if (xmlXPathNodeSetIsEmpty (result->nodesetval))
             {
-                xmlXPathFreeObject (result);  // 为空就释放
+                xmlXPathFreeObject (result);
                 return NULL;
             }
         }
@@ -171,9 +160,6 @@ applet_parser_set_node_prop (AppletParser *self,
     return res;
 }
 
-// 获取结点
-// prop_name: 属性
-// prop_value: 是唯一性属性值
 xmlNodePtr
 applet_parser_get_node_by_prop (AppletParser *self,
                                 const gchar *xpath,
@@ -186,9 +172,9 @@ applet_parser_get_node_by_prop (AppletParser *self,
     g_return_val_if_fail (NULL != prop_value, NULL);
     AppletParserPrivate *priv = self->priv;
     
-    int index;  // 索引
-    xmlXPathObjectPtr result;  // 查询结果集
-    xmlNodeSetPtr nodeset;  // 结果集成员变量
+    int index;
+    xmlXPathObjectPtr result;
+    xmlNodeSetPtr nodeset;
     gchar *keyword;
     xmlNodePtr tmp = NULL;
     if (priv->doc == NULL)

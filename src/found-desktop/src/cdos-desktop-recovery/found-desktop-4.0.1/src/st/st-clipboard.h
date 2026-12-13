@@ -34,11 +34,6 @@ G_DECLARE_FINAL_TYPE (StClipboard, st_clipboard, ST, CLIPBOARD, GObject)
 
 typedef struct _StClipboard StClipboard;
 
-/**
- * StClipboard:
- *
- * 结构体的内容是私有的，只能通过提供的API访问。
- */
 struct _StClipboard
 {
   /*< private >*/

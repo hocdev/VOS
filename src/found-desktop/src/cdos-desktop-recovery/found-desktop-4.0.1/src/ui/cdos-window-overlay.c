@@ -10,19 +10,10 @@
 
 #include <math.h>
 
-/**
- * SECTION: cdos-window-overlay
- * @Title: CdosWindowOverlay
- * @Short_description: 在 CdosWindowClone 上显示的 overlay
- *
- * 在 #CdosOverview 的 #CdosWindowClone 的窗口缩略图周围显示关闭按钮、图标及标题。
- */
-
 #define WINDOWOVERLAY_ICON_SIZE 32
 #define DEMANDS_ATTENTION_CLASS_NAME "window-list-item-demands-attention"
 
 #define CLOSE_BUTTON_FADE_TIME 100
-
 
 G_DEFINE_TYPE (CdosWindowOverlay, cdos_window_overlay, G_TYPE_OBJECT);
 
@@ -218,13 +209,6 @@ cdos_window_overlay_class_init (CdosWindowOverlayClass *klass)
                                                            G_TYPE_NONE,
                                                            0);
 
-    /**
-     * CdosWindowOverlay::show-close-button:
-     * @overlay: #CdosWindowOverlay
-     *
-     * 显示关闭按钮时发出该信号。
-     *
-     */
     cdos_window_overlay_signals[SHOW_CLOSE_BUTTON] = g_signal_new ("show-close-button",
                                                                    G_TYPE_FROM_CLASS (klass),
                                                                    G_SIGNAL_RUN_LAST,
@@ -316,15 +300,6 @@ cdos_window_overlay_post_init (CdosWindowOverlay *self, CdosWindowClone *window_
     }
 }
 
-/**
- * cdos_window_overlay_new:
- * @window_clone: 对 #CdosWindowClone 创建一个 #CdosWindowOverlay.
- * @parent_actor: #CdosWorkspaceMonitor 的 #windowOverlaysGroup (#ClutterActor).
- *
- * 创建一个 #CdosWindowOverlay.
- *
- * Returns: a #CdosWindowOverlay.
- */
 CdosWindowOverlay *
 cdos_window_overlay_new (CdosWindowClone *window_clone, ClutterActor *parent_actor)
 {
@@ -372,13 +347,6 @@ cdos_window_overlay_refresh_title (CdosWindowOverlay *self, const gchar *titleTe
         on_style_changed (self->title, self);
 }
 
-/**
- * cdos_window_overlay_set_selected:
- * @self: #CdosWindowOverlay
- * @selected: 是否被选中。
- *
- * 如果 #CdosWindowClone 被选中，则设置与它对应的 #CdosWindowOverlay 的 selected 为 %TRUE.
- */
 void
 cdos_window_overlay_set_selected (CdosWindowOverlay *self, gboolean selected)
 {
@@ -402,13 +370,6 @@ cdos_window_overlay_set_selected (CdosWindowOverlay *self, gboolean selected)
         cdos_window_overlay_hide_close_button (self);
 }
 
-/**
- * cdos_window_overlay_hide:
- * @clone: #CdosWindowClone.
- * @self: #CdosWindowOverlay.
- *
- * 隐藏 #CdosWindowClone 的 #CdosWindowOverlay.
- */
 void
 cdos_window_overlay_hide (CdosWindowClone *clone, CdosWindowOverlay *self)
 {
@@ -418,13 +379,6 @@ cdos_window_overlay_hide (CdosWindowClone *clone, CdosWindowOverlay *self)
     clutter_actor_hide ((ClutterActor *)self->application_icon_box);
 }
 
-/**
- * cdos_window_overlay_show:
- * @clone: #CdosWindowClone.
- * @self: #CdosWindowOverlay.
- *
- * 显示 #CdosWindowClone 的 #CdosWindowOverlay.
- */
 void
 cdos_window_overlay_show (CdosWindowClone *clone, CdosWindowOverlay *self)
 {
@@ -434,12 +388,6 @@ cdos_window_overlay_show (CdosWindowClone *clone, CdosWindowOverlay *self)
     clutter_actor_show ((ClutterActor *)self->application_icon_box);
 }
 
-/* *
- * cdos_window_overlay_fadein:
- * @self: #CdosWindowOverlay.
- *
- * #CdosWindowOverlay 渐入。
- */
 void
 cdos_window_overlay_fadein (CdosWindowOverlay *self)
 {
@@ -458,13 +406,11 @@ cdos_window_overlay_fadein (CdosWindowOverlay *self)
     */
 }
 
-
 gfloat
 cdos_window_overlay_chrome_width (CdosWindowOverlay *self)
 {
     return clutter_actor_get_width (CLUTTER_ACTOR (self->close_button));
 }
-
 
 void
 cdos_window_overlay_chrome_heights (CdosWindowOverlay *self, gfloat *h_overlap, gfloat *h_space)
@@ -508,17 +454,6 @@ cdos_window_overlay_update_icon_caption_width (CdosWindowOverlay *self,
     clutter_actor_set_position ((ClutterActor *)icon, icon_x, icon_y);
 }
 
-/**
- * cdos_window_overlay_update_positions:
- * @self: #CdosWindowOverlay.
- * @clone_x: #CdosWindowClone 的 x
- * @clone_y: #CdosWindowClone 的 y
- * @cloneWidth: #CdosWindowClone 的 width
- * @cloneHeight: #CdosWindowClone 的 height
- * @maxWidth: 最大宽度。
- *
- * 设置 #CdosWindowOverlay 的位置。
- */
 void
 cdos_window_overlay_update_positions (CdosWindowOverlay *self,
                                       gfloat clone_x,
@@ -544,7 +479,6 @@ cdos_window_overlay_update_positions (CdosWindowOverlay *self,
     cdos_window_overlay_update_icon_caption_width (self, clone_x, clone_y, clone_width, clone_height, max_width);
 }
 
-
 static void
 cdos_window_overlay_close_window (ClutterActor *button, ClutterEvent *e, CdosWindowOverlay *self)
 {
@@ -564,12 +498,6 @@ cdos_window_overlay_close_window (ClutterActor *button, ClutterEvent *e, CdosWin
     meta_window_delete (meta_window, cdos_global_get_current_time (cdos_global_get ()));
 }
 
-/**
- * cdos_window_overlay_show_close_button:
- * @self: #CdosWindowOverlay.
- *
- * 显示 #CdosWindowOverlay 的关闭按钮。
- */
 void
 cdos_window_overlay_show_close_button (CdosWindowOverlay *self)
 {
@@ -585,12 +513,6 @@ cdos_window_overlay_show_close_button (CdosWindowOverlay *self)
     g_signal_emit (self, cdos_window_overlay_signals[SHOW_CLOSE_BUTTON], 0);
 }
 
-/**
- * cdos_window_overlay_hide_close_button:
- * @self: #CdosWindowOverlay.
- *
- * 隐藏 #CdosWindowOverlay 的关闭按钮。
- */
 void
 cdos_window_overlay_hide_close_button (CdosWindowOverlay *self)
 {
@@ -602,7 +524,6 @@ cdos_window_overlay_hide_close_button (CdosWindowOverlay *self)
     clutter_actor_hide (CLUTTER_ACTOR (self->close_button));
     self->hovering = FALSE;
 }
-
 
 static void
 cdos_window_overlay_disconnect_attention_signals (CdosWindowOverlay *self)
@@ -624,13 +545,6 @@ cdos_window_overlay_disconnect_window_added (CdosWindowOverlay *self)
     self->disconnectWindowAdded = NULL;
 }
 
-/**
- * cdos_pointer_tracker_new:
- *
- * 记录光标位置，用于判断两次光标位置是否相同。
- *
- * Returns: a #CdosPointerTracker
- */
 CdosPointerTracker *
 cdos_pointer_tracker_new (void)
 {
@@ -641,15 +555,6 @@ cdos_pointer_tracker_new (void)
     return self;
 }
 
-/**
- * cdos_pointer_tracker_has_moved:
- * @self: #CdosPointerTracker
- *
- * 判断光标相对上次位置是否已经移动
- *
- * Returns: %TRUE / %FALSE
- *
- */
 gboolean
 cdos_pointer_tracker_has_moved (CdosPointerTracker *self)
 {

@@ -59,7 +59,6 @@ set_more_item_height (CdosPopupSubMenu *menu)
     // gfloat height = clutter_actor_get_height (menu->actor);
     guint length = CDOS_POPUP_MENU_BASE (menu)->length;
     // g_print ("\n==== Func:%s height:%f length:%d ====\n", __FUNCTION__, height, length);
-    // 当 HEIGHT_WIRELESS_LIST = 72，恰好能显示三个
     if (length > 3)
     {
         clutter_actor_set_height (CLUTTER_ACTOR (menu), HEIGHT_WIRELESS_LIST);
@@ -96,7 +95,6 @@ applet_nm_get_utf8_ssid (GBytes *ssid)
         ssid_utf8 = g_strdup (_("<unknown>"));
     return ssid_utf8;
 }
-
 
 static void
 applet_nm_device_wireless_init (AppletNMDeviceWireless *self,

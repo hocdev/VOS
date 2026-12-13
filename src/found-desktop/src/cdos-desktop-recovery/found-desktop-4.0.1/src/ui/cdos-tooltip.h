@@ -15,11 +15,9 @@ GType cdos_tooltip_get_type (void);
 #define CDOS_IS_TOOLTIP_CLASS(klass) (G_TYPE_CHECK_CLASS_TYPE ((obj), CDOS_TYPE_TOOLTIP))
 #define CDOS_TOOLTIP_GET_CLASS(obj) (G_TYPE_INSTANCE_GET_CLASS ((obj), CDOS_TYPE_TOOLTIP, CdosTooltipClass))
 
-
 typedef struct _CdosTooltip CdosTooltip;
 typedef struct _CdosTooltipClass CdosTooltipClass;
 typedef struct _CdosTooltipPrivate CdosTooltipPrivate;
-
 
 struct _CdosTooltip
 {
@@ -39,8 +37,6 @@ struct _CdosTooltipClass
     void (*set_position) (CdosTooltip *self);
 };
 
-//公有函数
-
 CdosTooltip *cdos_tooltip_new (ClutterActor *item, const gchar *init_title);
 
 void cdos_tooltip_show (CdosTooltip *self);
@@ -50,6 +46,5 @@ void cdos_tooltip_hide (CdosTooltip *self);
 void cdos_tooltip_set_prevent_show (CdosTooltip *self, gboolean prevent_show);
 
 void cdos_tooltip_set_position (CdosTooltip *self, gfloat px, gfloat py);
-
 
 #endif //__CDOS_TOOLTIP_H__

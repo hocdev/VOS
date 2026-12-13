@@ -531,7 +531,6 @@ icon_get_row_and_column_bounds (NemoIconContainer *container,
 		}
 	}
 
-
 }
 
 static void
@@ -1161,7 +1160,6 @@ select_range (NemoIconContainer *container,
 	return selection_changed;
 }
 
-
 static gboolean
 select_one_unselect_others (NemoIconContainer *container,
 			    NemoIcon *icon_to_select)
@@ -1578,7 +1576,6 @@ get_cmp_point_y (NemoIconContainer *container,
 		return icon_rect.y1;
 	}
 }
-
 
 static int
 compare_icons_horizontal (NemoIconContainer *container,
@@ -2068,7 +2065,6 @@ previous_column_highest (NemoIconContainer *container,
 	return best_so_far == NULL;
 }
 
-
 static gboolean
 next_column_highest (NemoIconContainer *container,
 		     NemoIcon *start_icon,
@@ -2154,7 +2150,6 @@ closest_in_90_degrees (NemoIconContainer *container,
 	int dx, dy;
 	int dist;
 	int *best_dist;
-
 
 	world_rect = nemo_icon_canvas_item_get_icon_rectangle (candidate->item);
 	eel_canvas_w2c
@@ -3149,7 +3144,6 @@ nemo_icon_container_did_not_drag (NemoIconContainer *container,
 		/* If single-click mode, activate the selected icons, unless modifying
 		 * the selection or pressing for a very long time, or double clicking.
 		 */
-
 
 		if (click_count == 0 &&
 		    event->time - details->button_down_time < MAX_CLICK_TIME &&
@@ -5008,7 +5002,6 @@ handle_icon_double_click (NemoIconContainer *container,
 	    details->double_click_icon[0] == details->double_click_icon[1] &&
 	    details->double_click_button[0] == details->double_click_button[1]) {
 		
-		/*回收站中双击图标打开属性对话框*/
 		GList *files;
 		NemoFile *file = NEMO_FILE (icon->data);
 		if (nemo_file_is_in_trash (file))
@@ -5186,7 +5179,6 @@ handle_icon_button_press (NemoIconContainer *container,
 			       signals[CONTEXT_CLICK_SELECTION], 0,
 			       event);
 	}
-
 
 	return TRUE;
 }
@@ -6109,7 +6101,6 @@ nemo_icon_container_invert_selection (NemoIconContainer *container)
 	g_signal_emit (container, signals[SELECTION_CHANGED], 0);
 }
 
-
 /* Returns an array of GdkPoints of locations of the icons. */
 static GArray *
 nemo_icon_container_get_icon_locations (NemoIconContainer *container,
@@ -6927,7 +6918,6 @@ nemo_icon_container_start_renaming_selected_item (NemoIconContainer *container,
 
 	g_assert (!has_multiple_selection (container));
 
-
 	if (!nemo_icon_container_icon_is_positioned (icon)) {
 		set_pending_icon_to_rename (container, icon);
 		return;
@@ -7574,7 +7564,6 @@ nemo_icon_container_accessible_cleared_cb (NemoIconContainer *container,
 	g_signal_emit_by_name (data, "children_changed", 0, NULL, NULL);
 }
 
-
 static gboolean
 nemo_icon_container_accessible_add_selection (AtkSelection *accessible,
 						  int i)
@@ -7763,7 +7752,6 @@ nemo_icon_container_accessible_selection_interface_init (AtkSelectionIface *ifac
 	iface->remove_selection = nemo_icon_container_accessible_remove_selection;
 	iface->select_all_selection = nemo_icon_container_accessible_select_all_selection;
 }
-
 
 static gint
 nemo_icon_container_accessible_get_n_children (AtkObject *accessible)
@@ -7991,7 +7979,6 @@ nemo_icon_container_store_layout_timestamps_now (NemoIconContainer *container)
 	}
 }
 
-
 void
 nemo_icon_container_end_loading (NemoIconContainer *container,
 				     gboolean               all_icons_added)
@@ -8011,7 +7998,6 @@ nemo_icon_container_get_store_layout_timestamps (NemoIconContainer *container)
 {
 	return container->details->store_layout_timestamps;
 }
-
 
 void
 nemo_icon_container_set_store_layout_timestamps (NemoIconContainer *container,

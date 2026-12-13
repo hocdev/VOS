@@ -8,13 +8,6 @@
  * by email <support_os@cpu-os.ac.cn>
  *
  **/
-/**
- * SECTION: cdos-source
- * @short_description: 创建,处理 CdosSource
- * @include: cdos-source.h
- *
- * CdostypeClass 类用来创建,处理 #CdosSource
- */
 #include "cdos-source.h"
 #include "cdos-start.h"
 
@@ -240,13 +233,6 @@ cdos_source_class_init (CdosSourceClass *klass)
                                  NULL, G_PARAM_READWRITE);
     g_object_class_install_property (gobject_class, PROP_NAME, pspec);
     /* singal */
-    /**
-     * CdosSource::notification-added:
-     * @object: 绑定信号的对象
-     * @user_data: 真对回调函数所传入的参数
-     *
-     * 该信号对#CdosSource 的添加notification进行监听
-     */
      cdos_source_signals[NOTIFICATION_ADDED] =
      g_signal_new ("notification-added",
                    G_OBJECT_CLASS_TYPE (klass),
@@ -257,13 +243,6 @@ cdos_source_class_init (CdosSourceClass *klass)
                    G_TYPE_NONE, 1,
                    CDOS_TYPE_NOTIFICATION);
 
-    /**
-     * CdosSource::cdos-source-notify:
-     * @object: 绑定信号的对象
-     * @user_data: 真对回调函数所传入的参数
-     *
-     * 该信号对#CdosSource 的发送通知进行监听
-     */
      cdos_source_signals[NOTIF] =
      g_signal_new ("notif",
                    G_OBJECT_CLASS_TYPE (klass),
@@ -274,13 +253,6 @@ cdos_source_class_init (CdosSourceClass *klass)
                    G_TYPE_NONE, 1,
                    CDOS_TYPE_NOTIFICATION);
 
-    /**
-     * CdosSource::cdos-source-notify:
-     * @object: 绑定信号的对象
-     * @user_data: 真对回调函数所传入的参数
-     *
-     * 该信号对#CdosSource 的发送通知进行监听
-     */
      cdos_source_signals[CLOSE_ALL] =
      g_signal_new ("close-all",
                    G_OBJECT_CLASS_TYPE (klass),
@@ -289,7 +261,6 @@ cdos_source_class_init (CdosSourceClass *klass)
                    NULL, NULL,
                    g_cclosure_marshal_VOID__VOID,
                    G_TYPE_NONE, 0);
-
 
     /* override */
      klass->open = cdos_source_open_real;
@@ -321,16 +292,6 @@ cdos_source_init (CdosSource *self)
     self->notifications = NULL;
 }
 
-/*公有函数定义*/
-
-/**
- * cdos_source_set_transient:
- * @self: A #CdosSource
- * @isTransient: 设置self是否是暂时的
- *
- * 设置 #CdosSource 实例是否时暂时的.
- *
- */
 void
 cdos_source_set_transient (CdosSource *self, gboolean is_transient)
 {
@@ -356,15 +317,6 @@ cdos_source_open_notification (CdosNotification *notification, CdosSource *self)
 {
     cdos_source_open (self);
 }
-/**
- * cdos_source_push_notification:
- * @self: A #CdosSource
- * @notificatin: 待加入链表的节点
- *
- * 判断notification是否在self->notifications里,若不存在就加入链表;
- * 为notification绑定两个信号: clicked和destroy.
- *
- */
 void
 cdos_source_push_notification (CdosSource *self, CdosNotification *notification)
 {
@@ -377,14 +329,6 @@ cdos_source_push_notification (CdosSource *self, CdosNotification *notification)
     }
 }
 
-/**
- * cdos_source_notify:
- * @self: A #CdosSource
- * @notification: 待发送的data
- *
- * 发送notification
- *
- */
 void
 cdos_source_notify (CdosSource *self, CdosNotification *notification)
 {
@@ -392,28 +336,12 @@ cdos_source_notify (CdosSource *self, CdosNotification *notification)
     g_signal_emit (self, cdos_source_signals[NOTIF], 0, notification);
 }
 
-/**
- * cdos_source_open:
- * @obj: A #GObject
- * @user_data: 传送的数据
- *
- * 默认什么都不做,但是子类可以重写
- *
- */
 void
 cdos_source_open (CdosSource *self)
 {
     CDOS_SOURCE_GET_CLASS (self)->open (self);
 }
 
-/**
- * cdos_source_new:
- * @name: 设置实例的标题
- *
- * 新建一个 #CdosSource 类的实例。
- *
- * Returns: 返回一个 #CdosSource 的实例。
- */
 CdosSource *
 cdos_source_new (const gchar *name)
 {
@@ -460,7 +388,6 @@ cdos_source_get_app_name (CdosSource *self)
 {
     return self->app_name;
 }
-
 
 void
 cdos_source_set_summary_icon (CdosSource *self, ClutterActor *icon)

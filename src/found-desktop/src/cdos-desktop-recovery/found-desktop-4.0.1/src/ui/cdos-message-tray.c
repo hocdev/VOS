@@ -8,13 +8,6 @@
  * by email <support_os@cpu-os.ac.cn>
  *
  **/
-/**
- * SECTION: cdos-message-tray
- * @short_description: 消息展示与处理.
- * @include: cdos-message-tray.h
- *
- * CdosMessageTrayClass 类用来展示消息,转发或者删除消息.
- */
 
 #include "cdos-message-tray.h"
 
@@ -43,15 +36,6 @@ enum
 
 static guint cdos_message_tray_signals [NOTIFIY_APPLET_LAST_SIGNAL] = {0};
 
-/**
- * MessageTrayCtate:
- * @HIDDEN: 表示已经隐藏
- * @SHOWING: 动画过程中,正在显示
- * @SHOWN: 已经显示
- * @HIDING: 动画过程中,正在隐藏
- *
- * CdosMessageTray 的状态枚举变量
- */
 typedef enum _MessageTrayCtate
 {
     HIDDEN = 0,
@@ -123,13 +107,11 @@ cdos_message_tray_update_state (CdosMessageTray *self)
                !(self->notification && self->notification->urgency == CDOS_NOTIFICATION_CRITICAL)
               ) || self->notification_removed;
 
-    // 消息不为空，且不是勿扰模式
     show = pending && self->notifications_enabled;
     if (self->notification_state == HIDDEN)
     {
         if (show)
         {
-            // 如果通知面板弹出的情况下，不显示横幅
             if (self->dnd)
             {
                 self->notification = g_queue_pop_tail (self->notification_queue);
@@ -175,8 +157,6 @@ cdos_message_tray_show_notification_completed_cb (ClutterTimeline *tml,
 
     if (self->notification == NULL)
     {
-        // 这里为空的原因是通知在 showing 阶段就被销毁掉了
-        // 比如不停的连接、断开有线网络
         cdos_message_tray_update_notification_timeout (self, 0);
         self->notification_state = SHOWN;
         cdos_message_tray_update_state (self);
@@ -261,12 +241,10 @@ cdos_message_tray_show_notification (CdosMessageTray *self)
             cdos_message_tray_update_state (self);
             return;
         case CDOS_NOTIFICATION_DAEMON_SOURCE_DND:
-            //FIXME 不显示横幅
             cdos_message_tray_update_notification_timeout (self, 0);
             self->notification_state = SHOWN;
             self->notification_timeout_id = 0;
             cdos_message_tray_update_state (self);
-            // 直接 return 有个问题， dnd 模式应该有声音的
             break;
         default:
             break;
@@ -492,15 +470,6 @@ cdos_message_tray_on_notification_enabled_updated_cb (GSettings *settings,
 }
 
 /* public */
-/**
-  * cdos_message_tray_contains:
-  * @self: A #CdosMessageTray
-  * @source: #CdosSource 类型的参数
-  *
-  * 判断source已经存在于 (#GList)self->sources 里。
-  *
-  * Returns (boolean): 若存在，返回%TRUE；否则，返回%FALSE。
-  */
 gboolean
 cdos_message_tray_contains (CdosMessageTray *self, CdosSource *source)
 {
@@ -510,13 +479,6 @@ cdos_message_tray_contains (CdosMessageTray *self, CdosSource *source)
     return res;
 }
 
-/**
-  * cdos_message_tray_add:
-  * @self: A #CdosMessageTray
-  * @source: #CdosSource 参数,用来绑定信号.
-  *
-  * 判断source是否在 #CdosMessageTray 成员变量sources里：如果存在就退出，不存在就将对source绑定信号。
-  */
 void
 cdos_message_tray_add (CdosMessageTray *self, CdosSource *source)
 {
@@ -534,7 +496,6 @@ cdos_message_tray_add (CdosMessageTray *self, CdosSource *source)
 
 void cdos_message_tray_set_dnd (CdosMessageTray *self, gboolean dnd)
 {
-    // 配合 applet notification，当面板弹出时，新通知不弹出横幅
     self->dnd = dnd;
     if (dnd)
     {
@@ -547,39 +508,18 @@ void cdos_message_tray_set_dnd (CdosMessageTray *self, gboolean dnd)
     }
 }
 
-/**
-  * cdos_message_tray_toggle:
-  * @self: A #CdosMessageTray
-  *
-  * 切换显示 #CdosMessageTray 实例
-  *
-  */
 void cdos_message_tray_toggle (CdosMessageTray *self)
 {
     g_return_if_fail(CDOS_IS_MESSAGE_TRAY(self));
     cdos_message_tray_update_state (self);
 }
 
-/**
-  * cdos_message_tray_hide:
-  * @self: A #CdosMessageTray
-  *
-  * 隐藏 #CdosMessageTray 的实例
-  *
-  */
 void cdos_message_tray_hide (CdosMessageTray *self)
 {
     g_return_if_fail(CDOS_IS_MESSAGE_TRAY(self));
     cdos_message_tray_update_state (self);
 }
 
-/**
- * cdos_message_tray_want_send_to_applet:
- * @willSend: 是否需要通知发送到applet
- *
- * 是否发送到applet
- *
- */
 void cdos_message_tray_want_send_to_applet (gboolean willSend)
 {
     want_send_to_applet = willSend;
@@ -676,15 +616,6 @@ cdos_message_tray_class_init (CdosMessageTrayClass *klass)
     actor_class->get_preferred_width = cdos_message_tray_get_preferred_width;
     actor_class->get_preferred_height = cdos_message_tray_get_preferred_height;
     actor_class->allocate = cdos_message_tray_allocate;
-    /**
-     * CdosMessageTray::notify-applet-update:
-     * @object (GObject): 绑定信号的对象
-     * @notification (CdosNotification): 发送的notification
-     * @user_data (gpointer): 真对回调函数所传入的参数
-     *
-     * 当满足notification的条件可以被下发到 #AppletNotifications 时，
-     * 可以捕获该信号
-     */
     cdos_message_tray_signals [NOTIFIY_APPLET_UPDATE] =
             g_signal_new ("notify-applet-update",
                           G_OBJECT_CLASS_TYPE (klass),
@@ -738,11 +669,6 @@ cdos_message_tray_init (CdosMessageTray *self)
     g_signal_connect (self, "allocation-changed", G_CALLBACK (on_allocation_changed), self);
 }
 
-/**
- * cdos_message_tray_get_default:
- *
- * Returns (CdosMessageTray): 返回一个 #CdosMessageTray 类的实例.
- */
 CdosMessageTray *
 cdos_message_tray_get_default (void)
 {

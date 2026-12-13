@@ -23,8 +23,6 @@ applet_nm_wireless_section_menu_item_activate (CdosPopupBaseMenuItem *item,
                                                gboolean keepmenu)
 {
     AppletNMWirelessSectionMenuItem *self = APPLET_NM_WIRELESS_SECTION_MENU_ITEM (item);
-    /* 不能再调用基类的activate(), 否则 "activate"信号和这两个
-     * activate() 函数会循环调用*/
     // cdos_popup_base_menu_item_activate (item, event, keepmenu);
 
     if (self->device == NULL)

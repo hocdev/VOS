@@ -26,27 +26,6 @@
 G_DEFINE_BOXED_TYPE (StShadow, st_shadow, st_shadow_ref, st_shadow_unref)
 G_DEFINE_BOXED_TYPE (StShadowHelper, st_shadow_helper, st_shadow_helper_copy, st_shadow_helper_free)
 
-/**
- * SECTION: st-shadow
- * @short_description: -st-shadow属性的Boxed类型
- *
- * StShadows是一个存储-st-shadow属性的boxed类型。
- *
- */
-
-/**
- * st_shadow_new:
- * @color: shadow颜色
- * @xoffset: 水平偏移
- * @yoffset: 垂直偏移
- * @blur: 模糊半径
- * @spread: 传播半径
- * @inset: 是否shadow应该插页
- *
- * 创建新的StShadow对象
- *
- * Returns: 新建的shadow。用st_shadow_free()释放该对象。
- */
 StShadow *
 st_shadow_new (ClutterColor *color,
                gdouble       xoffset,
@@ -70,14 +49,6 @@ st_shadow_new (ClutterColor *color,
   return shadow;
 }
 
-/**
- * st_shadow_ref:
- * @shadow: StShadow对象
- *
- * shadown自动递增值为1的引用计数。
- *
- * Returns: StShadow传递的值
- */
 StShadow *
 st_shadow_ref (StShadow *shadow)
 {
@@ -88,13 +59,6 @@ st_shadow_ref (StShadow *shadow)
   return shadow;
 }
 
-/**
- * st_shadow_unref:
- * @shadow: StShadow对象
- *
- * shadown自动递减值为1的引用计数。如果引用计数降为0,StShadow所有分
- * 配的内存都被释放。
- */
 void
 st_shadow_unref (StShadow *shadow)
 {
@@ -105,15 +69,6 @@ st_shadow_unref (StShadow *shadow)
     g_slice_free (StShadow, shadow);
 }
 
-/**
- * st_shadow_equal:
- * @shadow: StShadow对象
- * @other: 另一个StShadow对象
- *
- * 检查两个shadown对象是否相同。如果两个shadows对象只是舍入误差不同，它们比较结果为不同。
- *
- * Return value: 如果两个shadow对象是相同的，则返回TRUE。
- */
 gboolean
 st_shadow_equal (StShadow *shadow,
                  StShadow *other)
@@ -135,14 +90,6 @@ st_shadow_equal (StShadow *shadow,
           shadow->inset == other->inset);
 }
 
-/**
- * st_shadow_get_box:
- * @shadow: StShadow对象
- * @actor_box: 分配给ClutterActor的box。
- * @shadow_box: shadow占据的计算box。
- *
- * 获取shadow绘画的可用box，部分在actor_box的外部。
- */
 void
 st_shadow_get_box (StShadow              *shadow,
                    const ClutterActorBox *actor_box,

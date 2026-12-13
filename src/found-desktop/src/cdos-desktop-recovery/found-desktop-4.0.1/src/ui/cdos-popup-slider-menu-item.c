@@ -1,20 +1,11 @@
 #include "cdos-popup-slider-menu-item.h"
 #include <clutter/clutter.h>
 #include <cairo.h>
-/**
- * SECTION: cdos-popup-slider-menu-item.c
- * @Title: CdosPopupSliderMenuItem
- * @short_description: 一个具备滑块，可以移动的item
- *　 
- *
- * CdosPopupSliderMenuItem 一个具备滑块，可以移动的item
- */
 
 #define SLIDER_SCROLL_STEP  0.05  /* Slider scrolling step in %*/
 
 #define CDOS_POPUP_SLIDER_MENU_ITEM_GET_PRIVATE(obj)    \
 	(cdos_popup_slider_menu_item_get_instance_private ((obj)))
-
 
 G_DEFINE_TYPE_WITH_PRIVATE(CdosPopupSliderMenuItem, cdos_popup_slider_menu_item, ST_TYPE_WIDGET);
 
@@ -63,7 +54,6 @@ cdos_popup_slider_menu_item_ok_key_press_event(ClutterActor            *actor,
 static void 
 cdos_popup_slider_menu_item_slider_repaint(CdosPopupSliderMenuItem *item);
 
-
 struct  _CdosPopupSliderMenuItemPrivate
 {
 	gfloat 		value;
@@ -88,27 +78,12 @@ struct  _CdosPopupSliderMenuItemPrivate
 	StDrawingArea   *slider;
 };
 
-/**
- * cdos_popup_slider_menu_item_new:
- * 
- * 新建一个 #CdosPopupSliderMenuItem 类的实例。
- *
- * Returns: 返回一个 #CdosPopupSliderMenuItem 的实例。
- */
 CdosPopupSliderMenuItem * 
 cdos_popup_slider_menu_item_new(void)
 {
 	g_object_new(CDOS_TYPE_POPUP_SLIDER_MENU_ITEM, NULL);
 }
 
-/**
- * cdos_popup_slider_menu_item_new_with_value:
- * @value: slider宽度的比例，cairo 描绘矩形
- * 
- * 新建一个 #CdosPopupSliderMenuItem 类的实例。
- *
- * Returns: 返回一个 #CdosPopupSliderMenuItem 的实例。
- */
 CdosPopupSliderMenuItem *
 cdos_popup_slider_menu_item_new_with_value(gfloat value,gfloat max_value,gfloat min_value,gfloat step)
 {
@@ -174,7 +149,6 @@ cdos_popup_slider_menu_item_class_init(CdosPopupSliderMenuItemClass *klass)
 	GObjectClass *gobject_class = G_OBJECT_CLASS(klass);
 	GParamSpec *pspec;
 
-
 	gobject_class->finalize = cdos_popup_slider_menu_item_finalize;
 	gobject_class->dispose = cdos_popup_slider_menu_item_dispose;
 }
@@ -197,14 +171,6 @@ cdos_popup_slider_menu_item_finalize(GObject *gobject)
 	G_OBJECT_CLASS(cdos_popup_slider_menu_item_parent_class)->finalize(gobject);
 }	
 
-/**
- * cdos_popup_slider_menu_item_set_value:
- * @item: A #CdosPopupSliderMenuItem
- * @value: sliderwidth*value 
- *
- * 设置self的value值
- *
- */
 void 
 cdos_popup_slider_menu_item_set_value(CdosPopupSliderMenuItem *item, gfloat value)
 {
@@ -364,14 +330,6 @@ cdos_popup_slider_menu_item_ok_key_press_event(ClutterActor            *actor,
 	return FALSE;
 }
 
-/**
- * cdos_popup_slider_menu_item_get_value:
- * @item: A #CdosPopupSliderMenuItem
- *
- * 获取item的value属性
- *
- * Returns: #gfloat　value的大小
- */
 gfloat 
 cdos_popup_slider_menu_item_get_value(CdosPopupSliderMenuItem *item)
 {

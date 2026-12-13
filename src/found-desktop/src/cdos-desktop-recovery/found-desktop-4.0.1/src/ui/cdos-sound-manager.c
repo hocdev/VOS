@@ -1,10 +1,3 @@
-/**
- * SECTION: cdos-sound-manager
- * @short_description: 管理声音
- * @include: cdos-sound-manager.h
- *
- * 用来处理 #CdosSoundManagerClass 的相关方法.
- */
 #include <gio/gio.h>
 #include "cdos-sound-manager.h"
 #include "string.h"
@@ -52,7 +45,6 @@ static KVTable kvtable[] = {
     {"volume", Volume, 0, NULL}
 };
 
-/*声明*/
 static void cdos_sound_manager_cache_settings (GSettings *settings, gchar *key, CdosSoundManager *self);
 static void cdos_sound_manager_cache_desktop_settings (GSettings *desptop_settings, gchar *key, CdosSoundManager *self);
 
@@ -64,7 +56,6 @@ cdos_sound_manager_init (CdosSoundManager *self)
     cdos_sound_manager_cache_settings (self->settings, NULL, self);
     cdos_sound_manager_cache_desktop_settings (self->settings, NULL, self);
 
-    /*参数依次是:实例, 信号名, 回调函数, 回调函数参数*/
     g_signal_connect (self->settings, "changed", G_CALLBACK (cdos_sound_manager_cache_settings), self);
     g_signal_connect (self->desktop_settings, "changed", G_CALLBACK (cdos_sound_manager_cache_desktop_settings), self);
 }
@@ -111,13 +102,6 @@ cdos_sound_manager_cache_desktop_settings (GSettings *desktop_settings, gchar *k
     }
 }
 
-/**
- * cdos_sound_manager_play:
- * @sound: 要播放的声音名称
- *
- * 播放声音
- *
- */
 void
 cdos_sound_manager_play (const gchar *sound)
 {
@@ -138,13 +122,6 @@ cdos_sound_manager_play (const gchar *sound)
     }
 }
 
-/**
- * cdos_sound_manager_new:
- *
- * 新建一个 #CdosSoundManager 类的实例。
- *
- * Returns (CdosSoundManager): 返回一个 #CdosSoundManager 的实例。
- */
 CdosSoundManager *
 cdos_sound_manager_new (void)
 {

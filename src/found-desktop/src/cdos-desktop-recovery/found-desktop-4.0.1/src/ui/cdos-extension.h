@@ -18,7 +18,6 @@ GType cdos_extension_get_type (void);
 typedef struct _CdosExtension CdosExtension;
 typedef struct _CdosExtensionClass CdosExtensionClass;
 
-
 enum
 {
     CDOS_EXTENSION_MODULE_MENU = 1,
@@ -65,7 +64,7 @@ struct _CdosExtension
 
     gchar *uuid;
     gchar *lower_type;
-    gint module; //代表一个具体的applet， enum CDOS_EXTENSION_MODULE_*
+    gint module;
     GFile *dir;
     time_t start_time;
     CdosApplet *role_provider;
@@ -82,7 +81,6 @@ struct _CdosExtensionClass
     void (*status_menu_loaded) (CdosExtension *extension, CdosApplet *applet);
 };
 
-
 CdosExtension *cdos_extension_new (const gchar *uuid);
 
 CdosExtension *cdos_extension_load_extension (const gchar *uuid);
@@ -98,7 +96,6 @@ MetaData *cdos_extension_get_meta (CdosExtension *extension);
 
 /* Maps uuid -> metadata object */
 GHashTable *cdos_extension_get_extension_meta (void);
-
 
 GFile *cdos_extension_get_dir (CdosExtension *extenison);
 

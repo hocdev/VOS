@@ -18,12 +18,6 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-/**
- * SECTION:st-icon
- * @short_description: 简单样式的icon actor
- *
- * StIcon是简单样式的文本actor,用于显示stylesheet的一个图像。
- */
 #include "glib-2.62.h"
 
 #include "st-enum-types.h"
@@ -484,13 +478,6 @@ st_icon_update_icon_size (StIcon *icon)
     return FALSE;
 }
 
-/**
- * st_icon_new:
- *
- * 创建新的可分配StIcon对象
- *
- * Returns: 新的可分配的StIcon对象
- */
 ClutterActor *
 st_icon_new (void)
 {
@@ -546,12 +533,6 @@ st_icon_set_icon_name (StIcon      *icon,
   st_icon_update (icon);
 }
 
-/**
- * st_icon_get_gicon:
- * @icon: icon
- *
- * Return value: (transfer none): 如果设置，则覆盖GIcon，或者为NULL。
- */
 GIcon *
 st_icon_get_gicon (StIcon *icon)
 {
@@ -560,11 +541,6 @@ st_icon_get_gicon (StIcon *icon)
   return icon->priv->gicon;
 }
 
-/**
- * st_icon_set_gicon:
- * @icon: icon
- * @gicon: 将要覆盖的GIcon
- */
 void
 st_icon_set_gicon (StIcon *icon, GIcon *gicon)
 {
@@ -588,14 +564,6 @@ st_icon_set_gicon (StIcon *icon, GIcon *gicon)
   st_icon_update (icon);
 }
 
-/**
- * st_icon_get_icon_size:
- * @icon: icon
- *
- * 获取icon的确切大小。这不是icon事实上显示的必须大小。
- *
- * Return value: 设置的确切大小，如果没设置大小，则返回-1。
- */
 gint
 st_icon_get_icon_size (StIcon *icon)
 {
@@ -604,13 +572,6 @@ st_icon_get_icon_size (StIcon *icon)
   return icon->priv->prop_icon_size;
 }
 
-/**
- * st_icon_set_icon_size:
- * @icon: icon
- * @size: 如果为正值，则为新的大小;否则，大小将来源当前的样式
- *
- * 为icon设置确切的大小
- */
 void
 st_icon_set_icon_size (StIcon *icon,
                        gint    size)

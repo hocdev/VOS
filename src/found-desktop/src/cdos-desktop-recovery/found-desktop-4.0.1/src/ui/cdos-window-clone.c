@@ -17,16 +17,6 @@
 #define WINDOW_CLONE_EASE_TIME 500
 #define WINDOW_CLONE_SCALE 1.02
 
-/**
- * SECTION:cdos-window-clone
- * @Title: CdosWindowClone
- * @Short_description: 窗口克隆体
- *
- * CdosWindowClone 就是当前工作区内，窗口的克隆体。我们通过组合键进入 overview 缩略图模式，
- * 这个对象就是每个窗口的克隆体，由于是克隆体，退出 overview 模式时，需要将这些克隆体销毁，
- * 否则桌面上会多出窗口的复制体，不可使用。
- */
-
 G_DEFINE_TYPE (CdosWindowClone, cdos_window_clone, ST_TYPE_WIDGET);
 
 enum
@@ -535,10 +525,6 @@ cdos_window_clone_post_init (CdosWindowClone *self, MetaWindowActor *window_acto
                                NULL);
     st_bin_set_child ((StBin *)close_button, close_icon);
     /*
-     * 低版本 align constraint 的 pivot point 不生效，
-     * 手动在allocate 函数中申请空间
-     */
-    /*
     constraint = clutter_align_constraint_new (self->clone,
                                                CLUTTER_ALIGN_X_AXIS,
                                                close_button_side == ST_SIDE_LEFT ? 0 : 1);
@@ -568,15 +554,6 @@ cdos_window_clone_post_init (CdosWindowClone *self, MetaWindowActor *window_acto
                       G_CALLBACK (adjust_overlay_offsets), self);
 }
 
-/**
- * cdos_window_clone_new:
- * @real_window: #MetaWindowActor 对象，实际打开的窗口
- * @my_container: #CdosWorkspaceMonitor 对象
- *
- * 新建窗口克隆体
- *
- * Return value: #CdosWindowClone 对象
- */
 CdosWindowClone *
 cdos_window_clone_new (MetaWindowActor *window)
 {
@@ -587,15 +564,6 @@ cdos_window_clone_new (MetaWindowActor *window)
     return instance;
 }
 
-/**
- * cdos_window_clone_set_stack_above:
- * @self: #CdosWindowClone 对象
- * @actor: 需要置于顶层的对象，可空
- *
- * 将 actor 置于最顶层。 #CdosWindowClone 对象的 actor 成员用于处理所有的交互事件，
- * 例如鼠标点击等，之所以用 actor 而不用 clone［存放克隆窗口的组］，是因为 actor
- * 才能对事件做出响应。
- */
 void
 cdos_window_clone_set_stack_above (CdosWindowClone *self, ClutterActor *actor)
 {

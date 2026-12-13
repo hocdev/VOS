@@ -9,13 +9,6 @@
  * by email <support_os@cpu-os.ac.cn>
  *
  **/
-/**
- * SECTION: cdos-notification
- * @short_description: 通知结构体
- * @include: cdos-notification.h
- *
- * CdosNotificationClass 类用来显示通知
- */
 
 #include <math.h>
 #include <string.h>
@@ -107,7 +100,6 @@ expand_notification (ClutterActor *button,
     guint row = (guint) natural_text_width / priv->avail_width + 1;
     clutter_actor_set_size ((ClutterActor *)self->body_label, priv->avail_width, row * label_height);
     */
-    /* 多个url折行显示时，用上面的方法显示不全 */
     clutter_actor_get_preferred_height (clutter_text, priv->avail_width, NULL, &label_height);
     clutter_actor_set_size ((ClutterActor *)self->body_label, priv->avail_width, label_height + NOTIFY_HEIGHT);
     clutter_actor_restore_easing_state ((ClutterActor *)self->body_label);
@@ -448,13 +440,6 @@ cdos_notification_class_init (CdosNotificationClass *klass)
     StWidgetClass *widget_class = ST_WIDGET_CLASS (klass);
     widget_class->style_changed = cdos_notification_style_changed;
 
-    /**
-     * CdosNotification::expanded:
-     * @object: 绑定信号的对象
-     * @user_data: 真对回调函数所传入的参数
-     *
-     * notification能根据内容来自适应大小,当默认大小不满足时,就会触发该信号.
-     */
     cdos_notification_signals [EXPANDED] =
         g_signal_new ("expanded",
                       G_TYPE_FROM_CLASS (klass),
@@ -464,15 +449,6 @@ cdos_notification_class_init (CdosNotificationClass *klass)
                       g_cclosure_marshal_VOID__VOID,
                       G_TYPE_NONE, 0);
 
-    /**
-     * CdosNotification::collapsed:
-     * @object: 绑定信号的对象
-     * @user_data: 真对回调函数所传入的参数
-     *
-     * 信号发送条件:
-     * 若notification的destroyed成员变量为 %TRUE, 则返回;
-     * 否则,不调整大小,不对文本进行自动换行,然后发送该信号.
-     */
     cdos_notification_signals [COLLAPSED] =
             g_signal_new ("collapsed",
                     G_TYPE_FROM_CLASS (klass),
@@ -482,13 +458,6 @@ cdos_notification_class_init (CdosNotificationClass *klass)
                     g_cclosure_marshal_VOID__VOID,
                     G_TYPE_NONE, 0);
 
-    /**
-     * CdosNotification::clicked:
-     * @object: 绑定信号的对象
-     * @user_data: 真对回调函数所传入的参数
-     *
-     * 当触发notification的"button-release-event"信号时,会在回调函数时发送.
-     */
     cdos_notification_signals [CLICKED] =
         g_signal_new ("clicked",
                       G_TYPE_FROM_CLASS (klass),
@@ -497,13 +466,6 @@ cdos_notification_class_init (CdosNotificationClass *klass)
                       NULL, NULL,
                       g_cclosure_marshal_VOID__VOID,
                       G_TYPE_NONE, 0);
-    /**
-     * CdosNotification::action-invoked:
-     * @object: 绑定信号的对象
-     * @user_data: 真对回调函数所传入的参数
-     *
-     * 当触发notification的"clicked"信号时,会在回调函数时发送.
-     */
     cdos_notification_signals [ACTION_INVOKED] =
             g_signal_new ("action-invoked",
                     G_TYPE_FROM_CLASS (klass),
@@ -572,17 +534,6 @@ cdos_notification_init (CdosNotification *self)
     priv->hover_changed_id = g_signal_connect (self, "notify::hover", G_CALLBACK (cdos_notification_on_hover), self);
 }
 
-/**
- * cdos_notification_new:
- * @source: A #CdosSource
- * @title: 设置 #CdosNotification 实例的标题
- * @banner: 设置 #CdosNotification 实例的内容
- * @params: 必要参数,参考 #CdosNotificationParams
- *
- * 新建一个 #CdosNotification 类的实例。
- *
- * Returns: 返回一个 #CdosNotification 的实例。
- */
 CdosNotification *
 cdos_notification_new (CdosSource *source, const gchar *title, const gchar *body, CdosNotificationParams *params)
 {
@@ -690,14 +641,6 @@ cdos_notification_update (CdosNotification *self, const gchar *title, const gcha
     }
 }
 
-/**
- * cdos_notification_set_icon_visible:
- * @self: A #CdosNotification
- * @visible: 是否可见
- *
- * 设置notification的icon是否可见
- *
- */
 void cdos_notification_set_icon_visible (CdosNotification *self, gboolean visible)
 {
     if (visible)
@@ -772,42 +715,18 @@ cdos_notification_set_actions (CdosNotification *self, const gchar **actions)
             break;
     }
 }
-/**
- * cdos_notification_set_urgency:
- * @self: A #CdosNotification
- * @urgency: 通知的紧急程度
- *
- * 设置通知的紧急程度
- *
- */
 void
 cdos_notification_set_urgency (CdosNotification *self, guint urgency)
 {
     self->urgency = urgency;
 }
 
-/**
- * cdos_notification_set_resident:
- * @self: A #CdosNotification
- * @resident: 是否是常驻通知
- *
- * 设置通知是否是常驻
- *
- */
 void
 cdos_notification_set_resident (CdosNotification *self, gboolean resident)
 {
     self->resident = resident;
 }
 
-/**
- * cdos_notification_set_transient:
- * @self: A #CdosNotification
- * @isTransient: 是否是短暂的
- *
- * 设置通知是否是短暂的
- *
- */
 void
 cdos_notification_set_transient (CdosNotification *self, gboolean transient)
 {
@@ -820,14 +739,6 @@ cdos_notification_get_transient (CdosNotification *self)
     return self->is_transient;
 }
 
-/**
- * cdos_notification_expand:
- * @self: A #CdosNotification
- * @animate: 默认大小能完全显示时,是否扩展通知
- *
- * 设置通知是否是自动调节大小
- *
- */
 void
 cdos_notification_expand (CdosNotification *self , gboolean animate)
 {
@@ -839,13 +750,6 @@ cdos_notification_expand (CdosNotification *self , gboolean animate)
     return;
 }
 
-/**
- * cdos_notification_collapse:
- * @self: A #CdosNotification
- *
- * 收缩通知:如果可删除,什么都不做;否则,不自动换行.
- *
- */
 void
 cdos_notification_collapse (CdosNotification *self)
 {
@@ -856,14 +760,6 @@ cdos_notification_collapse (CdosNotification *self)
     }
 }
 
-/**
- * cdos_notification_destroy:
- * @self: A #CdosNotification
- * @reason: 删除的原因
- *
- * 删除通知,并给出原因.
- *
- */
 void
 cdos_notification_destroy (CdosNotification *self, CdosNotificationClosedReason reason)
 {

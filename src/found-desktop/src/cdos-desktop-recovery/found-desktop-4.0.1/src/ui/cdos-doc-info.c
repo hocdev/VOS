@@ -80,15 +80,6 @@ cdos_doc_info_dispose (GObject *gobject)
     G_OBJECT_CLASS (cdos_doc_info_parent_class)->dispose (gobject);
 }
 
-/**
- * cdos_doc_info_new
- * @recent_info: #GtkRecentInfo对象，与最近使用的文件有关
- *
- * 创建#CdosDocInfo对象
- *
- * Returns: #CdosDocInfo对象
- */
-
 CdosDocInfo *
 cdos_doc_info_new (GtkRecentInfo *recent_info)
 {
@@ -100,16 +91,6 @@ cdos_doc_info_new (GtkRecentInfo *recent_info)
 
     return gobject;
 }
-
-/**
- * cdos_doc_info_set_params
- * @info: #CdosDocInfo对象
- * @recent_info: #GtkRecentInfo对象，与最近使用的文件有关
- *
- * 设置#CdosDocInfo对象的私有属性值
- *
- * Returns: #CdosDocInfo对象
- */
 
 CdosDocInfo *
 cdos_doc_info_set_params (CdosDocInfo *info, GtkRecentInfo *recent_info)
@@ -155,31 +136,12 @@ cdos_doc_info_fetch_mtime (CdosDocInfo *info)
 }
 */
 
-/**
- * cdos_doc_info_get_uri
- * @info: #CdosDocInfo对象
- *
- * 获取#CdosDocInfo对象的uri属性值，即资源所对应的uri
- *
- * Returns: #CdosDocInfo对象
- */
-
 const gchar *
 cdos_doc_info_get_uri (CdosDocInfo *info)
 {
     g_return_val_if_fail (CDOS_IS_DOC_INFO (info), NULL);
     return info->priv->uri;
 }
-
-/**
- * cdos_doc_info_create_icon
- * @info: #CdosDocInfo对象
- * @size: 主题中对应的图标大小
- *
- * 根据指定的size创建文档图标
- *
- * Returns: 返回#ClutterActor对象类型的图标
- */
 
 ClutterActor *
 cdos_doc_info_create_icon (CdosDocInfo *info, gint size)
@@ -226,14 +188,6 @@ cdos_doc_info_onmount_callback (CdosDocInfo *info, GFile *file, const char *resu
     }
 }
 
-/**
- * cdos_doc_info_launch
- * @info: #CdosDocInfo对象
- *
- * 启动应用程序或是挂载含有文件位置的卷
- *
- */
-
 void
 cdos_doc_info_launch (CdosDocInfo *info)
 {
@@ -251,16 +205,6 @@ cdos_doc_info_launch (CdosDocInfo *info)
         cdos_doc_info_real_launch (info);
     }
 }
-
-/**
- * cdos_doc_info_match_terms
- * @info: #CdosDocInfo对象
- * @terms: 准备用于匹配的#GArray数组
- *
- * 匹配#CdosDocInfo的属性lower_name名称是否在给定的terms中
- *
- * Returns: 返回PREFIX 或 MULTIPLE_SUBSTRING 或 NONE
- */
 
 gint
 cdos_doc_info_match_terms (CdosDocInfo *info, GList *terms)
@@ -290,15 +234,6 @@ cdos_doc_info_match_terms (CdosDocInfo *info, GList *terms)
     }
     return mtype;
 }
-
-/**
- * cdos_doc_info_get_name
- * @info: #CdosDocInfo对象
- *
- * 获取#CdosDocInfo的属性name，文档名称
- *
- * Returns: name对应的字符串
- */
 
 gchar *
 cdos_doc_info_get_name (CdosDocInfo *info)

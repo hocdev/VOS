@@ -297,15 +297,6 @@ cdos_base_util_get_label_for_uri (const char *text_uri)
     return label;
 }
 
-/**
- * cdos_base_util_get_icon_for_uri:
- * @text_uri: URI值
- *
- * 查找与提供URI相关的icon。处理多个特定的NOME-internal事例，
- * 如x-nautilus-search。
- *
- * Return Value: 新的GIcon对象
- */
 GIcon *
 cdos_base_util_get_icon_for_uri (const char *text_uri)
 {
@@ -377,14 +368,6 @@ stop_pick (ClutterActor *actor, const ClutterColor *color)
     g_signal_stop_emission_by_name (actor, "pick");
 }
 
-/**
- * cdos_base_util_set_hidden_from_pick:
- * @actor: ClutterActor对象
- * @hidden: 是否应该隐藏选择的actor对象
- *
- * 如果hidden是TRUE，即使是CLUTTER_PICK_ALL模式，也需要隐藏选择的actor对
- * 象；如果hidden是FALSE，不隐藏actor对象
- */
 void
 cdos_base_util_set_hidden_from_pick (ClutterActor *actor, gboolean hidden)
 {
@@ -407,20 +390,6 @@ cdos_base_util_set_hidden_from_pick (ClutterActor *actor, gboolean hidden)
     }
 }
 
-/**
- * cdos_base_util_get_transformed_allocation:
- * @actor: ClutterActor对象
- * @box: (out): location to store returned box in stage coordinates
- *
- * 这个函数与clutter_actor_get_transformed_position()和
- * clutter_actor_get_transformed_size()的组合是相似的，但和
- * clutter_actor_get_transformed_size()函数不相似，因为它总
- * 是返回当前值的变换，而clutter_actor_get_transformed_size()
- * 返回重新布局的错误值。
- *
- * 如果没有有效的变换，和GJS队列的限制，该函数比clutter_actor_get_abs_allocation_vertices()
- * 更合适。
- */
 void
 cdos_base_util_get_transformed_allocation (ClutterActor *actor, ClutterActorBox *box)
 {
@@ -473,13 +442,6 @@ cdos_base_util_normalize_and_casefold (const char *str)
     return result;
 }
 
-/**
- * cdos_base_util_get_week_start:
- *
- * 获取当前区域的第一个周的某一天，以从0到6的数字表示，代表着从周日到周六。
- *
- * Returns: 当前区域表示第一周七天中一天的数值。
- */
 /* Copied from gtkcalendar.c */
 int
 cdos_base_util_get_week_start (void)
@@ -533,19 +495,6 @@ cdos_base_util_get_week_start (void)
     return week_start;
 }
 
-/**
- * cdos_get_event_state:
- * @event: ClutterEvent对象
- *
- * 获取事件的当前状态。
- * Gets the current state of the event (the set of modifier keys that
- * are pressed down). Thhis is a wrapper around
- * clutter_event_get_state() that strips out any un-declared modifier
- * flags, to make gjs happy; see
- * https://bugzilla.gnome.org/show_bug.cgi?id=597292.
- *
- * Return value: 事件的状态
- */
 ClutterModifierType
 cdos_base_util_get_event_state (ClutterEvent *event)
 {
@@ -553,32 +502,12 @@ cdos_base_util_get_event_state (ClutterEvent *event)
     return state & CLUTTER_MODIFIER_MASK;
 }
 
-/**
- * cdos_write_string_to_stream:
- * @stream: GOutputStream对象
- * @str: 要赋值给stream的UTF-8格式的字符串
- * @error: 存储GError值的地址
- *
- * 将UTF-8格式的字符串写入GOutputStream对象。对没有二进制缓冲机制的GJS而言，这是一种解决方案。
- *
- * Return value: 如果写入成功，返回TRUE。
- */
 gboolean
 cdos_base_util_write_string_to_stream (GOutputStream *stream, const char *str, GError **error)
 {
     return g_output_stream_write_all (stream, str, strlen (str), NULL, NULL, error);
 }
 
-/**
- * cdos_base_util_get_file_contents_utf8_sync:
- * @path: UTF-8编码格式的文件名路径
- * @error: GError对象
- *
- * 同步加载一个文件的内容作为一个NUL结尾的字符串，以UTF-8格式验证。嵌入NUL
- * 字符算作无效的内容。
- *
- * Returns: 文件内容
- */
 char *
 cdos_base_util_get_file_contents_utf8_sync (const char *path, GError **error)
 {
@@ -595,28 +524,12 @@ cdos_base_util_get_file_contents_utf8_sync (const char *path, GError **error)
     return contents;
 }
 
-/**
- * cdos_breakpoint:
- *
- * 使用G_BREAKPOINT()终止当前进程。这用于调试，例如gdb。
- */
 void
 cdos_base_util_breakpoint (void)
 {
     G_BREAKPOINT ();
 }
 
-/**
- * cdos_parse_search_provider:
- * @data: provider描述
- * @name: 存储显示名字的地址
- * @url: 存储url模板的地址
- * @langs: 所支持语言的列表
- * @icon_data_uri: 存储uri的地址
- * @error: 存储GError的地址
- *
- * Returns: 成功时返回TRUE
- */
 gboolean
 cdos_base_util_parse_search_provider (const char *data,
                                       char **name,
@@ -731,17 +644,6 @@ cdos_base_util_parse_search_provider (const char *data,
     return FALSE;
 }
 
-/**
- * cdos_shader_effect_set_double_uniform:
- * @effect: ClutterShaderEffect对象
- * @name: uniform的名称
- * @value: 要设置的值
- *
- * 在ClutterShaderEffect对象上设置两个uniform
- *
- * 问题是JavaScript没有数据类型，gjs尝试自动猜测GValue的类型。如果数
- * 值是“1.0”或者其他，会猜测用用整型，在GLSL会导致错误。
- */
 void
 cdos_base_util_shader_effect_set_double_uniform (ClutterShaderEffect *effect, const gchar *name, gdouble value)
 {
@@ -752,12 +654,6 @@ cdos_base_util_shader_effect_set_double_uniform (ClutterShaderEffect *effect, co
     clutter_shader_effect_set_uniform_value (effect, name, &gvalue);
 }
 
-/**
- * cdos_base_util_str_tolower:
- * @str: 原始字符串
- * Returns 返回一个新字符串
- * 将原始字符串中的字符全部转换为小写字符,使用之后,通过@g_free予以释放;
- */
 gchar *
 cdos_base_util_str_tolower (gchar *str)
 {
@@ -776,12 +672,6 @@ cdos_base_util_str_tolower (gchar *str)
     temp[len] = '\0';
     return temp;
 }
-/**
- * cdos_base_util_str_tolower:
- * @str: 原始字符串
- * Returns 返回一个新字符串
- * 将原始字符串中的字符全部转换为大写字符,使用之后,通过@g_free予以释放;
- */
 gchar *
 cdos_base_util_str_toupper (gchar *str)
 {

@@ -7,7 +7,6 @@ typedef struct _CdosSoundManager CdosSoundManager;
 
 struct _CdosSoundManager
 {
-    /*成员变量*/
     GSettings *settings;
     GSettings *desktop_settings;
 };

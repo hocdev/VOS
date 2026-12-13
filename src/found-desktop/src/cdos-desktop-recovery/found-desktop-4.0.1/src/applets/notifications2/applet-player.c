@@ -618,17 +618,6 @@ applet_player_init (AppletPlayer *self)
     g_signal_connect (self, "button-release-event", G_CALLBACK (applet_player_raise), self);
 }
 
-/**
- * applet_player_new:
- * @source: A #CdosSource 
- * @title: 设置 #AppletPlayer 实例的标题 
- * @banner: 设置 #AppletPlayer 实例的内容
- * @params: 必要参数,参考 #AppletPlayerParams
- * 
- * 新建一个 #AppletPlayer 类的实例。
- *
- * Returns: 返回一个 #AppletPlayer 的实例。
- */
 AppletPlayer *
 applet_player_new (void)
 {
@@ -641,7 +630,6 @@ applet_player_get_name (AppletPlayer *player)
 {
     return cdos_mpris2_player_get_player (player->player);
 }
-
 
 /*
  * AppletMpris2Listen

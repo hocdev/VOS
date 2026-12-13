@@ -34,7 +34,6 @@
 #define APPLET_FAVORITES_MANAGER_GET_PRIVATE(obj)      \
 (applet_favorites_manager_get_instance_private ((obj)))
 
-
 struct _AppletFavoritesManagerPrivate
 {
     StBoxLayout     *box;
@@ -474,7 +473,6 @@ applet_favorites_manager_add_category (AppletFavoritesManager *self,
     actor = priv->list_box;
     title = applet_category_base_get_title ((AppletCategoryBase *) category);
 
-    //设置“最近添加”和“最常使用”在快捷面板的最上面显示
     if (g_strcmp0 (title, _("Newly installed applications")) == 0)
     {
         if (!g_list_find (priv->categories, category))
@@ -489,7 +487,6 @@ applet_favorites_manager_add_category (AppletFavoritesManager *self,
                                            "y-align", CLUTTER_ACTOR_ALIGN_START,
                                            NULL);
         clutter_actor_set_child_at_index ((ClutterActor *)actor, (ClutterActor *)category, 0);
-        //“最近添加”分组标题不可编辑修改
         applet_category_base_set_can_edit_title ((AppletCategoryBase *) category, FALSE);
         applet_category_base_set_can_delete ((AppletCategoryBase *) category, FALSE);
         applet_category_base_set_app_button_can_drop ((AppletCategoryBase *) category, TRUE);
@@ -506,7 +503,6 @@ applet_favorites_manager_add_category (AppletFavoritesManager *self,
                                            "y-align", CLUTTER_ACTOR_ALIGN_START,
                                            NULL);
         clutter_actor_set_child_at_index ((ClutterActor *)actor, (ClutterActor *)category, 0);
-        //“最常使用”分组标题不可编辑修改
         applet_category_base_set_can_edit_title ((AppletCategoryBase *) category, FALSE);
         applet_category_base_set_can_delete ((AppletCategoryBase *) category, FALSE);
         applet_category_base_set_app_button_can_drop ((AppletCategoryBase *) category, TRUE);
@@ -691,7 +687,6 @@ favorites_on_group_removed (AppletFavorites *favorites,
     category = applet_favorites_manager_get_category_by_name (self, group_name);
     if (category)
     {
-        //异步延迟销毁，否则在拖拽过程尚未结束，就进入析构，导致鼠标事件丢失。
         g_object_ref (category);
         applet_favorites_manager_remove_category (self, category, TRUE);
         applet_favorites_manager_relayout (self);
@@ -883,7 +878,6 @@ applet_favorites_manager_is_accept_drop (AppletFavoritesManager *self, gfloat y)
     h = get_children_height (self, (ClutterActor *)priv->list_box);
     clutter_actor_get_transformed_position ((ClutterActor *)priv->list_box, NULL, &py);
 
-    //10作为修正值；
     if (ceil (y) + 10 >= h + py)
     {
         return TRUE;
@@ -1033,11 +1027,9 @@ main_box_on_key_press (ClutterActor *actor, ClutterEvent *event, gpointer user_d
 
     if (symbol == CLUTTER_KEY_Left)
     {
-        //暂时留着
     }
     else if (symbol == CLUTTER_KEY_Right)
     {
-        //暂时留着
     }
 
     return FALSE;

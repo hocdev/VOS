@@ -121,15 +121,6 @@ st_border_image_get_borders (StBorderImage *image,
     *border_left = image->border_left * image->scale_factor;
 }
 
-/**
- * st_border_image_equal:
- * @image: StBorder_Image对象
- * @other: 另一个StBorder_Image对象
- *
- * 检查两个border_image对象是否相等
- *
- * Return value: 如果两个border_image对象相等，则返回TRUE。
- */
 gboolean
 st_border_image_equal (StBorderImage *image,
                        StBorderImage *other)

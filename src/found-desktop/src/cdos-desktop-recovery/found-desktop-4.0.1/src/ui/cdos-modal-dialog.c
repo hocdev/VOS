@@ -8,25 +8,10 @@
 #include "cdos-debug.h"
 #include "cdos-base-util.h"
 
-/**
- * SECTION: cdos-modal-dialog
- * @Title: ModalDialog
- * @short_description: 模态对话框
- *
- * 遮挡 #ClutterStage 的对话框，只有该对话框可以接收事件
- */
-
 #define OPEN_AND_CLOSE_TIME 100
 #define FADE_IN_BUTTONS_TIME 330
 #define FADE_OUT_DIALOG_TIME 1000
 
-/**
- * cdos_modal_dialog_destroy:
- * @self: #ModalDialog
- *
- * 销毁 @self
- *
- */
 void cdos_modal_dialog_destroy (ModalDialog *self)
 {
     if(self != NULL)
@@ -104,7 +89,6 @@ static void
 modal_dialog_fade_open (ModalDialog *modal)
 {
     /* TODO */
-    /* 需要layoutmanager */
     MetaRectangle monitor;
     int current_monitor;
     MetaDisplay *display;
@@ -197,13 +181,6 @@ modal_dialog_pop_modal (ModalDialog *modal_dialog,
     return 1;
 }
 
-/**
- * cdos_modal_dialog_open:
- * @modal_dialog: #ModalDialog
- * @timestamp: time
- *
- * Returns: 成功返回 1, 否则返回 0
- */
 gboolean
 cdos_modal_dialog_open (ModalDialog *modal_dialog, guint32 timestamp)
 {
@@ -228,13 +205,6 @@ on_close_complete (ClutterTimeline *tml,
     //clutter_actor_detach_animation ((ClutterActor *)modal_dialog->group);
 }
 
-/**
- * @modal: #ModalDialog
- * @timestamp: 时间
- *
- * 关闭 @modal.
- *
- */
 void
 cdos_modal_dialog_close (ModalDialog *modal, guint32 timestamp)
 {
@@ -264,13 +234,6 @@ cdos_modal_dialog_close (ModalDialog *modal, guint32 timestamp)
     clutter_actor_restore_easing_state ((ClutterActor *)modal->group);
 }
 
-/* *
- * cdos_modal_dialog_set_buttons
- * @modal_dialog: #ModalDialog
- * @buttons : 为 #ButtonInfo GList
- *
- * 设置 @modal_dialog 的按键
- */
 void
 cdos_modal_dialog_set_buttons (ModalDialog *modal_dialog, GList *buttons)
 {
@@ -296,7 +259,7 @@ cdos_modal_dialog_set_buttons (ModalDialog *modal_dialog, GList *buttons)
         st_widget_set_can_focus (button, 1);
 
         StAlign x_align;
-        if(iter == buttons && iter->next == NULL) /* 1个button */
+        if(iter == buttons && iter->next == NULL)
             x_align = ST_ALIGN_END;
         else if(iter == buttons)
             x_align = ST_ALIGN_START;
@@ -347,17 +310,6 @@ on_clicked (ClutterActor *actor,
     return TRUE;
 }
 
-/**
- * cdos_modal_dialog_init
- * @modal: #ModalDialog
- * @cdos_reactive: reactive 属性
- * @style_class: style class name
- *
- * 对 @modal 初始化
- *
- * Returns: @modal
- *
- */
 ModalDialog *
 cdos_modal_dialog_init (ModalDialog *modal,
                         gboolean cdos_reactive,
@@ -455,7 +407,6 @@ cdos_modal_dialog_init (ModalDialog *modal,
     modal->saved_key_focus = NULL;
     return modal;
 }
-
 
 G_STATIC_ASSERT (offsetof (ModalDialog, hide_close_button) == 0x60);
 G_STATIC_ASSERT (offsetof (ModalDialog, stack) == 0x80);

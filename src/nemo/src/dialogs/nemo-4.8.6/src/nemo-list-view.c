@@ -334,7 +334,6 @@ activate_selected_items (NemoListView *view)
 
 	file_list = nemo_list_view_get_selection (NEMO_VIEW (view));
 
-
 	if (view->details->renaming_file) {
 		/* We're currently renaming a file, wait until the rename is
 		   finished, or the activation uri will be wrong */
@@ -994,7 +993,6 @@ handle_icon_double_click (NemoListView *view, GtkTreePath *path, GdkEventButton 
         gtk_tree_path_compare (view->details->double_click_path[0], view->details->double_click_path[1]) == 0 &&
         !on_expander) {
 		
-		/*回收站中双击图标打开属性对话框*/
 		NemoFile *file = nemo_view_get_directory_as_file (NEMO_VIEW (view));
 		GList *selection = NULL;
 		if (nemo_file_is_in_trash (file))
@@ -1388,7 +1386,6 @@ row_collapsed_callback (GtkTreeView *treeview, GtkTreeIter *iter, GtkTreePath *p
 				    NEMO_LIST_MODEL_SUBDIRECTORY_COLUMN, &directory,
 				    -1);
 	}
-
 
 	uri = nemo_file_get_uri (file);
 	DEBUG ("Row collapsed callback for uri %s", uri);
@@ -2953,7 +2950,6 @@ nemo_list_view_rename_callback (NemoFile *file,
 	g_object_unref (view);
 }
 
-
 static void
 nemo_list_view_file_changed (NemoView *view, NemoFile *file, NemoDirectory *directory)
 {
@@ -3243,7 +3239,6 @@ nemo_list_view_get_selection_for_file_transfer_foreach_func (GtkTreeModel *model
 	}
 }
 
-
 static GList *
 nemo_list_view_get_selection_for_file_transfer (NemoView *view)
 {
@@ -3257,9 +3252,6 @@ nemo_list_view_get_selection_for_file_transfer (NemoView *view)
 
 	return g_list_reverse (selection_data.list);
 }
-
-
-
 
 static guint
 nemo_list_view_get_item_count (NemoView *view)
@@ -3346,7 +3338,6 @@ nemo_list_view_remove_file (NemoView *view, NemoFile *file, NemoDirectory *direc
 			gtk_tree_row_reference_free (row_reference);
 		}
 	}
-
 
 }
 

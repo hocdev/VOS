@@ -1,9 +1,3 @@
-/*
- * cdos-popup-menu-manager.h
- *
- *  Created on: 2016年4月1日
- *      Author: wj
- */
 
 #ifndef SRC_UI_CDOS_POPUP_MENU_MANAGER_H_
 #define SRC_UI_CDOS_POPUP_MENU_MANAGER_H_

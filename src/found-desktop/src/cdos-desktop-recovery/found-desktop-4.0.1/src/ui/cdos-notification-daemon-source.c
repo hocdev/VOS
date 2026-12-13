@@ -8,13 +8,6 @@
  * by email <support_os@cpu-os.ac.cn>
  *
  **/
-/**
- * SECTION: cdos-notification-daemon-source
- * @short_description: 通知守护进程数据结构
- * @include: cdos-notification-daemon-source.h
- *
- * CdosNotificationDaemonSourceClass 类用来处理通知
- */
 #include <gio/gio.h>
 #include "cdos-notification-daemon-source.h"
 
@@ -112,27 +105,12 @@ cdos_notification_daemon_source_get_property (GObject *gobject,
     }
 }
 
-/**
- * cdos_notification_daemon_source_destory:
- * @self: A #CdosNotificationDaemonSource
- *
- * 调用父类方法删除self
- *
- */
 static void
 cdos_notification_daemon_source_destory (CdosNotificationDaemonSource *self)
 {
     cdos_source_destroy (CDOS_SOURCE(self), CDOS_NOTIFICATION_UNDEFINED_RESERVED);
 }
 
-/**
- * cdos_notification_daemon_source_set_sender:
- * @self: A #CdosNotificationDaemonSource
- * @sender: 发送者
- *
- * 设置self的"sender"属性
- *
- */
 void
 cdos_notification_daemon_source_set_sender (CdosNotificationDaemonSource *self, const gchar *sender)
 {
@@ -144,14 +122,6 @@ cdos_notification_daemon_source_set_sender (CdosNotificationDaemonSource *self, 
     self->priv->sender = g_strdup (sender);
 }
 
-/**
- * cdos_notification_daemon_source_set_pid:
- * @self: A #CdosNotificationDaemonSource
- * @pid: pid
- *
- * 设置self的"pid"属性
- *
- */
 void
 cdos_notification_daemon_source_set_pid (CdosNotificationDaemonSource *self, guint pid)
 {
@@ -164,30 +134,12 @@ cdos_notification_daemon_source_set_level (CdosNotificationDaemonSource *self, g
     self->priv->level = level;
 }
 
-/**
- * cdos_notification_daemon_source_get_sender:
- * @self: A #CdosNotificationDaemonSource
- * @sender: 发送者
- *
- * 读取self的"sender"属性
- *
- * Returns: sender.
- */
 gchar *
 cdos_notification_daemon_source_get_sender (CdosNotificationDaemonSource *self)
 {
     return self->priv->sender;
 }
 
-/**
- * cdos_notification_daemon_source_set_pid:
- * @self: A #CdosNotificationDaemonSource
- * @pid: pid
- *
- * 获取self的"pid"属性
- *
- * Returns: pid.
- */
 guint
 cdos_notification_daemon_source_get_pid (CdosNotificationDaemonSource *self)
 {
@@ -245,14 +197,6 @@ cdos_notification_daemon_source_open_app (CdosNotificationDaemonSource *self)
     }
 }
 
-/**
- * cdos_notification_daemon_source_open:
- * @self: A #CdosNotificationDaemonSource
- * @notification: 打开notification
- *
- * 打开APP
- *
- */
 static void
 cdos_notification_daemon_source_open (CdosSource *source)
 {
@@ -260,14 +204,6 @@ cdos_notification_daemon_source_open (CdosSource *source)
     cdos_notification_daemon_source_open_app ((CdosNotificationDaemonSource *)source);
 }
 
-/**
- * cdos_notification_daemon_source_process_notification:
- * @self: A #CdosNotificationDaemonSource
- * @notification: 接收的通知
- * @icon: 图标
- *
- * 处理通知的进程程序。
- */
 void
 cdos_notification_daemon_source_process_notification (CdosNotificationDaemonSource *self,
                                                       CdosNotification *notification)
@@ -281,7 +217,6 @@ cdos_notification_daemon_source_process_notification (CdosNotificationDaemonSour
     g_object_get (tracker, "focus-app", &focus_app, NULL);
 
     if (notification->resident && (notification->in_notification_center))
-        /*原为:notification.resident && this.app && tracker.focus_app == this.app*/
         cdos_source_push_notification (CDOS_SOURCE (self), notification);
     else
         cdos_source_notify (CDOS_SOURCE (self), notification);
@@ -313,12 +248,6 @@ cdos_notification_daemon_source_class_init (CdosNotificationDaemonSourceClass *k
     cdos_source_class->open = cdos_notification_daemon_source_open;
     cdos_source_class->create_icon = cdos_notification_daemon_source_create_icon;
 
-    /**
-     * CdosNotificationDaemonSource:pid:
-     * @gobject_class: 属性绑定的对象
-     *
-     * #CdosNotificationDaemonSource 的pid属性
-     */
     g_object_class_install_property (gobject_class,
                                      PROP_PID,
                                      g_param_spec_uint ("pid", /*identifier*/
@@ -330,12 +259,6 @@ cdos_notification_daemon_source_class_init (CdosNotificationDaemonSourceClass *k
                                                         G_PARAM_READWRITE/*flags*/
                                      ));
 
-    /**
-     * CdosNotificationDaemonSource:sender:
-     * @gobject_class: 属性绑定的对象
-     *
-     * #CdosNotificationDaemonSource 的sender属性
-     */
     g_object_class_install_property (gobject_class,
                                      PROP_SENDER,
                                      g_param_spec_string ("sender",
@@ -352,16 +275,6 @@ cdos_notification_daemon_source_init (CdosNotificationDaemonSource *self)
     self->priv = cdos_notification_daemon_source_get_instance_private (self);
 }
 
-/**
- * cdos_notification_daemon_source_new:
- * @name: 标题
- * @pid: pid
- * @sender: 发送者
- *
- * 新建一个 #CdosNotificationDaemonSource 类的实例。
- *
- * Returns: 返回一个 #CdosNotificationDaemonSource 的实例。
- */
 CdosNotificationDaemonSource *
 cdos_notification_daemon_source_new (const gchar *name, guint pid, const gchar *sender)
 {

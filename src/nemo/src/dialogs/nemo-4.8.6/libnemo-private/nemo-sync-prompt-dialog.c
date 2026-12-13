@@ -11,7 +11,6 @@ static void
 sync_prompt_dialog_hide (GtkWidget *window,
                                              gpointer user_data)
 {
-    //隐藏窗口
     gtk_window_iconify (GTK_WINDOW (dialog));
 }
 
@@ -41,7 +40,6 @@ create_sync_prompt_dialog (const char *title_dialog_text,
     gtk_window_set_title (GTK_WINDOW (dialog), title_dialog_text);
 
     gtk_window_set_default_size (GTK_WINDOW (dialog), 500, 100);
-    //进度条
     progress_bar = gtk_progress_bar_new ();
     g_object_set_data (G_OBJECT (dialog), "sync-progress-bar", progress_bar);
     // text
@@ -123,7 +121,6 @@ show_sync_prompt_dialog ()
                                    "response",
                                    G_CALLBACK (sync_prompt_dialog_destroy), NULL);
 
-    //显示进度条增加过程
     gint i;
     if (dialog) {
         gdouble tmpid = 0.0;

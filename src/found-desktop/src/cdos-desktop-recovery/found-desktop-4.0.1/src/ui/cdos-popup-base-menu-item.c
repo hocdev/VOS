@@ -5,15 +5,6 @@
 #include "cdos-start.h"
 #include "cdos-marshal.h"
 
-/**
- * SECTION: cdos-popup-base-menu-item.c
- * @Title: CdosPopupBaseMenuItem
- * @short_description: CdosPopupBaseMenuItem的作用是为menu提供一个弹出菜单里的选项，
- * 这个控件必须放在Menu里。这个控件为我们提供了一个便于加入menu的item。
- *
- * CdosPopupBaseMenuItem 提供一个可以和menu配套使用的控件。其其实就是由box构成。
- */
-
 typedef struct  _CdosPopupBaseMenuItemPrivate
 {
     ClutterActor   *ornament;
@@ -546,27 +537,12 @@ cdos_popup_base_menu_item_class_init (CdosPopupBaseMenuItemClass *klass)
             G_TYPE_BOOLEAN);
 }
 
-/**
- * cdos_popup_base_menu_item_new：
- *
- * 新建一个 #CdosPopupBaseMenuItem 类的实例。
- *
- * Returns value: 返回一个 #CdosPopupBaseMenuItem 的实例。
- */
 CdosPopupBaseMenuItem *
 cdos_popup_base_menu_item_new (void)
 {
     return g_object_new (CDOS_TYPE_POPUP_BASE_MENU_ITEM, NULL);
 }
 
-/**
- * cdos_popup_base_menu_item_new_with_params:
- * @params: 初始化类需要的基本信息
- *
- * 新建一个 #CdosPopupBaseMenuItem 类的实例。
- *
- * Return value: 返回一个 #CdosPopupBaseMenuItem 的实例。
- */
 CdosPopupBaseMenuItem *
 cdos_popup_base_menu_item_new_with_params (PopupBaseMenuItemInit *paramso)
 {
@@ -579,12 +555,6 @@ cdos_popup_base_menu_item_new_with_params (PopupBaseMenuItemInit *paramso)
 
 }
 
-/**
- * cdos_popup_base_menu_item_set_params:
- * @item: 需要设置类的属性
- * @params: 设置类的基本信息
- *
- */
 void
 cdos_popup_base_menu_item_set_params (CdosPopupBaseMenuItem *item,
                                       PopupBaseMenuItemInit *params)
@@ -627,15 +597,6 @@ cdos_popup_base_menu_item_set_params (CdosPopupBaseMenuItem *item,
     }
 }
 
-/**
- * cdos_popup_base_menu_item_activate:
- * @item: A #CdosPopupBaseMenuItem
- * @event: 事件:
- * @keepMenu: ？？
- *
- * 使item处于activate状态
- *
- */
 void
 cdos_popup_base_menu_item_activate (CdosPopupBaseMenuItem *item,
                                     ClutterEvent          *event,
@@ -644,14 +605,6 @@ cdos_popup_base_menu_item_activate (CdosPopupBaseMenuItem *item,
     g_signal_emit (item, cdos_popup_base_menu_item_signals[ACTIVATE], 0, event, keep_menu);
 }
 
-/**
- * cdos_popup_base_menu_item_set_active:
- * @self: A #CdosPopupBaseMenuItem
- * @active: 设置activate状态
- *
- * 设置self的activate状态
- *
- */
 void
 cdos_popup_base_menu_item_set_active (CdosPopupBaseMenuItem *item,
                                       gboolean               active)
@@ -673,13 +626,6 @@ cdos_popup_base_menu_item_set_active (CdosPopupBaseMenuItem *item,
     }
 }
 
-/**
- * cdos_popup_base_menu_item_set_sensitive:
- * @item: A #CdosPopupBaseMenuItem
- * @sensitive: 是否是可以点击状态
- *
- * 设置self的是否是可以点击
- */
 void
 cdos_popup_base_menu_item_set_sensitive (CdosPopupBaseMenuItem *item,
                                          gboolean               sensitive)
@@ -703,12 +649,6 @@ cdos_popup_base_menu_item_set_sensitive (CdosPopupBaseMenuItem *item,
     g_signal_emit (item, cdos_popup_base_menu_item_signals[SENSITIVE_CHANGED], 0, sensitive);
 }
 
-/**
- * cdos_popup_base_menu_item_destroy:
- * @item: A #CdosPopupBaseMenuItem
- *
- * 销毁item
- */
 void
 cdos_popup_base_menu_item_destroy (CdosPopupBaseMenuItem *item)
 {
@@ -723,15 +663,6 @@ cdos_popup_base_menu_item_destroy (CdosPopupBaseMenuItem *item)
     clutter_actor_destroy (actor);
 }
 
-/**
- * cdos_popup_base_menu_item_add_actor:
- * @self: A #CdosPopupBaseMenuItem
- * @child: 需要添加的actor
- * @params: 添加的布局信息
- *
- * 往CdosPopupBaseMenuItem添加一个＃ClutterActor
- *
- */
 void
 cdos_popup_base_menu_item_add_actor (CdosPopupBaseMenuItem *item,
                                      ClutterActor          *child,
@@ -759,14 +690,6 @@ cdos_popup_base_menu_item_add_actor (CdosPopupBaseMenuItem *item,
     clutter_actor_set_x_align (child, align);
 }
 
-/**
- * cdos_popup_base_menu_item_set_ornament:
- * @item: A #CdosPopupBaseMenuItem
- * @show: 是否显示
- *
- * 是否显示item中的dot
- *
- */
 void
 cdos_popup_base_menu_item_set_ornament (CdosPopupBaseMenuItem *item,
                                         CdosOrnament           ornament)
@@ -815,14 +738,6 @@ cdos_popup_base_menu_item_set_ornament (CdosPopupBaseMenuItem *item,
     }
 }
 
-/**
- * cdos_popup_base_menu_item_get_active:
- * @item: A #CdosPopupBaseMenuItem
- *
- * 获取item的activate属性
- *
- * Return value： A #gboolean
- */
 gboolean
 cdos_popup_base_menu_item_get_active (CdosPopupBaseMenuItem *item)
 {
@@ -833,14 +748,6 @@ cdos_popup_base_menu_item_get_active (CdosPopupBaseMenuItem *item)
     return priv->active;
 }
 
-/**
- * cdos_popup_base_menu_item_set_activatable:
- * @item: A #CdosPopupBaseMenuItem
- * @activatable: 是否activatable
- *
- * 设置的activatable
- *
- */
 void
 cdos_popup_base_menu_item_set_activatable (CdosPopupBaseMenuItem *item,
                                            gboolean      activatable)
@@ -853,14 +760,6 @@ cdos_popup_base_menu_item_set_activatable (CdosPopupBaseMenuItem *item,
     cdos_popup_base_menu_item_set_sensitive (item, priv->activatable && priv->sensitive);
 }
 
-/**
- * cdos_popup_base_menu_item_get_init_params:
- * @params: A #PopupBaseMenuItemInit
- *
- * 当我们创建一个PopupBaseMenuItem的控件时需要的默认参数，可以更改
- *
- * Return value： A#PopupBaseMenuItemInit
- */
 PopupBaseMenuItemInit *
 cdos_popup_base_menu_item_get_init_params (PopupBaseMenuItemInit *params)
 {
@@ -876,14 +775,6 @@ cdos_popup_base_menu_item_get_init_params (PopupBaseMenuItemInit *params)
     return params;
 }
 
-/**
- * cdos_popup_base_menu_item_get_actor_child:
- * @child: A #ActorChild
- *
- * 当我们添加一个控件需要的必备参数
- *
- * Return value: a #ActorChild
- */
 ActorChild *
 cdos_popup_base_menu_item_get_actor_child (ActorChild *child)
 {
@@ -896,14 +787,6 @@ cdos_popup_base_menu_item_get_actor_child (ActorChild *child)
     return child;
 }
 
-/**
- * cdos_popup_base_menu_item_set_keep_menu:
- * @item: A #CdosPopupBaseMenuItem
- * @keep_menu: #gboolean
- *
- * 设置item的keep_menu属性
- *
- */
 void
 cdos_popup_base_menu_item_set_keep_menu (CdosPopupBaseMenuItem *item,
                                          gboolean               keep_menu)
@@ -914,14 +797,6 @@ cdos_popup_base_menu_item_set_keep_menu (CdosPopupBaseMenuItem *item,
     priv->keep_menu = keep_menu;
 }
 
-/**
- * cdos_popup_base_menu_item_get_keep_menu:
- * @item: A #CdosPopupBaseMenuItem
- *
- * 获取self的keep_menu成员
- *
- * Returns: ＃gboolean
- */
 gboolean
 cdos_popup_base_menu_item_get_keep_menu (CdosPopupBaseMenuItem *item)
 {

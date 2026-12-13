@@ -197,25 +197,12 @@ _cdos_base_wm_switch_workspace (CdosBaseWM *wm, gint from, gint to, MetaMotionDi
     g_signal_emit (wm, cdos_base_wm_signals[SWITCH_WORKSPACE], 0, from, to, direction);
 }
 
-/**
- * cdos_base_wm_completed_switch_workspace:
- * @wm: CdosBaseWM对象
- *
- * 当完成交换工作区后调用该插件
- **/
 void
 cdos_base_wm_completed_switch_workspace (CdosBaseWM *wm)
 {
     meta_plugin_switch_workspace_completed (wm->plugin);
 }
 
-/**
- * cdos_base_wm_completed_minimize:
- * @wm: CdosBaseWM对象
- * @actor: MetaWindowActor对象
- *
- * 当实现窗口最小化功能后调用该插件
- **/
 void
 cdos_base_wm_completed_minimize (CdosBaseWM *wm, MetaWindowActor *actor)
 {
@@ -234,14 +221,6 @@ cdos_base_wm_completed_size_change (CdosBaseWM *wm, MetaWindowActor *actor)
     meta_plugin_size_change_completed (wm->plugin, actor);
 }
 
-/**
- * cdos_base_wm_completed_tile:
- * @wm: CdosBaseWM对象
- * @actor: MetaWindowActor对象
- *
- * 当实现窗口标题功能后调用该插件
- **/
-
 /*
 void
 cdos_base_wm_completed_tile  (CdosBaseWM         *wm,
@@ -251,26 +230,12 @@ cdos_base_wm_completed_tile  (CdosBaseWM         *wm,
 }
 */
 
-/**
- * cdos_base_wm_completed_map:
- * @wm: CdosBaseWM对象
- * @actor: MetaWindowActor对象
- *
- * 当完成窗口影射功能后调用该插件
- **/
 void
 cdos_base_wm_completed_map (CdosBaseWM *wm, MetaWindowActor *actor)
 {
     meta_plugin_map_completed (wm->plugin, actor);
 }
 
-/**
- * cdos_base_wm_completed_destroy:
- * @wm: CdosBaseWM对象
- * @actor: MetaWindowActor对象
- *
- * 当完成窗口释放对象后调用该插件
- **/
 void
 cdos_base_wm_completed_destroy (CdosBaseWM *wm, MetaWindowActor *actor)
 {
@@ -384,14 +349,6 @@ cdos_base_wm_get_plugin (CdosBaseWM *wm)
     return wm->plugin;
 }
 
-/**
- * cdos_base_wm_new:
- * @plugin: MetaPlugin对象
- *
- * 创建新的窗口管理接口
- *
- * Return value: 新的窗口管理接口
- **/
 CdosBaseWM *
 cdos_base_wm_new (MetaPlugin *plugin)
 {

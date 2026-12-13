@@ -124,8 +124,6 @@ cdos_extension_set_uuid (CdosExtension *extension, const gchar *uuid)
     }
 }
 
-// 这里根据applet的uuid去设置module, 决定创建具体的applet类型（cdos_extension_module_main创建具体的applet）
-// 后面可能将直接取消module, 用uuid代替其起到的作用
 /* Cinnamon applets have a uuid property; this key applet which should be loaded.*/
 static void
 cdos_extension_set_module_by_uuid (CdosExtension *extension, const gchar *uuid)
@@ -215,14 +213,6 @@ cdos_extension_init_private (void)
   init_flag = TRUE;
 }
 
-/**
- * cdos_extension_new:
- * @dir: GFile * dir
- *
- * 新建一个 #CdosExtension 类的实例。
- *
- * Returns: 返回一个 #CdosExtension 的实例。
- */
 CdosExtension *
 cdos_extension_new (const gchar *uuid)
 {
@@ -253,14 +243,6 @@ cdos_extension_new (const gchar *uuid)
   return NULL;
 }
 
-/**
- * cdos_extension_load_extension:
- * @uuid: gchar * uuid
- *
- * load extension by uuid
- *
- * Returns: 返回一个 #CdosExtension 的实例。
- */
 CdosExtension *
 cdos_extension_load_extension (const gchar *uuid)
 {

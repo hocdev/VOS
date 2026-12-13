@@ -1,15 +1,6 @@
 #include "cdos-doc-manager.h"
 #include "cdos-doc-system.h"
 
-/**
- * SECTION: cdos-doc-manager
- * @Title: CdosDocManager
- * @short_description: DocManager围绕着DocSystem，主要用于公开DocInfo对象
- * @include: cdos-doc-manager.h
- *
- * CdosDocManager 用来管理文档信息对象
- */
-
 struct _CdosDocManagerPrivate
 {
     CdosDocSystem *doc_system;
@@ -131,15 +122,6 @@ cdos_doc_manager_reload (CdosDocSystem *doc, CdosDocManager *manager)
     g_signal_emit_by_name (manager, "changed");
 }
 
-/**
- * cdos_doc_manager_get_time_stamp_ordered_infos
- * @manager: #CdosDocManager对象
- *
- * 获取以时间戳为顺序的文档信息
- *
- * Returns: GPtrArray信息数组
- */
-
 GList *
 cdos_doc_manager_get_time_stamp_ordered_infos (CdosDocManager *manager)
 {
@@ -147,31 +129,12 @@ cdos_doc_manager_get_time_stamp_ordered_infos (CdosDocManager *manager)
     return manager->priv->infos_by_timestamp;
 }
 
-/**
- * cdos_doc_manager_get_infos_by_uri
- * @manager: #CdosDocManager对象
- *
- * 获取#CdosDocManager的私有属性infos_by_uri
- *
- * Returns: 以哈希表的形式返回infos_by_uri
- */
-
 GHashTable *
 cdos_doc_manager_get_infos_by_uri (CdosDocManager *manager)
 {
     g_return_val_if_fail (CDOS_IS_DOC_MANAGER (manager), NULL);
     return manager->priv->infos_by_uri;
 }
-
-/**
- * cdos_doc_manager_lookup_by_uri
- * @manager: #CdosDocManager对象
- * @uri: 需要查找的uri
- *
- * 根据uri查找对应的#CdosDocInfo
- *
- * Returns: 查找到的文档信息对象
- */
 
 CdosDocInfo *
 cdos_doc_manager_lookup_by_uri (CdosDocManager *manager, const gchar *uri)
@@ -181,14 +144,6 @@ cdos_doc_manager_lookup_by_uri (CdosDocManager *manager, const gchar *uri)
 
     return g_hash_table_lookup (manager->priv->infos_by_uri, uri);
 }
-
-/**
- * cdos_doc_manager_get_default
- *
- * 获取#CdosDocManager对象
- *
- * Returns: #CdosDocManager对象
- */
 
 CdosDocManager *
 cdos_doc_manager_get_default (void)

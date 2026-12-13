@@ -1,13 +1,4 @@
 #include <glib/gi18n.h>
-/**
- * SECTION:applet-calendar-item
- * @short_description: 日历项显示
- *
- * 当选项为月份时，点击显示该月份的天数；
- * 当选项为年时，显示该年的12个月份；
- * 当选项为年的区间时，显示该区间的年份。
- *
- */
 #include "common.h"
 #include "applet-calendar-item.h"
 
@@ -234,12 +225,6 @@ applet_calendar_item_new_with_label_day_and_lunar (const gchar *text,
     return item;
 }
 
-/**
- * applet_calendar_item_get_option:
- * @item: AppletCalendarItem对象
- *
- * Return value:返回当前item的用途，值为枚举值（无效/年/月/日）的一项。
- */
 CalendarItemOption
 applet_calendar_item_get_option (AppletCalendarItem *item)
 {
@@ -247,12 +232,6 @@ applet_calendar_item_get_option (AppletCalendarItem *item)
     return priv->option;
 }
 
-/**
- * applet_calendar_item_get_item_data:
- * @item: AppletCalendarItem对象
- *
- * Return value:当前的年份、月份或者是日期。
- */
 int
 applet_calendar_item_get_item_data (AppletCalendarItem *item)
 {

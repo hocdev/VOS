@@ -340,7 +340,6 @@ nemo_directory_get_internal (GFile *location, gboolean create)
 	directory = g_hash_table_lookup (directories,
 					 location);
 
-	//确保打开/home时，directory->details->location能够更新成location
 	uri = g_file_get_uri (location);
 	is_home = g_strcmp0 (uri, "file:///home") == 0;
 	g_free (uri);
@@ -386,7 +385,6 @@ nemo_directory_get_existing (GFile *location)
 
 	return nemo_directory_get_internal (location, FALSE);
 }
-
 
 NemoDirectory *
 nemo_directory_get_by_uri (const char *uri)
@@ -995,7 +993,6 @@ nemo_directory_notify_files_added (GList *files)
 			 * monitored, but the corresponding file is,
 			 * we must invalidate it's item count.
 			 */
-
 
 			file = NULL;
 			parent = g_file_get_parent (location);
@@ -1676,7 +1673,6 @@ nemo_directory_match_pattern (NemoDirectory *directory, const char *pattern)
 {
 	GList *files, *l, *ret;
 	GPatternSpec *spec;
-
 
 	ret = NULL;
 	spec = g_pattern_spec_new (pattern);

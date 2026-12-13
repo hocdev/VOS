@@ -1,10 +1,3 @@
-/*
- * Author:
- *   leit <leitong@cpu-os.ac.cn>
- *
- * Created:
- *   2017年11月28日 10时38分15秒
- */
 #ifndef __CDOS_DRAG_DROP_H__
 #define __CDOS_DRAG_DROP_H__
 

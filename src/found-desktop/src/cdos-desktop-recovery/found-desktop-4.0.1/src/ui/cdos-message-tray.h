@@ -42,7 +42,7 @@ struct _CdosMessageTray
 	gulong notification_expanded_id;
 	gboolean notification_removed;
 
-	GList *sources;  //包含CdosSource的list
+	GList *sources;
     gfloat x;
 
 	gboolean notifications_enabled;

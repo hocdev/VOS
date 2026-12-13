@@ -468,7 +468,6 @@ applet_icon_label_button_show (AppletIconLabelButton *self, gboolean animate)
     g_return_if_fail (APPLET_IS_ICON_LABEL_BUTTON (self));
 
     clutter_actor_show (CLUTTER_ACTOR (self));
-    // notice:此处需要添加tweener动画；
 }
 
 void
@@ -477,7 +476,6 @@ applet_icon_label_button_hide (AppletIconLabelButton *self, gboolean animate)
     g_return_if_fail (APPLET_IS_ICON_LABEL_BUTTON (self));
     // AppletIconLabelButtonPrivate *priv = self->priv;
     clutter_actor_hide (CLUTTER_ACTOR (self));
-    // notice:此处需要添加tweener动画；
 }
 
 void

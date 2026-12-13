@@ -391,7 +391,6 @@ update_language (CcRegionPanel *self,
         } else {
                 if (g_strcmp0 (language, self->language) == 0)
                         return;
-                // 同步将 language 写进 gsettings 中
                 g_settings_set_string (self->locale_settings2, KEY_LANGUAGE, language);
                 act_user_set_language (self->user, language);
                 if (self->login_auto_apply)

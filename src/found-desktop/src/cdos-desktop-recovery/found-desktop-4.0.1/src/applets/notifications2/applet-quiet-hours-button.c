@@ -12,8 +12,6 @@
 #include "applet-notifications2.h"
 #include "config.h"
 
-/*免打扰按钮*/
-
 struct _AppletQuietHoursButtonPrivate
 {
     GSettings *settings;

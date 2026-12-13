@@ -23,7 +23,7 @@ struct _CdosScalePrivate
     gfloat trough_width;
     ClutterColor trough_normal_color;
     ClutterColor trough_active_color;
-    ClutterColor trough_fill_color; //表示音乐播放器下载缓冲进度等
+    ClutterColor trough_fill_color;
 
     gboolean dragging;
     ClutterInputDevice *device;

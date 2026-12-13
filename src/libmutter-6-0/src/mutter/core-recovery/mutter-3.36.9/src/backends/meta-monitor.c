@@ -1656,11 +1656,6 @@ calculate_scale (MetaMonitor                *monitor,
       dpi_x = (double) resolution_width / (width_mm / 25.4);
       dpi_y = (double) resolution_height / (height_mm / 25.4);
 
-      /*
-       * We don't completely trust these values so both must be high, and never
-       * pick higher ratio than 2 automatically.
-       * 27寸4k分辨率DPI约为160
-       */
       if (dpi_x > HIDPI_LIMIT && dpi_y > HIDPI_LIMIT)
       {
         MetaBackend *backend = meta_get_backend ();

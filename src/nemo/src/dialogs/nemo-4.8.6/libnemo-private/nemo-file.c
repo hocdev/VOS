@@ -314,7 +314,6 @@ foreach_metadata_free (gpointer  key,
 	return TRUE;
 }
 
-
 static void
 metadata_hash_free (GHashTable *hash)
 {
@@ -1200,7 +1199,6 @@ nemo_file_is_media_check_automatic (NemoFile *file)
 	return ret;
 }
 
-
 gboolean
 nemo_file_can_stop (NemoFile *file)
 {
@@ -1832,7 +1830,6 @@ rename_get_info_callback (GObject *source_object,
 		g_error_free (error);
 	}
 
-	//重命名操作完成后，同步文件缓存
 	if (uri_has_media) {
 		sync_and_show_dialog ();
 	}
@@ -1912,26 +1909,21 @@ get_strlen_utf8(const char* str)
 	while ((sptr - str) < len && *sptr) {
 		unsigned char ch = (unsigned char)(*sptr);
 
-		// [0, 0xc0) 表示这个字符仅由1个字节构成
 		if (ch < 0x80) {
 			sptr++;	// ascii
 			ret++;
 		} else if (ch < 0xc0) {
 			sptr++;	// invalid char
 		}
-		// [0xc0, 0xe0) 表示这个字符由2个字节构成
 		else if (ch < 0xe0) {
 			sptr += 2;
 			ret++;
 		}
-		// [0xe0, 0xf0) 表示这个字符由3个字节构成
 		else if (ch < 0xf0) {
 			sptr += 3;
 			ret++;
 		}
-		// [0xf0, 0xff) 表示这个字符由4个字节构成
 		else {
-			// 统一4个字节，没有超过4字节的中文
 			sptr += 4;
 			ret++;
 		}
@@ -1963,7 +1955,6 @@ nemo_file_rename (NemoFile *file,
 	is_renameable_desktop_file =
 		is_desktop_file (file) && can_rename_desktop_file (file);
 
-	//文件名中不能出现\ / : * ? " < > |
 	if (strstr (new_name, "/") != NULL || 
 	    strstr (new_name, "\\") != NULL || 
 	    strstr (new_name, ":") != NULL || 
@@ -1980,14 +1971,12 @@ nemo_file_rename (NemoFile *file,
 		return;
 	}
 
-	//文件名不能全是空格
 	if (is_all_whitespace_in_name (new_name)) {
 		(* callback) (file, NULL, NULL, callback_data);
 		return;
 	}
 
 	name_length = get_strlen_utf8 (new_name);
-	// 文件名长度不能超过224
 	if (name_length > 224) {
 		error = g_error_new (G_IO_ERROR, G_IO_ERROR_INVALID_ARGUMENT,
 				     _("The number of characters in the file name (including suffix) cannot exceed 224"));
@@ -2333,7 +2322,6 @@ update_links_if_target (NemoFile *target_file)
 	}
 	nemo_file_list_free (link_files);
 }
-
 
 static guint64 cached_thumbnail_limit;
 int cached_thumbnail_size;
@@ -3417,19 +3405,16 @@ nemo_file_compare_for_sort_internal (NemoFile *file_1,
     const char *name_1, *name_2;
     gchar volume_symbol1, volume_symbol2;
 
-    //如果文件名称中含有盘符，按照盘符顺序排列
     name_1 = nemo_file_peek_display_name (file_1);
     name_2 = nemo_file_peek_display_name (file_2);
     volume_symbol1 = nemo_get_volume_symbol (name_1);
     volume_symbol2 = nemo_get_volume_symbol (name_2);
 
     if (volume_symbol1 && volume_symbol2) {
-        //盘符小的排在前面
         if (volume_symbol1 < volume_symbol2) {
             return -1;
         }
 
-        //盘符大的排在后面
         if (volume_symbol1 > volume_symbol2) {
             return +1;
         }
@@ -3683,7 +3668,6 @@ nemo_file_compare_for_sort_by_attribute     (NemoFile                   *file_1,
 							      reversed);
 }
 
-
 /**
  * nemo_file_compare_name:
  * @file: A file object
@@ -3705,7 +3689,6 @@ nemo_file_compare_display_name (NemoFile *file,
 	result = g_utf8_collate (name, pattern);
 	return result;
 }
-
 
 gboolean
 nemo_file_is_backup_file (NemoFile *file)
@@ -4166,7 +4149,6 @@ nemo_file_set_time_metadata (NemoFile *file,
 	nemo_file_set_metadata (file, key, NULL, metadata);
 }
 
-
 void
 nemo_file_set_boolean_metadata (NemoFile *file,
 				    const char   *key,
@@ -4348,7 +4330,6 @@ nemo_file_has_activation_uri (NemoFile *file)
 	return file->details->activation_uri != NULL;
 }
 
-
 /* Return the uri associated with the passed-in file, which may not be
  * the actual uri if the file is an desktop file or a nemo
  * xml link file.
@@ -4376,7 +4357,6 @@ nemo_file_get_activation_location (NemoFile *file)
 
 	return nemo_file_get_location (file);
 }
-
 
 char *
 nemo_file_get_drop_target_uri (NemoFile *file)
@@ -4775,7 +4755,6 @@ nemo_file_get_gicon (NemoFile *file,
 
 	return g_themed_icon_new ("text-x-generic");
 }
-
 
 static const gchar *
 get_symbolic_icon_name_for_file (NemoFile *file)
@@ -5582,7 +5561,6 @@ nemo_file_recompute_deep_counts (NemoFile *file)
 	}
 }
 
-
 /**
  * nemo_file_get_directory_item_mime_types
  *
@@ -5617,7 +5595,6 @@ nemo_file_can_get_size (NemoFile *file)
 	return file->details->size == -1;
 }
 
-
 /**
  * nemo_file_get_size
  *
@@ -5648,7 +5625,6 @@ nemo_file_get_ctime (NemoFile *file)
 	return file->details->ctime;
 }
 
-
 static void
 set_attributes_get_info_callback (GObject *source_object,
 				  GAsyncResult *res,
@@ -5673,7 +5649,6 @@ set_attributes_get_info_callback (GObject *source_object,
 		g_error_free (error);
 	}
 }
-
 
 static void
 set_attributes_callback (GObject *source_object,
@@ -5726,7 +5701,6 @@ nemo_file_set_attributes (NemoFile *file,
 				     op);
 	g_object_unref (location);
 }
-
 
 /**
  * nemo_file_can_get_permissions:
@@ -5872,7 +5846,6 @@ nemo_file_can_get_selinux_context (NemoFile *file)
 	return file->details->selinux_context != NULL;
 }
 
-
 /**
  * nemo_file_get_selinux_context:
  *
@@ -5946,7 +5919,6 @@ get_real_name (const char *name, const char *gecos)
 			(part_before_comma, "&", capitalized_login_name);
 		g_free (part_before_comma);
 	}
-
 
 	if (g_strcmp0 (real_name, NULL) == 0
 	    || g_strcmp0 (name, real_name) == 0
@@ -6295,7 +6267,6 @@ nemo_get_group_names_for_user (void)
 	struct group *group;
 	int count, i;
 	gid_t gid_list[NGROUPS_MAX + 1];
-
 
 	list = NULL;
 
@@ -6658,7 +6629,6 @@ nemo_file_get_size_as_string_with_real_size (NemoFile *file)
 	return g_format_size_full (file->details->size, prefix);
 }
 
-
 static char *
 nemo_file_get_deep_count_as_string_internal (NemoFile *file,
 						 gboolean report_size,
@@ -6977,7 +6947,6 @@ nemo_file_get_string_attribute (NemoFile *file, const char *attribute_name)
 {
 	return nemo_file_get_string_attribute_q (file, g_quark_from_string (attribute_name));
 }
-
 
 /**
  * nemo_file_get_string_attribute_with_default:
@@ -7318,7 +7287,6 @@ nemo_file_is_launchable (NemoFile *file)
 		nemo_file_is_executable (file) &&
 		!nemo_file_is_directory (file);
 }
-
 
 /**
  * nemo_file_get_emblem_icons
@@ -7877,7 +7845,6 @@ nemo_file_is_archive (NemoFile *file)
 
     return FALSE;
 }
-
 
 /**
  * nemo_file_is_in_trash
@@ -8666,7 +8633,6 @@ nemo_file_set_has_open_window (NemoFile *file,
 	}
 }
 
-
 gboolean
 nemo_file_is_thumbnailing (NemoFile *file)
 {
@@ -8732,7 +8698,6 @@ nemo_file_invalidate_all_attributes (NemoFile *file)
 	all_attributes = nemo_file_get_all_attributes ();
 	nemo_file_invalidate_attributes (file, all_attributes);
 }
-
 
 /**
  * nemo_file_dump
@@ -9047,7 +9012,6 @@ nemo_file_list_call_when_ready (GList *file_list,
 	if (handle) {
 		*handle = (NemoFileListHandle *) data;
 	}
-
 
 	l = file_list;
 	while (l != NULL) {
@@ -9407,7 +9371,6 @@ nemo_self_check_file (void)
 	nemo_file_list_free (list);
 
         EEL_CHECK_INTEGER_RESULT (nemo_directory_number_outstanding (), 0);
-
 
         /* name checks */
 	file_1 = nemo_file_get_by_uri ("file:///home/");

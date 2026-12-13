@@ -71,27 +71,12 @@ cdos_switchs_init (CdosSwitchs *self)
     clutter_actor_set_reactive (CLUTTER_ACTOR (self), TRUE);
 }
 
-/**
- * cdos_switchs_new:
- *
- * 新建一个 #CdosSwitchs 类的实例。
- *
- * Returns: 返回一个 #GObject 的实例。
- */
 CdosSwitchs *
 cdos_switchs_new (gboolean state)
 {
     return g_object_new (CDOS_TYPE_SWITCHS, "state", state, NULL);
 }
 
-/**
- * cdos_switchs_set_toggle_state:
- * @m_switch: A #CdosSwitchs
- * @state: switch的状态
- *
- * 设置switch的切换状态
- *
- */
 void
 cdos_switchs_set_toggle_state (CdosSwitchs *self, gboolean state)
 {
@@ -111,13 +96,6 @@ cdos_switchs_set_toggle_state (CdosSwitchs *self, gboolean state)
     self->state = state;
 }
 
-/**
- * cdos_switchs_toggle:
- * @m_switch: A #CdosSwitchs
- *
- * 切换switch的状态
- *
- */
 void
 cdos_switchs_toggle (CdosSwitchs *m_switch)
 {
@@ -125,14 +103,6 @@ cdos_switchs_toggle (CdosSwitchs *m_switch)
     cdos_switchs_set_toggle_state (m_switch, !m_switch->state);
 }
 
-/**
- * cdos_switchs_set_state:
- * @m_switch: A #CdosSwitchs
- * @state: switch的状态
- *
- * 设置switch的状态
- *
- */
 void
 cdos_switchs_set_state (CdosSwitchs *m_switch, gboolean state)
 {
@@ -140,14 +110,6 @@ cdos_switchs_set_state (CdosSwitchs *m_switch, gboolean state)
     cdos_switchs_toggle (m_switch);
 }
 
-/**
- * cdos_switchs_get_state:
- * @m_switch: A #CdosSwitchs
- *
- * 获取switch的state
- *
- * Returns: A #gboolean
- */
 gboolean
 cdos_switchs_get_state (CdosSwitchs *m_switch)
 {

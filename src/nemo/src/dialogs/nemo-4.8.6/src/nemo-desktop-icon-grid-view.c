@@ -157,7 +157,6 @@ update_margins (NemoDesktopIconGridView *icon_view)
     nemo_icon_container_set_margins (icon_container, l, r, t, b);
 }
 
-
 static GdkFilterReturn
 gdk_filter_func (GdkXEvent *gdk_xevent,
                  GdkEvent  *event,
@@ -282,7 +281,6 @@ nemo_desktop_icon_grid_view_file_changed (NemoView *view, NemoFile *file, NemoDi
     g_return_if_fail (view != NULL);
     icon_view = NEMO_ICON_VIEW (view);
 
-
     if (!should_show_file_on_current_monitor (view, file)) {
         nemo_desktop_icon_grid_view_remove_file (view, file, directory);
     } else {
@@ -382,17 +380,14 @@ nemo_desktop_icon_grid_view_scroll_to_next_level (NemoDesktopIconGridView *view,
     if (is_scroll_up) {
         switch (zoom_level)
         {
-            //大图标
             case NEMO_ZOOM_LEVEL_LARGEST:
                 next_zoom_level = NEMO_ZOOM_LEVEL_LARGEST;
                 break;
             
-            //中等图标
             case NEMO_ZOOM_LEVEL_STANDARD:
                 next_zoom_level = NEMO_ZOOM_LEVEL_LARGEST;
                 break;
             
-            //小图标
             case NEMO_ZOOM_LEVEL_SMALL:
                 next_zoom_level = NEMO_ZOOM_LEVEL_STANDARD;
                 break;
@@ -405,17 +400,14 @@ nemo_desktop_icon_grid_view_scroll_to_next_level (NemoDesktopIconGridView *view,
     else {
         switch (zoom_level)
         {
-            //大图标
             case NEMO_ZOOM_LEVEL_LARGEST:
                 next_zoom_level = NEMO_ZOOM_LEVEL_STANDARD;
                 break;
             
-            //中等图标
             case NEMO_ZOOM_LEVEL_STANDARD:
                 next_zoom_level = NEMO_ZOOM_LEVEL_SMALL;
                 break;
             
-            //小图标
             case NEMO_ZOOM_LEVEL_SMALL:
                 next_zoom_level = NEMO_ZOOM_LEVEL_SMALL;
                 break;
@@ -577,7 +569,6 @@ nemo_desktop_icon_grid_view_handle_middle_click (NemoIconContainer *icon_contain
 	if (pointer != NULL) {
 		gdk_device_ungrab (pointer, GDK_CURRENT_TIME);
 	}
-
 
 	if (keyboard != NULL) {
 		gdk_device_ungrab (keyboard, GDK_CURRENT_TIME);
@@ -778,7 +769,6 @@ check_app_removed (char * app_id)
     GHashTable *table;
     GMenuTreeDirectory *root;
     GError *error = NULL;
-
 
     apps_tree = gmenu_tree_new ("cdos-applications.menu", GMENU_TREE_FLAGS_INCLUDE_NODISPLAY);
     table = g_hash_table_new_full (g_str_hash, g_str_equal,
@@ -1234,7 +1224,6 @@ update_view_menu (NemoDesktopIconGridView *desktop_view)
     ui_manager = nemo_view_get_ui_manager (NEMO_VIEW (desktop_view));
 
     if (desktop_view->details->desktop_merge_id) {
-        /* 大图标 */
         gtk_ui_manager_add_ui (ui_manager, 
                                desktop_view->details->desktop_merge_id, 
                                NEMO_DESKTOP_ICON_GRID_VIEW_POPUP_PATH_BACKGROUND_VIEW_PLACEHOLDER, 
@@ -1245,7 +1234,6 @@ update_view_menu (NemoDesktopIconGridView *desktop_view)
         action = gtk_action_group_get_action (desktop_view->details->desktop_action_group, "Desktop Largest");
         gtk_action_set_label (action, _("Big Icons"));
 
-        /* 中等图标 */
         gtk_ui_manager_add_ui (ui_manager, 
                                desktop_view->details->desktop_merge_id, 
                                NEMO_DESKTOP_ICON_GRID_VIEW_POPUP_PATH_BACKGROUND_VIEW_PLACEHOLDER, 
@@ -1256,7 +1244,6 @@ update_view_menu (NemoDesktopIconGridView *desktop_view)
         action = gtk_action_group_get_action (desktop_view->details->desktop_action_group, "Desktop Normal");
         gtk_action_set_label (action, _("Medium Icons"));
 
-        /* 小图标 */
         gtk_ui_manager_add_ui (ui_manager, 
                                desktop_view->details->desktop_merge_id, 
                                NEMO_DESKTOP_ICON_GRID_VIEW_POPUP_PATH_BACKGROUND_VIEW_PLACEHOLDER, 
@@ -1267,7 +1254,6 @@ update_view_menu (NemoDesktopIconGridView *desktop_view)
         action = gtk_action_group_get_action (desktop_view->details->desktop_action_group, "Desktop Small");
         gtk_action_set_label (action, _("Small Icons"));
 
-        /* 分隔线 */
         gtk_ui_manager_add_ui (ui_manager, 
                                desktop_view->details->desktop_merge_id, 
                                NEMO_DESKTOP_ICON_GRID_VIEW_POPUP_PATH_BACKGROUND_VIEW_PLACEHOLDER, 
@@ -1276,7 +1262,6 @@ update_view_menu (NemoDesktopIconGridView *desktop_view)
                                GTK_UI_MANAGER_SEPARATOR, 
                                FALSE);
 
-        /* 自动排列图标 */
         gtk_ui_manager_add_ui (ui_manager, 
                                desktop_view->details->desktop_merge_id, 
                                NEMO_DESKTOP_ICON_GRID_VIEW_POPUP_PATH_BACKGROUND_VIEW_PLACEHOLDER, 

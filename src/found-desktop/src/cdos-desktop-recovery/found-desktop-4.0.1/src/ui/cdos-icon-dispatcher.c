@@ -4,15 +4,6 @@
 #include "cdos-tray-manager.h"
 #include "cdos-ui-plugin.h"
 
-/**
- * SECTION:cdos-icon-dispatcher
- * @Title: CdosIconDispatcher
- * @Short_description: 监听 CdosTrayManager 的添加移除信号
- * @image:enenen.png
- *
- * CdosIconDispatcher 负责信号的转发，用于面板右下角第三方应用的图标显示
- * 在信号转发之前，它会将这些小应用按角色分类
- */
 G_DEFINE_TYPE (CdosIconDispatcher, cdos_icon_dispatcher, G_TYPE_OBJECT);
 
 enum
@@ -48,13 +39,6 @@ cdos_icon_dispatcher_class_init (CdosIconDispatcherClass *klass)
 
     gobject_class->dispose = cdos_icon_dispatcher_dispose;
 
-    /**
-        * CdosIconDispatcher::status-icon-added:
-        * @actor: 发出这个信号的对象
-        *
-        * 当 CdosTrayManager 对象发出 tray-icon-added 信号之后，
-        * @actor 监听到这个信号，转发出 ::status-icon-added 信号
-        */
     cdos_icon_dispatcher_signals[STATUS_ICON_ADDED] =
         g_signal_new ("status-icon-added",
                       G_TYPE_FROM_CLASS (klass),
@@ -138,10 +122,6 @@ cdos_icon_dispatcher_init (CdosIconDispatcher *self)
     self->traymanager = traymanager;
     g_signal_connect (self->traymanager, "tray-icon-added", G_CALLBACK (on_tray_icon_added), self);
     g_signal_connect (self->traymanager, "tray-icon-removed", G_CALLBACK (on_tray_icon_removed), self);
-    /*
-     * 系统里面已经没有indicator-application-service了。而且执行该命令比较
-     * 耗时，注释掉
-     */
     //cdos_util_killall ("indicator-application-service");
 }
 static const gchar *
@@ -189,13 +169,6 @@ find_role (const gchar *wm_class)
         return NULL;
     }
 }
-/*
- * dispatcher 这个对象监听 traymanager 的 tray-icon -added 信号
- * 根据收到的 icon 获取 wm_class
- * 取到对应的 role 之后，发出 status-icon-added 信号
- * systray 这个manager 会监听这个信号并作出处理
- * dispatcher 只做信号的统一转发
- */
 static void
 on_tray_icon_added (CdosTrayManager *traymanager, ClutterActor *icon, gpointer user_data)
 {
@@ -236,15 +209,6 @@ on_tray_icon_removed (CdosTrayManager *traymanager, ClutterActor *icon, gpointer
     g_signal_emit (dispatcher, cdos_icon_dispatcher_signals[STATUS_ICON_REMOVED], 0, trayIcon);
 }
 
-/**
- * cdos_icon_dispatcher_start:
- * @self: 参数一， #CdosIconDispatcher 对象
- * @panel: 参数二， #CdosPanel 对象
- *
- * 主程序中调用，初始化并开始监听第三方程序的信号并转发信号。
- *
- * Returns: 空.
- */
 void
 cdos_icon_dispatcher_start (CdosIconDispatcher *self, CdosPanel *panel)
 {
@@ -256,14 +220,6 @@ cdos_icon_dispatcher_start (CdosIconDispatcher *self, CdosPanel *panel)
     }
 }
 
-/**
- * cdos_icon_dispatcher_redisplay:
- * @dispatcher: #CdosIconDispatcher 对象
- *
- * 刷新面板上第三方小应用程序的显示
- *
- * Returns: 空
- */
 void
 cdos_icon_dispatcher_redisplay (CdosIconDispatcher *dispatcher)
 {
@@ -273,19 +229,6 @@ cdos_icon_dispatcher_redisplay (CdosIconDispatcher *dispatcher)
     g_signal_emit_by_name (dispatcher, "after-redisplay");
 }
 
-/**
- * cdos_icon_dispatcher_new:
- * @traymanager: 传递给 CdosIconDispatcher 的参数，#CdosTrayManager 类型对象
- *
- * 新建对象 #CdosIconDispatcher.
- * dispatcher 这个对象监听 traymanager 的 tray-icon -added 信号
- * 根据收到的 icon 获取 wm_class
- * 取到对应的 role 之后，发出 status-icon-added 信号
- * systray 这个manager 会监听这个信号并作出处理
- * dispatcher 只做信号的统一转发
- *
- * Return value:  #CdosIconDispatcher 对象.
- */
 CdosIconDispatcher *
 cdos_icon_dispatcher_new (void)
 {
@@ -295,7 +238,6 @@ cdos_icon_dispatcher_new (void)
     cdos_icon_dispatcher_start (icond, panel);
     return icond;
 }
-
 
 CdosIconDispatcher *
 cdos_icon_dispatcher_get (void)

@@ -1,15 +1,3 @@
-/**
- * SECTION: cdos-applet
- * @short_description: 小应用开发的抽象基类
- * @title: CdosApplet
- * @include: cdos-applet.h
- *
- * #CdosApplet为小应用开发提供抽象基类,该基类对存储了小应用的基本信息以及提供了对停泊元素(如#CdosPanel)方面的相关操作。
- *
- * #CdosApplet只能被继承后使用，不推荐实例化后使用。
- *
- *
- */
 #include <math.h>
 
 #include <gio/gio.h>
@@ -22,7 +10,6 @@
 #include "cdos-popup.h"
 #include "cdos-panel-item-tooltip.h"
 #include "cdos-applet-manager.h"
-
 
 struct _CdosAppletPrivate
 {
@@ -223,13 +210,6 @@ cdos_applet_on_applet_clicked (CdosApplet *self)
     return FALSE;
 }
 
-/**
- * cdos_applet_set_applet_tooltip:
- * @self: 当前小应用对象实例
- * @text: 需要显示的tooltip内容
- *
- * 设置当前小应用需要显示的tooltip内容。
- */
 void
 cdos_applet_set_applet_tooltip (CdosApplet *self, const gchar *text)
 {
@@ -263,13 +243,6 @@ cdos_applet_on_panel_height_changed (void)
     return FALSE;
 }
 
-/**
- * cdos_applet_set_orientation:
- * @applet: 当前小应用对象实例
- * @orientation: 对其方式，#StSide枚举成员
- *
- * 设置当前小应用及其tooltip的上下对其方式；
- */
 void
 cdos_applet_set_orientation (CdosApplet *self, StSide orientation)
 {
@@ -290,14 +263,6 @@ cdos_applet_set_orientation (CdosApplet *self, StSide orientation)
         CDOS_APPLET_CLASS (G_OBJECT_GET_CLASS (self))->on_orientation_changed (self, orientation);
 }
 
-/**
- * cdos_applet_get_panel_height:
- * @applet: 当前小应用实例对象
- *
- * 获取面板高度
- *
- * Returns:返回高度尺寸
- */
 gfloat
 cdos_applet_get_panel_height (CdosApplet *self)
 {
@@ -305,55 +270,24 @@ cdos_applet_get_panel_height (CdosApplet *self)
     return priv->panel_height;
 }
 
-/**
- * cdos_applet_set_panel_height:
- * @applet: 当前小应用实例对象
- * @panel_height: 面板高度
- *
- * 设置面板高度值，注意：此函数并不是要修改面板的实际高度，而是根据面板的实际高度，将其值保存在当前结构体内。
- */
 void
 cdos_applet_set_panel_height (CdosApplet *self, gfloat panel_height)
 {
     CdosAppletPrivate *priv = cdos_applet_get_instance_private (self);
     priv->panel_height = panel_height;
 }
-/**
- * cdos_applet_get_actor：
- * @applet：当前小应用实例对象
- *
- * 获取当前小应用实例的主容器元素；
- *
- * Returns:返回一个#StBoxLayout的实例对象。
- *
- */
 StWidget *
 cdos_applet_get_actor (CdosApplet *applet)
 {
   return ST_WIDGET (applet);
 }
 
-/**
- * cdos_applet_get_panel_location:
- * @applet: 当前小应用实例对象
- *
- * 获取当前小应用所在的面板区域的元素对象；
- *
- * Returns:返回一个#StBoxLayout实例对象。
- */
 ClutterActor *
 cdos_applet_get_panel_location (CdosApplet *applet)
 {
   CdosAppletPrivate *priv = applet->priv;
   return priv->panel_location;
 }
-/**
- * cdos_applet_set_panel_location:
- * @self: 当前小应用实例对象
- * @panellocation: 面板区域元素
- *
- * 设置当前小应用所在的面板区域元素，该函数不推荐在内部使用。
- */
 void
 cdos_applet_set_panel_location (CdosApplet *self, ClutterActor *panellocation)
 {
@@ -368,27 +302,12 @@ cdos_applet_set_panel_location (CdosApplet *self, ClutterActor *panellocation)
         priv->panel_location = NULL;
     }
 }
-/**
- * cdos_applet_get_new_panel_location:
- * @applet: 当前小应用实例对象
- *
- * 获取当前小应用的所在面板中的新区域元素，该成员主要用于小应用的移动。
- *
- * Returns: 返回一个#StBoxLayout的实例对象。
- */
 ClutterActor *
 cdos_applet_get_new_panel_location (CdosApplet *applet)
 {
   g_return_val_if_fail (CDOS_IS_APPLET (applet), NULL);
   return applet->priv->newPanelLocation;
 }
-/**
- * cdos_applet_set_new_panel_location:
- * @applet: 当前小应用实例对象
- * @new_panel_location: 面板区域元素
- *
- * 给当前小应用设置一个新的面板区域，当移动当前小应用的时候。
- */
 void
 cdos_applet_set_new_panel_location (CdosApplet *self,
                                     ClutterActor *new_panel_location)
@@ -397,27 +316,12 @@ cdos_applet_set_new_panel_location (CdosApplet *self,
     CdosAppletPrivate *priv = cdos_applet_get_instance_private (self);
     priv->newPanelLocation = g_object_ref (new_panel_location);
 }
-/**
- * cdos_applet_get_order:
- * @applet: 当前小应用实例对象
- *
- * 获取当前小应用在面板中的位置序列号。
- *
- * Returns: 返回当前的位置序列号。
- */
 gint
 cdos_applet_get_order (CdosApplet *self)
 {
   g_return_val_if_fail (CDOS_IS_APPLET (self), -1);
   return self->priv->order;
 }
-/**
- * cdos_applet_set_order:
- * @self: 当前小应用实例对象
- * @order: 新的序列号；
- *
- * 设置当前小应用所在面板中新的位置序列号，该函数没有更改对应的GSettings中对应的序列号，使用时，需要在外部对GSettings进行更新。
- */
 void
 cdos_applet_set_order (CdosApplet *self, guint order)
 {
@@ -426,13 +330,6 @@ cdos_applet_set_order (CdosApplet *self, guint order)
     CdosAppletPrivate *priv = cdos_applet_get_instance_private (self);
     priv->order = order;
 }
-/**
- * cdos_applet_set_extension:
- * @applet: 当前小应用实例对象
- * @extension: 扩展实例对象
- *
- * 为当前小应用绑定扩展对象。
- */
 void cdos_applet_set_extension (CdosApplet *applet,
             CdosExtension *extension)
 {
@@ -440,14 +337,6 @@ void cdos_applet_set_extension (CdosApplet *applet,
   CdosAppletPrivate *priv = applet->priv;
   priv->extension = extension;
 }
-/**
- * cdos_applet_get_extension
- * @applet: 当前小应用实例对象
- *
- * 获取当前小应用绑定的扩展对象。
- *
- * Returns: 返回一个#CdosExtension对象。
- */
 CdosExtension *
 cdos_applet_get_extension (CdosApplet *applet)
 {
@@ -542,11 +431,6 @@ cdos_applet_class_init (CdosAppletClass *klass)
     klass->on_panel_height_changed = cdos_applet_on_panel_height_changed;
 
     GParamSpec *pspec;
-    /**
-     * CdosApplet:orientation:
-     *
-     * 小应用对齐方式
-     */
     pspec = g_param_spec_int ("orientation",
                               "orientation",
                               "orientaion of this applet",
@@ -557,11 +441,6 @@ cdos_applet_class_init (CdosAppletClass *klass)
     g_object_class_install_property (gobject_class,
                                      PROP_ORIENTATION,
                                      pspec);
-    /**
-     * CdosApplet:scalemode:
-     *
-     * 是否是变换模式
-     */
     pspec = g_param_spec_boolean ("scalemode",
                                   "scale actor",
                                   "actor can scale or not",
@@ -570,11 +449,6 @@ cdos_applet_class_init (CdosAppletClass *klass)
     g_object_class_install_property (gobject_class,
                                      PROP_SCALEMODE,
                                      pspec);
-    /**
-     * CdosApplet:panel-height:
-     *
-     * 当前面板高度
-     */
     pspec = g_param_spec_float ("panel-height",
                                 "panel height",
                                 "the height of panel",
@@ -585,11 +459,6 @@ cdos_applet_class_init (CdosAppletClass *klass)
     g_object_class_install_property (gobject_class,
                                      PROP_PANEL_HEIGHT,
                                      pspec);
-    /**
-     * CdosApplet:instance-id:
-     *
-     * 小应用实例id
-     */
     pspec = g_param_spec_string ("instance-id",
                                  "instance id",
                                  "the instance id of the applet",
@@ -633,41 +502,18 @@ cdos_applet_init (CdosApplet *self)
     st_widget_set_track_hover (actor, TRUE);
 }
 
-/**
- * cdos_applet_get_uuid:
- * @applet: 当前小应用实例对象
- *
- * 获取当前小应用的uuid。
- *
- * Returns: 当前小应用的uuid。
- */
 gchar *
 cdos_applet_get_uuid (CdosApplet *applet)
 {
   g_return_val_if_fail (CDOS_IS_APPLET (applet), NULL);
   return applet->priv->uuid;
 }
-/**
- * cdos_applet_set_uuid:
- * @applet: 当前小应用实例对象
- * @uuid: 设置当前小应用的uuid
- *
- * 设置当前小应用的uuid,该方法在构造过程中使用，没有更新GSettings内相应的值，不推荐在外部使用。
- */
 void cdos_applet_set_uuid (CdosApplet *applet, gchar *uuid)
 {
   g_return_if_fail (CDOS_IS_APPLET (applet));
   applet->priv->uuid = uuid;
 }
 
-/**
- * cdos_applet_get_new_order:
- * @applet: 当前小应用实例对象
- *
- * 获取当前小应用新的序列号，通常在当前小应用移动之后使用。
- *
- * Returns: 返回新的序列号。
- */
 gint
 cdos_applet_get_new_order (CdosApplet *applet)
 {
@@ -675,12 +521,6 @@ cdos_applet_get_new_order (CdosApplet *applet)
   return applet->priv->new_order;
 }
 
-/**
- * cdos_applet_set_new_order:
- * @applet: 当前小应用实例对象
- *
- * 设置当前小应用新的序列号，通常在当前小应用移动过程中使用。
- */
 void cdos_applet_set_new_order (CdosApplet *applet,
                                 gint new_order)
 {

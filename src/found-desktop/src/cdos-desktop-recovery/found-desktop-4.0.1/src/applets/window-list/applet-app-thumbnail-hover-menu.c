@@ -5,7 +5,6 @@
 #include "cdos-ui-plugin.h"
 #include "cdos-debug.h"
 
-
 struct _AppletAppThumbnailHoverMenuPrivate
 {
     gboolean is_favorite_app;
@@ -50,7 +49,6 @@ applet_app_thumbnail_hover_menu_init (AppletAppThumbnailHoverMenu *self)
     priv->is_keep_menu = TRUE;
     priv->meta_window = NULL;
     priv->is_favorite_app = FALSE;
-    //控制弹窗是否需要打开或关闭；
     priv->should_open = TRUE;
 }
 

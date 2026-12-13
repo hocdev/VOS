@@ -27,7 +27,6 @@
 #define APPLET_CATEGORY_BASE_GET_PRIVATE(obj)      \
 (applet_category_base_get_instance_private ((obj)))
 
-
 struct _AppletCategoryBasePrivate
 {
     const gchar         *name;
@@ -544,7 +543,6 @@ applet_category_base_cancel_edit_title (AppletCategoryBase *self)
         head_update_expand_button_visible (self);
     }
 }
-//Esc键只接收按下事件
 static gboolean
 category_on_key_press_event (ClutterActor *actor, ClutterKeyEvent *event)
 {
@@ -560,7 +558,6 @@ category_on_key_press_event (ClutterActor *actor, ClutterKeyEvent *event)
     }
     return FALSE;
 }
-//回车键只接受弹起事件
 static gboolean
 category_on_key_release_event (ClutterActor *actor, ClutterKeyEvent *event)
 {
@@ -783,7 +780,6 @@ static gboolean
 applet_category_base_relayout (AppletCategoryBase *self)
 {
     AppletCategoryBasePrivate *priv = self->priv;
-    //不可强制销毁，否则导致正在拖拽的按钮无法完成拖拽过程。
     //st_container_destroy_children ((StContainer *)priv->body);
     while (priv->children != NULL)
     {
@@ -896,7 +892,6 @@ button_drop_action_on_over_in (ClutterDropAction *action,
                                gpointer           user_data)
 {
     //AppletCategoryBasePrivate *priv = self->priv;
-    //完成应用拖拽时显示即将要被放置的位置预览。
     ClutterDragAction *dragging_action;
     gchar             *desktop_id = NULL;
     dragging_action =  cdos_get_current_drag_action ();

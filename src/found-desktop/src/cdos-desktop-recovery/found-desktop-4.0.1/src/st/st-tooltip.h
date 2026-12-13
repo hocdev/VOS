@@ -46,13 +46,6 @@ void           st_tooltip_set_source (StTooltip     *tooltip,
                                       ClutterActor  *actor);
 ClutterActor * st_tooltip_get_source (StTooltip     *tooltip);
 
-/**
- * StTooltipConstrainFunc:
- * @tooltip: StTooltip对象
- * @geometry: 没有任何约束的tooltip的大小和位置
- * @adjusted_geometry: (out): tooltip的新位置。宽度和高度值被忽略。
- * @data: (closure): 传递给st_tooltip_set_constrain_func()的用户数据
- */
 typedef void (*StTooltipConstrainFunc) (StTooltip             *tooltip,
                                         const graphene_rect_t *geometry,
                                         graphene_rect_t       *adjusted_geometry,

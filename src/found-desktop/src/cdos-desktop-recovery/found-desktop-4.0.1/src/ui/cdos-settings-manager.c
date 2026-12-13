@@ -74,17 +74,6 @@ cdos_settings_manager_init (CdosSettingsManager *manager)
     manager->priv->list = NULL;
 }
 
-/**
- * cdos_settings_manager_register:
- * @manager: 一个#CdosSettingsManager对象
- * @m_uuid: 通用唯一识别码
- * @m_instance_id: 应用实例ID
- * @m_obj: 一个#GObject对象
- *
- * 注册应用程序
- *
- */
-
 void
 cdos_settings_manager_register (CdosSettingsManager *manager,
                                 const gchar *m_uuid,
@@ -120,16 +109,6 @@ cdos_settings_manager_register (CdosSettingsManager *manager,
     priv->list = g_list_append (priv->list, uuids);
 }
 
-/**
- * cdos_settings_manager_register:
- * @manager: 一个#CdosSettingsManager对象
- * @uuid: 通用唯一识别码
- * @instance_id: 应用实例ID
- *
- * 注销应用程序
- *
- */
-
 void
 cdos_settings_manager_unregister (CdosSettingsManager *manager, const gchar *uuid, const gchar *instance_id)
 {
@@ -158,14 +137,6 @@ cdos_settings_manager_unregister (CdosSettingsManager *manager, const gchar *uui
     g_free (target);
 }
 
-/**
- * cdos_settings_manager_get_default:
- *
- * 获取#CdosSettingsManager对象
- *
- * Returns: #GObject对象
- */
-
 CdosSettingsManager *
 cdos_settings_manager_get_default (void)
 {
@@ -175,14 +146,6 @@ cdos_settings_manager_get_default (void)
     }
     return settingManager;
 }
-
-/**
- * cdos_settings_manager_new:
- *
- * 创建#CdosSettingsManager对象
- *
- * Returns: 一个#CdosSettingsManager对象
- */
 
 CdosSettingsManager *
 cdos_settings_manager_new (gboolean is_default)
@@ -196,12 +159,6 @@ cdos_settings_manager_new (gboolean is_default)
     return manager;
 }
 
-/*
- * cdos_settings_manager_set_default:
- * @manager:实例对象
- *
- * 设置默认的SettingsManager。
- **/
 void
 cdos_settings_manager_set_default (CdosSettingsManager *manager)
 {

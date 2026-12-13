@@ -1,13 +1,5 @@
 //
 // Created by zhangtao on 16-3-17.
-/**
- * SECTION: cdos-util
- * @short_description: 提供了部分辅助功能函数。
- * @title: CdosUtil
- * @include: cdos-util.h
- *
- * #CdosUtil提供了一组辅助功能函数，涉及url,命令行，进程操作等。
- */
 #include <string.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -83,14 +75,6 @@ cdos_util_get_url_regexp (void)
     return regex;
 }
 
-/**
- * cdos_util_find_urls:
- * @urls:需要查找的字符串
- *
- * 在给定的字符串中，查找包含有url格式的子字符串。
- *
- * Returns:返回全部url的链表。
- */
 GList *
 cdos_util_find_urls (gchar *urls)
 {
@@ -131,14 +115,6 @@ cdos_util_find_urls (gchar *urls)
     return res;
 }
 
-/**
- * cdos_util_spawn:
- * @arg: 需要执行的命令字符串数组
- *
- * 在后台执行命令行操作命令，如果执行异常，则自行处理。
- *
- * Returns:返回对应的进程PID
- */
 gint
 cdos_util_spawn (const gchar **arg)
 {
@@ -147,14 +123,6 @@ cdos_util_spawn (const gchar **arg)
     return pid;
 }
 
-/**
- * cdos_util_spawn_command_line:
- * @command_line: 需要执行的命令字符串
- *
- * 在后台执行命令行操作命令，如果执行异常，则自行处理。
- *
- * Returns:返回对应的进程PID
- */
 gint
 cdos_util_spawn_command_line (const gchar *command_line)
 {
@@ -184,14 +152,6 @@ cdos_util_spawn_command_line (const gchar *command_line)
     return pid;
 }
 
-/**
- * cdos_util_try_spawn:
- * @argv: 需要执行的命令字符串数组
- *
- * 在后台执行命令行操作命令，如果执行失败则抛出错误异常。
- *
- * Returns:执行成功则返回对应的进程PID，否则返回0
- */
 gint
 cdos_util_try_spawn (gchar **argv)
 {
@@ -210,14 +170,6 @@ cdos_util_try_spawn (gchar **argv)
         return pid;
     }
 }
-/**
- * cdos_util_try_spawn_command_line:
- * @command_line: 需要执行的命令字符串指针地址
- *
- * 在后台执行命令行操作命令，如果执行失败则抛出错误异常。
- *
- * Returns:执行成功则返回对应的进程PID，否则返回0
- */
 gint
 cdos_util_try_spawn_command_line (gchar *command_line)
 {
@@ -243,12 +195,6 @@ cdos_util_try_spawn_command_line (gchar *command_line)
     }
 }
 
-/**
- * cdos_util_killall:
- * @process_name: 进程名称
- *
- * 关闭给定名称的全部相关进程。
- */
 void
 cdos_util_killall (gchar *process_name)
 {
@@ -376,14 +322,6 @@ cdos_util_fixup_pci_description (const gchar *desc)
     return res;
 }
 
-/**
- * cdos_util_get_url_start_pos:
- * @url:当前匹配到的url数据信息对象
- *
- * 从匹配到的url数据信息中获取该url的起始位置索引。
- *
- * Returns:起始位置索引值。
- */
 gint
 cdos_util_get_url_start_pos (MatchedUrl *url)
 {
@@ -394,14 +332,6 @@ cdos_util_get_url_start_pos (MatchedUrl *url)
     return url->start_pos;
 }
 
-/**
- * cdos_util_get_url_end_pos:
- * @url:当前匹配到的url数据信息对象
- *
- * 从匹配到的url数据信息中获取该url的终止位置索引。
- *
- * Returns:终止位置索引值。
- */
 gint
 cdos_util_get_url_end_pos (MatchedUrl *url)
 {
@@ -412,14 +342,6 @@ cdos_util_get_url_end_pos (MatchedUrl *url)
     return url->end_pos;
 }
 
-/**
- * cdos_util_get_url:
- * @url:当前匹配到的url数据信息对象
- *
- * 从匹配到的url数据信息中获取url字符串。
- *
- * Returns:url字符串。
- */
 gchar *
 cdos_util_get_url (MatchedUrl *url)
 {
@@ -430,13 +352,6 @@ cdos_util_get_url (MatchedUrl *url)
     return url->url;
 }
 
-/**
- * cdos_util_is_laptop:
- *
- * 判断是否是笔记本电脑。
- *
- * Returns:TRUE 是笔记本电脑，FALSE 不是笔记本电脑。
- */
 gboolean
 cdos_util_is_laptop (void)
 {

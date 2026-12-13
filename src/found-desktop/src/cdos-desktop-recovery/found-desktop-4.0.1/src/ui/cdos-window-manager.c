@@ -23,14 +23,6 @@
 #include "cdos-message-dialog.h"
 #include "cdos-monitor-constraint.h"
 
-/**
- * SECTION: cdos-window-manager
- * @Title: CdosWM
- * @short_description: 管理窗口及工作区切换映射等
- *
- * 创建一个 CdosWM, 管理窗口切换、映射、关闭和切换工作区等的动画及绑定快捷键。
- */
-
 struct _CdosWM
 {
     CdosBaseWM *cdos_wm;
@@ -54,7 +46,6 @@ struct _CdosWM
     guint remaining_time;
     guint monitor_watch_id;
 };
-
 
 #define WINDOW_ANIMATION_TIME 250
 #define TILE_HUD_ANIMATION_TIME 150
@@ -104,7 +95,6 @@ enable_desktop_effects (void)
     return desktop_effects;
 }
 
-/* 动画 */
 typedef struct _DefaultTransData
 {
     ClutterActor *actor;
@@ -130,9 +120,6 @@ default_transition_stop_callback (ClutterTimeline *tml, gboolean is_finished, De
     }
 }
 
-/**
- * 不需要回调函数的动画
- */
 ClutterTransition *
 cdos_transition_simple (ClutterActor *actor,
                         ClutterAnimationMode mode,
@@ -156,30 +143,6 @@ cdos_transition_simple (ClutterActor *actor,
     return transition;
 }
 
-/**
- * cdos_transition_to:
- * @actor: A #ClutterActor
- * @mode: 动画模式, #ClutterAnimationMode
- * @duration: 一次动画持续时间
- * @repeat_count: 动画重复次数。-1 无限重复。0 不重复。
- * @callback: 动画结束回调函数, 可以为 %NULL。
- * @data: @callback 参数
- * @name: 动画名称
- * @first_property_name: @actor 的属性，不能为 %NULL
- *
- * 例如：
- *     cdos_transition_to (actor,
- *                         CLUTTER_EASE_OUT_QUAD,
- *                         WINDOW_ANIMATION_TIME,
- *                         0,
- *                         NULL, NULL,
- *                         "switch-workspace",
- *                         "x", TRANS_PROP_FLOAT, 0.f,
- *                         "y", TRANS_PROP_FLOAT, 0.f,
- *                         NULL);
- *
- * Returns: #ClutterTransition 对象
- */
 ClutterTransition *
 cdos_transition_to (ClutterActor *actor,
                     ClutterAnimationMode mode,
@@ -191,11 +154,6 @@ cdos_transition_to (ClutterActor *actor,
                     const char *first_property_name,
                     ...)
 {
-    /* 可变参数格式:
-     * prop_name, (x, y, signal::new-frame, ...)
-     * prop_type, (TRANS_PROP_FLOAT, ...)
-     * to value
-     */
     g_return_val_if_fail (CLUTTER_IS_ACTOR (actor), NULL);
     g_return_val_if_fail (first_property_name != NULL, NULL);
 
@@ -333,7 +291,6 @@ get_effect_data (MetaWindowActor *actor)
     return data;
 }
 
-
 /* Switch Workspace */
 
 struct TransData
@@ -342,8 +299,6 @@ struct TransData
     gboolean visible;
     graphene_point_t orig;
 };
-
-/* 是否正在切换工作区 */
 
 static GMutex mutex;
 static gint animation_count = 0;
@@ -406,10 +361,6 @@ static void
 switch_workspace (gpointer cdos_wm, gint from, gint to, gint direction, CdosWM *wm)
 {
     ClutterTransition *trans = NULL;
-    /* FIXME
-     * 切换工作区动画可能会导致窗口不能正常最大/最小化等bug
-     * 如果 expo、overview 正在显示，不显示动画
-     */
     // if (!enable_desktop_effects ())
     {
         cdos_base_wm_completed_switch_workspace (CDOS_BASE_WM (cdos_wm));
@@ -419,9 +370,6 @@ switch_workspace (gpointer cdos_wm, gint from, gint to, gint direction, CdosWM *
     gint width, height;
     cdos_global_get_screen_size (global, &width, &height);
 
-    /* @direction 是相机移动方向。
-     * 窗口 actor 应该反向移动
-     */
     gint x_dest = 0, y_dest = 0;
     if (direction == META_MOTION_UP ||
         direction == META_MOTION_UP_LEFT ||
@@ -746,7 +694,6 @@ xunli_confirm_display_change (CdosBaseWM *cdos_wm, CdosWM *self)
 {
     GPid pid;
     G_GNUC_UNUSED MetaPlugin *plugin;
-    //关闭窗口管理器内的倒计时。
     GMainContext *main_context;
     MetaMonitorManager *monitor_manager;
     GSource *source;
@@ -784,11 +731,6 @@ xunli_confirm_display_change (CdosBaseWM *cdos_wm, CdosWM *self)
     return self->monitor_watch_id;
 }
 
-/*
- * 在特殊模式下过滤掉其他所有快捷键，除了 overlay-key
- * overlay-key 的过滤在 menu applet 中实现。
- * 补充： overlay-key 就是 super-L 打开隐藏菜单的键
- * */
 extern int debug_mode;
 
 static gboolean
@@ -913,7 +855,6 @@ map_window (CdosBaseWM *cdos_wm, gpointer actor)
 
     if (trans != NULL)
     {
-        /* ClutterTransition 继承自 ClutterTimeline, 设置timeline 的 completed 信号 */
         g_signal_connect (trans, "completed", G_CALLBACK (on_map_effect_complete), clutter_actor);
         g_signal_connect (trans, "stopped", G_CALLBACK (on_map_effect_stop), clutter_actor);
         effect->tml = (ClutterTimeline *)trans;
@@ -955,7 +896,6 @@ destroy_window (CdosBaseWM *cdos_wm, ClutterActor *actor)
                                     NULL);
     g_signal_connect (trans, "completed", G_CALLBACK (on_destroy_effect_complete), actor);
 }
-
 
 static void
 shift_window_to_workspace (CdosWM *wm, MetaWindow *window, MetaMotionDirection direction)
@@ -1004,12 +944,6 @@ move_window_to_workspace_right (MetaDisplay    *display,
     shift_window_to_workspace (wm, window, META_MOTION_RIGHT);
 }
 
-/**
- * cdos_wm_action_move_workspace_left:
- *
- * 切换到左侧工作区
- *
- */
 void
 cdos_wm_action_move_workspace_left (void)
 {
@@ -1024,12 +958,6 @@ cdos_wm_action_move_workspace_left (void)
     }
 }
 
-/**
- * cdos_wm_action_move_workspace_right:
- *
- * 切换到右侧工作区
- *
- */
 void
 cdos_wm_action_move_workspace_right (void)
 {
@@ -1044,11 +972,6 @@ cdos_wm_action_move_workspace_right (void)
     }
 }
 
-/**
- * cdos_wm_action_move_workspace_up
- *
- * 切换到上一个工作区
- */
 void
 cdos_wm_action_move_workspace_up (void)
 {
@@ -1060,11 +983,6 @@ cdos_wm_action_move_workspace_up (void)
     meta_workspace_activate (neighbour, cdos_global_get_current_time (global));
 }
 
-/**
- * cdos_wm_action_move_workspace_down:
- *
- * 切换到下一个工作区
- */
 void
 cdos_wm_action_move_workspace_down (void)
 {
@@ -1076,11 +994,6 @@ cdos_wm_action_move_workspace_down (void)
     meta_workspace_activate (neighbour, cdos_global_get_current_time (global));
 }
 
-/**
- * cdos_wm_action_flip_workspace_left:
- *
- * 切到左侧工作区，并重置光标位置
- */
 void
 cdos_wm_action_flip_workspace_left (void)
 {
@@ -1093,11 +1006,6 @@ cdos_wm_action_flip_workspace_left (void)
     meta_workspace_activate (neighbour, cdos_global_get_current_time (global));
 }
 
-/**
- * cdos_wm_action_flip_workspace_right:
- *
- * 切到右侧工作区，并重置光标位置
- */
 void
 cdos_wm_action_flip_workspace_right (void)
 {
@@ -1163,7 +1071,6 @@ show_workspace_OSD (MetaDisplay *display)
         guint x = monitor->x + ((gint)(monitor->width - label_width) >> 1);
         guint y = monitor->y + ((gint)(monitor->height - label_height) >> 1);
         clutter_actor_set_position (workspace_osd, x, y);
-        // 开始动画
         guint duration = g_settings_get_int (settings, "workspace-osd-duration");
 
         clutter_actor_save_easing_state (workspace_osd);
@@ -1179,10 +1086,6 @@ show_workspace_OSD (MetaDisplay *display)
     }
 }
 
-
-/* 切换工作区时，先执行 show_workspace_switcher(),
- * 切换完成后，执行 switch_workspace ();
- */
 static void
 show_workspace_switcher (MetaDisplay    *display,
                          MetaWindow     *window,
@@ -1256,15 +1159,6 @@ switch_monitor (void)
     g_debug ("%s TODO", __func__);
     cdos_monitor_switcher_get_default ();
 }
-/**
- * cdos_wm_new:
- * @cdos_wm: #CdosBaseWM
- *
- * 创建一个 #CdosWM, 管理窗口切换、映射、关闭和切换工作区等的动画及绑定快捷键。
- *
- * Returns: #CdosWM
- *
- */
 CdosWM *
 cdos_wm_new (CdosBaseWM *cdos_wm)
 {

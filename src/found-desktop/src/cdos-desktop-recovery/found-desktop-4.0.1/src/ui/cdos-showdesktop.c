@@ -7,14 +7,6 @@
 #include "cdos-icon-applet.h"
 #include "cdos-showdesktop.h"
 
-/**
- * SECTION:cdos-showdesktop
- * @title: CdosShowdesktop
- * @short_description: 显示桌面
- *
- * CdosShowdesktop 在桌面上有窗口显示时,点击显示桌面,桌面就可以把窗口隐藏,只显示桌面
- */
-
 struct _CdosShowdesktopPrivate
 {
      StBin     *applet_icon_box;
@@ -59,7 +51,6 @@ cdos_showdesktop_init(CdosShowdesktop *self)
     cdos_applet_set_popup_menu_active ((CdosApplet *)self, FALSE);
 }
 
-
 static CdosShowdesktop *
 cdos_showdesktop_new (guint orientation, guint panel_height)
 {
@@ -85,16 +76,6 @@ cdos_showdesktop_new (guint orientation, guint panel_height)
     return showdesktop;
 }   
 
-/**
- * cdos_showdesktop_main:
- * @meta: a #MetaData
- * @orientation: 桌面显示的方向
- * @panel_height: panel的高度
- *
- * 新建一个showdesktop,并实现显示桌面的功能
- *
- * Returns: showdesktop
- */
 CdosApplet * 
 cdos_showdesktop_main (MetaData *meta,guint orientation, guint panel_height)
 {

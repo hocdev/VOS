@@ -11,10 +11,6 @@
 #include "cdos-app.h"
 #include "cdos-window-overlay.h"
 
-/**
- * CdosFixedLayout: 修改ClutterFixedLayout
- */
-
 #define CDOS_TYPE_FIXED_LAYOUT (cdos_fixed_layout_get_type ())
 typedef struct _CdosFixedLayout CdosFixedLayout;
 typedef struct _CdosFixedLayoutClass CdosFixedLayoutClass;
@@ -34,7 +30,6 @@ GType cdos_fixed_layout_get_type (void);
 
 ClutterLayoutManager *cdos_fixed_layout_new (ClutterActor *actor);
 
-
 GType cdos_overview_window_clone_get_type (void);
 
 #define CDOS_TYPE_OVERVIEW_WINDOW_CLONE (cdos_overview_window_clone_get_type())
@@ -43,7 +38,6 @@ GType cdos_overview_window_clone_get_type (void);
 #define CDOS_OVERVIEW_WINDOW_CLONE_CLASS(klass) (G_TYPE_CHECK_CLASS_CAST((klass),CDOS_TYPE_OVERVIEW_WINDOW_CLONE,CdosOverviewWindowCloneClass))
 #define CDOS_IS_OVERVIEW_WINDOW_CLONE_CLASS(klass) (G_TYPE_CHECK_CLASS_TYPE((obj),CDOS_TYPE_OVERVIEW_WINDOW_CLONE))
 #define CDOS_OVERVIEW_WINDOW_CLONE_GET_CLASS(obj) (G_TYPE_INSTANCE_GET_CLASS((obj),CDOS_TYPE_OVERVIEW_WINDOW_CLONE,CdosOverviewWindowCloneClass))
-
 
 typedef struct _CdosOverviewWindowClone CdosOverviewWindowClone;
 typedef struct _CdosOverviewWindowCloneClass CdosOverviewWindowCloneClass;
@@ -74,15 +68,10 @@ struct _CdosOverviewWindowClone
     gfloat origY;
 };
 
-
 struct _CdosOverviewWindowCloneClass
 {
     ClutterActorClass parent_class;
 };
-
-
-//公有函数
-
 
 CdosOverviewWindowClone *cdos_overview_window_clone_new (MetaWindowActor *windowActor);
 

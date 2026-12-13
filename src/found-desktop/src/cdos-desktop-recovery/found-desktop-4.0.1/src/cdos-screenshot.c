@@ -242,13 +242,6 @@ write_screenshot_thread (GTask          *result,
 
   priv = screenshot->priv;
 
-  /*
-   * s3g 显卡驱动有bug，底层不支持 BGRA 格式。
-   * 需要将获取到的像素数据 BR 部分交换。
-   */
-  /*
-   * 纠正：这是cogl旧版本的bug。已在cogl中修复
-   */
 #if G_BYTE_ORDER == G_LITTLE_ENDIAN
 #if 0
   uint8_t *data = cairo_image_surface_get_data (priv->image);
@@ -319,7 +312,6 @@ write_screenshot_thread (GTask          *result,
 
       g_object_unref (pixbuf);
     }
-
 
   g_task_return_boolean (result, status == CAIRO_STATUS_SUCCESS);
 
@@ -607,16 +599,6 @@ grab_window_screenshot (ClutterActor *stage,
   g_object_unref (result);
 }
 
-/**
- * cdos_screenshot_screenshot:
- * @screenshot: CdosScreenshot对象
- * @include_cursor: 是否包含光标
- * @filename: 截图的文件名
- * @callback: 异步捕获时返回成功或失败时调用该函数
- *
- * 全屏截图，保存为png图像
- *
- */
 void
 cdos_screenshot_screenshot (CdosScreenshot *screenshot,
                              gboolean include_cursor,
@@ -639,20 +621,6 @@ cdos_screenshot_screenshot (CdosScreenshot *screenshot,
   clutter_actor_queue_redraw (stage);
 }
 
-/**
- * cdos_screenshot_screenshot_area:
- * @screenshot: CdosScreenshot对象
- * @x: 区域X坐标
- * @y: 区域Y坐标
- * @width: 区域宽度
- * @height: 区域高度
- * @filename: 截图的文件名
- * @callback: 异步捕获时返回成功或失败时调用的函数
- *
- * Takes a screenshot of the passed in area and saves it
- * in @filename as png image.
- *
- */
 void
 cdos_screenshot_screenshot_area (CdosScreenshot *screenshot,
                                   gboolean include_cursor,
@@ -681,17 +649,6 @@ cdos_screenshot_screenshot_area (CdosScreenshot *screenshot,
   clutter_actor_queue_redraw (stage);
 }
 
-/**
- * cdos_screenshot_screenshot_window:
- * @screenshot: CdosScreenshot对象
- * @include_frame: 是否包含帧
- * @include_cursor: 是否包含光标
- * @filename: 截图的文件名
- * @callback: 异步捕获时返回成功或失败时调用的函数
- *
- * 聚焦的窗口截图，保存为png图像
- *
- */
 void
 cdos_screenshot_screenshot_window (CdosScreenshot *screenshot,
                                     gboolean include_frame,

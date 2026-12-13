@@ -33,12 +33,6 @@ G_BEGIN_DECLS
 #define ST_TYPE_ADJUSTMENT (st_adjustment_get_type())
 G_DECLARE_DERIVABLE_TYPE (StAdjustment, st_adjustment, ST, ADJUSTMENT, GObject)
 
-/**
- * StAdjustmentClass:
- * @changed: ::changed信号的类句柄
- *
- * StAdjustment对象的基类。
- */
 struct _StAdjustmentClass
 {
   /*< private >*/

@@ -17,14 +17,6 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-/**
- * SECTION:st-clipboard
- * @short_description: 剪切板的简单描述
- *
- * StCliboard 是一个非常简单的用于应用程序的剪切板对象描述。文本总是假设为UTF-8，
- * 非文本项不被处理。
- */
-
 #include "config.h"
 
 #include "st-clipboard.h"
@@ -145,16 +137,6 @@ transfer_cb (MetaSelection *selection,
   g_free (text);
 }
 
-/**
- * st_clipboard_get_text:
- * @clipboard: StCliboard对象
- * @type: The type of clipboard data you want
- * @callback: (scope async): 调用该函数用于文本的返回
- * @user_data: 传递到回调函数的数据
- *
- * 以文本形式请求来自剪切板的数据。当数据被返回时，回调函数被执行。
- *
- */
 void
 st_clipboard_get_text (StClipboard            *clipboard,
                        StClipboardType         type,
@@ -222,15 +204,6 @@ st_clipboard_set_content (StClipboard     *clipboard,
   g_object_unref (source);
 }
 
-/**
- * st_clipboard_set_text:
- * @clipboard: StClipboard对象
- * @type: The type of clipboard that you want to set
- * @text: 复制到剪切本的文本
- *
- * 设置剪切板当前内容的文本
- *
- */
 void
 st_clipboard_set_text (StClipboard     *clipboard,
                        StClipboardType  type,

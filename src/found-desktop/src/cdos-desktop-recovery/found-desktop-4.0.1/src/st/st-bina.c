@@ -18,15 +18,6 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-/**
- * SECTION:st-bina
- * @short_description: 包含一个actor的简单container
- *
- * StBina是一个简单的container，其只有一个子对象ClutterActor。
- *
- * StBina继承自StWidget，因此这是完全可主题化的。
- */
-
 #ifdef HAVE_CONFIG_H
 #include "config.h"
 #endif
@@ -97,7 +88,6 @@ st_bina_allocate (ClutterActor          *self,
   StBinaPrivate *priv = ST_BINA (self)->priv;
 
   clutter_actor_set_allocation (self, box, flags);
-
 
   GList *allocating = priv->children;
 
@@ -296,11 +286,6 @@ st_bina_class_init (StBinaClass *klass)
   actor_class->get_preferred_height = st_bina_get_preferred_height;
   actor_class->allocate = st_bina_allocate;
 
-  /**
-   * StBina:x-align:
-   *
-   * StBina子对象的水平对齐方式
-   */
   pspec = g_param_spec_enum ("x-align",
                              "X Align",
                              "The horizontal alignment",
@@ -309,11 +294,6 @@ st_bina_class_init (StBinaClass *klass)
                              ST_PARAM_READWRITE);
   g_object_class_install_property (gobject_class, PROP_X_ALIGN, pspec);
 
-  /**
-   * StBina:y-align:
-   *
-   * StBina子对象的垂直对齐方式
-   */
   pspec = g_param_spec_enum ("y-align",
                              "Y Align",
                              "The vertical alignment",
@@ -322,11 +302,6 @@ st_bina_class_init (StBinaClass *klass)
                              ST_PARAM_READWRITE);
   g_object_class_install_property (gobject_class, PROP_Y_ALIGN, pspec);
 
-  /**
-   * StBina:x-fill:
-   *
-   * 子对象是否应该填充水平区域
-   */
   pspec = g_param_spec_boolean ("x-fill",
                                 "X Fill",
                                 "Whether the child should fill the "
@@ -335,11 +310,6 @@ st_bina_class_init (StBinaClass *klass)
                                 ST_PARAM_READWRITE);
   g_object_class_install_property (gobject_class, PROP_X_FILL, pspec);
 
-  /**
-   * StBina:y-fill:
-   *
-   * 子对象是否应该填充垂直区域
-   */
   pspec = g_param_spec_boolean ("y-fill",
                                 "Y Fill",
                                 "Whether the child should fill the "
@@ -358,28 +328,12 @@ st_bina_init (StBina *bin)
   bin->priv->y_align = ST_ALIGN_START;
 }
 
-/**
- * st_bina_new:
- *
- * 新建StBina对象，只有一个子对象的container。
- *
- * Return value: 新建的StBina actor。
- */
 StWidget *
 st_bina_new (void)
 {
   return g_object_new (ST_TYPE_BINA, NULL);
 }
 
-/**
- * st_bina_set_child:
- * @bin: StBina对象
- * @child: ClutterActor对象，或者NULL
- *
- * 设置child作为bin的子对象
- *
- * 如果bin有子对象，则先前的子对象buhui被移除。
- */
 void
 st_bina_set_child (StBina        *bin,
                    ClutterActor  *child)
@@ -401,14 +355,6 @@ st_bina_set_child (StBina        *bin,
   clutter_actor_queue_relayout (CLUTTER_ACTOR (bin));
 }
 
-/**
- * st_bina_get_children:
- * @bin: StBina对象
- *
- * 返回bin子对象的指针
- *
- * Return value: ClutterActor对象，或者为NULL。
- */
 GList *
 st_bina_get_children (StBina *bin)
 {
@@ -417,14 +363,6 @@ st_bina_get_children (StBina *bin)
   return bin->priv->children;
 }
 
-/**
- * st_bina_set_alignment:
- * @bin: StBina对象
- * @x_align: 水平对齐
- * @y_align: 垂直对齐
- *
- * 设置StBina内子对象的水平和垂直对齐
- */
 void
 st_bina_set_alignment (StBina  *bin,
                       StAlign x_align,
@@ -459,14 +397,6 @@ st_bina_set_alignment (StBina  *bin,
   g_object_thaw_notify (G_OBJECT (bin));
 }
 
-/**
- * st_bina_get_alignment:
- * @bin: StBina对象
- * @x_align: 返回水平对齐的地址，或者为NULL。
- * @y_align: 返回垂直对齐的地址，或者为NULL。
- *
- * 返回StBina内的子对象的水平和垂直对齐，有st_bina_set_alignment()设置。
- */
 void
 st_bina_get_alignment (StBina   *bin,
                       StAlign *x_align,
@@ -485,14 +415,6 @@ st_bina_get_alignment (StBina   *bin,
     *y_align = priv->y_align;
 }
 
-/**
- * st_bina_set_fill:
- * @bin: StBina对象
- * @x_fill: 如果子对象水平填充bin对象，则返回TRUE。
- * @y_fill: 如果子对象垂直填充bin对象，则返回TRUE。
- *
- * 设置bin的子对象是否应该填充父对象的水平和垂直对齐
- */
 void
 st_bina_set_fill (StBina   *bin,
                  gboolean x_fill,
@@ -529,14 +451,6 @@ st_bina_set_fill (StBina   *bin,
   g_object_thaw_notify (G_OBJECT (bin));
 }
 
-/**
- * st_bina_get_fill:
- * @bin: StBina对齐
- * @x_fill: 返回水平填充地址，或者为NULL。
- * @y_fill: 返回垂直填充地址，或者为NULL。
- *
- * 返回水平和垂直填充设置。
- */
 void
 st_bina_get_fill (StBina    *bin,
                  gboolean *x_fill,

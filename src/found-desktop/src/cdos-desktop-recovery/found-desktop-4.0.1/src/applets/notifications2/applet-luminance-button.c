@@ -13,8 +13,6 @@
 #include "applet-airplane-mode-button.h"
 #include "config.h"
 
-/*亮度调节按钮*/
-
 #define DEFAULT_STEP 20
 #define MAX_VALUE 100
 #define MIN_VALUE 0
@@ -71,7 +69,6 @@ applet_luminance_button_step_up (AppletLuminanceButton *luminance_button)
 
     priv = luminance_button->priv;
 
-    /*亮度值修正，往上加会少加1亮度值*/
     new_percentage = priv->current_brightness + priv->step + OFFSET;
     if (new_percentage >= MAX_VALUE)
     {
@@ -92,7 +89,6 @@ applet_luminance_button_step_down (AppletLuminanceButton *luminance_button)
 
     priv = luminance_button->priv;
 
-    /*亮度值修正，往下减会多减1亮度值*/
     new_percentage = priv->current_brightness - priv->step + OFFSET;
     if (new_percentage <= MIN_VALUE)
     {
@@ -269,9 +265,6 @@ on_dbus_proxy_ready (GObject *source,
         priv->enabled = FALSE;
         applet_settings_button_set_open (APPLET_SETTINGS_BUTTON (self), FALSE);
     }
-    /*
-     *当调节亮度+/-的热键按下时，同步显示当前的亮度值。
-     */
     priv->brightness_changed_id = g_signal_connect (priv->proxy, "g-properties-changed",
                                                     G_CALLBACK (on_brightness_changed),
                                                     self);

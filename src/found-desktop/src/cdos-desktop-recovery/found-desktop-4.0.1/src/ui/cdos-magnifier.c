@@ -170,8 +170,6 @@ each_zoom_region_scroll_mouse (gpointer data, gpointer user_data)
     //cdos_magnifier_show_system_cursor (self);
 }
 
-
-
 static gboolean
 cdos_magnifier_scroll_to_mouse_pos (CdosMagnifier *self)
 {
@@ -191,13 +189,11 @@ cdos_magnifier_scroll_to_mouse_pos (CdosMagnifier *self)
         g_list_foreach (self->zoom_regions, (GFunc)each_zoom_region_scroll_mouse, self);
     }
 
-    // 这里不可以直接 show cursor，没有进行坐标转换，位置不对 
     //cdos_magnifier_show_system_cursor (self);
     // cdos_zoom_region_update_mouse_position ();
     //cdos_zoom_region_screen_to_viewport ()
     if (priv->sys_mouse_over_any)
     {
-        // 在放大器情况下，不显示原本的系统鼠标，显示的是 mag-mouse
         //g_debug ("hide cursor\n");
         cdos_magnifier_hide_system_cursor (self);
     }else {
@@ -233,10 +229,6 @@ cdos_magnifier_set_active (CdosMagnifier *self, gboolean enabled)
     priv = self->priv;
    
 
-    // cursor-root，每次激活的时候传给 zoom-region，这样每次激活都可以看到鼠标
-    // 问题是退出 zoom 后，右下角有个小鼠标
-    // 原因 maybe zoom-region 的 mouse-source-actor 没有被销毁(（大误）)
-    // 实际是因为 connect cursor-tracker 的回调没有被停止，disconnect 之后就好了
     if (enabled)
     {
         priv->mouse_sprite = clutter_actor_new ();
@@ -321,7 +313,6 @@ cdos_magnifier_init (CdosMagnifier *self)
     CdosMagnifierPrivate *priv;
     priv = self->priv = cdos_magnifier_get_instance_private (self);
 
-
     self->zoom_regions = NULL;
     priv->global = cdos_global_get ();
     MetaDisplay *display = cdos_global_get_display (cdos_global_get ());
@@ -353,7 +344,6 @@ cdos_magnifier_init (CdosMagnifier *self)
 
     g_signal_connect (self->settings, "changed::screen-magnifier-enabled", 
                                     G_CALLBACK (cdos_magnifier_on_settings_changed), self);
-
 
     self->enabled = g_settings_get_boolean (self->settings, SHOW_KEY);
     self->x_mouse = 0;

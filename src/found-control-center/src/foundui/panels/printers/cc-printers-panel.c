@@ -1018,7 +1018,6 @@ update_sensitivity (gpointer user_data)
   GtkWidget               *widget;
   gboolean                 no_cups = FALSE;
 
-  /* 去除提权操作 */
   // self->is_authorized =
   //   self->permission &&
   //   g_permission_get_allowed (G_PERMISSION (self->permission)) &&
@@ -1038,7 +1037,6 @@ update_sensitivity (gpointer user_data)
   widget = (GtkWidget*) gtk_builder_get_object (self->builder, "search-bar");
   gtk_widget_set_visible (widget, !no_cups);
 
-  /* 隐藏具体的设置功能，转移到system-config-printer入口内 */
   widget = (GtkWidget*) gtk_builder_get_object (self->builder, "printer-add-button");
   gtk_widget_set_visible (widget, FALSE);
 

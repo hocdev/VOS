@@ -9,14 +9,6 @@
 #include "cdos-layout-manager.h"
 #include "cdos-start.h"
 #include "cdos-base-util.h"
-/**
- * SECTION:cdos-expo
- * @Title: CdosExpo
- * @Short_description: 工作区
- *
- * CdosExpo 负责工作区的显示与隐藏，用户调用组合键 Ctrl-Alt-Up，打开所有工作区的缩略图
- * Escape 键和回车退出，点击工作区进入对应的工作区
- */
 #define ANIMATION_TIME 300
 
 enum
@@ -70,12 +62,9 @@ struct _CdosExpoPrivate
     // gint  (*add_workspace_button_handle_drag_over)  ();
 };
 
-
 G_DEFINE_TYPE_WITH_PRIVATE (CdosExpo, cdos_expo, G_TYPE_OBJECT);
 
 #define CDOS_EXPO_GET_PRIVATE(obj) (cdos_expo_get_instance_private ((obj)))
-
-
 
 static void
 relayout (CdosExpo *self)
@@ -175,11 +164,8 @@ onEvent (ClutterActor *actor, ClutterEvent *event, CdosExpo *self)
 static void
 onClicked (StButton *button, gint clicked_button, CdosExpo *self)
 {
-    // notice：处理好入口接口后，取消注释，原函数是私有接口，需要转为公有接口；
     // cdos_start_add_workspace ();
 }
-
-
 
 static gboolean
 onKeyPressEvent (ClutterActor *actor, ClutterEvent *event, CdosExpo *self)
@@ -261,9 +247,6 @@ onKeyReleaseEvent (ClutterActor *actor, ClutterEvent *event, CdosExpo *self)
     return FALSE;
 }
 
-
-//固定函数
-
 static void
 cdos_expo_dispose (GObject *object)
 {
@@ -330,7 +313,6 @@ static void
 cdos_expo_class_init (CdosExpoClass *klass)
 {
     GObjectClass *gobject_class = G_OBJECT_CLASS (klass);
-
 
     gobject_class->dispose = cdos_expo_dispose;
     gobject_class->finalize = cdos_expo_finalize;
@@ -400,8 +382,6 @@ cdos_expo_init (CdosExpo *self)
     g_signal_connect (layout_manager, "monitors-changed", G_CALLBACK (onRelayout), self);
 }
 
-
-
 static void
 cdos_expo_show_close_area (CdosExpoThumbnailsBox *expo, CdosExpo *self)
 {
@@ -431,7 +411,6 @@ cdos_expo_hide_close_area (CdosExpoThumbnailsBox *expo, CdosExpo *self)
     // CdosLayoutManager *layout_manager = cdos_monkey_plugin_get_layout_manager (monkey_plugin_get ());
     // MetaRectangle *primary = cdos_layout_manager_get_primary_monitor (layout_manager);
 
-    // notice:需要添加tweener动画
 }
 
 static void
@@ -445,7 +424,6 @@ on_clone_show_transitions_completed (ClutterTimeline *tml, gpointer data)
     cdos_expo_show_done (transfer->expo);
     g_free (data);
 }
-
 
 // used in cdos_expo_expo_allocated_callback
 static void
@@ -779,7 +757,6 @@ cdos_expo_hide_done (CdosExpo *self)
     if (priv->shown)
         animateVisible (self);
 
-
     syncInputMode (self);
     ClutterActor *overlay_group = meta_get_stage_for_screen_for_screen (screen);
 
@@ -794,13 +771,6 @@ cdos_expo_hide_done (CdosExpo *self)
     cdos_layout_manager_update_regions (layout_manager);
 }
 
-/**
- * cdos_expo_new:
- *
- * 新建对象 #CdosExpo.
- *
- * Return value:  #CdosExpo 对象.
- */
 CdosExpo *
 cdos_expo_new (void)
 {
@@ -828,7 +798,6 @@ cdos_expo_before_show (CdosExpo *self)
 
     clutter_actor_hide (priv->background);
 
-    /* overlay_group 是 ClutterGroup */
     ClutterActor *global_overlay_group = meta_get_stage_for_screen_for_screen (global_screen);
 
     clutter_container_add_actor ((ClutterContainer *)global_overlay_group, priv->background);
@@ -870,8 +839,6 @@ cdos_expo_before_show (CdosExpo *self)
     st_widget_set_style_class_name (priv->add_workspace_button, "workspace-add-button");
     st_container_add_actor ((ClutterContainer *)priv->group, CLUTTER_ACTOR (priv->add_workspace_button));
     g_signal_connect (priv->add_workspace_button, "clicked", G_CALLBACK (onClicked), self);
-
-    // notice:此处需要添加delegate和handleDragOver的相关过程;
 
     /*
         this._addWorkspaceButton.handleDragOver = function(source, actor, x, y, time) {
@@ -936,15 +903,6 @@ cdos_expo_before_show (CdosExpo *self)
     relayout (self);
 }
 
-/**
- * cdos_expo_hide:
- * @sef: #CdosExpo 对象
- * options: (可选)
- *
- * 隐藏工作区缩略图的动画效果
- *
- * Returns: none
- */
 void
 cdos_expo_hide (CdosExpo *self, gboolean options)
 {
@@ -960,14 +918,6 @@ cdos_expo_hide (CdosExpo *self, gboolean options)
     }
 }
 
-/**
- * cdos_expo_show:
- * @sef: #CdosExpo 对象
- *
- * 显示工作区缩略图的动画效果，并获取鼠标键盘的输入焦点
- *
- * Returns: none
- */
 void
 cdos_expo_show (CdosExpo *self)
 {
@@ -989,14 +939,6 @@ cdos_expo_show (CdosExpo *self)
     animateVisible (self);
 }
 
-/**
- * cdos_expo_toggle:
- * @sef: #CdosExpo 对象
- *
- * 切换当前工作区缩略图的显示模式，显示/隐藏
- *
- * Returns: none
- */
 void
 cdos_expo_toggle (CdosExpo *self)
 {
@@ -1009,14 +951,6 @@ cdos_expo_toggle (CdosExpo *self)
         cdos_expo_show (self);
 }
 
-/**
- * cdos_expo_get_animation_in_progress:
- * @sef: #CdosExpo 对象
- *
- * 获取当前是否处于显示工作区缩略图的状态
- *
- * Returns: 返回当前工作区缩略图是否显示
- */
 gboolean
 cdos_expo_get_animation_in_progress (CdosExpo *self)
 {
@@ -1027,15 +961,6 @@ cdos_expo_get_animation_in_progress (CdosExpo *self)
     return priv->animationInProgress;
 }
 
-/**
- * cdos_expo_set_animation_in_progress:
- * @sef: #CdosExpo 对象
- * @animation: 布尔值，是否可见
- *
- * 设置当前是否处于显示工作区缩略图的状态
- *
- * Returns: none
- */
 void
 cdos_expo_set_animation_in_progress (CdosExpo *self, gboolean animation)
 {
@@ -1046,14 +971,6 @@ cdos_expo_set_animation_in_progress (CdosExpo *self, gboolean animation)
     priv->animationInProgress = animation;
 }
 
-/**
- * cdos_expo_get_visible:
- * @sef: #CdosExpo 对象
- *
- * 获取工作区缩略图是否可见
- *
- * Returns: 返回当前工作区缩略图是否可见
- */
 gboolean
 cdos_expo_get_visible (CdosExpo *self)
 {
@@ -1064,15 +981,6 @@ cdos_expo_get_visible (CdosExpo *self)
     return priv->visible;
 }
 
-/**
- * cdos_expo_set_visible:
- * @sef: #CdosExpo 对象
- * @visible: 布尔值，是否可见
- *
- * 设置工作区缩略图是否可见
- *
- * Returns: none
- */
 void
 cdos_expo_set_visible (CdosExpo *self, gboolean visible)
 {

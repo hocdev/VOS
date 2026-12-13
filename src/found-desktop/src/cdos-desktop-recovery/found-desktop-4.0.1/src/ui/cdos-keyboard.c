@@ -2,18 +2,6 @@
  * Created by zhangtao on 16-7-5.
  */
 
-/**
- * SECTION: cdos-keyboard
- * @short_description: 提供虚拟键盘输入相关功能。
- * @title: CdosKeyboard
- * @include: cdos-keyboard.h
- *
- * #CdosKeyboard 主要提供了桌面虚拟键盘输入相关的功能:控制虚拟键盘布局，加载虚拟按键，控制虚拟键盘的是显示和隐藏，响应鼠标和键盘的聚焦事件等。
- *
- * #CdosKeyboard 是基于caribou库，在此基础上进行了一定的扩展和修改。
- */
-
-
 #include <math.h>
 #include "cdos-global.h"
 #include "cdos-keyboard.h"
@@ -379,7 +367,6 @@ cdos_keyboard_setup (CdosKeyboard *self)
                           self);
 
     //ClutterStage *global_stage = cdos_global_get_stage (global);
-    //关闭聚焦后弹出键盘；
     /*self->signal_ids->global_stage_notify_key_focus_id =
         g_signal_connect (G_OBJECT (global_stage),
                           "notify::key-focus",
@@ -736,13 +723,6 @@ cdos_keyboard_on_overview_hiding (CdosOverview *overview, StWidget *tray_button)
 }
 */
 
-/**
- * cdos_keyboard_new:
- *
- * 创建#CdosKeyboard实例化对象。
- *
- * Returns :(transfer full): 实例化对象
- */
 CdosKeyboard *
 cdos_keyboard_new (void)
 {
@@ -758,12 +738,6 @@ cdos_keyboard_new (void)
     return keyboard;
 }
 
-/**
- * cdos_keyboard_start:
- * @self: #CdosKeyboard 当前实例对象
- *
- * 当前实例对象构造完成之后，在特定场景下，做了部分的补充，该方法通常在实例化之后被调用。
- */
 void
 cdos_keyboard_start (CdosKeyboard *self)
 {
@@ -771,12 +745,6 @@ cdos_keyboard_start (CdosKeyboard *self)
     cdos_keyboard_redraw (self);
 }
 
-/**
- * cdos_keyboard_show:
- * @self: #CdosKeyboard. 当前实例对象
- *
- * 显示当前桌面的虚拟键盘。
- */
 void
 cdos_keyboard_show (CdosKeyboard *self)
 {
@@ -797,12 +765,6 @@ cdos_keyboard_show (CdosKeyboard *self)
         keyboard_set_enabled ((Keyboard *)self->interface, TRUE);
 }
 
-/**
- * cdos_keyboard_hide:
- * @self:当前实例对象
- *
- * 隐藏当前桌面的虚拟键盘。
- */
 void
 cdos_keyboard_hide (CdosKeyboard *self)
 {
@@ -821,16 +783,6 @@ cdos_keyboard_hide (CdosKeyboard *self)
         keyboard_set_enabled ((Keyboard *)self->interface, FALSE);
 }
 
-/**
- * dbus_handle_show:
- * @self:实例对象
- * @timestamp:时间戳
- *
- * 通过DBUS，显示当前桌面的虚拟键盘。
- *
- * DBUS专用接口函数。
- *
- */
 static gboolean
 dbus_handle_show (Keyboard *object,
                     GDBusMethodInvocation *invocation,
@@ -844,16 +796,6 @@ dbus_handle_show (Keyboard *object,
     return TRUE;
 }
 
-/**
- * dbus_handle_hide:
- * @self:实例对象
- * @timestamp:时间戳
- *
- * 通过DBUS，隐藏当前桌面的虚拟键盘。
- *
- * DBUS专用接口函数。
- *
- */
 static gboolean
 dbus_handle_hide (Keyboard *object,
                 GDBusMethodInvocation *invocation,
@@ -862,9 +804,6 @@ dbus_handle_hide (Keyboard *object,
 {
     g_debug ("%s", __func__);
     self->timestamp = timestamp;
-    /*
-     * cdos-desktop 输入框激活时，不处理
-     */
     CdosKeyboardManager *keyboard_manager;
     keyboard_manager = cdos_keyboard_manager_get ();
     if (!cdos_keyboard_manager_get_im_focused (keyboard_manager))
@@ -912,7 +851,6 @@ cdos_keyboard_on_monitors_changed (CdosLayoutManager *layout_manager,
         cdos_keyboard_redraw (self);
     }
 }
-
 
 const gchar*
 cdos_keyboard_get_icon_name (CdosKeyboard *self)

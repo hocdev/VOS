@@ -262,7 +262,6 @@ applet_app_switcher_item_on_thumbnails_layout_changed (AppletAppSwitcherItem *se
     priv->monitor_height = primary_monitor->height;
 
     priv->thumbnails_space = ceil (priv->monitor_width / LIKELY_THUMBNAIL_WIDTH);
-    //计算垂直布局模式下的相关参数, 去最大高度的80%作为计算高度;
     priv->page_size = (int)ceil (priv->monitor_height * 0.8 / LIKELY_THUMBNAIL_HEIGHT_V);
     priv->show_last_index = priv->page_size - 1;
 
@@ -632,8 +631,6 @@ applet_app_switcher_item_add_new_windows (AppletAppSwitcherItem *self, GSList *w
 
     gint windows_length = g_slist_length (windows);
 
-    // notice:此值为近似值，并不是该控件的实际值
-    //按照默认的布局进行计算；
     // monitor_size = priv->monitor_width;
     // thumbnail_size = LIKELY_THUMBNAIL_WIDTH;
 
@@ -646,10 +643,8 @@ applet_app_switcher_item_add_new_windows (AppletAppSwitcherItem *self, GSList *w
         first_loop = windows_length;
     }
     // gint loop_step = (int)first_loop;
-    // notice:将原来的默认显示3排，改为显示一排
     // last_loop = windows_length - next_loop > loop_step ? (int)next_loop + (int)loop_step : windows_length;
     last_loop = first_loop;
-    //判断是否需要更换布局；
     if (windows_length > last_loop && priv->vertical_thumbs == FALSE)
     {
         priv->vertical_thumbs = TRUE;
@@ -707,7 +702,6 @@ applet_app_switcher_item_add_windows_loop (AppletAppSwitcherItem *self,
             st_widget_remove_style_class_name (ST_WIDGET (thumb->thumbnail), "item-box-last-focused");
         }
 
-
         gboolean no_thumbnail = priv->vertical_thumbs == TRUE ? TRUE : FALSE;
         applet_window_thumbnail_set_no_thumbnail (thumb->thumbnail, no_thumbnail);
 
@@ -729,7 +723,6 @@ applet_app_switcher_item_add_windows_loop (AppletAppSwitcherItem *self,
                           "x-align", CLUTTER_ACTOR_ALIGN_FILL, 
                           NULL);
 
-            //记录列表控件序列
             if (g_slist_index (priv->thumbnail_actors, thumb_actor) > -1)
             {
                 priv->thumbnail_actors = g_slist_remove (priv->thumbnail_actors, thumb_actor);

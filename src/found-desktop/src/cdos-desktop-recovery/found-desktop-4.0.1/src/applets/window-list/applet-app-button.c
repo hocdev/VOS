@@ -131,7 +131,6 @@ applet_app_button_update_actor_style (AppletAppButton *self)
     if (focus)
     {
         st_widget_add_style_pseudo_class (actor, "focus");
-        // notice:暂时无用；
         // st_widget_remove_style_class_name (actor, "window-list-item-demands-attention");
         // st_widget_remove_style_class_name (actor, "window-list-item-demands-attention-top");
         if (win_num == 1)

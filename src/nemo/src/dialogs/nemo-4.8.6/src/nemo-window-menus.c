@@ -787,7 +787,6 @@ change_view_zoom_to_level (const gchar *view_id,
         g_source_remove (view_zoom_to_level_id);
         view_zoom_to_level_id = 0;
     }
-    //等到新视图已经切换完成，再设置缩放的level
     view_zoom_to_level_id = g_timeout_add (45, 
                                            (GSourceFunc) view_zoom_to_level_timeout_cb, 
                                            data);
@@ -985,7 +984,6 @@ toggle_location_entry_setting (NemoWindow     *window,
     GtkToggleAction *button_action;
     GtkActionGroup *action_group;
 
-
     current_view = nemo_toolbar_get_show_location_entry (NEMO_TOOLBAR (pane->tool_bar));
     temp_toolbar_visible = pane->temporary_navigation_bar;
     default_toolbar_visible = g_settings_get_boolean (nemo_window_state,
@@ -1081,7 +1079,6 @@ action_icon_view_callback (GtkAction *action,
     toolbar_set_view_button (ICON_VIEW, nemo_window_get_active_pane(window));
 }
 
-
 static void
 action_list_view_callback (GtkAction *action,
                            gpointer user_data)
@@ -1093,7 +1090,6 @@ action_list_view_callback (GtkAction *action,
     set_content_view_type (window, NEMO_LIST_VIEW_ID);
     toolbar_set_view_button (LIST_VIEW, nemo_window_get_active_pane(window));
 }
-
 
 static void
 action_compact_view_callback (GtkAction *action,
@@ -1150,7 +1146,6 @@ toolbar_set_view_button (guint action_id, NemoWindowPane *pane)
     }
     action_group = nemo_window_pane_get_toolbar_action_group (pane);
 
-
     action = gtk_action_group_get_action(action_group,
                                          NEMO_ACTION_ICON_VIEW);
     action1 = gtk_action_group_get_action(action_group,
@@ -1203,14 +1198,12 @@ toolbar_set_view_button (guint action_id, NemoWindowPane *pane)
                            action_icon_view_callback,
                            NULL);
 
-
     g_signal_handlers_unblock_matched (action1,
                            G_SIGNAL_MATCH_FUNC,
                            0, 0,
                            NULL,
                            action_list_view_callback,
                            NULL);
-
 
     g_signal_handlers_unblock_matched (action2,
                            G_SIGNAL_MATCH_FUNC,
@@ -1228,7 +1221,6 @@ toolbar_set_show_thumbnails_button (gboolean value, NemoWindowPane *pane)
     GtkActionGroup *action_group;
 
     action_group = nemo_window_pane_get_toolbar_action_group (pane);
-
 
     action = gtk_action_group_get_action(action_group,
                                          NEMO_ACTION_SHOW_THUMBNAILS);
@@ -1275,7 +1267,6 @@ menu_set_show_thumbnails_action (gboolean value, NemoWindow *window)
                            NULL);
 }
 
-/* 指示当前选择的视图模式 */
 void
 menu_set_view_selection (guint action_id,
                          NemoWindow *window)
@@ -1389,7 +1380,6 @@ open_in_terminal_other (const gchar *path)
     argv[1] = NULL;
     g_spawn_async(path, argv, NULL, G_SPAWN_SEARCH_PATH, NULL, NULL, NULL, NULL);
 }
-
 
 static void
 action_open_terminal_callback(GtkAction *action, gpointer callback_data)
@@ -1644,7 +1634,6 @@ static const GtkRadioActionEntry view_radio_entries[] = {
       SMALL_ICON_VIEW }
 };
 
-//创建用于工具栏的action group
 GtkActionGroup *
 nemo_window_create_toolbar_action_group (NemoWindow *window)
 {
@@ -1781,7 +1770,6 @@ nemo_window_create_toolbar_action_group (NemoWindow *window)
                       G_CALLBACK (action_open_terminal_callback), window);
     gtk_action_set_icon_name (GTK_ACTION (action), "utilities-terminal-symbolic");
     g_object_unref (action);
-
 
     action = GTK_ACTION (gtk_toggle_action_new (NEMO_ACTION_ICON_VIEW,
                          _("Icons"),

@@ -3,14 +3,6 @@
 #include "cdos-ui-plugin.h"
 #include "cdos-tooltip.h"
 
-/**
- * SECTION:cdos-tooltip
- * @title: CdosTooltip
- * @short_description: 用于显示应用程序的描述信息
- *
- * CdosTooltip 当鼠标hover到应用程序时，弹出含有该应用描述信息的小框，这个小框就是tooltip。
- */
-
 struct _CdosTooltipPrivate
 {
     gboolean prevent_show;
@@ -96,7 +88,6 @@ cdos_tooltip_item_on_destroy (ClutterActor *gobject, CdosTooltip *self)
 {
     clutter_actor_destroy ((ClutterActor *)self);
 }
-//固定的函数
 
 static void
 cdos_tooltip_finalize (GObject *object)
@@ -180,7 +171,6 @@ cdos_tooltip_set_position_real (CdosTooltip *self)
     gfloat tooltipHeight = box.y2 - box.y1;
 
     CdosLayoutManager *layout_manager = cdos_layout_manager_get_default ();
-    //调用layout manager中的 findMonitorForActor, 尚没有此接口
     const MetaRectangle *monitor; // = Main.layoutManager.findMonitorForActor(this._item);
     monitor = cdos_layout_manager_get_primary_monitor(layout_manager);
     CdosPanel *panel = cdos_ui_plugin_get_panel ();
@@ -259,18 +249,6 @@ cdos_tooltip_init (CdosTooltip *self)
     clutter_actor_hide ((ClutterActor *)self);
 }
 
-//公有函数定义
-
-/**
- * cdos_tooltip_new
- * @item: 一个#ClutterActor对象
- * @init_title: 需要显示的字符串
- *
- * 创建#CdosTooltip对象
- *
- * Returns: #CdosTooltip对象
- */
-
 CdosTooltip *
 cdos_tooltip_new (ClutterActor *item, const gchar *init_title)
 {
@@ -284,14 +262,6 @@ cdos_tooltip_new (ClutterActor *item, const gchar *init_title)
     return instance;
 }
 
-/**
- * cdos_tooltip_show
- * @self: 一个#CdosTooltip对象
- *
- * 显示#CdosTooltip
- *
- */
-
 void
 cdos_tooltip_show (CdosTooltip *self)
 {
@@ -303,14 +273,6 @@ cdos_tooltip_show (CdosTooltip *self)
     ((CdosTooltipClass *)G_OBJECT_GET_CLASS (self))->set_position (self);
     ((CdosTooltipClass *)G_OBJECT_GET_CLASS (self))->show (self);
 }
-
-/**
- * cdos_tooltip_hide
- * @self: 一个#CdosTooltip对象
- *
- * 隐藏#CdosTooltip
- *
- */
 
 void
 cdos_tooltip_hide (CdosTooltip *self)
@@ -326,31 +288,12 @@ cdos_tooltip_hide (CdosTooltip *self)
     self->visible = FALSE;
 }
 
-/**
- * cdos_tooltip_set_prevent_show
- * @self: 一个#CdosTooltip对象
- * @prevent_show: TRUE或FALSE。当prevent_show的值为TRUE时，将阻止#CdosTooltip显示
- *
- * 是否显示#CdosTooltip
- *
- */
-
 void
 cdos_tooltip_set_prevent_show (CdosTooltip *self, gboolean prevent_show)
 {
     g_return_if_fail (CDOS_IS_TOOLTIP (self));
     self->preventShow = prevent_show;
 }
-
-/**
- * cdos_tooltip_set_position
- * @self: 一个#CdosTooltip对象
- * @px: x轴坐标
- * @py: y轴坐标
- *
- * 设置#CdosTooltip显示的位置
- *
- */
 
 void
 cdos_tooltip_set_position (CdosTooltip *self, gfloat px, gfloat py)

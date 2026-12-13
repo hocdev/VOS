@@ -24,7 +24,6 @@ static void cdos_recently_parser_dispose (GObject *obj);
 
 static xmlNodePtr cdos_recently_parser_get_node (CdosRecentlyParser *self, xmlChar *prop_name, xmlChar *prop_val);
 
-
 enum
 {
     RECENT_CHANGED,
@@ -51,12 +50,6 @@ struct _CdosRecentlyParserPrivate
 G_DEFINE_TYPE_WITH_PRIVATE (CdosRecentlyParser, cdos_recently_parser, G_TYPE_OBJECT);
 
 const gchar *recently_encoding = "UTF-8";
-// 参数为文件名、编码类型和枚举变量(下面一个或多个的组合）
-// XML_PARSE_RECOVER = 1<<0, recover on errors 尝试修复错误语法
-// XML_PARSE_NOERROR = 1<<5, suppress error reports 不输出错误日志
-// XML_PARSE_NOWARNING = 1<<6, suppress warning reports 不输出警告日志
-// XML_PARSE_PEDANTIC = 1<<7, pedantic error reporting 输出详细的错误日志
-// XML_PARSE_NOERROR和XML_PARSE_NOWARNING的功能是“当运行命令行程序时不输出错误/警告日志”。
 const int recently_options = XML_PARSE_PEDANTIC | XML_PARSE_RECOVER;
 
 // test
@@ -65,7 +58,6 @@ static guint remove_interval = 0;
 static xmlDocPtr
 cdos_recently_parser_get_doc (CdosRecentlyParser *self)
 {
-    // 设置输出内容不要保留空白
     xmlKeepBlanksDefault (0);
     CdosRecentlyParserPrivate *priv =  cdos_recently_parser_get_instance_private (self);
 
@@ -93,7 +85,6 @@ static xmlNodePtr
 cdos_recently_parser_get_root (CdosRecentlyParser *self)
 {
     g_return_val_if_fail (CDOS_IS_RECENTLY_PARSER (self), NULL);
-    // 设置输出内容不要保留空白
     xmlKeepBlanksDefault (0);
     CdosRecentlyParserPrivate *priv;
     priv = self->priv;
@@ -164,7 +155,6 @@ cdos_recently_parser_find_app_by_id (CdosRecentlyParser *self, const gchar *id)
     return -1;
 }
 
-// 删除结点之前，必须判断是否存在
 static gboolean
 cdos_recently_parser_remove_node (CdosRecentlyParser *self, xmlNodePtr cur_node)
 {
@@ -357,7 +347,6 @@ cdos_recently_parser_remove_app (CdosRecentlyParser *self, const gchar *desktop_
     }
 }
 
-
 // ========== GObject Method ==========
 static void
 cdos_recently_parser_class_init (CdosRecentlyParserClass *klass)
@@ -418,11 +407,10 @@ test_removed_changed (CdosAppSystem *app_sys, const gchar *desktop_id, gpointer 
 }
 
 // test
-//如果新安装的应用超过remove_interval指定的时间，将从“最近添加”中移除
 static gboolean
 remove_app_timeout (gpointer user_data)
 {
-    g_debug ("remove_interval= %u", remove_interval); //////调试
+    g_debug ("remove_interval= %u", remove_interval);
     CdosRecentlyParser *self;
     GList *apps_list = NULL;
     CdosRecentlyAppData *data;
@@ -493,7 +481,6 @@ calculate_seconds (CdosRecentlyParser *self)
     priv = self->priv;
     days = g_settings_get_int (priv->settings, "newly-installed-remove-days");
 
-    // TODO 改成需要的天数
     return 60 * 60 * 24 * days;
 }
 
@@ -507,7 +494,6 @@ on_settings_changed (GSettings *settings, gchar *key, gpointer user_data)
     // days = g_settings_get_int (settings, "newly-installed-remove-days");
     // remove_interval = 60 * days;
     remove_interval = calculate_seconds (self);
-    // GSettings中从“最近添加”移除时的天数设置发生改变，重启定时器
     start_timer (self, remove_app_timeout, self);
 }
 

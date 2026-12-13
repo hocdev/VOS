@@ -40,7 +40,6 @@
 #define APPLET_MENU_GET_PRIVATE(obj)      \
 (applet_menu_get_instance_private ((obj)))
 
-
 enum {
     VIEW_MODE_CHANGED,
     PANE_SWITCH,
@@ -182,10 +181,6 @@ bp_on_allocation_changed (ClutterActor *actor,
     menu_set_main_box_size ((AppletMenu *)user_data);
 }
 
-/**
- * 创建基本UI框架
- * 
-*/
 static void 
 menu_create_ui_frame (AppletMenu *self)
 {
@@ -494,7 +489,6 @@ menu_settings_on_changed (GSettings *settings,
     
 }
 
-//所有程序和收藏应用的切换按钮
 static void 
 menu_add_apps_shortcut_group (AppletMenu *self)
 {
@@ -614,7 +608,6 @@ menu_expand_group_callback (AppletShortcutButton *button, AppletMenu *self)
     applet_shortcut_group_set_expand (priv->shortcut_group_others, priv->group_expand);
 }
 
-//添加其它快捷操作按钮：用户详情，文件管理器，设置中心，帮助与反馈，电源管理；
 static void 
 menu_add_others_group (AppletMenu *self)
 {
@@ -745,7 +738,6 @@ menu_others_group_user_add_menu_items (AppletMenu *self, AppletShortcutButton *b
     item_actor = (StWidget *)item_logout;
     st_widget_set_can_focus (item_actor, TRUE);
 
-
     item_settings = applet_shortcut_button_add_menu_item (button, 
                                                           _("Account Details"), 
                                                           (GCallback)menu_group_user_settings_callback, 
@@ -832,7 +824,6 @@ menu_others_group_power_add_menu_items (AppletMenu *self, AppletShortcutButton *
 
 }
 
-//重启
 static void 
 menu_group_power_reboot_callback (CdosPopupMenuItem *item, AppletMenu *self)
 {
@@ -840,7 +831,6 @@ menu_group_power_reboot_callback (CdosPopupMenuItem *item, AppletMenu *self)
     applet_menu_close (); 
 }
 
-//挂起
 static void
 menu_group_power_suspend_callback (CdosPopupMenuItem *item, AppletMenu *self)
 {
@@ -848,7 +838,6 @@ menu_group_power_suspend_callback (CdosPopupMenuItem *item, AppletMenu *self)
     applet_menu_close (); 
 }
 
-//睡眠
 static void 
 menu_group_power_hibernate_callback (CdosPopupMenuItem *item, AppletMenu *self)
 {
@@ -864,7 +853,6 @@ menu_group_power_hibernate_callback (CdosPopupMenuItem *item, AppletMenu *self)
     applet_menu_close (); 
 }
 
-//关机
 static void 
 menu_group_power_off_callback (CdosPopupMenuItem *item, AppletMenu *self)
 {
@@ -872,7 +860,6 @@ menu_group_power_off_callback (CdosPopupMenuItem *item, AppletMenu *self)
     applet_menu_close (); 
 }
 
-//切换用户
 static void 
 menu_group_user_switch_callback (CdosPopupMenuItem *item, AppletMenu *self)
 {
@@ -887,7 +874,6 @@ menu_group_user_lock_screen (AppletMenu *self)
     return FALSE;
 }
 
-//锁屏
 static void 
 menu_group_user_lock_callback (CdosPopupMenuItem *item, AppletMenu *self)
 {
@@ -895,7 +881,6 @@ menu_group_user_lock_callback (CdosPopupMenuItem *item, AppletMenu *self)
     applet_menu_close (); 
 }
 
-//注销
 static void 
 menu_group_user_logout_callback (CdosPopupMenuItem *item, AppletMenu *self)
 {
@@ -903,7 +888,6 @@ menu_group_user_logout_callback (CdosPopupMenuItem *item, AppletMenu *self)
     applet_menu_close (); 
 }
 
-//用户详情
 static void
 menu_group_user_settings_callback (CdosPopupMenuItem *item, AppletMenu *self)
 { 

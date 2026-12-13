@@ -81,7 +81,6 @@ cdos_search_plocate_dispose (GObject *object)
     g_clear_pointer (&self->plocate_path, g_free);
     if (self->cancellable)
     {
-        /* 不会立即取消异步 io */
         g_cancellable_cancel (self->cancellable);
     }
     clear_fds (self);
@@ -103,7 +102,6 @@ read_stream_cb (GObject *source,
     guint cancelled;
     CdosSearchPlocate *self;;
 
-    /* CdosSearchPlocate 已经 dispose，而数据可能还没读完 */
     cancelled = GPOINTER_TO_UINT (g_object_get_data (source, "cancelled"));
     if (cancelled)
     {

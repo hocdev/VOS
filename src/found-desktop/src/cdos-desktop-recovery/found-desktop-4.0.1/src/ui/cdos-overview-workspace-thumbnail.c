@@ -12,15 +12,6 @@
 #include <stddef.h>
 #include <glib/gi18n.h>
 
-/**
- * SECTION:cdos-overview-workspace-thumbnail
- * @Title: CdosOverviewWorkspaceThumbnail
- * @Short_description: 单个工作区的缩略图
- *
- * 桌面默认有四个工作区，每个工作区缩略图除了工作区本身，还有个 #GtkEntry 显示这个缩略图的名称
- * 在当前工作区中打开、关闭窗口等事件，都需要这个对象来监听信号并更新窗口列表内容
- * 由于获取的窗口列表是所有已经打开的窗口，还需要过滤这些窗口是不是普通要显示的窗口，是不是当前工作区的窗口等。
- */
 #define INACTIVE_OPACITY 120
 
 #define ICON_OFFSET -5
@@ -30,8 +21,6 @@
 #define ICON_SIZE 128
 
 gfloat thumbnail_box_scale = 0.125;
-
-//外部定义: main中尚未实现的函数
 
 static gboolean isMyWindow (CdosOverviewWorkspaceThumbnail *self, MetaWindowActor *win);
 static gboolean isOverviewWindow (CdosOverviewWorkspaceThumbnail *self, MetaWindow *win);
@@ -57,19 +46,6 @@ onWorkspaceChanged (GObject *gobject, ClutterEvent *event, gpointer user_data)
     doRemoveWindow (self, metaWindow);
 }
 
-/**
- * add_window_clone:
- * @self: #CdosOverviewWorkspaceThumbnail 对象
- * @win: 普通窗口对象
- *
- * 添加窗口克隆链表：在 #CdosOverviewWindowClone 对象的 cdos_overview_window_clone_refresh_clone
- * 函数中，大概介绍了这个过程。
- * 传递进来的普通窗口，根据需要，可以为它的临时窗口也一起创建克隆体，保存在一个链表中，一一遍历保存到
- * #CdosOverviewWindowClone 的 clone 成员中，
- * 它的这个 clone 不直接对外使用，而是继续添加到 actor 中，也就是我们这个函数中的 clone.
- * 每个窗口对应一个 #CdosOverviewWindowClone 对象，工作区中所有窗口的克隆体就保存在 self->windows 链表中
- * 需要注意的是：每新加一个窗口，就将它放置在最顶层。
- */
 static void
 add_window_clone (CdosOverviewWorkspaceThumbnail *self, MetaWindowActor *win)
 {
@@ -226,7 +202,6 @@ doRemoveWindow (CdosOverviewWorkspaceThumbnail *self, MetaWindow *metaWin)
 {
     MetaWindowActor *win = META_WINDOW_ACTOR (meta_window_get_compositor_private (metaWin));
 
-    //找出actor在windows中的位置
     GList *index = lookupIndex (self, metaWin);
 
     if (index == NULL)
@@ -236,7 +211,6 @@ doRemoveWindow (CdosOverviewWorkspaceThumbnail *self, MetaWindow *metaWin)
     if (win && isMyWindow (self, win) && isOverviewWindow (self, metaWin))
         return;
 
-    //找出index
     ClutterActor *clone = index->data;
 
     self->windows = g_list_remove (self->windows, clone);
@@ -253,7 +227,6 @@ minimizedDiff (CdosOverviewWindowClone *a, CdosOverviewWindowClone *b)
 
     return minimize_b - minimize_a;
 }
-
 
 static gint
 transientRelation (CdosOverviewWindowClone *a, CdosOverviewWindowClone *b)
@@ -305,7 +278,6 @@ window_sort_func (CdosOverviewWindowClone *a, CdosOverviewWindowClone *b, GList 
 static void
 syncStacking (CdosOverviewWorkspaceThumbnail *self)
 {
-    //将window做一个排序
     GList *windows = cdos_global_get_window_actors (global);
     self->windows = g_list_sort_with_data (self->windows, (GCompareDataFunc)window_sort_func, windows);
     self->windows = g_list_reverse (self->windows);
@@ -489,13 +461,6 @@ cdos_overview_workspace_thumbnail_init (CdosOverviewWorkspaceThumbnail *self)
     self->monitor_index = cdos_layout_manager_get_index ();
 }
 
-/**
- * cdos_overview_workspace_thumbnail_show:
- * @self: #CdosOverviewWorkspaceThumbnail 对象
- *
- * 显示这个工作区中所有窗口的缩略图
- *
- */
 static void
 cdos_overview_workspace_thumbnail_show (CdosOverviewWorkspaceThumbnail *self, gboolean force, gboolean override)
 {
@@ -504,7 +469,7 @@ cdos_overview_workspace_thumbnail_show (CdosOverviewWorkspaceThumbnail *self, gb
     CdosLayoutManager *layout_manager = cdos_layout_manager_get_default ();
     GPtrArray *monitors = cdos_layout_manager_get_monitors (layout_manager);
 
-    gint monitorIndex; //遍历monitors
+    gint monitorIndex;
     for (monitorIndex = 0; monitors && monitorIndex < monitors->len; monitorIndex++)
     {
         GList *iter;
@@ -588,7 +553,6 @@ cdos_overview_workspace_thumbnail_post_init (CdosOverviewWorkspaceThumbnail *sel
     GList *windows = cdos_global_get_window_actors (cdos_global_get ()); // filter(self->isMyWindow, self);
     GList *window_filters = NULL;
 
-    // 先过滤非本工作区的
     while (windows != NULL)
     {
         GList *next = windows->next;
@@ -598,7 +562,6 @@ cdos_overview_workspace_thumbnail_post_init (CdosOverviewWorkspaceThumbnail *sel
             window_filters = g_list_prepend (window_filters, win);
         windows = next;
     }
-    // 再过滤非普通窗口的
     GList *yes_windows = NULL;
     while (window_filters != NULL)
     {
@@ -615,7 +578,6 @@ cdos_overview_workspace_thumbnail_post_init (CdosOverviewWorkspaceThumbnail *sel
     self->count = 0;
     self->windows = NULL;
 
-    // 在这里添加对最小化窗口的过滤试试，初始化的时候…… 貌似不太对的样子
     GList *iter;
     gboolean minimize = FALSE;
     for (iter = yes_windows; iter; iter = iter->next)
@@ -652,13 +614,6 @@ cdos_overview_workspace_thumbnail_post_init (CdosOverviewWorkspaceThumbnail *sel
     cdos_overview_workspace_thumbnail_show (self, 0, 0);
 }
 
-/**
- * cdos_overview_workspace_thumbnail_new:
- * @metaWorkspace: #MetaWorkspace 工作区对象
- * @box: #CdosOverviewThumbnailsBox 对象
- *
- * 新建 #CdosOverviewWorkspaceThumbnail 对象，代表一个工作区的缩略图
- */
 CdosOverviewWorkspaceThumbnail *
 cdos_overview_workspace_thumbnail_new (MetaWorkspace *metaWorkspace)
 {
@@ -669,12 +624,6 @@ cdos_overview_workspace_thumbnail_new (MetaWorkspace *metaWorkspace)
     return instance;
 }
 
-/**
- * cdos_overview_workspace_thumbnail_activate_workspace:
- * @self: #CdosOverviewWorkspaceThumbnail 对象
- *
- * 激活这个缩略图对应的工作区，进入这个工作区。
- */
 void
 cdos_overview_workspace_thumbnail_activate_workspace (CdosOverviewWorkspaceThumbnail *self)
 {
@@ -692,13 +641,6 @@ cdos_overview_workspace_thumbnail_activate_workspace (CdosOverviewWorkspaceThumb
     clutter_actor_hide ((ClutterActor *)overview);
 }
 
-/**
- * cdos_overview_workspace_thumbnail_shade:
- * @self: #CdosOverviewWorkspaceThumbnail 对象
- * @force: 是否强制设置
- *
- * 上下左右键切换工作区时，离开的工作区阴影效果，不再高亮
- */
 void
 cdos_overview_workspace_thumbnail_shade (CdosOverviewWorkspaceThumbnail *self, gboolean force)
 {
@@ -713,12 +655,6 @@ cdos_overview_workspace_thumbnail_shade (CdosOverviewWorkspaceThumbnail *self, g
     }
 }
 
-/**
- * cdos_overview_workspace_thumbnail_highlight:
- * @self: #CdosOverviewWorkspaceThumbnail 对象
- *
- * 当进入某个工作区缩略图时，高亮显示
- */
 void
 cdos_overview_workspace_thumbnail_highlight (CdosOverviewWorkspaceThumbnail *self)
 {

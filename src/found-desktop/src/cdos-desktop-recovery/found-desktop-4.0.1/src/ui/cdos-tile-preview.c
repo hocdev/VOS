@@ -1,11 +1,3 @@
-/*
- * Created:
- *   2019年02月18日 10时19分58秒
- *
- * SECTION:  cdos-tile-preview.c
- * @Title: cdos-tile-preview.c
- * @Short_Description:
- */
 #include <stdlib.h>
 #include "cdos-tile-preview.h"
 #include "cdos-global.h"

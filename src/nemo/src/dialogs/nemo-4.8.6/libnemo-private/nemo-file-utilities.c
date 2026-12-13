@@ -205,7 +205,6 @@ typedef struct {
 	NemoFile *file;
 } XdgDirEntry;
 
-
 static XdgDirEntry *
 parse_xdg_dirs (const char *config_file)
 {
@@ -549,7 +548,6 @@ nemo_get_desktop_location (void)
 	return res;
 }
 
-
 /**
  * nemo_get_desktop_directory_uri:
  *
@@ -588,7 +586,6 @@ nemo_get_home_directory_uri (void)
 {
 	return  g_filename_to_uri (g_get_home_dir (), NULL, NULL);
 }
-
 
 gboolean
 nemo_should_use_templates_directory (void)
@@ -652,7 +649,6 @@ static GFile *desktop_dir = NULL;
 static GFile *desktop_dir_dir = NULL;
 static char *desktop_dir_filename = NULL;
 static gboolean desktop_dir_changed_callback_installed = FALSE;
-
 
 static void
 desktop_dir_changed (void)
@@ -733,7 +729,6 @@ nemo_is_root_directory (GFile *dir)
 
 	return g_file_equal (dir, root_dir);
 }
-
 
 gboolean
 nemo_is_desktop_directory_file (GFile *dir,
@@ -1851,7 +1846,6 @@ nemo_self_check_file_utilities (void)
 
 #endif /* !NEMO_OMIT_SELF_CHECK */
 
-//从文件显示名称中获取盘符字母标识
 gchar
 nemo_get_volume_symbol (const gchar *display_name)
 {

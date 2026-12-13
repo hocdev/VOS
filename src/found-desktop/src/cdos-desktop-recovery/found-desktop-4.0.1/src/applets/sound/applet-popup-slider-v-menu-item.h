@@ -24,19 +24,14 @@
 #define APPLET_POPUP_SLIDER_V_MENU_ITEM_GET_CLASS(obj)                                                                 \
     (G_TYPE_INSTANCE_GET_CLASS ((obj), APPLET_TYPE_POPUP_SLIDER_V_MENU_ITEM, AppletPopupSliderVMenuItemClass))
 
-
 typedef struct _AppletPopupSliderVMenuItem AppletPopupSliderVMenuItem;
 typedef struct _AppletPopupSliderVMenuItemClass AppletPopupSliderVMenuItemClass;
 
 /* instance structure */
 struct _AppletPopupSliderVMenuItem
 {
-    /*父类*/
     CdosPopupBaseMenuItem parent_instance;
 
-    /*公有成员*/
-
-    /*私有成员*/
     StWidget *p_container;
     StWidget *value_flag;
     StWidget *p_box;
@@ -51,7 +46,6 @@ struct _AppletPopupSliderVMenuItem
 /* class structure */
 struct _AppletPopupSliderVMenuItemClass
 {
-    /*父类*/
     CdosPopupBaseMenuItemClass parent_class;
 };
 

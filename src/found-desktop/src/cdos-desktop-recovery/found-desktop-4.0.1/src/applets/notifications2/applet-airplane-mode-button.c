@@ -22,8 +22,6 @@
 
 #define BUF_SIZE 128
 
-/*飞行模式按钮*/
-
 typedef struct
 {
     GSource source;
@@ -72,7 +70,6 @@ rfkill_read_events (AppletAirplaneModeButton *self, int fd)
         {
             continue;
         }
-        /* soft/hard: 0启用，1禁用设备 */
         if (event.op == RFKILL_OP_ADD ||
             event.op == RFKILL_OP_CHANGE)
         {

@@ -5,13 +5,6 @@
 #include <json-glib/json-glib.h>
 #include <meta/display.h>
 #include <meta/meta-monitor-manager.h>
-/**
- * SECTION:cdos-background
- * @title: CdosBackground
- * @short_description: 加载桌面的背景图片
- *
- * CdosBackground的功能为当启动桌面时,通过CdosBackground类来加载桌面背景图片
- */
 
 #define BACKGROUND_SCHEMA "org.cdos.desktop.background"
 #define PRIMARY_COLOR "primary-color"
@@ -95,9 +88,6 @@ free_resources (CdosBackground *self)
         g_dir_close (self->dir);
         self->dir = NULL;
     }
-    /*
-     * 在meta_background_actor_set_meta_background()中释放
-     */
     g_clear_object (&self->meta_background);
 }
 
@@ -178,9 +168,6 @@ cdos_background_stop (ClutterTimeline *timeline, CdosBackground *self)
 {
 }
 
-/*
- * 每隔 self->duration 时间加载一张新的图片，并显示动画
- */
 static void
 cdos_background_image_loaded (MetaBackgroundImage *image, CdosBackground *self)
 {
@@ -489,7 +476,6 @@ out:
     g_free (file_path);
 }
 
-
 static int
 get_state_from_data (gchar *data)
 {
@@ -500,7 +486,6 @@ get_state_from_data (gchar *data)
     json_reader_read_member (reader, "state");
     gint state = json_reader_get_int_value (reader);
     json_reader_end_member (reader);
-
 
     g_object_unref (reader);
     g_object_unref (parser);
@@ -539,7 +524,6 @@ cdos_background_check_registe_status (CdosBackground *self)
         goto out;
     }
 
-    // 调用方法
     g_cancellable_reset (self->cancellable);
     ret = g_dbus_proxy_call_sync (self->register_proxy, 
                                   "GetLicenseStatus",
@@ -574,15 +558,6 @@ out:
     update_watermark (self, (gchar *) watermark_name, self->monitor_index);
 }
 
-/**
- * cdos_background_new:
- *
- * 创建新的背景
- *
- * Returns:新创建的 #CdosBackground
- *
- * Since:1.0.0
- */
 CdosBackground *
 cdos_background_new (ClutterActor *container,
                      guint monitor_index,

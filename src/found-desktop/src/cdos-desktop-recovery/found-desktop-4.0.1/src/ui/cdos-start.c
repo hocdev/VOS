@@ -43,7 +43,6 @@ static const gchar *default_css_style_sheet = "resource:///org/cdos/desktop/them
 static GSettings *cdos_settings = NULL;
 static GSettings *desktop_settings = NULL;
 
-// 工作区补充 liting
 static gboolean dynamicWorkspaces = FALSE;
 static GList *workspaces = NULL;
 static guint checkWorkspacesId;
@@ -617,9 +616,7 @@ cdos_start_check_workspaces (void)
         win_actors = win_actors->next;
     }
 
-
     return FALSE;
-    // FIXME 写了一半，撒手不管先，先 staticWorkspaces
 }
 
 static void
@@ -699,7 +696,7 @@ cdos_start_n_workspaces_changed (void)
     }
     // GList *lostWorkspaces = NULL;
     guint windowAddedId = 0;
-    guint windowRemovedId = 0; // 这俩会挪到封装结构体中
+    guint windowRemovedId = 0;
     if (newNumWorkspaces > oldNumWorkspaces)
     {
         guint wnum = 0;
@@ -808,7 +805,6 @@ c_strdup (const char *str)
     return new_str;
 }
 
-// fill 本是为了填充空位， overrides 值为 "" 时，显示默认名
 static void
 cdos_fill_workspace_names (int index)
 {
@@ -1067,7 +1063,6 @@ update_scale_factor (void)
     cdos_layout_manager_update_boxes (cdos_layout_manager_get_default ());
 }
 
-
 static void
 center_pointer_on_screen (CdosLayoutManager *layout)
 {
@@ -1197,7 +1192,6 @@ cdos_plugin_start (CdosGlobal *main_plugin_global)
 
     cdos_set_action_mode (CDOS_ACTION_MODE_NORMAL);
 
-    // 工作区
     n_workspaces = g_settings_get_int (settings, "number-workspaces");
     dynamicWorkspaces = FALSE;
 

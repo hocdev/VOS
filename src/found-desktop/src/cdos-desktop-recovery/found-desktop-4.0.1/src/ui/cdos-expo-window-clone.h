@@ -26,7 +26,6 @@ GType cdos_expo_window_clone_get_type (void);
 #define CDOS_EXPO_WINDOW_CLONE_GET_CLASS(obj)                                                                          \
     (G_TYPE_INSTANCE_GET_CLASS ((obj), CDOS_TYPE_EXPO_WINDOW_CLONE, CdosExpoWindowCloneClass))
 
-
 typedef struct _CdosExpoWindowClone CdosExpoWindowClone;
 typedef struct _CdosExpoWindowCloneClass CdosExpoWindowCloneClass;
 
@@ -62,7 +61,6 @@ struct _CdosExpoWindowClone
     gfloat origX;
     gfloat origY;
 
-    //参数传递用
     gboolean force;
     guint temp_param_reps;
 
@@ -70,15 +68,10 @@ struct _CdosExpoWindowClone
     void (*disconnectAttentionSignals) (GObject *, gpointer);
 };
 
-
 struct _CdosExpoWindowCloneClass
 {
     ClutterActorClass parent_class;
 };
-
-
-//公有函数
-
 
 CdosExpoWindowClone *cdos_expo_window_clone_new (MetaWindowActor *windowActor);
 
@@ -93,7 +86,5 @@ void cdos_expo_window_clone_set_stack_above (CdosExpoWindowClone *self, ClutterA
 void cdos_expo_window_clone_destroy (CdosExpoWindowClone *self);
 
 gboolean cdos_expo_window_clone_on_button_release (CdosExpoWindowClone *self, ClutterEvent *event);
-
-
 
 #endif //__CDOS_EXPO_WINDOW_CLONE_H__

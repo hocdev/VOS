@@ -29,12 +29,10 @@ typedef struct _AppletNotificationsClass AppletNotificationsClass;
 /* instance structure */
 struct _AppletNotifications
 {
-    /*父类*/
     CdosTextIconApplet parent_instance;
     /*AppletNotifications->CdosTextIconApplet->IconApplet->Applet*/
 
-    /*成员*/
-    StSide p_orientation; /*不确定*/
+    StSide p_orientation;
     CdosPopupMenuManager *menu_manager;
     guint notification_count;
     GList *notifications;

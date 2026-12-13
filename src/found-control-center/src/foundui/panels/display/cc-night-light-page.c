@@ -220,7 +220,6 @@ build_schedule_combo_row (CcNightLightPage *self)
 
   self->ignore_value_changed = TRUE;
 
-
   enabled = g_settings_get_boolean (self->settings_display, "night-light-enabled");
   automatic = g_settings_get_boolean (self->settings_display, "night-light-schedule-automatic");
 
@@ -359,7 +358,6 @@ dialog_time_to_value_changed_cb (GtkAdjustment    *adjustment,
   g_settings_set_double (self->settings_display, "night-light-schedule-to", value);
 }
 
-/* 色温调节的回调 */
 static void
 dialog_color_temperature_value_changed_cb (GtkAdjustment    *adjustment,
                                            CcNightLightPage *self)

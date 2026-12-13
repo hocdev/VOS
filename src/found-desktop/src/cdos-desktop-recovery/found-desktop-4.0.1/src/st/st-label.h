@@ -33,11 +33,6 @@ G_DECLARE_FINAL_TYPE (StLabel, st_label, ST, LABEL, StWidget)
 
 typedef struct _StLabelPrivate       StLabelPrivate;
 
-/**
- * StLabel:
- *
- * 该结构体的内容是私有的，只能通过提供的API访问。
- */
 struct _StLabel
 {
   /*< private >*/

@@ -36,7 +36,6 @@
  *  - Some code simplification
  */
 
-
 #include <stdlib.h>
 #include <string.h>
 
@@ -125,11 +124,6 @@ st_theme_class_init (StThemeClass *klass)
   object_class->set_property = st_theme_set_property;
   object_class->get_property = st_theme_get_property;
 
-  /**
-   * StTheme:application-stylesheet:
-   *
-   * stylesheet的最高优先级，代表特定应用程序样式，这和CSS的author的stylesheet关联。
-   */
   g_object_class_install_property (object_class,
                                    PROP_APPLICATION_STYLESHEET,
                                    g_param_spec_object ("application-stylesheet",
@@ -138,11 +132,6 @@ st_theme_class_init (StThemeClass *klass)
                                                         G_TYPE_FILE,
                                                         ST_PARAM_READWRITE | G_PARAM_CONSTRUCT_ONLY));
 
-  /**
-   * StTheme:theme-stylesheet:
-   *
-   * stylesheet的第二优先级，代表特定主题样式，这和CSS的user的stylesheet关联。
-   */
   g_object_class_install_property (object_class,
                                    PROP_THEME_STYLESHEET,
                                    g_param_spec_object ("theme-stylesheet",
@@ -151,11 +140,6 @@ st_theme_class_init (StThemeClass *klass)
                                                         G_TYPE_FILE,
                                                         ST_PARAM_READWRITE | G_PARAM_CONSTRUCT_ONLY));
 
-  /**
-   * StTheme:default-stylesheet:
-   *
-   * stylesheet的最低优先级，代表全局默认样式，这和CSS的user agent的stylesheet关联。
-   */
   g_object_class_install_property (object_class,
                                    PROP_DEFAULT_STYLESHEET,
                                    g_param_spec_object ("default-stylesheet",
@@ -286,12 +270,6 @@ st_theme_unload_stylesheet (StTheme    *theme,
   g_signal_emit (theme, signals[STYLESHEETS_CHANGED], 0);
 }
 
-/**
- * st_theme_get_custom_stylesheets:
- * @theme: #StTheme 对象
- *
- * Returns: (transfer full) (element-type GFile): st_theme_load_stylesheet()加载的stylesheet文件名列表。
- */
 GSList*
 st_theme_get_custom_stylesheets (StTheme *theme)
 {
@@ -440,17 +418,6 @@ st_theme_get_property (GObject    *object,
     }
 }
 
-/**
- * st_theme_new:
- * @application_stylesheet: 最高优先级stylesheet,代表特定的应用程序样式；
- * 这和CSS的author的stylesheet关联，或者为NULL。
- * @theme_stylesheet: 第二优先级stylesheet,代表特定的主题样式；
- * 这和CSS的user的stylesheet关联，或者为NULL。
- * @default_stylesheet: 最低优先级stylesheet,代表全局默认样式；
- * 这和CSS的user agent的stylesheet关联，或者为NULL。
- *
- * Return value: 新建的主题对象
- **/
 StTheme *
 st_theme_new (GFile       *application_stylesheet,
               GFile       *theme_stylesheet,
@@ -566,14 +533,6 @@ id_add_sel_matches_style (CRAdditionalSel *a_add_sel,
   return result;
 }
 
-/**
- *additional_selector_matches_style:
- * 评价是否一个给定的附加选择器匹配一个样式节点
- *@a_add_sel: 考虑的附加选择器
- *@a_node: 考虑的样式节点
- *
- *Returns 如果匹配a_node，则返回TRUE，否则为FALSE。
- */
 static gboolean
 additional_selector_matches_style (StTheme         *a_this,
                                    CRAdditionalSel *a_add_sel,

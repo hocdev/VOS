@@ -19,14 +19,6 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-/**
- * SECTION:st-label
- * @short_description: 显示文本的widget
- *
- * StLabel是显示文本的简单窗口部件。其来源于StWidget，添加额外的样式和放置功
- * 能到ClutterText。内部ClutterText是允许应用程序设置更多属性的公共访问。
- */
-
 #ifdef HAVE_CONFIG_H
 #include "config.h"
 #endif
@@ -311,14 +303,6 @@ st_label_init (StLabel *label)
 */
 }
 
-/**
- * st_label_new:
- * @text: 要设置label的文本
- *
- * 用指定label新建StLabel
- *
- * Returns: (transfer full): 新建StLabel对象
- */
 StWidget *
 st_label_new (const gchar *text)
 {
@@ -330,14 +314,6 @@ st_label_new (const gchar *text)
                          NULL);
 }
 
-/**
- * st_label_get_text:
- * @label: StLabel对象
- *
- * 获取label的显示文本
- *
- * Returns: (transfer none): label的文本。不能被应用程序释放。
- */
 const gchar *
 st_label_get_text (StLabel *label)
 {
@@ -346,13 +322,6 @@ st_label_get_text (StLabel *label)
   return clutter_text_get_text (CLUTTER_TEXT (label->priv->label));
 }
 
-/**
- * st_label_set_text:
- * @label: StLabel对象
- * @text: 设置为label的文本
- *
- * 设置label的显示文本
- */
 void
 st_label_set_text (StLabel     *label,
                    const gchar *text)
@@ -377,14 +346,6 @@ st_label_set_text (StLabel     *label,
     }
 }
 
-/**
- * st_label_get_clutter_text:
- * @label: StLabel对象
- *
- * 返回内部的#ClutterText,以使外部参数能被设置
- *
- * Returns: (transfer none): StLabel拥有的ClutterText对象。该label为StLabel拥有，不被应用程序释放。
- */
 ClutterActor*
 st_label_get_clutter_text (StLabel *label)
 {
@@ -392,7 +353,6 @@ st_label_get_clutter_text (StLabel *label)
 
   return label->priv->label;
 }
-
 
 /******************************************************************************/
 /*************************** ACCESSIBILITY SUPPORT ****************************/

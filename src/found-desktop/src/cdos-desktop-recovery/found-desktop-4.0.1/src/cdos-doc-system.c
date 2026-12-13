@@ -6,13 +6,6 @@
 
 #include "cdos-global.h"
 
-
-/**
- * SECTION:cdos-doc-system
- * 简述: 跟踪最近使用的文档
- *
- * 存储最近使用的文档信息，并添加到用于异步查询的API。
- */
 enum
 {
     CHANGED,
@@ -36,28 +29,12 @@ struct _CdosDocSystemPrivate
 
 G_DEFINE_TYPE_WITH_PRIVATE (CdosDocSystem, cdos_doc_system, G_TYPE_OBJECT);
 
-/**
- * cdos_doc_system_get_all:
- * @system: CdosDocSystem对象
- *
- * 返回当前存储的最近文件集合。当变化时更新，最近文件从底层GtkRecentManager读取。
- * 该函数没有实现I/O。
- *
- * Returns: 存储最近的文件信息
- */
 GSList *
 cdos_doc_system_get_all (CdosDocSystem *self)
 {
     return self->priv->infos_by_timestamp;
 }
 
-/**
- * cdos_doc_system_lookup_by_uri:
- * @system: CdosDocSystem对象
- * @uri: Url值
- *
- * Returns: 对应url的最近文件信息
- */
 GtkRecentInfo *
 cdos_doc_system_lookup_by_uri (CdosDocSystem *self, const char *uri)
 {
@@ -122,16 +99,6 @@ on_recent_file_query_result (GObject *source, GAsyncResult *result, gpointer use
     g_free (data);
 }
 
-/**
- * cdos_doc_system_queue_existence_check:
- * @system: CdosDocSystem对象
- * @n_items: 检查存在的列表项数目，从最后操作的那个文档开始
- *
- * 异步启动检查最近文件的数目，任何已被删除的文件将被CdosDocSystem对象发送删除信号。
- * 注意：该函数忽略非本地文件，这些文件一直存在的（直到这些文件被人为删除）。
- *
- * 该函数在CdosDocSystem对象发送改变信号后调用，用于显示文件的子集。
- */
 void
 cdos_doc_system_queue_existence_check (CdosDocSystem *self, guint n_items)
 {
@@ -220,16 +187,6 @@ cdos_doc_system_on_recent_changed (GtkRecentManager *manager, CdosDocSystem *sel
     self->priv->idle_recent_changed_id = g_timeout_add (0, idle_handle_recent_changed, self);
 }
 
-/**
- * cdos_doc_system_open:
- * @system: CdosDocSystem对象
- * @info: GtkRecentInfo对象
- * @workspace: 打开工作区间，如果是-1，则为默认值
- *
- * 启动默认应用程序
- * Launch the default application associated with the mime type of
- * @info, using its uri.
- */
 void
 cdos_doc_system_open (CdosDocSystem *system, GtkRecentInfo *info, int workspace)
 {
@@ -346,11 +303,6 @@ cdos_doc_system_init (CdosDocSystem *self)
     cdos_doc_system_on_recent_changed (self->priv->manager, self);
 }
 
-/**
- * cdos_doc_system_get_default:
- *
- * Return Value: 全局CdosDocSystem单例模式
- */
 CdosDocSystem *
 cdos_doc_system_get_default (void)
 {

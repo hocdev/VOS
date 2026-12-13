@@ -29,14 +29,6 @@ typedef struct _CdosNotificationClass       CdosNotificationClass;
 
 typedef struct _CdosSource CdosSource;
 
-/**
- * NotificationDestroyedReason: 
- * @EXPIRED: 表示使用者还没有与通知交互
- * @DISMISSED: 表示通知被使用者关闭
- * @SOURCE_CLOSED: 表示被其他相关的source要求关闭
- * 
- * CdosNotification 关闭原因的枚举变量
- */
 typedef enum _CdosNotificationClosedReason
 {
     CDOS_NOTIFICATION_EXPIRED,
@@ -45,15 +37,6 @@ typedef enum _CdosNotificationClosedReason
     CDOS_NOTIFICATION_UNDEFINED_RESERVED
 }CdosNotificationClosedReason;
 
-/**
- * Urgency:
- * @LOW: 紧急程度低
- * @NORMAL: 紧急程度一般
- * @HIGH: 紧急程度高
- * @CRITICAL: 崩溃
- *
- * 表示从notification daemon接收到通知的紧急程度的枚举变量
- */
 typedef enum _CdosNofificationUrgency
 {
     CDOS_NOTIFICATION_NORMAL,
@@ -96,17 +79,6 @@ struct _CdosNotificationClass
     StWidgetClass parent_class;
 };
 
-/**
- * #Params
- * @customContent: 自定义内容
- * @body: 消息体
- * @icon: 图标
- * @titleMarkup: 标题是否允许标记
- * @bannerMarkup: 消息体是可以标记
- * @bodyMarkup: C版本里与bannerMarkup相同
- * @clear: 是否可清除,默认 %FALSE
- *
- */
 typedef struct _CdosNotificationParams  CdosNotificationParams;
 struct _CdosNotificationParams
 {

@@ -38,7 +38,6 @@
 #define CDOS_INTERFACE_SCHEMA    "org.cdos.desktop.interface"
 #define XSETTINGS_SCHEMA         "org.cdos.settings-daemon.plugins.xsettings"
 
-
 struct _CcFontPanel
 {
   CcPanel              parent_instance;
@@ -53,7 +52,6 @@ struct _CcFontPanel
   GSettings *cdos_settings;
   GSettings *xset_settings;
 };
-
 
 G_DEFINE_TYPE (CcFontPanel, cc_font_panel, CC_TYPE_PANEL)
 
@@ -144,7 +142,6 @@ create_combobox_with_model (CcFontPanel *self, GtkWidget *combobox, gchar* font_
     
     
 
-    // 设置GtkTreeModel中的每一项数据如何在列表框中显示
     store = gtk_list_store_new (1, G_TYPE_STRING);
     gtk_combo_box_set_model (GTK_COMBO_BOX (combobox), GTK_TREE_MODEL(store));
     g_object_set_data_full (G_OBJECT (combobox), "model", store, g_object_unref);
@@ -177,7 +174,6 @@ create_combobox_with_model (CcFontPanel *self, GtkWidget *combobox, gchar* font_
       }
     }
     
-    // 设置GtkTreeModel中的每一项数据如何在列表框中显示
     renderer = gtk_cell_renderer_text_new ();
     gtk_cell_layout_pack_start (GTK_CELL_LAYOUT(combobox), renderer, TRUE);
     gtk_cell_layout_set_attributes ( GTK_CELL_LAYOUT (combobox), renderer, "text", 0, NULL);

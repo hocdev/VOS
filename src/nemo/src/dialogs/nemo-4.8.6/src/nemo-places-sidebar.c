@@ -542,7 +542,6 @@ restore_expand_state (NemoPlacesSidebar *sidebar)
                 restore_expand_state_foreach, sidebar);
 }
 
-
 static void expand_or_collapse_category (NemoPlacesSidebar *sidebar,
                              SectionType section_type, gboolean expand)
 {
@@ -931,10 +930,8 @@ update_places (NemoPlacesSidebar *sidebar)
     g_free (mount_uri);
     g_free (videos_path);
 
-
     if (!recent_enabled)
         sidebar->bottom_bookend_uri = g_strdup (mount_uri);
-
 
     /* add mounts that has no volume (/etc/mtab mounts, ftp, sftp,...) */
     mounts = g_volume_monitor_get_mounts (volume_monitor);
@@ -1520,7 +1517,6 @@ maybe_expand_category (gpointer data)
     return FALSE;
 }
 
-
 static gboolean
 cat_is_expanded (NemoPlacesSidebar *sidebar,
                  SectionType section_type)
@@ -1539,7 +1535,6 @@ cat_is_expanded (NemoPlacesSidebar *sidebar,
             return TRUE;
     }
 }
-
 
 static GtkTreeViewDropPosition
 get_drag_type (NemoPlacesSidebar *sidebar,
@@ -1579,7 +1574,6 @@ get_drag_type (NemoPlacesSidebar *sidebar,
         return GTK_TREE_VIEW_DROP_INTO_OR_BEFORE;
     }
 }
-
 
 /* Computes the appropriate row and position for dropping */
 static gboolean
@@ -2321,7 +2315,6 @@ bookmarks_check_popup_sensitivity (NemoPlacesSidebar *sidebar)
     gtk_widget_set_visible (sidebar->popup_menu_remove_rename_separator_item, (type == PLACES_MOUNTED_VOLUME ||
                                                                                type == PLACES_BOOKMARK));
 
-	//不显示“添加书签”
 	gtk_widget_set_visible (sidebar->popup_menu_add_shortcut_item, FALSE);
 
 	gtk_widget_set_visible (sidebar->popup_menu_remove_item, (type == PLACES_BOOKMARK));
@@ -2338,7 +2331,6 @@ bookmarks_check_popup_sensitivity (NemoPlacesSidebar *sidebar)
 	show_empty_trash = (uri != NULL) &&
 			   (!strcmp (uri, "trash:///"));
 
-	//侧边栏右键菜单始终显示“属性”
 	show_properties = TRUE;
 
 	show_remove_from_favorites = is_in_favorites (uri);
@@ -3582,7 +3574,6 @@ bookmarks_build_popup_menu (NemoPlacesSidebar *sidebar)
 			           GTK_WIDGET (sidebar),
 			           bookmarks_popup_menu_detach_cb);
 
-
 	item = gtk_menu_item_new_with_mnemonic (_("Open in New _Tab"));
 	sidebar->popup_menu_open_in_new_tab_item = item;
 	g_signal_connect (item, "activate",
@@ -3899,7 +3890,6 @@ row_collapsed_cb (GtkTreeView *tree_view,
                            user_data,
                            FALSE);
 }
-
 
 static void
 row_expanded_cb (GtkTreeView *tree_view,
@@ -4607,7 +4597,6 @@ nemo_places_sidebar_new (NemoWindow *window)
 
 	return GTK_WIDGET (sidebar);
 }
-
 
 /* Drag and drop interfaces */
 

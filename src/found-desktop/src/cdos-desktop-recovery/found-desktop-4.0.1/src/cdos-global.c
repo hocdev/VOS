@@ -272,8 +272,6 @@ cdos_global_init (CdosGlobal *global)
     return;
 
   int res;
-  // 修复 debian 下声音效果不起效
-  // 目前 debian 下通过 ca_gtk 获取的实例返回结果为负, 无法使用
   if ((res = ca_context_create(&(global->sound_context))) < 0) {
     global->sound_context = ca_gtk_context_get ();
   }
@@ -338,7 +336,6 @@ cdos_global_class_init (CdosGlobalClass *klass)
                     0,
                     NULL, NULL, NULL,
                     G_TYPE_NONE, 0);
-
 
   g_object_class_install_property (gobject_class,
                                    PROP_SESSION_MODE,
@@ -710,12 +707,6 @@ cdos_global_get_screen_size (CdosGlobal *global, gint *width, gint *height)
   	g_return_if_fail (CDOS_IS_GLOBAL (global));
     meta_display_get_size (global->meta_display, width, height);
 }
-
-/**
- * cdos_global_get_md5_for_string:
- *
- * Return value:给定字符串的MD5和
- */
 
 gchar *
 cdos_global_get_md5_for_string (const gchar *string)

@@ -18,14 +18,6 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-/**
- * SECTION:st-tooltip
- * @short_description: tooltip窗口部件
- *
- * StTooltip实现一个tooltip。这通常不应有应用程序创建，而是由tooltip的功能实现，例
- * 如st_button_set_tooltip()。
- */
-
 #ifdef HAVE_CONFIG_H
 #include "config.h"
 #endif
@@ -298,14 +290,6 @@ st_tooltip_update_position (StTooltip *tooltip)
   G_GNUC_END_IGNORE_DEPRECATIONS
 }
 
-/**
- * st_tooltip_get_label:
- * @tooltip: StTooltip对象
- *
- * 获取tooltip的文本显示
- *
- * Returns: tooltip的文本。该文本不能由应用程序释放。
- */
 const gchar *
 st_tooltip_get_label (StTooltip *tooltip)
 {
@@ -315,13 +299,6 @@ st_tooltip_get_label (StTooltip *tooltip)
   return st_label_get_text (priv->label);
 }
 
-/**
- * st_tooltip_set_label:
- * @tooltip: StTooltip对象
- * @text: 设置为label的文本
- *
- * 设置tooltip的文本显示
- */
 void
 st_tooltip_set_label (StTooltip   *tooltip,
                       const gchar *text)
@@ -348,13 +325,6 @@ st_tooltip_show (ClutterActor *self)
   CLUTTER_ACTOR_CLASS (st_tooltip_parent_class)->show (self);
 }
 
-/**
- * st_tooltip_set_source:
- * @tooltip: StTooltip对象
- * @area: graphene_rect_t对象
- *
- * 设置tooltip应用的stage区域。
- */
 void
 st_tooltip_set_source (StTooltip    *tooltip,
                        ClutterActor *source)
@@ -365,14 +335,6 @@ st_tooltip_set_source (StTooltip    *tooltip,
   priv->source = source;
 }
 
-/**
- * st_tooltip_get_source:
- * @tooltip: StTooltip对象
- *
- * 回收tooltip当前应用的stage区域。
- *
- * Returns: ClutterActor对象，由tooltip获取，不能由应用程序释放。
- */
 ClutterActor *
 st_tooltip_get_source (StTooltip *tooltip)
 {
@@ -406,16 +368,6 @@ st_tooltip_constrain_func_quark (void)
   return value;
 }
 
-/**
- * st_tooltip_set_constrain_func:
- * @stage: ClutterStage对象
- * @func: 用于约束tooltip位置的函数
- * @data: 传递到func的用户数据
- * @notify: 当data不再需要，需要掉用的函数
- *
- * 设置回调函数，该函数用于限制tooltips的位置。如果stage扩展到多个monitors，并
- * 且tooltips不通过monitors而被定位时调用该毁掉函数。
- */
 void
 st_tooltip_set_constrain_func (ClutterStage           *stage,
                                StTooltipConstrainFunc  func,

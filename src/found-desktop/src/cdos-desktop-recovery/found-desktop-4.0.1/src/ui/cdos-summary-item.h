@@ -4,7 +4,6 @@
 #include <glib-object.h>
 #include "cdos-source.h"
 
-
 GType cdos_summary_item_get_type (void);
 
 #define CDOS_TYPE_SUMMARY_ITEM (cdos_summary_item_get_type ())
@@ -36,23 +35,13 @@ struct _CdosSummaryItem
     StBoxLayout *rightClickMenu;
 };
 
-
 struct _CdosSummaryItemClass
 {
     GObjectClass parent_class;
 };
 
-
-/* 定义外部引用空函数*/
-
-
-
-/* 公有函数 */
-
-
 void cdos_summary_item_scroll_to (CdosSummaryItem *self, guint side);
 
 CdosSummaryItem *cdos_summary_item_new (CdosSource *source);
-
 
 #endif

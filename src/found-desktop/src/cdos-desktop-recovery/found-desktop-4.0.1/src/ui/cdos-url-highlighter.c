@@ -8,13 +8,6 @@
  * by email <support_os@cpu-os.ac.cn>
  *
  **/
-/**
- * SECTION: cdos-url-highlighter
- * @short_description:  用于对通知的URL进行高亮显示
- * @include: ui/cdos-url-highlighter.h
- *
- * CdosUrlHighlighterClass 类用来处理通知高亮和换行
- */
 #include <stdlib.h>
 #include <string.h>
 #include "cdos-url-highlighter.h"
@@ -26,15 +19,6 @@ G_DEFINE_TYPE (CdosUrlHighlighter, cdos_url_highlighter, ST_TYPE_LABEL);
 static void cdos_url_highlighter_highlight_urls (CdosUrlHighlighter *self);
 static gint cdos_url_highlighter_find_url_at_pos (CdosUrlHighlighter *self, ClutterEvent *event);
 
-/**
- * cdos_url_highlighter_set_markup:
- * @self: A #CdosUrlHighlighter
- * @text: 待处理文本
- * @allowMarkup: 是否允许处理
- *
- * 判断是否要对传入文本进行处理
- *
- */
 void
 cdos_url_highlighter_set_markup (CdosUrlHighlighter *self, const gchar *text)
 {
@@ -87,16 +71,6 @@ cdos_url_sub_string(const char* src, int startpos, int substrlen)
     return ret;
 }
 
- /**
-  * cdos_url_highlighter_fix_markup:
-  * @text: 待处理文本
-  * @allowMarkup: 是否允许进行标记
-  *
-  * 利用正则表达式处理文本内部的html转移字符，并保留加粗，斜体，下划线样式。
-  *
-  * Returns (gchar): 处理之后的文本
-  */
-
 gchar *
 cdos_url_highlighter_fix_markup (const gchar *text)
 {
@@ -129,7 +103,7 @@ cdos_url_highlighter_highlight_urls (CdosUrlHighlighter *self)
 {
     gchar *markup = g_strdup ("");
     gint pos = 0;
-    GList *urls = cdos_util_find_urls (self->text);     //返回一个url的阵列，url类型未知
+    GList *urls = cdos_util_find_urls (self->text);
     self->urls = urls;
     gchar *temp = NULL;
     while (urls != NULL)
@@ -171,7 +145,6 @@ cdos_url_highlighter_find_url_at_pos (CdosUrlHighlighter *self, ClutterEvent *ev
     gint i, j = 0;
     gint find_pos = -1;
     ClutterText *actor_clutter_text;
-
 
     clutter_event_get_coords (event, &x, &y);
     clutter_actor_transform_stage_point (CLUTTER_ACTOR(self), x , y , &x_out, &y_out);
@@ -265,7 +238,6 @@ on_button_press_event (ClutterActor *actor, ClutterButtonEvent *button_event)
     return (cdos_url_highlighter_find_url_at_pos (self, event) == -1);
 }
 
-
 static gboolean
 on_button_release_event (ClutterActor *actor, ClutterButtonEvent *button_event)
 {
@@ -282,7 +254,6 @@ on_button_release_event (ClutterActor *actor, ClutterButtonEvent *button_event)
     {
         GError *error = NULL;
         GAppLaunchContext *context;
-        //gchar *url = self->urls[urlId].url;  //不确定
         MatchedUrl *matchedUrl = g_list_nth_data (self->urls , (guint) urlId);
         gchar *url = cdos_util_get_url (matchedUrl);
 
@@ -338,7 +309,6 @@ on_button_release_event (ClutterActor *actor, ClutterButtonEvent *button_event)
     return FALSE;
 }
 
-
 static gboolean
 on_motion_event (ClutterActor *actor, ClutterMotionEvent *motion_event)
 {
@@ -365,7 +335,6 @@ on_motion_event (ClutterActor *actor, ClutterMotionEvent *motion_event)
     }
     return FALSE;
 }
-
 
 static gboolean
 on_leave_event (ClutterActor *actor, ClutterCrossingEvent* crossing_event)
@@ -436,16 +405,6 @@ cdos_url_highlighter_init (CdosUrlHighlighter *self)
     self->cursor_changed = FALSE;
 }
 
- /**
-  * cdos_url_highlighter_new:
-  * @text: 待处理文本
-  * @lineWrap: 是否允许断行
-  * @allowMarkup: 是否允许标记
-  *
-  * 新建一个#CdosUrlHighlighter类的实例。
-  *
-  * Returns (CdosUrlHighlighter): 返回一个#CdosUrlHighlighter类的实例。
-  */
 StLabel *
 cdos_url_highlighter_new (const gchar *text, gboolean line_wrap)
 {

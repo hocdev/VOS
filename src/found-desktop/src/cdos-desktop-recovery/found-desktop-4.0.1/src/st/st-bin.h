@@ -32,11 +32,6 @@ G_BEGIN_DECLS
 #define ST_TYPE_BIN                   (st_bin_get_type ())
 G_DECLARE_DERIVABLE_TYPE (StBin, st_bin, ST, BIN, StWidget)
 
-/**
- * StBinClass:
- *
- * 只含私有数据的StBinClass结构体
- */
 struct _StBinClass
 {
   /*< private >*/

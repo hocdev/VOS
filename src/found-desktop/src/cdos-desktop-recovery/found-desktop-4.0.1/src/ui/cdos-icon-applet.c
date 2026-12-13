@@ -4,14 +4,6 @@
 #include "st.h"
 #include "cdos-start.h"
 
-/**
- * SECTION:cdos-icon-applet
- * @Title: CdosIconApplet
- * @Short_description: 加载和显示图标
- *
- * CdosIconApplet类是作为其他类的基类,功能为加载和显示图标
- */
-
 struct _CdosIconAppletPrivate
 {
     ClutterActor  *applet_icon;
@@ -21,15 +13,6 @@ struct _CdosIconAppletPrivate
 
 G_DEFINE_TYPE_WITH_PRIVATE (CdosIconApplet, cdos_iconapplet, CDOS_TYPE_APPLET);
 
-/**
- * cdos_iconapplet_set_icon_size:
- * @self: #CdosIconApplet,需要图标的applet
- * @icon_name: 图标的大小
- *
- * 设置applet图标的大小
- *
- * Returns: void
- */
 void cdos_iconapplet_set_icon_size (CdosIconApplet    *self,const gint     size)
 {
     g_return_if_fail (CDOS_IS_APPLET (self));
@@ -41,15 +24,6 @@ void cdos_iconapplet_set_icon_size (CdosIconApplet    *self,const gint     size)
     }
 }
 
-/**
- * cdos_iconapplet_set_icon_name:
- * @self: #CdosIconApplet,需要图标的applet
- * @icon_name: 图标的名称
- *
- * 设置applet图标的名称以及类型
- *
- * Returns: void
- */
 void
 cdos_iconapplet_set_icon_name (CdosIconApplet *self, const gchar *icon_name)
 {
@@ -74,16 +48,6 @@ cdos_iconapplet_set_icon_name (CdosIconApplet *self, const gchar *icon_name)
     priv->icon_name = icon_name;
 }
 
-
-/**
- * cdos_iconapplet_set_applet_icon_gion:
- * @self: #CdosIconApplet,需要图标的applet
- * @icon: 图标
- *
- * 设置applet图标的名称以及类型
- *
- * Returns: void
- */
 void
 cdos_iconapplet_set_applet_icon_gion (CdosIconApplet *self, GIcon *gicon)
 {
@@ -96,15 +60,6 @@ cdos_iconapplet_set_applet_icon_gion (CdosIconApplet *self, GIcon *gicon)
     }
 }
 
-/**
- * cdos_iconapplet_set_icon_path:
- * @self: #CdosIconApplet,需要图标的applet
- * @icon_path: 图标的路径
- *
- * 设置applet图标的路径以及类型
- *
- * Returns: void
- */
 void
 cdos_iconapplet_set_icon_path (CdosIconApplet   *self,
                                const char     *icon_path)
@@ -162,16 +117,6 @@ on_panel_height_changed (CdosIconApplet *self)
     cdos_iconapplet_set_icon_name (self, priv->icon_name);
 }
 
-
-/**
- * cdos_iconapplet_set_icon_symbolic_path:
- * @self: #CdosIconApplet,需要图标的applet
- * @icon_path: 图标的路径
- *
- * 设置applet图标的系统路径以及类型
- *
- * Returns: void
- */
 void
 cdos_iconapplet_set_icon_symbolic_path (CdosIconApplet    *self,
                                         const char      *icon_path)
@@ -315,13 +260,6 @@ cdos_iconapplet_init (CdosIconApplet *self)
     priv->applet_icon = NULL;
 }
 
-/**
- * cdos_iconapplet_get_applet_icon_box:
- * @self: #CdosIconApplet,需要图标的applet
- *
- * 获取类CdosIconApplet的变量applet_icon_box
- * Returns: applet_icon_box
- */
 StBin *
 cdos_iconapplet_get_applet_icon_box (CdosIconApplet *self)
 {
@@ -332,14 +270,6 @@ cdos_iconapplet_get_applet_icon_box (CdosIconApplet *self)
     return self->applet_icon_box;
 }
 
-
-/**
- * cdos_iconapplet_new:
- * @guint: panel的高度
- *
- * 根据panel的高度创建新的iconapplet
- * Returns: （CdosIconApplet）iconapplet
- */
 CdosIconApplet *
 cdos_iconapplet_new(guint panel_height)
 {

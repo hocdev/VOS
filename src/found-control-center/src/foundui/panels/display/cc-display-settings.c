@@ -170,7 +170,6 @@ make_aspect_string (gint width,
 static char *
 make_resolution_string (CcDisplayMode *mode)
 {
-  /* 取消所有隔行显示的后缀 */
   // const char *interlaced = cc_display_mode_is_interlaced (mode) ? "i" : "";
   const char *interlaced = "";
   const char *aspect;
@@ -410,7 +409,6 @@ cc_display_settings_rebuild_ui (CcDisplaySettings *self)
       gtk_widget_set_visible (self->refresh_rate_row, FALSE);
     }
 
-
   /* Resolutions are always shown. */
   gtk_widget_set_visible (self->resolution_row, TRUE);
   if (cc_display_config_is_cloning (self->config))
@@ -458,7 +456,6 @@ cc_display_settings_rebuild_ui (CcDisplaySettings *self)
           g_list_store_insert (self->resolution_list, ins, mode);
     }
 
-
   /* Scale row is usually shown. */
   gtk_container_foreach (GTK_CONTAINER (self->scale_bbox), (GtkCallback) gtk_widget_destroy, NULL);
   supported_scales = get_supported_scales (self, current_mode);
@@ -505,7 +502,6 @@ cc_display_settings_rebuild_ui (CcDisplaySettings *self)
   gtk_switch_set_active (GTK_SWITCH (self->scale_fractional_switch),
                          cc_display_config_get_fractional_scaling (self->config));
 
-  /* 暂时隐藏 */
   // gtk_widget_set_visible (self->underscanning_row,
   //                         cc_display_monitor_supports_underscanning (self->selected_output) &&
   //                         !cc_display_config_is_cloning (self->config));

@@ -1,10 +1,3 @@
-/*
- * Author:
- *   leit <leitong@cpu-os.ac.cn>
- *
- * Created:
- *   2019年02月18日 10时19分44秒
- */
 
 #ifndef __CDOS_TILE_PREVIEW_H__
 #define __CDOS_TILE_PREVIEW_H__
@@ -22,7 +15,6 @@ GType cdos_tile_preview_get_type (void);
 #define CDOS_IS_TILE_PREVIEW_CLASS(klass) (G_TYPE_CHECK_CLASS_TYPE ((obj), CDOS_TYPE_TILE_PREVIEW))
 #define CDOS_TILE_PREVIEW_GET_CLASS(obj)                                                                               \
     (G_TYPE_INSTANCE_GET_CLASS ((obj), CDOS_TYPE_TILE_PREVIEW, CdosTilePreviewClass))
-
 
 typedef struct _CdosTilePreview CdosTilePreview;
 typedef struct _CdosTilePreviewClass CdosTilePreviewClass;

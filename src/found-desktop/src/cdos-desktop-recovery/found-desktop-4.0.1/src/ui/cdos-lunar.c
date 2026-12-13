@@ -219,7 +219,6 @@ static unsigned int lunar_calendar_table[199] =
 
 static unsigned int month_sum[12] = {0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334};
 
-/* 二十四节气 */
 static const LunarLabel solar_terms[] =
 {
     { "Winter Solstice", "Đông chí" },
@@ -258,7 +257,6 @@ static const int days_of_year[] =
 static int *solar_terms_arr = NULL;
 static int *solar_terms_arrs[200] = {NULL};
 
-/* 农历节日日期: (月 << 6)|日 */
 static guint lunar_festival_date[] =
 {
     0x41, 0x4f, 0x145, 0x1c7, 0x1cf, 0x20F, 0x249, 0x28F, 0x308, 0x40
@@ -278,7 +276,6 @@ static const LunarLabel lunar_festival[] =
 };
 static guint lunar_festivals[0x31e] = {0};
 
-/* 公历节日 */
 static guint solar_festival_date[] =
 {
     0x21, 0x4E, 0x68, 0x06C,
@@ -298,15 +295,13 @@ static const LunarLabel solar_festival[] =
 };
 static guint solar_festivals[0x1A0] = {0};
 
-/* 当月是否为闰月 */
 static gint
 cdos_lunar_calendar (int year, int month, int day, uint32_t *lunar_calendar_day, int32_t *days_of_month)
 {
-    int lunar_newyear;      /* 春节离当年元旦的天数 */
-    int sun_newyear;        /* 阳历日离当年元旦的天数 */
-    // int days_of_month;   /* 大小月的天数 29或30 */
-    int index;              /* 从哪个月开始来计算 */
-    int flag;               /* 对闰月特殊处理 */
+    int lunar_newyear;
+    int sun_newyear;
+    int index;
+    int flag;
     int leap_month = 0;
 
     if (((lunar_calendar_table[year - 1901] & 0x0060) >> 5) == 1)
@@ -317,8 +312,7 @@ cdos_lunar_calendar (int year, int month, int day, uint32_t *lunar_calendar_day,
     if ( (!(year % 4)) && (month > 2))
         sun_newyear++;
 
-    /* 判断阳历日在春节前还是春节后 */
-    if (sun_newyear >= lunar_newyear) /* 阳历日在春节后（含春节那天） */
+    if (sun_newyear >= lunar_newyear)
     {
         sun_newyear -= lunar_newyear;
         month = 1;
@@ -350,7 +344,7 @@ cdos_lunar_calendar (int year, int month, int day, uint32_t *lunar_calendar_day,
         }
         day = sun_newyear + 1;
     }
-    else /* 阳历日在春节前 */
+    else
     {
         lunar_newyear -= sun_newyear;
         year--;
@@ -405,10 +399,6 @@ cdos_lunar_calendar (int year, int month, int day, uint32_t *lunar_calendar_day,
         return 0;
 }
 
-/* 
- * 返回 year 年第n个节气的日期
- * 支持范围 1900 - 2100 年
- **/
 static gboolean
 cdos_nth_jieqi (int year, int n, int *ret_month, int *ret_day, int *ret_jieqi)
 {
@@ -499,7 +489,6 @@ cdos_lunar_init (int year, int month, int day)
             }
         }
         solar_terms_arr = solar_terms_arrs[index];
-        /* 月份为month，计算前后2个节气日期 */
         int y, m;
         int ret_month=0, ret_day=0;
         int ret_jieqi = 0;
@@ -507,7 +496,6 @@ cdos_lunar_init (int year, int month, int day)
         m = month;
         if (month - _m > 1)
         {
-            // year不在 1900 <=  year < 2100 范围内时，ret_month -1 会导致 days_of_year 数组访问下标为 -1 的内存，这里加个返回值判断。
             is_show_jieqi = cdos_nth_jieqi (y, 2 * m - 3, &ret_month, &ret_day, &ret_jieqi);
             if (is_show_jieqi)
                 solar_terms_arr[days_of_year[ret_month - 1] + ret_day] = ret_jieqi;
@@ -548,11 +536,10 @@ cdos_sun_to_lunar (int year, int month, int day,
 
     uint32_t lunar_calendar_day  = 0;
     int32_t days_of_month = 0;
-    gboolean is_leap = FALSE; /* 是否为闰月 */
+    gboolean is_leap = FALSE;
 
     is_leap = cdos_lunar_calendar (year, month, day, &lunar_calendar_day, &days_of_month);
 
-    /* 除夕有大小年及闰月，单独判断 */
     if (ret_festival)
     {
         if (lunar_calendar_day == 0x31e || lunar_calendar_day == 0x31d)
@@ -577,7 +564,6 @@ cdos_sun_to_lunar (int year, int month, int day,
         {
             *ret_festival = lunar_label (lunar_festival[lunar_festivals[lunar_calendar_day] - 1]);
         }
-        // year不在 1900 <=  year < 2100 范围内时，会导致 solar_terms_arrs 数组越界，这里加个年份过滤。
         else if ( 1900 <=  year  && year < 2100 && solar_terms_arrs[year - 1900][days_of_year[month - 1] + day] )
             *ret_festival = lunar_label (solar_terms[solar_terms_arrs[year - 1900][days_of_year[month - 1] + day]]);
         else if (!*ret_festival)
@@ -627,7 +613,6 @@ cdos_get_ganzhi_of_year (int year, int month, int day)
     uint32_t lunar_calendar_day  = 0;
     int32_t days_of_month = 0;
 
-    /* 农历干支纪年以春节为界限 */
     if (month <= 2)
     {
         cdos_lunar_calendar (year, month, day, &lunar_calendar_day, &days_of_month);

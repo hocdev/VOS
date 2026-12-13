@@ -12,7 +12,6 @@
 #define CDOS_IS_WORKSPACE_CLASS(klass) (G_TYPE_CHECK_CLASS_TYPE ((klass), CDOS_TYPE_WORKSPACE))
 #define CDOS_WORKSPACE_GET_CLASS(obj) (G_TYPE_INSTANCE_GET_CLASS ((obj), CDOS_TYPE_WORKSPACE, CdosWorkspaceClass))
 
-
 #define CDOS_TYPE_WORKSPACE_MONITOR (cdos_workspace_monitor_get_type ())
 #define CDOS_WORKSPACE_MONITOR(obj) (G_TYPE_CHECK_INSTANCE_CAST ((obj), CDOS_TYPE_WORKSPACE_MONITOR, CdosWorkspaceMonitor))
 #define CDOS_WORKSPACE_MONITOR_CLASS(klass) (G_TYPE_CHECK_CLASS_CAST ((klass), CDOS_TYPE_WORKSPACE_MONITOR, CdosWorkspaceMonitorClass))
@@ -55,7 +54,7 @@ struct _CdosWorkspaceMonitor
     //ClutterActor *windowOverlaysGroup;
     ClutterActor *drop_rect;
 
-    GList *windows; //成员类型为 CdosWindowClone
+    GList *windows;
 
     GPtrArray *add_window_ids;
     gulong window_added_id;
@@ -63,7 +62,7 @@ struct _CdosWorkspaceMonitor
     gulong window_entered_monitor_id;
     gulong window_left_monitor_id;
     //gulong stickyCallbackId;
-    gulong overview_hidden_id; // zoomFromOverview 中
+    gulong overview_hidden_id;
     gulong initial_position_idle_id;
     gboolean leaving_overview;
 
@@ -71,7 +70,7 @@ struct _CdosWorkspaceMonitor
     gboolean on_initial_position_windows;
     gboolean stacked_once;
 
-    MetaWindow *mwindow; // 增加的，idle_add 的参数
+    MetaWindow *mwindow;
 };
 
 struct _CdosWorkspaceMonitorClass

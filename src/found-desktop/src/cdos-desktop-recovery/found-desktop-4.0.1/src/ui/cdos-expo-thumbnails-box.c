@@ -15,23 +15,12 @@
 
 #include <math.h>
 
-
-/**
- * SECTION:cdos-expo-thumbnails-box
- * @Title: CdosExpoThumbnailsBox
- * @Short_description: 存放工作区缩略图的容器
- *
- * CdosExpoThumbnailsBox 用于工作区的展示方式，目前工作区默认按横排显示，
- * 通过修改 org.cdos.workspace-expo-view-as-grid 的值，可以网格显示工作区缩略图
- * 成员 thumnbnails 保存系统中所有的 CdosExpoWorkspaceThumbnail 对象，默认有四个工作区，也就是四个工作区缩略图
- */
 typedef struct
 {
     gpointer param1;
     gpointer param2;
 
 } Params_expo;
-
 
 enum
 {
@@ -56,9 +45,7 @@ enum
 #define POINTER_ENTER_MILLISECONDS_GRACE 150
 
 #define RESCALE_ANIMATION_TIME 200
-// 全局变量 persistent throughout session
 static guint forceOverviewMode = FALSE; // 0
-
 
 enum
 { // DND.DragMotionResult
@@ -69,9 +56,7 @@ enum
     DRAG_MOTION_RESULT_CONTINUE
 };
 
-
 G_DEFINE_TYPE (CdosExpoThumbnailsBox, cdos_expo_thumbnails_box, CDOS_TYPE_GENERIC_CONTAINER);
-
 
 static gboolean updateStates (CdosExpoThumbnailsBox *self);
 
@@ -112,7 +97,7 @@ getNumberOfColumnsAndRows (CdosExpoThumbnailsBox *self, guint nWorkspaces, guint
         return;
     }
     else
-    { //将行与列的结果相反传回
+    {
         guint tmp;
         tmp = *nColumns;
         *nColumns = *nRows;
@@ -211,7 +196,6 @@ getPreferredWidth (CdosExpoThumbnailsBox *self, gfloat *forHeight, CdosGenericCo
     // st_theme_node_adjust_preferred_height (themeNode, alloc->min_size, alloc->natural_size);
 }
 
-
 static void
 setThumbnailState (CdosExpoThumbnailsBox *self, CdosExpoWorkspaceThumbnail *thumbnail, guint state)
 {
@@ -290,12 +274,10 @@ slide_out_cb (CdosExpoThumbnailsBox *self, CdosExpoWorkspaceThumbnail *thumbnail
 static void
 start_scaling_cb (CdosExpoThumbnailsBox *self, CdosExpoWorkspaceThumbnail *thumbnail)
 {
-    //设定忽略actor的painting,是因為gjs缺少override _paint vfunc
     cdos_generic_container_set_skip_paint ((CdosGenericContainer *)self, (ClutterActor *)thumbnail->actor, TRUE);
 
     setThumbnailState (self, thumbnail, THUMBNAIL_STATE_COLLAPSING);
 
-    //进行动画
     /*Tweener.addTween(thumbnail,
                                  { time: RESCALE_ANIMATION_TIME,
                                    transition: 'easeOutQuad',
@@ -321,13 +303,11 @@ start_scaling_cb (CdosExpoThumbnailsBox *self, CdosExpoWorkspaceThumbnail *thumb
                 */
 }
 
-
 static void
 slide_new_cb (CdosExpoThumbnailsBox *self, CdosExpoWorkspaceThumbnail *thumbnail)
 {
     setThumbnailState (self, thumbnail, THUMBNAIL_STATE_ANIMATING_IN);
 
-    //进行动画
     /*Tweener.addTween(thumbnail,
                                  { slidePosition: 0,
                                    time: SLIDE_ANIMATION_TIME,
@@ -340,11 +320,9 @@ slide_new_cb (CdosExpoThumbnailsBox *self, CdosExpoWorkspaceThumbnail *thumbnail
         */
 }
 
-
 static void
 refresh_cb (CdosExpoThumbnailsBox *self, CdosExpoWorkspaceThumbnail *thumbnail)
 {
-    //调用CdosExpoWorkspaceThumbnail中的refresh方法
     cdos_expo_workspace_thumbnail_refresh (thumbnail);
 }
 
@@ -352,7 +330,6 @@ static gboolean
 isShowingModalDialog (CdosExpoThumbnailsBox *self)
 {
     // the normal value is 1 while Expo is active
-    // return Main.modalCount > 1; 参考cdos-start中的 modal_count
     return TRUE;
 }
 
@@ -388,7 +365,6 @@ updateStates (CdosExpoThumbnailsBox *self)
 
     CdosExpoWorkspaceThumbnail *thumbnail = g_list_nth_data (self->thumbnails, self->kbThumbnailIndex);
 
-    //调用thumbnail中的showKeyboardSelectedState方法;
     cdos_expo_workspace_thumbnail_show_keyboard_selected_state (thumbnail, TRUE);
 
     if (!isShowingModalDialog (self))
@@ -450,8 +426,7 @@ allocate (CdosExpoThumbnailsBox *self, ClutterActorBox *box, ClutterAllocationFl
 
     gfloat newScaleX = (gfloat) (availX / nColumns) / portholeWidth;
     gfloat newScaleY = (gfloat) (availY / nRows) / portholeHeight;
-    gfloat newScale = fmin (newScaleX, newScaleY); // MAX_THUMBNAIL_SCALE 没用到?
-    //主要為了算出newScale
+    gfloat newScale = fmin (newScaleX, newScaleY);
 
     if (newScale != self->targetScale)
     {
@@ -479,16 +454,13 @@ allocate (CdosExpoThumbnailsBox *self, ClutterActorBox *box, ClutterAllocationFl
     ClutterActorBox *childBox = clutter_actor_box_new (box->x1,
                                                        box->y1,
                                                        box->x2,
-                                                       box->y2 + thTitleHeight); //前面算出来的
-    //设置background
+                                                       box->y2 + thTitleHeight);
     clutter_actor_allocate (CLUTTER_ACTOR (self->background), childBox, flags);
-
 
     gfloat x = 0.f;
     gfloat y = spacing + floor ((availY - nRows * thumbnailHeight) / 2);
     guint th_length = g_list_length (self->thumbnails);
     int i;
-    //对每一个CdosExpoWorkspaceThumbnail都做处理
     for (i = 0; i < th_length; i++)
     {
         guint column = i % nColumns;
@@ -526,7 +498,6 @@ allocate (CdosExpoThumbnailsBox *self, ClutterActorBox *box, ClutterAllocationFl
         gfloat scale = self->scale * (1 - thumbnail->slidePosition);
         clutter_actor_set_scale (CLUTTER_ACTOR (thumbnail->actor), scale, scale);
 
-        //设置thumbnail
         clutter_actor_allocate (CLUTTER_ACTOR (thumbnail->actor), childBox, flags);
 
         StThemeNode *framethemeNode = st_widget_get_theme_node (ST_WIDGET (thumbnail->frame));
@@ -540,7 +511,6 @@ allocate (CdosExpoThumbnailsBox *self, ClutterActorBox *box, ClutterAllocationFl
         gfloat scale_f = 1 - thumbnail->slidePosition;
         clutter_actor_set_scale (CLUTTER_ACTOR (thumbnail->frame), scale_f, scale_f);
 
-        //设置frame大小
         clutter_actor_allocate (CLUTTER_ACTOR (thumbnail->frame), childBox, flags);
 
         gfloat thumbnailx = round (x + (thumbnailWidth * thumbnail->slidePosition / 2));
@@ -552,7 +522,6 @@ allocate (CdosExpoThumbnailsBox *self, ClutterActorBox *box, ClutterAllocationFl
         childBox->y1 = y + thumbnailHeight + thTitleMargin;
         childBox->y2 = childBox->y1 + clutter_actor_get_height (CLUTTER_ACTOR (thumbnail->title));
 
-        //设置title大小
         clutter_actor_allocate (CLUTTER_ACTOR (thumbnail->title), childBox, flags);
 
         x += thumbnailWidth + spacing;
@@ -587,22 +556,10 @@ allocate (CdosExpoThumbnailsBox *self, ClutterActorBox *box, ClutterAllocationFl
     {
         // clutter_actor_hide (CLUTTER_ACTOR (self->button));
     }
-    /*
-    childBox->x1 = x;
-    childBox->x2 = childBox->x1 + buttonWidth;
-    childBox->y1 = y;
-    childBox->y2 = childBox->y1 + buttonHeight;
-
-    //设置button大小
-    clutter_actor_allocate (CLUTTER_ACTOR (self->button), childBox, flags);
-    */
-    //完成，发出allocted信号
     g_signal_emit_by_name (self, "allocated");
     clutter_actor_box_free (childBox);
 }
 
-
-//尚未完成 source类型未知
 static guint
 background_handleDragOver (CdosExpoThumbnailsBox *self, void *source, ClutterActor *actor, gint x, gint y, guint time)
 {
@@ -617,30 +574,10 @@ background_handleDragOver (CdosExpoThumbnailsBox *self, void *source, ClutterAct
     return 0;
 }
 
-//尚未完成 source类型未知
 static gboolean
 background_acceptDrop (CdosExpoThumbnailsBox *self, void *source, ClutterActor *actor, gint x, gint y, guint time)
 {
-    /*
-	MetaWindow *metaWindow = source->metaWindow;
-        
-	//这句不懂
-	if (background_handleDragOver (self, source, actor, x, y, time) == DRAG_MOTION_RESULT_MOVE_DROP) {
-                CdosDraggable *draggable = source._draggable;
-
-                ClutterActor *parent = clutter_actor_get_parent (actor);
-		clutter_actor_remove_child (parent, actor);
-
-                draggable._dragOrigParent.add_actor(actor);
-		clutter_actor_add_child ();
-
-                clutter_actor_set_opacity (actor, draggable._dragOrigOpacity);
-
-                meta_window_stick (metaWindow);
-
-                return TRUE;
-	}
-*/ return FALSE;
+     return FALSE;
 }
 
 static gboolean
@@ -666,7 +603,6 @@ onClicked (GObject *gobject, gpointer user_data)
 {
     CdosExpoThumbnailsBox *self = CDOS_EXPO_THUMBNAILS_BOX (user_data);
 
-    //调用cdosExpoWorkspaceThumbnial中的remove
     cdos_expo_workspace_thumbnail_remove (self->lastHovered);
 
     clutter_actor_hide (CLUTTER_ACTOR (self->button));
@@ -699,7 +635,6 @@ set_overview_mode_cb (gpointer user_data)
 
     // thumbnail = g_list_nth_data (self->thumbnails, self->kbThumbnailIndex);
 
-    //调用CdosExpoWorkspaceThumbnail的函数
     // cdos_expo_workspace_thumbnail_show_keyboard_selected_state (thumbnail, TRUE);
 
     return FALSE;
@@ -738,8 +673,6 @@ onButtonReleaseEvent (GObject *gobject, ClutterEvent *event, gpointer user_data)
     return FALSE;
 }
 
-
-// 固定方法
 static void
 cdos_expo_thumbnails_box_dispose (GObject *object)
 {
@@ -956,14 +889,12 @@ cdos_expo_thumbnails_box_post_init (CdosExpoThumbnailsBox *self)
     // an actor underneath the content and adjust the allocation of our children to leave space
     // for the border and padding of the background actor.
 
-    //在container中加入StBin (background)
     self->background = ST_BIN (st_bin_new ());
     clutter_actor_set_reactive (CLUTTER_ACTOR (self->background), TRUE);
     st_container_add_actor ((ClutterContainer *)self, CLUTTER_ACTOR (self->background));
 
     self->background_delegate = CLUTTER_ACTOR (self->background);
 
-    //在container中加入StButton (button)
     /*self->button = ST_BUTTON (st_button_new ());
     st_widget_set_style_class_name (ST_WIDGET (self->button), "workspace-close-button");
     st_container_add_actor ((ClutterContainer *)self, CLUTTER_ACTOR (self->button));
@@ -971,7 +902,6 @@ cdos_expo_thumbnails_box_post_init (CdosExpoThumbnailsBox *self)
     g_signal_connect (self->button, "enter-event", G_CALLBACK (onEnterEvent), self);
     g_signal_connect (self->button, "leave-event", G_CALLBACK (onLeaveEvent), self);
     g_signal_connect (self->button, "clicked", G_CALLBACK (onClicked), self);
-
 
     clutter_actor_hide (CLUTTER_ACTOR (self->button));
 */
@@ -982,7 +912,6 @@ cdos_expo_thumbnails_box_post_init (CdosExpoThumbnailsBox *self)
     self->pendingScaleUpdate = FALSE;
     self->stateUpdateQueued = FALSE;
 
-    //初始化stateCount内的8种状态的值為0
     for (i = 0; i <= THUMBNAIL_STATE_DESTROYED; i++)
         self->stateCounts[i] = 0;
 
@@ -1032,7 +961,6 @@ selectNextWorkspace (CdosExpoThumbnailsBox *self, guint symbol)
     guint nColumns, nRows;
     getNumberOfColumnsAndRows (self, length, &nRows, &nColumns);
 
-    //在workspace.h中
     // let nextIndex = GridNavigator.nextIndex(this.thumbnails.length, nColumns, prevIndex, symbol);
     gint nextIndex = grid_navigator_next_index (length, nColumns, prevIndex, symbol);
     //	gint nextIndex = 0;
@@ -1069,7 +997,6 @@ selectNextWorkspace (CdosExpoThumbnailsBox *self, guint symbol)
         cdos_debug ("%d", index);
         activateSelectedWorkspace (self);
 
-        // Main.wm.showWorkspaceOSD(); 可能有问题
         MetaScreen *global_screen = cdos_global_get_screen (cdos_global_get ());
         show_workspace_OSD (global_screen);
 
@@ -1103,7 +1030,6 @@ activeWorkspaceChanged (CdosBaseWM *cdos_base_wm, gint from, gint to, gint direc
 
     MetaWorkspace *activeWorkspace = meta_screen_get_active_workspace (global_screen);
 
-
     CdosExpoWorkspaceThumbnail *thumbnail_index = NULL;
     GList *iter;
     for (iter = self->thumbnails; iter; iter = iter->next)
@@ -1127,7 +1053,6 @@ activeWorkspaceChanged (CdosBaseWM *cdos_base_wm, gint from, gint to, gint direc
     self->lastActiveWorkspace = thumbnail_index;
 }
 
-//判断是否為内部事件
 static gboolean
 isInternalEvent (CdosExpoWorkspaceThumbnail *thumbnail, ClutterActor *actor, ClutterEvent *event)
 {
@@ -1147,7 +1072,6 @@ setOverviewTimeout (CdosExpoThumbnailsBox *self, CdosExpoWorkspaceThumbnail *thu
 
     if (timeout && func)
     {
-        //传递参数到timeout func
         Params_expo *params = g_new0 (Params_expo, 1);
         params->param1 = self;
         params->param2 = thumbnail;
@@ -1162,7 +1086,6 @@ timeout_overview_on_func_1 (Params_expo *params)
     g_free (params);
     return FALSE;
 }
-
 
 static void
 onThumbnailDestroy (ClutterActor *actor, Params_expo *params)
@@ -1219,7 +1142,6 @@ timeout_overview_off_func (Params_expo *params)
     return FALSE;
 }
 
-
 static gboolean
 showButton (CdosExpoThumbnailsBox *self)
 {
@@ -1262,7 +1184,6 @@ onThumbnailLeaveEvent (ClutterActor *actor, ClutterEvent *event, Params_expo *pa
     CdosExpoThumbnailsBox *self = CDOS_EXPO_THUMBNAILS_BOX (params->param1);
     CdosExpoWorkspaceThumbnail *thumbnail = CDOS_EXPO_WORKSPACE_THUMBNAIL (params->param2);
 
-
     if (!cdos_pointer_tracker_has_moved (thumbnail->pointerTracker))
         return;
 
@@ -1295,15 +1216,12 @@ addThumbnails (CdosExpoThumbnailsBox *self, gint start, gint count)
 
         self->thumbnails = g_list_append (self->thumbnails, thumbnail);
 
-
         if (metaWorkspace == meta_screen_get_active_workspace (global_screen))
         {
             self->lastActiveWorkspace = thumbnail;
             cdos_expo_workspace_thumbnail_set_active (thumbnail, TRUE);
         }
 
-
-        // destroy 传递参数用
         Params_expo *params = g_new0 (Params_expo, 1);
         params->param1 = self;
         params->param2 = thumbnail;
@@ -1385,8 +1303,6 @@ onWorkspaceRemoved (CdosBaseWM *cdos_base_wm, CdosExpoThumbnailsBox *self)
     updateStates (self);
 }
 
-//公有函数
-
 CdosExpoThumbnailsBox *
 cdos_expo_thumbnails_box_new ()
 {
@@ -1397,16 +1313,6 @@ cdos_expo_thumbnails_box_new ()
     return instance;
 }
 
-/**
- * cdos_expo_thumbnails_box_set_scale:
- * @self: #CdosExpoThumbnailsBox 对象
- * @scale: 浮点型，工作区的缩放比例，值域：(0,1];
- *
- * 设置缩略图的缩放比例，显示工作区缩略图时，先获取所有的工作区列表，根据工作区的个数，屏幕的宽高，
- * 计算出每个缩略图的缩放比例并设置
- *
- * Returns: none
- */
 void
 cdos_expo_thumbnails_box_set_scale (CdosExpoThumbnailsBox *self, gfloat scale)
 {
@@ -1418,14 +1324,6 @@ cdos_expo_thumbnails_box_set_scale (CdosExpoThumbnailsBox *self, gfloat scale)
     }
 }
 
-/**
- * cdos_expo_thumbnails_box_get_scale:
- * @self: #CdosExpoThumbnailsBox 对象
- *
- * 获取工作区缩略图的缩放比例（小于 1 的浮点数）
- *
- * Returns: 缩放比例
- */
 gdouble
 cdos_expo_thumbnails_box_get_scale (CdosExpoThumbnailsBox *self)
 {
@@ -1433,14 +1331,6 @@ cdos_expo_thumbnails_box_get_scale (CdosExpoThumbnailsBox *self)
     return self->scale;
 }
 
-/**
- * cdos_expo_thumbnails_box_remove_selected_workspace:
- * @self: #CdosExpoThumbnailsBox 对象
- *
- * 将选中的工作区删除（未实现）
- *
- * Returns: none
- */
 void
 cdos_expo_thumbnails_box_remove_selected_workspace (CdosExpoThumbnailsBox *self)
 {
@@ -1450,14 +1340,6 @@ cdos_expo_thumbnails_box_remove_selected_workspace (CdosExpoThumbnailsBox *self)
     cdos_expo_workspace_thumbnail_remove (thumbnail);
 }
 
-/**
- * cdos_expo_thumbnails_box_get_last_active_workspace:
- * @self: #CdosExpoThumbnailsBox 对象
- *
- * 获取上一个被激活的工作区
- *
- * Return value: #CdosExpoWorkspaceThumbnail 对象
- */
 CdosExpoWorkspaceThumbnail *
 cdos_expo_thumbnails_box_get_last_active_workspace (CdosExpoThumbnailsBox *self)
 {
@@ -1465,18 +1347,6 @@ cdos_expo_thumbnails_box_get_last_active_workspace (CdosExpoThumbnailsBox *self)
     return self->lastActiveWorkspace;
 }
 
-/**
- * cdos_expo_thumbnails_box_handle_key_press_event:
- * @self: #CdosExpoThumbnailsBox 对象
- * @actor: 可选
- * @event: 键盘事件
- *
- * 键盘事件的回调函数， 在 #CdosExpo 中调用，它的 group 容器容纳了一系列的组件，包括 coverpane（遮罩功能的一层容器），
- * #CdosExpo 的私有成员 expo，就是我们这个 CdosExpoThumbnailsBox对象，这个对象的 actor，添加到 group 中作为子控件
- * 当用户输入 Escape、回车、空格键时，退出缩略图。上下左右键切换到其他工作区的缩略图。
- *
- * Return value: 布尔值
- */
 gboolean
 cdos_expo_thumbnails_box_handle_key_press_event (CdosExpoThumbnailsBox *self, ClutterActor *actor, ClutterEvent *event)
 {
@@ -1514,13 +1384,6 @@ cdos_expo_thumbnails_box_handle_key_press_event (CdosExpoThumbnailsBox *self, Cl
     return selectNextWorkspace (self, symbol);
 }
 
-/**
- * cdos_expo_thumbnails_box_show:
- * @self: #CdosExpoThumbnailsBox 对象
- *
- * 显示工作区缩略图
- *
- */
 void
 cdos_expo_thumbnails_box_show (CdosExpoThumbnailsBox *self)
 {
@@ -1559,13 +1422,6 @@ cdos_expo_thumbnails_box_show (CdosExpoThumbnailsBox *self)
     clutter_stage_set_key_focus (global_stage, (ClutterActor *)self);
 }
 
-/**
- * cdos_expo_thumbnails_box_hide:
- * @self: #CdosExpoThumbnailsBox 对象
- *
- * 隐藏工作区缩略图
- *
- */
 void
 cdos_expo_thumbnails_box_hide (CdosExpoThumbnailsBox *self)
 {
@@ -1600,13 +1456,6 @@ cdos_expo_thumbnails_box_hide (CdosExpoThumbnailsBox *self)
     self->thumbnails = NULL;
 }
 
-/**
- * cdos_expo_thumbnails_box_get_force_overview_mode:
- * @self: #CdosExpoThumbnailsBox 对象
- *
- * 是否强制进入缩略图模式
- *
- */
 guint
 cdos_expo_thumbnails_box_get_force_overview_mode (void)
 {

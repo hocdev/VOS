@@ -334,7 +334,6 @@ init_icons_and_styles (NemoApplication *application)
     add_css_provider_at_priority ("/org/nemo/nemo-style-fallback.css",
                                   GTK_STYLE_PROVIDER_PRIORITY_FALLBACK, application);
 
-
     dialog_style_path = dialog_css_path_get ();
     if (g_file_test (dialog_style_path, G_FILE_TEST_EXISTS)) {
         add_css_provider_at_priority (dialog_style_path,
@@ -617,7 +616,6 @@ on_theme_settings_changed (GSettings *settings, gchar *key, gpointer user_data)
         gtk_style_context_remove_provider_for_screen (gdk_screen_get_default (), GTK_STYLE_PROVIDER (self->priv->maintheme_provider));
     }
 
-    //刷新nemo主题
     init_icons_and_styles (self);
 }
 
@@ -643,7 +641,6 @@ nemo_application_init (NemoApplication *application)
 
    
     g_signal_connect (theme_settings, "changed::gtk-theme", G_CALLBACK (on_theme_settings_changed), application);
-
 
 	g_object_unref (action);
 }

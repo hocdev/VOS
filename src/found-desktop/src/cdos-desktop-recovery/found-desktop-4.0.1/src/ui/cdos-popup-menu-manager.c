@@ -1,9 +1,3 @@
-/*
- * cdos-popup-menu-manager.c
- *
- *  Created on: 2016年4月1日
- *      Author: wj
- */
 
 #include "cdos-popup-menu-manager.h"
 #include "cdos-global.h"
@@ -15,15 +9,6 @@
 static CdosPopupMenuManager *current_active_manager = NULL;
 static GList *event_captured_menus = NULL;
 static gulong event_capture_id = 0l;
-
-/**
- * SECTION: cdos-popup-menu-manager.c
- * @Title: CdosPopupMenuManager
- * @short_description: 为menu提供一个管理器
- *
- *
- * CdosPopupMenuManager 管理menu
- */
 
 struct _CdosPopupMenuManagerPrivate
 {
@@ -542,15 +527,6 @@ cdos_popup_menu_manager_init (CdosPopupMenuManager *self)
     priv->block_all_events = TRUE;
 }
 
-/**
- * cdos_popup_menu_manager_new:
- * @owner: menuManager的拥有者
- *
- * 新建一个 #CdosPopupMenuManager类的实例。
- *
- * Returns: 返回一个 #CdosPopupMenuManager的实例。
- */
-
 CdosPopupMenuManager *
 cdos_popup_menu_manager_new (ClutterActor *owner)
 {
@@ -559,14 +535,6 @@ cdos_popup_menu_manager_new (ClutterActor *owner)
     return object;
 }
 
-/**
- * cdos_popup_menu_manager_get_owner:
- * @self: A #CdosPopupMenuManager
- *
- * 获取self的owner成员
- *
- * Returns: ＃ClutterActor　
- */
 ClutterActor *
 cdos_popup_menu_manager_get_owner (CdosPopupMenuManager *self)
 {
@@ -574,14 +542,6 @@ cdos_popup_menu_manager_get_owner (CdosPopupMenuManager *self)
     return self->priv->owner;
 }
 
-/**
- * cdos_popup_menu_manager_set_owner:
- * @self: A #CdosPopupMenuManager
- * @owner:　CdosPopupMenuManager的拥有对象
- *
- * 设置self的owner属性
- *
- */
 void
 cdos_popup_menu_manager_set_owner (CdosPopupMenuManager *self, ClutterActor *owner)
 {
@@ -605,15 +565,6 @@ cdos_popup_menu_manager_set_owner (CdosPopupMenuManager *self, ClutterActor *own
     }
 }
 
-/**
- * cdos_popup_menu_manager_add_menu:
- * @self: A #CdosPopupMenuManager
- * @menu: 要添加的menu
- * @position: 添加menu的位置，-1为缺省设置
- *
- * 添加menu到CdosPopupMenuManager中
- *
- */
 void
 cdos_popup_menu_manager_add_menu (CdosPopupMenuManager *self,
                                   CdosPopupMenuBase    *menu,
@@ -624,7 +575,6 @@ cdos_popup_menu_manager_add_menu (CdosPopupMenuManager *self,
 
     CdosPopupMenuManagerPrivate * priv = self->priv;
     ClutterActor *source;
-
 
     gint pos = cdos_popup_menu_manager_find_menu (self, menu);
     if (pos >= 0)
@@ -695,14 +645,6 @@ cdos_popup_menu_manager_add_menu (CdosPopupMenuManager *self,
     }
 }
 
-/**
- * cdos_popup_menu_manager_remove_menu:
- * @self: A #CdosPopupMenuManager
- * @menu: 要移除的menu
- *
- * 移除CdosPopupMenuManager中的某个menu
- *
- */
 void
 cdos_popup_menu_manager_remove_menu (CdosPopupMenuManager *self,
                                      CdosPopupMenuBase    *menu)
@@ -761,14 +703,6 @@ cdos_popup_menu_manager_block_all_events (CdosPopupMenuManager *self,
     self->priv->block_all_events = block_all_events;
 }
 
-/**
- * cdos_popup_menu_manager_set_event_capture:
- * @manager: A #CdosPopupMenuManager
- * @fun: 回调函数
- *
- * 设置self的on_event_capture。捕捉到事件的回调函数
- *
- */
 void
 cdos_popup_menu_manager_set_event_capture(CdosPopupMenuManager *manager, 
       gboolean (*fun )(ClutterActor *actor, ClutterEvent *event, gpointer user_data))

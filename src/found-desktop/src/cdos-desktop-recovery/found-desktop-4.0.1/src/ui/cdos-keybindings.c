@@ -10,29 +10,6 @@
 
 static CdosActionMode action_mode = CDOS_ACTION_MODE_NORMAL;
 
-/**
- * 快捷键管理参考gnome-shell。不再在 cdos-desktop 中提供调用系
- * 统功能的快捷键。cdos-desktop 只对这些快捷键提供dbus接口。
- *
- * 窗口管理相关快捷方式在 mutter 中设置
- *
- * 桌面相关在 cdos-desktop 中设置
- *
- * 其余快捷键（系统功能、调用其他应用等）在 cdos-settings-daemon
- * 中注册，通过dbus接口调用cdos-desktop，最终调用到
- * meta_display_grab_accelerator.
- */
-
-/**
- * SECTION: cdos-keybindings
- * @title: CdosKeybindings
- * @short_description: 用来管理用户自定义的快捷键
- * @include: cdos-keybindings.h
- *
- * CdosKeybindings 用来添加或者移除用户自定义的快捷键。
- */
-
-
 struct _CdosKeybindings
 {
     GObject parent_instance;
@@ -363,14 +340,6 @@ cdos_keybindings_class_init (CdosKeybindingsClass *klass)
     object_class->finalize = cdos_keybindings_finalize;
     object_class->dispose = cdos_keybindings_dispose;
 }
-
-/**
-*cdos_keybindings_new
-*
-*创建#CdosKeybindings对象
-*
-*Returns: 一个#CdosKeybindings对象
-*/
 
 CdosKeybindings *
 cdos_keybindings_new (void)

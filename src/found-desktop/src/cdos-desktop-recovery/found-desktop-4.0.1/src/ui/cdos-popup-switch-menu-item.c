@@ -1,15 +1,6 @@
 #include "cdos-popup-switch-menu-item.h"
 #include "cdos-switchs.h"
 
-/**
- * SECTION: cdos-popup-switch-menu-item.c
- * @Title: CdosPopupSwitchMenuItem
- * @short_description: 继承自CdosPopupBaseMenuItem, 这个控件提供了将一个
- *　　开关按钮放入一个item中。如果你需要在菜单中添加一个开关按钮，那么这个就是为你准备的。
- *
- * CdosPopupSwitchMenuItem  为你提供一个具备开关按钮的item。
- */
-
 struct _CdosPopupSwitchMenuItemPrivate
 {
     StLabel       *label;
@@ -69,26 +60,12 @@ cdos_popup_switch_menu_item_get_property (GObject *gobject,
     }
 }
 
-/**
- * cdos_popup_switch_menu_item_new:
- *
- * 新建一个 #CdosPopupSwitchMenuItem 类的实例。
- *
- * Returns: 返回一个 #CdosPopupSwitchMenuItem 的实例。
- */
 CdosPopupSwitchMenuItem *
 cdos_popup_switch_menu_item_new(void)
 {
     return g_object_new(CDOS_TYPE_POPUP_SWITCH_MENU_ITEM, NULL);
 }
 
-/**
- * cdos_popup_switch_menu_item_new_with_params:
- *
- * 新建一个 #CdosPopupSwitchMenuItem 类的实例。
- *
- * Returns: 返回一个 #CdosPopupSwitchMenuItem 的实例。
- */
 CdosPopupSwitchMenuItem *
 cdos_popup_switch_menu_item_new_with_params (const gchar *text,
                                              gboolean active,
@@ -128,7 +105,6 @@ cdos_popup_switch_menu_item_class_init (CdosPopupSwitchMenuItemClass *klass)
             G_TYPE_BOOLEAN);
 }
 
-
 static void
 cdos_popup_switch_menu_item_init (CdosPopupSwitchMenuItem *item)
 {
@@ -167,14 +143,6 @@ cdos_popup_switch_menu_item_init (CdosPopupSwitchMenuItem *item)
     g_signal_connect(item, "activate", G_CALLBACK(cdos_popup_switch_menu_item_activate), item);
 
 }
-/**
- * cdos_popup_switch_menu_item_set_status:
- * @item: A #CdosPopupSwitchMenuItem
- * @text: 显示的text
- *
- * 设置item显示的text
- *
- */
 /*
 void
 cdos_popup_switch_menu_item_set_status(CdosPopupSwitchMenuItem  *item,
@@ -204,14 +172,6 @@ cdos_popup_switch_menu_item_set_status(CdosPopupSwitchMenuItem  *item,
 }
 */
 
-/**
- * cdos_popup_switch_menu_item_activate:
- * @item: A #CdosPopupSwitchMenuItem
- * @status: CdosPopupSwitchMenuItem的状态
- *
- * 设置CdosPopupSwitchMenuItem的activate
- *
- */
 void
 cdos_popup_switch_menu_item_activate(CdosPopupSwitchMenuItem *item, ClutterEvent *event,gboolean keep_menu)
 {
@@ -225,14 +185,6 @@ cdos_popup_switch_menu_item_activate(CdosPopupSwitchMenuItem *item, ClutterEvent
         cdos_popup_switch_menu_item_toggle(item);
 }
 
-/**
- * cdos_popup_switch_menu_item_toggle:
- * @item: A #CdosPopupSwitchMenuItem
- * @status: CdosPopupSwitchMenuItem的状态
- *
- * 设置CdosPopupSwitchMenuItem的状态
- *
- */
 void
 cdos_popup_switch_menu_item_toggle(CdosPopupSwitchMenuItem *item)
 {
@@ -249,14 +201,6 @@ cdos_popup_switch_menu_item_toggle(CdosPopupSwitchMenuItem *item)
     g_object_notify ((GObject *)item, "state");
 }
 
-/**
- * cdos_popup_switch_menu_item_set_toggle_status:
- * @item: A #CdosPopupSwitchMenuItem
- * @status: CdosPopupSwitchMenuItem的开关状态
- *
- * 设置CdosPopupSwitchMenuItem的开关状态
- *
- */
 void
 cdos_popup_switch_menu_item_set_toggle_status(CdosPopupSwitchMenuItem *item, gboolean status)
 {
@@ -270,14 +214,6 @@ cdos_popup_switch_menu_item_set_toggle_status(CdosPopupSwitchMenuItem *item, gbo
     g_object_notify ((GObject *)item, "state");
 }
 
-/**
- * cdos_popup_switch_menu_item_get_status:
- * @item: A #CdosPopupSwitchMenuItem
- *
- * 获取item的state属性
- *
- * Returns: CdosPopupSwitchMenuItem的状态
- */
 gboolean
 cdos_popup_switch_menu_item_get_status(CdosPopupSwitchMenuItem *item)
 {
@@ -290,14 +226,6 @@ cdos_popup_switch_menu_item_get_status(CdosPopupSwitchMenuItem *item)
     return cdos_switchs_get_state(m_switch);
 }
 
-/**
- * cdos_popup_switch_menu_item_set_text:
- * @item: A #CdosPopupSwitchMenuItem
- * @text:  CdosPopupSwitchMenuItem显示的text
- *
- * 设置CdosPopupSwitchMenuItem显示的text
- *
- */
 void
 cdos_popup_switch_menu_item_set_text (CdosPopupSwitchMenuItem *item,
                                       const gchar *text)
@@ -308,14 +236,6 @@ cdos_popup_switch_menu_item_set_text (CdosPopupSwitchMenuItem *item,
     st_label_set_text(priv->label, text);
 }
 
-/**
- * cdos_popup_switch_menu_item_set_active:
- * @item: A #CdosPopupSwitchMenuItem
- * @active:  CdosPopupSwitchMenuItem的activate状态
- *
- * 设置CdosPopupSwitchMenuItem的activate状态
- *
- */
 void
 cdos_popup_switch_menu_item_set_active (CdosPopupSwitchMenuItem *item,
                                         gboolean                 active)

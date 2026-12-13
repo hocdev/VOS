@@ -18,14 +18,6 @@ G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 
 G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 
-/**
- * SECTION:applet-nm
- * @title: AppletNM
- * @short_description: Network applet
- *
- * 管理网络连接，启用或禁用网络设备
- */
-
 #define DEFAULT_PERIODIC_UPDATE_FREQUENCY_SECONDS 10
 #define FAST_PERIODIC_UPDATE_FREQUENCY_SECONDS 2
 
@@ -402,20 +394,6 @@ applet_nm_device_removed (NMClient *client, NMDevice *device, AppletNM *self)
     sync_network_actions (self);
 }
 
-/*
-static void
-applet_nm_active_connection_changed (NMActiveConnection *activeConnection, gpointer spec, AppletNM *self)
-{
-    if ((nm_active_connection_get_state(activeConnection) == NM_ACTIVE_CONNECTION_STATE_ACTIVATED)
-            && (applet_nm_active_connection_get_primary_device (activeConnection))
-            && (applet_nm_device_hash_get_notification (applet_nm_active_connection_get_primary_device (activeConnection))))
-    {
-        cdos_notification_destroy (applet_nm_device_hash_get_notification (applet_nm_active_connection_get_primary_device (activeConnection)), 1);//暂时为1...
-        applet_nm_device_hash_set_notification (applet_nm_active_connection_get_primary_device (activeConnection), NULL);
-    }
-}
-*/
-
 static void
 applet_nm_read_connections (AppletNM *self)
 {
@@ -597,12 +575,6 @@ applet_nm_active_connection_state_changed (NMActiveConnection *connection,
     }
 }
 
-/*
- * 如果Networkmanager没用配置自动检查connectivity，
- * 那么在网络由 正在连接-->已连接 转变后，
- * NMClient 不会收到 connectivity 变化的信号。
- * 可以通过 activating-connection 和 active-connections 的变化检测网络状态变化
- */
 static void
 applet_nm_sync_activating_connection (NMClient *client,
                                       GParamSpec *pspec,
@@ -649,13 +621,6 @@ applet_nm_sync_active_connections (NMClient *client,
                                    GParamSpec *pspec,
                                    AppletNM *self)
 {
-    /*
-     * FIXME
-     * 这里好像是libnm-glib的问题，在所有网络设备都断开连接时，
-     * 依然可以获取到active-connections，
-     * 所以在这里对所有设备状态进行判断，
-     * 注意不能使用 nm_client_get_state() 函数判断网络状态。
-     */
     gboolean has_active_device = applet_nm_has_active_device (self);
     if (!has_active_device)
     {
@@ -670,10 +635,6 @@ applet_nm_sync_active_connections (NMClient *client,
         applet_nm_update_icon (NULL, NULL, self);
         return;
     }
-    /*
-     * 在主网卡已连接时，NMClient不会收到activating-connection信号，
-     * 也不能获取到 activating-connection，只能收到active-connetions信号。
-     */
     gint i;
     for (i = 0; i < connections->len; i++)
     {
@@ -885,12 +846,6 @@ applet_nm_update_icon (NMClient *client, gpointer spec, AppletNM *self)
         connectivity = nm_client_check_connectivity (self->client, NULL, NULL);
         gboolean is_portal = FALSE;
         gboolean is_global = FALSE;
-        /*
-         * portal: 因特网连接被网关劫持，用户需要在浏览器中向网关进行身份验证。
-         * limited: 主机已经连接到网络，但是没用完全的因特网访问权限，而且也
-         *          没用检测到中间网关
-         * global: 已连接到因特网
-         */
         if (connectivity == NM_CONNECTIVITY_PORTAL)
             is_portal = TRUE;
         else if (connectivity == NM_CONNECTIVITY_LIMITED)
@@ -1176,19 +1131,6 @@ applet_nm_new (MetaData *metadata, guint orientation, guint panel_height)
 
     return self;
 }
-
-/**
- * applet_network_main:
- *
- * @orientation: 文本的方向
- * @panel_height：panel的方向
- * @mata: 新的Meta结构体
- *
- * 创建一个新的applet
- * Returns:新创建的 #CdosApplet
- *
- * Since:1.0.0
- */
 
 CdosApplet *
 applet_network_main (MetaData *meta, guint orientation, guint panel_height)

@@ -1,21 +1,13 @@
 #include "applet-place-info.h"
 
-/**
- * SECTION: applet-place-info.c
- * @Title: CdosPlaceInfo
- * @short_description: place 的基本信息. place　大多数的时候是一个书签条目，
- * 但也可能是一个mount或volume,还有可能是一个目录就像/HOME 
- *
- * CdosPlaceInfo　保存place的基本信息
- */
  
 struct _CdosPlaceInfoPrivate
 {
-        gchar       *id;               //place的id
-        gchar       *name;             //place的名字
-        gchar       *lowerName;        //将name字段中的大写转出小写
-        gpointer     iconFactory;       //回调函数用以创建一个icon texture
-        gpointer     launch;            //回调函数用来打开一个书签或者目录等　
+        gchar       *id;
+        gchar       *name;
+        gchar       *lowerName;
+        gpointer     iconFactory;
+        gpointer     launch;
 };
 
 G_DEFINE_TYPE_WITH_PRIVATE(CdosPlaceInfo, cdos_place_info, G_TYPE_OBJECT);
@@ -76,17 +68,6 @@ cdos_place_info_finalize(GObject *gobject)
         G_OBJECT_CLASS(cdos_place_info_parent_class)->finalize(gobject);
 }
 
-/**
- * cdos_place_info_new_with_params:
- * @id: place的id 
- * @name: place的名字
- * @iconFactory: 回调函数 
- * @launch: 回调函数
- * 
- * 新建一个 #CdosPlaceInfo 类的实例。
- *
- * Returns: 返回一个 #CdosPlaceInfo 的实例。
- */
 CdosPlaceInfo *
 cdos_place_info_new_with_params(gchar   *id, 
                                 gchar   *name, 
@@ -99,18 +80,6 @@ cdos_place_info_new_with_params(gchar   *id,
         return CDOS_PLACE_INFO(gobject);
 }
 
-/**
- * cdos_place_info_set_params:
- * @info: A#CdosPlaceInfo
- * @id: place的id 
- * @name: place的名字
- * @iconFactory: 回调函数 
- * @launch: 回调函数
- * 
- * 为一个#CdosPlaceInfo对象设置必备属性
- *
- * Returns: 返回一个 #CdosPlaceInfo 的实例。
- */
 CdosPlaceInfo *
 cdos_place_info_set_params(CdosPlaceInfo *info,
                            gchar *id,
@@ -143,15 +112,6 @@ cdos_place_info_set_params(CdosPlaceInfo *info,
         return info;
 }
 
-/**
- * cdos_place_info_match_terms:
- * @info: A #CdosPlaceInfo
- * @terms: 比较的字符串数组 
- *
- * 判断一个字符串数组里所有的字符串是不是都是CdosPlaceInfo对象的lowerName子串
- *
- * Returns: ＃MATCHTYPE　NONE=0,SUBSTRING,MULTIPLE_SUBSTRING,PREFIX,MULTIPLE_PREFIX
- */
 MATCHTYPE 
 cdos_place_info_match_terms(CdosPlaceInfo *info, GArray *terms)
 {
@@ -190,28 +150,12 @@ index_of(const gchar *haystack, const gchar *needle)
         return -1;
 }
 
-/**
- * cdos_place_info_is_removeable:
- * @info: A #CdosPlaceInfo
- *
- * 获取info是否可以移除
- *
- * Returns: FALSE 
- */
 gboolean 
 cdos_place_info_is_removeable(CdosPlaceInfo *info)
 {
         return FALSE;
 }
 
-/**
- * cdos_place_info_make_launch_conext:
- * @params: A #CdosPlaceInfoParams
- *
- * 将launcher 参数转化为GAppLaunchContext
- *
- * Returns: GAppLaunchContext 
- */
 GAppLaunchContext *
 cdos_place_info_make_launch_conext(CdosPlaceInfoParams *params)
 {
@@ -227,42 +171,18 @@ cdos_place_info_make_launch_conext(CdosPlaceInfoParams *params)
         return launch;
 }
 
-/**
- * cdos_place_info_get_id:
- * @info: A #CdosPlaceInfo
- *
- * 获取info的id成员
- *
- * Returns: #gchar *　id字符串用完之后不需要释放，如果需要长久保存请g_strdup()拷贝一份. 
- */
 gchar *
 cdos_place_info_get_id(CdosPlaceInfo *info)
 {
         return info->priv->id;
 }
 
-/**
- * cdos_place_info_get_name:
- * @info: A #CdosPlaceInfo
- *
- * 获取info的name成员
- *
- * Returns: #gchar *　name字符串用完之后不需要释放，如果需要长久保存请g_strdup()拷贝一份. 
- */
 gchar *
 cdos_place_info_get_name(CdosPlaceInfo *info)
 {
         return info->priv->name;
 }
 
-/**
- * cdos_place_info_new:
- * 
- * 新建一个 #CdosPlaceInfo 类的实例。
- * 对象的数据都是空的，需要使用cdos_place_info_set_params方法设置参数
- *
- * Returns: 返回一个 #CdosPlaceInfo 的实例。
- */
 CdosPlaceInfo *
 cdos_place_info_new(void)
 {

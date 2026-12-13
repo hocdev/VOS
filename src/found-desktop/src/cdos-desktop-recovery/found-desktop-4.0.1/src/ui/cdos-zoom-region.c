@@ -44,9 +44,6 @@ struct _CdosZoomRegionPrivate
 
 G_DEFINE_TYPE_WITH_PRIVATE (CdosZoomRegion, cdos_zoom_region, G_TYPE_OBJECT);
 
-// mouse-tracking 表示鼠标移动时 zoom region 跟随移动的方式
-// push 到边缘才动
-
 #define BACKGROUND_COLOR clutter_color_new(0x22, 0x66, 0xbb, 0xff)
 
 static void
@@ -79,7 +76,7 @@ cdos_zoom_region_finalize (GObject *gobject)
 static void
 cdos_zoom_region_class_init (CdosZoomRegionClass *klass)
 {
-    GObjectClass *gobject_class = G_OBJECT_CLASS (klass);// 自己的父类型是什么？
+    GObjectClass *gobject_class = G_OBJECT_CLASS (klass);
 
     gobject_class->finalize = cdos_zoom_region_finalize;
     gobject_class->dispose = cdos_zoom_region_dispose;
@@ -202,7 +199,6 @@ cdos_zoom_region_update_mouse_position (CdosZoomRegion *self)
 
     // round?
     //g_debug ("mouse position map: %d %d\n", x_mag_mouse, y_mag_mouse);
-    // 配合 viewport 调整坐标
 /*    gfloat max_height = self->view_port_height *(1- self->y_mag_factor);
     gfloat max_width = self->view_port_width *(1- self->x_mag_factor);
 
@@ -230,25 +226,18 @@ cdos_zoom_region_update_clone_geometry (CdosZoomRegion *self)
         return ;
     }
 
-
     //g_debug ("mag factor: %f %f\n", self->x_mag_factor, self->y_mag_factor);
     clutter_actor_set_scale (CLUTTER_ACTOR (self->ui_group_clone), self->x_mag_factor, self->y_mag_factor);
     clutter_actor_set_scale (CLUTTER_ACTOR (self->mouse_actor), self->x_mag_factor, self->y_mag_factor);
  
     gint64 x, y;
     cdos_zoom_region_screen_to_viewport (self, 0, 0, &x, &y);
-    // viewport 这个 x，y 的坐标经常为负数，因为它是相对于屏幕的左上角顶点
-    // // 如果放大的情况下，我把鼠标往右下角拖动，那么放大后的 uiGroup 左上角的点，相对于屏幕可见区来说就是负数
-    // // 768 - （768 × 1.25） 就是高度最大可以的负值
     gfloat max_height = self->view_port_height *(1- self->y_mag_factor);
     gfloat max_width = self->view_port_width *(1- self->x_mag_factor);
 
     //g_debug ("viewport: %d %d\n, max is: %f %f\n", x, y, max_width, max_height);
     
     //if ((gint) max_width != 0 && (gint) max_height != 0)
-    // 从大到小缩放的时候， ui_group_clone 变小，但是 viewport 的坐标没变，导致显示背景的蓝色
-    // 这里调整 viewport 相对于显示器左上角的坐标值，如果相对负值超过了最大允许的负值，调整
-    // 注意这里 viewport 调整后，还得调整鼠标的坐标，否则鼠标还受限于原先的坐标
     gint tempx = 0, deltax = 0;
     gint tempy = 0, deltay = 0;
     
@@ -393,21 +382,12 @@ gboolean cdos_zoom_region_scroll_to_mouse_position (CdosZoomRegion *self)
 static void
 cdos_zoom_region_create_actors (CdosZoomRegion *self)
 { 
-    /*
-    ClutterActor *top_window_group = NULL;
-    top_window_group = cdos_global_get_top_window_group (cdos_global_get ());
-
-    // top window group 需要 reparent，否则输入法的右键和 input 窗口都无法打开
-    ClutterActor *ui_group = cdos_ui_plugin_get_ui_group ();
-    cdos_reparent_actor (top_window_group, ui_group);
-    */
 
     self->mag_view = g_object_new(ST_TYPE_BIN, 
                                     "style-class", "magnifier-zoom-region",
                                     "x-fill", TRUE, "y-fill", TRUE, NULL);
     //layout = clutter_bin_layout_new (CLUTTER_BIN_ALIGNMENT_CENTER,
                                               //CLUTTER_BIN_ALIGNMENT_CENTER);
-
 
     ClutterStage *stage = cdos_global_get_stage (cdos_global_get ());
     clutter_actor_add_child (CLUTTER_ACTOR (stage), CLUTTER_ACTOR (self->mag_view));
@@ -448,7 +428,6 @@ cdos_zoom_region_create_actors (CdosZoomRegion *self)
     {
         self->mouse_actor = self->mouse_source_actor;
     } else {
-        // 如果 actor 有 parent 的话，不能再添加到 main-group 中，所以需要创建一个 clone
         self->mouse_actor = clutter_clone_new(self->mouse_source_actor);
     } 
     //if (self->mouse_actor != NULL) g_debug ("mouse actor not null in creating \n");
@@ -495,8 +474,6 @@ cdos_zoom_region_center_from_mouse_push (CdosZoomRegion *self,
     gfloat cursor_width, cursor_height;
 
     //g_debug ("moving, rect x: %d, y: %d, width: %d, height: %d\n", rect->x, rect->y, rect->width, rect->height);
-    // 屏幕右边与下面多出一条蓝色背景区域，宽高与鼠标像素值相同（24）
-    // right bottom 值正常， get_ROI 返回的 rect， 超出 screen size
     clutter_actor_get_size (self->mouse_source_actor, &cursor_width, &cursor_height);
     //clutter_actor_get_size (self->mouse_actor, &cursor_width, &cursor_height);
     gint xpos = rect->x + rect->width / 2 ;

@@ -4,10 +4,7 @@
 
 #include <glib-object.h>
 
-
-
 GType cdos_expo_get_type (void);
-
 
 #define CDOS_TYPE_EXPO (cdos_expo_get_type ())
 #define CDOS_EXPO(obj) (G_TYPE_CHECK_INSTANCE_CAST ((obj), CDOS_TYPE_EXPO, CdosExpo))
@@ -20,13 +17,11 @@ typedef struct _CdosExpo CdosExpo;
 typedef struct _CdosExpoClass CdosExpoClass;
 typedef struct _CdosExpoPrivate CdosExpoPrivate;
 
-
 struct _CdosExpo
 {
     GObject parent;
     CdosExpoPrivate *priv;
 };
-
 
 struct _CdosExpoClass
 {
@@ -37,9 +32,6 @@ struct _CdosExpoClass
     void (*hiding)(CdosExpo *instance);
     void (*hidden)(CdosExpo *instance); */
 };
-
-
-//公有函数
 
 CdosExpo *cdos_expo_new (void);
 

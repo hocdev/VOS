@@ -3,16 +3,6 @@
 #include <gtk/gtk.h>
 #include "cdos-start.h"
 
-/**
- * SECTION: cdos-popup-submenu-menu-item.c
- * @Title: CdosPopupSubmenuMenuItem
- * @short_description:　具备多个子菜单项的item
- *　
- *
- * CdosPopupSubmenuMenuItem  具备多个子菜单项的item
- */
-
-
 enum {
     PROP_0,
     PROP_LABEL,
@@ -205,15 +195,6 @@ cdos_popup_submenu_menu_item_class_init(CdosPopupSubmenuMenuItemClass *klass)
 
 }
 
-/**
- * cdos_popup_submenu_menu_item_new:
- * @text: 显示的text
- * @hide_expander: ＃gboolean
- *
- * 新建一个 #CdosPopupSubmenuMenuItem 类的实例。
- *
- * Returns: 返回一个 #CdosPopupSubmenuMenuItem 的实例。
- */
 CdosPopupSubmenuMenuItem *
 cdos_popup_submenu_menu_item_new (const gchar *text,
                                   gboolean hide_expander)
@@ -284,14 +265,6 @@ cdos_popup_submenu_menu_item_on_key_press_event (ClutterActor *actor,
     return CLUTTER_ACTOR_CLASS (cdos_popup_submenu_menu_item_parent_class)->key_press_event (actor, event);
 }
 
-/**
- * cdos_popup_submenu_menu_item_get_menu:
- * @item: A #CdosPopupSubmenuMenuItem
- *
- * 获取item的menu成员
- *
- * Returns: #CdosPopupSubMenu
- */
 CdosPopupSubMenu *
 cdos_popup_submenu_menu_item_get_menu (CdosPopupSubmenuMenuItem *item)
 {

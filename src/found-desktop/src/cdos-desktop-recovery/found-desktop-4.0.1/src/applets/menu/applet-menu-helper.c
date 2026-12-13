@@ -68,7 +68,6 @@ menu_container_add_actor_at_index (ClutterActor *container,
     }
 }
 
-
 void 
 menu_container_set_layout_child (ClutterContainer *container, 
                           ClutterActor *actor,
@@ -204,10 +203,6 @@ applet_helper_scroll_to_focused_actor (StScrollView  *scroll_view)
     }
 }
 
-/** 
- * 根据上下位置触发滚动条的滚动事件，当鼠标进入上下位置hotarea_y的距离范围时，滚动条自动滚动到相应位置。
- * 
- */
 void 
 applet_helper_scroll_by_handle (StScrollView  *scroll_view, gfloat handle_y, gfloat hotarea_y)
 {

@@ -31,16 +31,6 @@ G_BEGIN_DECLS
 typedef struct _StShadow StShadow;
 typedef struct _StShadowHelper StShadowHelper;
 
-/**
- * StShadow:
- * @color: shadow的颜色
- * @xoffset: 水平偏移-正值意味着向右偏移，负值意味着向左偏移。
- * @yoffset: 垂直偏移-正值意味着向下，负值意味着向上。
- * @blur: shadow的模糊半径-0.0的值导致hard shadow。
- * @spread: shadow的扩展半径-shadow变大不扩大模糊。
- *
- * -st-shadow属性
- */
 struct _StShadow {
     ClutterColor color;
     gdouble      xoffset;
@@ -70,7 +60,6 @@ void      st_shadow_get_box  (StShadow              *shadow,
                               ClutterActorBox       *shadow_box);
 
 G_DEFINE_AUTOPTR_CLEANUP_FUNC (StShadow, st_shadow_unref)
-
 
 GType     st_shadow_helper_get_type (void) G_GNUC_CONST;
 

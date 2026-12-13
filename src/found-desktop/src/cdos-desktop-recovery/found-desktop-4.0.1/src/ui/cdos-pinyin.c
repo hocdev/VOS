@@ -80,12 +80,6 @@ const char *pinyin_table[] = {
     "zhuo", "zi", "zong", "zou", "zu", "zuan", "zui", "zun", "zuo"
 };
 
-/* 
- * 从0x4e00到0x9fa5的所有字符拼音索引
- * 去除了音调及多音字的重复音节
- * 不包括“嘸”的ḿ音,
- * 部分日韩文字拼音为none。
- **/
 uint16_t pinyin_data[] = {
     370,71,397,151,262,376,258,297,351,116,343,209,
     392,288,297,351,258,133,21,93,376,203,
@@ -2702,10 +2696,6 @@ uint16_t pinyin_data[] = {
     378,46,119,137,355,376
 };
 
-/*
- * 每个字符对应的拼音在上表中的索引，
- * pinyin_index[n+1] - pinyin_index[n] = 第n个字的拼音个数。
- **/
 uint16_t pinyin_index[] = {
 0,1,3,6,7,8,9,10,
 12,13,14,15,16,18,20,21,
@@ -5571,14 +5561,9 @@ match_buf (const char *buf1, const char *buf2, int len1, int len2)
     /* z - z; zhi - zh, ... */
     if (n == 1 || (n == 2 && buf1[1] == 'h'))
         return 1;
-    /* 形式如jia - jian - jiang */
     return 0;
 }
 
-/* 字符串匹配,例如
- * str2: z 匹配 str1: z* 
- * li 不匹配 liang
- **/
 static int
 match_string (const char *str1, const char *str2)
 {
@@ -5654,7 +5639,7 @@ match_string (const char *str1, const char *str2)
                 ptr2 = str2;
             }
         }
-        else if (*ptr1 == -1) /* 跳过多音字其余音节 */
+        else if (*ptr1 == -1)
         {
             ++ptr1;
             while (*ptr1 && *ptr1 != ' ')
@@ -5755,13 +5740,13 @@ cdos_pinyin_compare (const char *str1, const char *str2)
         ret = cmp_buf (buf1, buf2, len1, len2);
         if (!ret)
         {
-            if (*ptr1 == -1) /* 跳过多音字其余音节 */
+            if (*ptr1 == -1)
             {
                 ++ptr1;
                 while (*ptr1 && *ptr1 != ' ')
                     ptr1++;
             }
-            if (*ptr2 == -1) /* 跳过多音字其余音节 */
+            if (*ptr2 == -1)
             {
                 ++ptr2;
                 while (*ptr2 && *ptr2 != ' ')

@@ -1,11 +1,6 @@
 #ifndef __CDOS_LUNAR_DATA_H__
 #define __CDOS_LUNAR_DATA_H__
 
-/**
- * 1900 - 2099 年24节气日期数据
- * 每行为一年的数据，每个整数表述6个节气日期。
- * 每年第奇数个节气用4bit，第偶数个用5bit。
- **/
 uint32_t term_info[] = {
     0x35126d5, 0x2d1aad6, 0x3de2f17, 0x4e22ef6,
     0x35526d5, 0x2d5acd6, 0x45e3118, 0x4e22f16,

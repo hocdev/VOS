@@ -1,14 +1,5 @@
 #include "cdos-popup-menu-section.h"
 
-/**
- * SECTION: cdos-popup-menu-section.c
- * @Title: CdosPopupMenuSection
- * @short_description: 提供一个section(部分，将几个menu组合成一个section)
- *　
- *
- * CdosPopupMenuSection 提供一个可以分区域的menu
- */
-
 struct _CdosPopupMenuSectionPrivate
 {
     gchar *text;
@@ -119,14 +110,6 @@ cdos_popup_menu_section_init (CdosPopupMenuSection *self)
     CDOS_POPUP_MENU_BASE (self)->is_open = FALSE;
 }
 
-/**
- * cdos_popup_menu_section_set_text:
- * @self: A #CdosPopupMenuSection
- * @text: 设置text
- *
- * 设置self的text
- *
- */
 void
 cdos_popup_menu_section_set_text (CdosPopupMenuSection *self, const gchar *text)
 {
@@ -145,14 +128,6 @@ cdos_popup_menu_section_set_text (CdosPopupMenuSection *self, const gchar *text)
         priv->text = NULL;
 }
 
-/**
- * cdos_popup_menu_section_get_text:
- * @self: A #CdosPopupMenuSection
- *
- * 获取self的text属性
- *
- * Returns: gchar*
- */
 const gchar *
 cdos_popup_menu_section_get_text (CdosPopupMenuSection * self)
 {
@@ -160,41 +135,18 @@ cdos_popup_menu_section_get_text (CdosPopupMenuSection * self)
     return self->priv->text;
 }
 
-/**
- * cdos_popup_menu_section_new:
- *
- * 新建一个 #CdosPopupMenuSection 类的实例。
- *
- * Returns: 返回一个 #CdosPopupMenuSection 的实例。
- */
 CdosPopupMenuSection *
 cdos_popup_menu_section_new (void)
 {
     return g_object_new (CDOS_TYPE_POPUP_MENU_SECTION, NULL);
 }
 
-/**
- * cdos_popup_menu_section_open:
- * @self: A #CdosPopupMenuSection
- * @animate: 是否开启过渡动画
- *
- * 打开CdosPopupMenuSection
- *
- */
 void
 cdos_popup_menu_section_open (CdosPopupMenuBase *self, gboolean animate)
 {
   /*do nothing*/
 }
 
-/**
- * cdos_popup_menu_section_close:
- * @self: A #CdosPopupMenuSection
- * @animate: 是否开启过渡动画
- *
- * 关闭CdosPopupMenuSection
- *
- */
 void
 cdos_popup_menu_section_close (CdosPopupMenuBase *self, gboolean animate)
 {

@@ -3,15 +3,6 @@
 #include "cdos-popup-menu-section.h"
 #include "cdos-global.h"
 
-/**
- * SECTION: cdos-popup-combo-menu.c
- * @Title: CdosPopupComboMenu
- * @short_description: 继承自CdosPopupMenuBase，CdosPopupComboMenu是一个组合菜单，相比其他
- *　菜单，你可以显示你处于activate的menu是哪一个。 
- *
- * CdosPopupComboMenu 提供了一个组合菜单。
- */
-
 G_DEFINE_TYPE_WITH_PRIVATE(CdosPopupComboMenu, cdos_popup_combo_menu, CDOS_TYPE_POPUP_MENU_BASE);
 
 #define POPUP_COMBO_MENU_GET_PRIVATE(obj)(cdos_popup_combo_menu_get_instance_private ((obj)))
@@ -113,7 +104,6 @@ cdos_popup_combo_menu_class_init (CdosPopupComboMenuClass *klass)
     gobject_class->set_property = cdos_popup_combo_menu_set_property;
     gobject_class->get_property = cdos_popup_combo_menu_get_property;
 
-
     pspec = g_param_spec_string ("text",
                                  "Text",
                                  "Text of the object",
@@ -164,14 +154,6 @@ cdos_popup_combo_menu_init (CdosPopupComboMenu *self)
     priv->active_item_pos = -1;
 }
 
-/**
- * cdos_popup_combo_menu_set_text:
- * @self: A #CdosPopupComboMenu
- * @text:  CdosPopupComboMenu的text属性
- *
- * 设置self的text属性
- *
- */
 void
 cdos_popup_combo_menu_set_text (CdosPopupComboMenu *self, const gchar *text)
 {
@@ -187,14 +169,6 @@ cdos_popup_combo_menu_set_text (CdosPopupComboMenu *self, const gchar *text)
         priv->text = "";
 }
 
-/**
- * cdos_popup_combo_menu_get_text:
- * @self: A #CdosPopupComboMenu
- *
- * 获取self的text属性
- *
- * Returns: text
- */
 const gchar *
 cdos_popup_combo_menu_get_text (CdosPopupComboMenu *self)
 {
@@ -203,14 +177,6 @@ cdos_popup_combo_menu_get_text (CdosPopupComboMenu *self)
     return self->priv->text;
 }
 
-/**
- * cdos_popup_combo_menu_new:
- * @source_actor: source actor 
- * 
- * 新建一个 #CdosPopupComboMenu 类的实例。
- *
- * Returns: 返回一个 #CdosPopupComboMenu 的实例。
- */
 CdosPopupComboMenu *
 cdos_popup_combo_menu_new (ClutterActor *source_actor)
 {
@@ -220,13 +186,6 @@ cdos_popup_combo_menu_new (ClutterActor *source_actor)
                        NULL);
 }
 
-/**
- * cdos_popup_combo_menu_open:
- * @obj: A #CdosPopupMenuBase 
- *
- * 打开menu
- *
- */
 void
 cdos_popup_combo_menu_open (CdosPopupMenuBase *obj, gboolean animate)
 {
@@ -257,13 +216,6 @@ cdos_popup_combo_menu_open (CdosPopupMenuBase *obj, gboolean animate)
     g_signal_emit_by_name (obj, "open-state-changed", TRUE);
 }
 
-/**
- * cdos_popup_combo_menu_close:
- * @obj: A #CdosPopupMenuBase 
- *
- * 关闭menu
- *
- */
 void
 cdos_popup_combo_menu_close (CdosPopupMenuBase *obj,gboolean animate)
 {
@@ -287,14 +239,6 @@ cdos_popup_combo_menu_close (CdosPopupMenuBase *obj,gboolean animate)
   g_signal_emit_by_name(CDOS_POPUP_COMBO_MENU(obj),"open-state-changed", TRUE);
 }
 
-/**
- * cdos_popup_combo_menu_set_active_item:
- * @self: A #CdosPopupComboMenu
- * @position: 位置 
- *
- * 设置self的活动item
- *
- */
 void
 cdos_popup_combo_menu_set_active_item (CdosPopupComboMenu *self, gint position)
 {
@@ -303,15 +247,6 @@ cdos_popup_combo_menu_set_active_item (CdosPopupComboMenu *self, gint position)
   priv->active_item_pos = position;
 }
 
-/**
- * cdos_popup_combo_menu_set_item_visible:
- * @self: A #CdosPopupComboMenu
- * @position: 位置 
- * @visible: 是否可见
- *
- * 设置menu某个位置的item是否可见
- *
- */
 void
 cdos_popup_combo_menu_set_item_visible (CdosPopupComboMenu *self, 
                                         gint                position,
@@ -331,15 +266,6 @@ cdos_popup_combo_menu_set_item_visible (CdosPopupComboMenu *self,
   g_object_set(CLUTTER_ACTOR(active_item),"visible", visible, NULL);
 }
 
-/**
- * cdos_popup_combo_menu_get_item_visible:
- * @self: A #CdosPopupComboMenu
- * @position: 位置
- *
- * 获取某个位置的可见item项
- *
- * Returns: $gpointer
- */
 gpointer
 cdos_popup_combo_menu_get_item_visible (CdosPopupComboMenu *self, gint position)
 {

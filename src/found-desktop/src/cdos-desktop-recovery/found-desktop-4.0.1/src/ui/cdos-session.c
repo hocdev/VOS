@@ -1,11 +1,3 @@
-/**
- * SECTION: cdos-session
- * @short_description: 登入登出会话进程
- * @include: cdos-session.h
- *
- * CdosSessionPresenceClass, CdosSessionInhibitor 类
- * 以及相关的dbus来处理登入登出会话进程.
- */
 #include "cdos-global.h"
 #include "cdos-session.h"
 #include "cdos-util.h"
@@ -90,7 +82,6 @@ cdos_session_presence_class_init (CdosSessionPresenceClass *klass)
                                                      G_TYPE_UINT);
 }
 
-
 static void
 cdos_session_presence_init (CdosSessionPresence *self)
 {
@@ -98,7 +89,6 @@ cdos_session_presence_init (CdosSessionPresence *self)
 
     self->proxy = NULL;
 
-    //建立连接到 /org/gnome/SessionManager/Presence的代理
     self->proxy = g_dbus_proxy_new_for_bus_sync (G_BUS_TYPE_SESSION,
                                                  G_DBUS_PROXY_FLAGS_DO_NOT_LOAD_PROPERTIES,
                                                  NULL,
@@ -117,13 +107,6 @@ cdos_session_presence_init (CdosSessionPresence *self)
     g_signal_connect (self->proxy, "g-signal", G_CALLBACK (on_presence_status_changed), self);
 }
 
-/**
- * cdos_session_presence_new:
- *
- * 新建一个 #CdosSessionPresence 类的实例。
- *
- * Returns: 返回一个 #CdosSessionPresence 的实例。
- */
 CdosSessionPresence *
 cdos_session_presence_new (void)
 {
@@ -135,15 +118,6 @@ cdos_session_presence_new (void)
     return self;
 }
 
-/**
- * cdos_session_presence_get_status:
- * @self: A #CdosSessionPresence
- * @callback: 回调函数
- *
- * 这里通过dbus同步Proxy直接获取类返回值,因此没有使用callback
- *
- * Returns (guint): status
- */
 guint
 cdos_session_presence_get_status (CdosSessionPresence *self, GFunc callback)
 {
@@ -175,16 +149,6 @@ cdos_session_presence_get_status (CdosSessionPresence *self, GFunc callback)
     return status;
 }
 
-
-/**
- * cdos_session_presence_set_status:
- * @self: A #CdosSessionPresence
- * @status: 状态
- *
- * 这里通过dbus同步Proxy设置获取类返回值,因此没有使用callback
- *
- * Returns: 设置成功返回 %TRUE, 否则返回 %FALSE
- */
 gboolean
 cdos_session_presence_set_status (CdosSessionPresence *self, guint status)
 {
@@ -195,7 +159,6 @@ cdos_session_presence_set_status (CdosSessionPresence *self, guint status)
     retval = g_dbus_proxy_call_sync (
         self->proxy, "SetStatus", g_variant_new ("(u)", status), G_DBUS_CALL_FLAGS_NONE, -1, NULL, &error);
 
-    //发送一个同步dbus设置status
     if (retval == NULL)
     {
         g_warning ("%s:Couldn't call org.gnome.SessionManager: %s", __func__, error->message);
@@ -206,7 +169,6 @@ cdos_session_presence_set_status (CdosSessionPresence *self, guint status)
     g_variant_unref (retval);
     return TRUE;
 }
-
 
 /* Inhibitor */
 
@@ -238,13 +200,6 @@ cdos_session_inhibitor_class_init (CdosSessionInhibitorClass *klass)
 {
     // GObjectClass *gobject_class = G_OBJECT_CLASS(klass);
 
-    /**
-    * CdosSessionInhibitor::is-loaded:
-    * @object: 绑定信号的对象
-    * @user_data: 真对回调函数所传入的参数
-    *
-    * 该信号对 #CdosSessionInhibitor 的载入进行监听
-    */
     cdos_session_inhibitor_signals[IS_LOADED] = g_signal_new ("is-loaded",
                                                               G_TYPE_FROM_CLASS (klass),
                                                               G_SIGNAL_RUN_LAST,
@@ -291,14 +246,6 @@ cdos_session_inhibitor_post_init (CdosSessionInhibitor *self, const gchar *objec
                               got_inhibitor_proxy, self);
 }
 
-/**
- * cdos_session_inhibitor_new:
- * @object_path: 对象路径
- *
- * 新建一个 #CdosSessionInhibitor 类的实例。
- *
- * Returns (CdosSessionInhibitor): 返回一个 #CdosSessionInhibitor 的实例。
- */
 CdosSessionInhibitor *
 cdos_session_inhibitor_new (const gchar *object_path)
 {
@@ -306,10 +253,6 @@ cdos_session_inhibitor_new (const gchar *object_path)
     cdos_session_inhibitor_post_init (instance, object_path);
     return instance;
 }
-
-/* Session
- * 与session manager建立dbus连线
- */
 
 typedef struct _CdosSessionManager
 {
@@ -379,13 +322,6 @@ cdos_session_manager_class_init (CdosSessionManagerClass *klass)
 
 }
 
-/**
- * cdos_session_manager_new:
- *
- * 获取一个 #CdosSessionManager 类的实例。如果没有就新建一个。
- *
- * Return value: (transfer none): #CdosSessionManager
- */
 CdosSessionManager *
 cdos_session_new (void)
 {
@@ -429,13 +365,6 @@ session_shutdown_or_reboot_cb (GObject *source_object, GAsyncResult *res, gpoint
         g_variant_unref (result);
 }
 
-/**
- * cdos_session_logout:
- * @mode: 模式
- *
- * 通过DBus代理获取当前模式进行注销;
- *
- */
 void
 cdos_session_logout (guint mode)
 {
@@ -453,12 +382,6 @@ cdos_session_logout (guint mode)
                        NULL);
 }
 
-/**
- * cdos_session_shutdown:
- *
- * 通过session会话进行关机
- *
- */
 void
 cdos_session_shutdown (void)
 {
@@ -476,13 +399,6 @@ cdos_session_shutdown (void)
                        NULL);
 }
 
-/**
- * cdos_session_can_shutdown:
- *
- * 通过DBus获取当前代理的 "Canshutdown", 查询是否可以关机
- *
- * Return value: %TRUE 可以关机; %FALSE 则不可以.
- */
 gboolean
 cdos_session_can_shutdown (void)
 {
@@ -512,11 +428,6 @@ cdos_session_can_shutdown (void)
     return can_shutdown;
 }
 
-/**
- * cdos_session_reboot:
- *
- * 通过session会话进行关机
- */
 void
 cdos_session_reboot (void)
 {
@@ -534,13 +445,6 @@ cdos_session_reboot (void)
                        NULL);
 }
 
-/**
- * cdos_session_get_inhibitors:
- *
- * 获取当前阻止注销、锁屏、关机等操作的应用
- *
- * Return value: (transfer full): 包含Inhibitor Dbus path 的数组
- */
 char **
 cdos_session_get_inhibitors (void)
 {

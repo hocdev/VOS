@@ -148,7 +148,6 @@ nemo_ui_get_menu_icon (const char *icon_name,
 	return pixbuf;
 }
 
-//日期是否在某个范围之间
 gboolean
 nemo_file_date_in_between (guint64    unix_file_time,
                            GDateTime *initial_date,
@@ -177,7 +176,6 @@ nemo_file_date_in_between (guint64    unix_file_time,
     return in_between;
 }
 
-//文件大小是否在某个范围之间
 gboolean
 nemo_file_size_in_between (goffset standard_file_size, 
                            goffset initial_size, 

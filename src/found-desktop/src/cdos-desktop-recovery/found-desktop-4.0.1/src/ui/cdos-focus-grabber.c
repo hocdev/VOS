@@ -1,10 +1,3 @@
-/**
- * SECTION: cdos-focus-grabber
- * @short_description: 显示CdosMessageTray的时候进行焦点的处理
- * @include: cdos-focus-grabber.h
- *
- * CdosFocusGrabber 类用来处理 #CdosMessageTray 的焦点切换
- */
 
 #include "cdos-focus-grabber.h"
 #include "cdos-source.h"
@@ -15,7 +8,6 @@
 /* FocusGrabber start: */
 G_DEFINE_TYPE (CdosFocusGrabber, cdos_focus_grabber, G_TYPE_OBJECT);
 
-
 /* signal */
 enum
 {
@@ -25,7 +17,6 @@ enum
     FOCUS_UNGRABBED, // focus-ungrabbed
     LAST_SIGNAL
 };
-
 
 static guint cdos_focus_grabber_signals[LAST_SIGNAL] = {0};
 
@@ -65,7 +56,6 @@ cdos_focus_grabber_finalize (GObject *gobject)
     g_free (self->prevFocusedWindow);
     g_free (self->prevKeyFocusActor);
 
-    /* 调用父类的 finalize() 方法 */
     G_OBJECT_CLASS (cdos_focus_grabber_parent_class)->finalize (gobject);
 }
 
@@ -74,13 +64,6 @@ cdos_focus_grabber_class_init (CdosFocusGrabberClass *klass)
 {
     GObjectClass *gobject_class = G_OBJECT_CLASS (klass);
 
-    /**
-     * CdosFocusGrabber::focus-grabbed:
-     * @object (GObject): 绑定信号的对象
-     * @user_data (gpointer): 真对回调函数所传入的参数
-     *
-     * 当在获取焦点的时候，可以捕获该信号
-     */
     cdos_focus_grabber_signals[FOCUS_GRABBED] = g_signal_new ("focus-grabbed",
                                                               G_TYPE_FROM_CLASS (klass),
                                                               G_SIGNAL_RUN_LAST,
@@ -91,14 +74,6 @@ cdos_focus_grabber_class_init (CdosFocusGrabberClass *klass)
                                                               G_TYPE_NONE,
                                                               0);
 
-    /**
-     * CdosFocusGrabber::button-pressed:
-     * @object (GObject): 绑定信号的对象
-     * @source (ClutterActor):
-     * @user_data (gpointer): 真对回调函数所传入的参数
-     *
-     * 当点击按钮时，可以捕获该信号
-     */
     cdos_focus_grabber_signals[BUTTON_PRESSED] = g_signal_new ("button-pressed",
                                                                G_TYPE_FROM_CLASS (klass),
                                                                G_SIGNAL_RUN_LAST,
@@ -110,13 +85,6 @@ cdos_focus_grabber_class_init (CdosFocusGrabberClass *klass)
                                                                1,
                                                                G_TYPE_OBJECT);
 
-    /**
-     * CdosFocusGrabber::escape-pressed:
-     * @object (GObject): 绑定信号的对象
-     * @user_data (gpointer): 真对回调函数所传入的参数
-     *
-     * 按Esc键，可以捕获该信号
-     */
     cdos_focus_grabber_signals[ESCAPE_PRESSED] = g_signal_new ("escape-pressed",
                                                                G_TYPE_FROM_CLASS (klass),
                                                                G_SIGNAL_RUN_LAST,
@@ -127,13 +95,6 @@ cdos_focus_grabber_class_init (CdosFocusGrabberClass *klass)
                                                                G_TYPE_NONE,
                                                                0);
 
-    /**
-     * CdosFocusGrabber::focus-grabbed:
-     * @object (GObject): 绑定信号的对象
-     * @user_data (gpointer): 真对回调函数所传入的参数
-     *
-     * 当在移除焦点的时候，可以捕获该信号
-     */
     cdos_focus_grabber_signals[FOCUS_UNGRABBED] = g_signal_new ("focus-ungrabbed",
                                                                 G_TYPE_FROM_CLASS (klass),
                                                                 G_SIGNAL_RUN_LAST,
@@ -171,13 +132,6 @@ cdos_focus_grabber_init (CdosFocusGrabber *self)
     // g_signal_connect (expo, "expo-hidden", G_CALLBACK (toggleFocusGrabMode), self);
 }
 
-/**
-  * cdos_focus_grabber_new:
-  *
-  * 新建一个 #CdosFocusGrabber 类的实例。
-  *
-  * Returns (CdosUrlHighlighter): 返回一个#CdosFocusGrabber 类的实例。
-  */
 CdosFocusGrabber *
 cdos_focus_grabber_new (void)
 {
@@ -228,7 +182,6 @@ onCapturedEvent_cb (GObject *obj, ClutterEvent *event, gpointer user_data)
     return FALSE;
 }
 
-
 static void
 stageInputModeChanged_cb (GObject *gobject, GParamSpec *pspec, gpointer user_data)
 {
@@ -249,14 +202,6 @@ focusActorChanged_cb (ClutterStage *stage, GParamSpec *pspec, gpointer user_data
     }
 }
 
-/**
-  * cdos_focus_grabber_grab_focus:
-  * @self: A #CdosFocusGrabber
-  * @clutter: 待获取焦点的actor
-  *
-  * 对 #CdosMessageTray 获取焦点
-  *
-  */
 void
 cdos_focus_grabber_grab_focus (CdosFocusGrabber *self, ClutterActor *actor)
 {
@@ -272,19 +217,16 @@ cdos_focus_grabber_grab_focus (CdosFocusGrabber *self, ClutterActor *actor)
 
     // CdosStageInputMode input_mode;
 
-    /*保存之前的窗口及key焦点*/
     self->actor = actor;
     self->prevFocusedWindow = meta_display_get_focus_window (display);
     self->prevKeyFocusActor = clutter_stage_get_key_focus (global_stage);
 
-    /*设定取得焦点*/
     // g_object_get (global, "stage-input-mode", &input_mode, NULL);
 
     /*if (input_mode == CDOS_STAGE_INPUT_MODE_NONREACTIVE || input_mode == CDOS_STAGE_INPUT_MODE_NORMAL) {
         cdos_global_set_stage_input_mode (global, CDOS_STAGE_INPUT_MODE_FOCUSED);
     }*/
 
-    /*监听并信号绑定回调函数*/
     self->capturedEventId = g_signal_connect (global_stage, "captured-event", G_CALLBACK (onCapturedEvent_cb), self);
     self->stageInputModeChangedId =
         g_signal_connect (global, "notify::stage-input-mode", G_CALLBACK (stageInputModeChanged_cb), self);
@@ -297,13 +239,6 @@ cdos_focus_grabber_grab_focus (CdosFocusGrabber *self, ClutterActor *actor)
     g_signal_emit_by_name (self, "focus-grabbed");
 }
 
-/**
-  * cdos_focus_grabber_grab_focus:
-  * @self: A #CdosFocusGrabber
-  *
-  * 对 #CdosMessageTray 移除相关信号和焦点
-  *
-  */
 void
 cdos_focus_grabber_ungrab_focus (CdosFocusGrabber *self)
 {
@@ -315,7 +250,6 @@ cdos_focus_grabber_ungrab_focus (CdosFocusGrabber *self)
     display = cdos_global_get_display (global);
     global_stage = cdos_global_get_stage (global);
 
-    /*断开信号*/
     if (self->focusActorChangedId > 0)
     {
         g_signal_handler_disconnect (global_stage, self->focusActorChangedId);
@@ -337,12 +271,10 @@ cdos_focus_grabber_ungrab_focus (CdosFocusGrabber *self)
         self->capturedEventId = 0;
     }
 
-    /*设定不取得焦点*/
     self->hasFocus = FALSE;
 
     g_signal_emit_by_name (self, "focus-ungrabbed");
 
-    /*设定输入焦点為之前保存的焦点*/
     if (self->prevFocusedWindow && !meta_display_get_focus_window (display))
     {
         meta_display_set_input_focus_window (

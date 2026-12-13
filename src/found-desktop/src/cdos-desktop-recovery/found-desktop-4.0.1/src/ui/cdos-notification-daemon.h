@@ -35,7 +35,7 @@ struct _CdosNotificationDaemon
     GDBusNodeInfo* notification_node_info;
     GList *sources;
     GHashTable *sender_to_pid;
-    GHashTable *notifications;/*data为ndataStruct类型的GHashTable*/
+    GHashTable *notifications;
     GHashTable *blacklist_to_level;
     GSettings  *settings;
 };

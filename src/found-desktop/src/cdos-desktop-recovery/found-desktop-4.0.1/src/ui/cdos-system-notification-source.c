@@ -1,11 +1,3 @@
-/**
- * SECTION: cdos-system-notification-source
- * @short_description: 系统消息资源
- * @include: cdos-system-notification-source.h
- *
- * CdosSystemNotificationSourceClass 类用来新建 #CdosSource,
- * 用于构建 #CdosMessageTray .
- */
 #include <glib/gi18n.h>
 #include "cdos-system-notification-source.h"
 
@@ -44,13 +36,6 @@ cdos_system_notification_source_init (CdosSystemNotificationSource *self)
     cdos_source_set_summary_icon (CDOS_SOURCE (self), (ClutterActor *)icon);
 }
 
-/**
- * cdos_system_notification_source_new:
- *
- * 新建一个 #CdosSystemNotificationSource 类的实例,以父类 #CdosSource 类型返回。
- *
- * Returns (CdosSource): 返回一个 #CdosSystemNotificationSource 类的实例。
- */
 CdosSource *
 cdos_system_notification_source_new (void)
 {

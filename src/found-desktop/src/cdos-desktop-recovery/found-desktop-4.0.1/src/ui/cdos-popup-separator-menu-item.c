@@ -1,15 +1,6 @@
 #include "st.h"
 #include "cdos-popup-separator-menu-item.h"
 
-/**
- * SECTION: cdos-popup-separator-menu-item.c
- * @Title: CdosPopupSeparatorMenuItem
- * @short_description: 继承自 #CdosPopupBaseMenuItem, 这个控件里是一根线，
- * 你可以选择线的方向当在一个menu中添加多个item时，而且item是不同的类型，
- * 就可以使用这个控件。
- *
- * #CdosPopupSeparatorMenuItem 为我们提供了一个有一条线的item
- */
 typedef struct _CdosPopupSeparatorMenuItem
 {
     CdosPopupBaseMenuItem parent;
@@ -61,13 +52,6 @@ cdos_popup_separator_menu_item_class_init (CdosPopupSeparatorMenuItemClass *klas
 {
 }
 
-/**
- * cdos_popup_separator_menu_item_new:
- *
- * 新建一个 #CdosPopupSeparatorMenuItem 类的实例。
- *
- * Returns: 返回一个 #CdosPopupSeparatorMenuItem 的实例。
- */
 CdosPopupSeparatorMenuItem *
 cdos_popup_separator_menu_item_new (void)
 {

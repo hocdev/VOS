@@ -203,7 +203,6 @@ remove_mount (GVolumeMonitor *monitor,
     }
 }
 
-//可移动磁盘优化：去除打开文件管理器项，保留代码
 /*
 static void
 applet_removable_drives_fun(ClutterEvent *event)

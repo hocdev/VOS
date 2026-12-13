@@ -13,15 +13,6 @@
 
 #include "applet-power-private.h"
 
-/**
- * SECTION: cdos-power
- * @Title: AppletPower
- * @Short_description: 电源管理器
- *
- * AppletPower 通过 settings daemon 的 power 模块来监听电源的状态变化
- * 比如拔出电源、电量变化等信号会触发 GUI 部分，从而显示变化。
- */
-
 #define CDOS_NAME "org.freedesktop.UPower"
 #define CDOS_PATH "/org/freedesktop/UPower/devices/DisplayDevice"
 #define CDOS_PATH_UPOWER "/org/freedesktop/UPower"
@@ -30,51 +21,6 @@
 
 #define BATTERY_LOW_EFFECT_TIMES 3
 
-/*
- * settings daemon 中接口编译老是不起作用，干脆在 power 中不使用 settings daemon 的 dbus
- * 直接使用 org.freedesktop.UPower 的接口
- * d-feet 可以查询的 object path 有好几个
- * {'DaemonVersion': '0.99.4',
- *  'LidIsClosed': False,
- *  'LidIsPresent': True,
- *  'OnBattery': True} 这几个是 org.freedesktop.UPower 的属性。
- *  其中 OnBattery 可以用于判断当前是否使用电池
- *
- * {'Capacity': 0.0,
- *  'Energy': 34.78,
- *  'EnergyEmpty': 0.0,
- *  'EnergyFull': 39.46,
- *  'EnergyFullDesign': 0.0,
- *  'EnergyRate': 14.699,
- *  'HasHistory': False,
- *  'HasStatistics': False,
- *  'IconName': 'battery-full',  图标名称
- *  'IsPresent': True,
- *  'IsRechargeable': False,
- *  'Luminosity': 0.0,
- *  'Model': '',
- *  'NativePath': '',
- *  'Online': False,
- *  'Percentage': 88.0,		剩余电量的百分比
- *  'PowerSupply': True,
- *  'Serial': '',
- *  'State': 2,			电池状态：0 未知 1 充电、2 放电、3 空liao、4 充满、 5 暂停充电、 6 暂停放电
- *  'Technology': 0,
- *  'Temperature': 0.0,
- *  'TimeToEmpty': 8518,	电池还可以坚持多久
- *  'TimeToFull': 0,		还需要多久电池充满
- *  'Type': 2,
- *  'UpdateTime': 1494825678,
- *  'Vendor': '',
- *  'Voltage': 0.0,
- *  'WarningLevel': 1}  这个是 org.freedesktop.UPower.Device 的属性
- *
- * */
-
-/*
- *  UpDeviceState:
- *  UPower 中的结构，对比来看
- **/
 typedef enum {
     UP_DEVICE_STATE_UNKNOWN,
     UP_DEVICE_STATE_CHARGING,
@@ -93,7 +39,6 @@ struct _AppletPowerPrivate
     GDBusProxy *upower_proxy;
     guint refresh_id;
     guint refresh_times;
-    //    GDBusProxy *daemon_proxy; 去掉这个成员，监听的是 settings daemon 的状态
     CdosPopupMenu *menu;
     CdosPopupMenuItem *action;
     // CdosPopupSeparatorMenuItem *separator;
@@ -270,7 +215,6 @@ refresh_all_devices (AppletPower *self)
                 refresh_device (self, paths[i]);
             }
             g_strfreev ((gchar **) paths);
-            //拔出电源线之后的一小段时间内，“EnergyRate”很不稳定，因此，需要重复刷新几次。
             priv->refresh_times++;
         }
     }
@@ -402,8 +346,6 @@ applet_power_init (AppletPower *self)
     priv->battery_low = FALSE;
     if (priv->proxy)
     {
-        //防止重启后，无法完成初始化；
-        //先获取所有信息
         gchar **property_names = g_dbus_proxy_get_cached_property_names (priv->proxy);
         if (property_names)
         {
@@ -559,113 +501,6 @@ applet_power_show_low_battery_tooltip (AppletPower *self, gchar *notify)
     g_free (notify_low);
 }
 
-/*static void
-power_read_primary_device (AppletPower *self){
-    AppletPowerPrivate *priv = self->priv;
-    GVariant *retval = NULL;
-    GError *error = NULL;
-    //gchar **devices = NULL;
-    retval = g_dbus_proxy_call_sync (priv->proxy, "GetPrimaryDevice", NULL, G_DBUS_CALL_FLAGS_NONE, -1,NULL, &error);
-    if(priv->primary_device_id){
-        g_free(priv->primary_device_id);
-    }
-    if (error){
-        g_warning("\n%s (%d):%s;\n", __func__, __LINE__, error->message);
-        priv->primary_device_id = NULL;
-        priv->primary_device_percentage = 0;
-        g_error_free(error);
-        if(priv->battery_low){
-            priv->battery_low = FALSE;
-        }
-        return;
-    }
-    gchar *device_id;
-    guint device_type;
-    gchar *icon;
-    gdouble percent;
-    guint state;
-    guint64 time;
-    // 对每条记录获取其中的字符串、整形等等
-    g_variant_get (retval, "((susdut))", &device_id, &device_type, &icon,
-                                    &percent, &state, &time);
-
-    priv->primary_device_id = g_strdup(device_id);
-    priv->primary_device_percentage = percent;
-    if(priv->icon_name == NULL){
-        priv->icon_name = icon;
-    }
-    if(device_type == BATTERY && state == DISCHARGING && priv->primary_device_percentage <= priv->battery_low_threshold_percentage){
-        priv->battery_low = TRUE;
-        applet_power_low_battery(self);
-    }else{
-        priv->battery_low = FALSE;
-    }
-    g_free(device_id);
-    g_variant_unref(retval);
-}
-
-static void
-power_read_other_devices (AppletPower *self){
-    AppletPowerPrivate *priv = self->priv;
-    GVariant *retval = NULL;
-    GError *error = NULL;
-    GVariantIter *iter = NULL;
-
-    retval = g_dbus_proxy_call_sync (priv->proxy, "GetDevices", NULL, G_DBUS_CALL_FLAGS_NONE, -1,NULL, &error);
-    if (error){
-        g_warning("\n%s (%d):%s;\n", __func__, __LINE__, error->message);
-        g_error_free(error);
-        return;
-    }
-
-    GList *devices = priv->devices;
-    while (devices != NULL){
-        AppletPowerDevice *device = devices->data;
-        if(device){
-            g_free(device->icon_name);
-            g_free(device->device_id);
-            g_free(device);
-        }
-        devices= devices->next;
-    }
-
-    g_list_free(priv->devices);
-    priv->devices = NULL;
-
-    // 首先 GVariant 是个结构， 以 () 包围
-    // 每个结构体都是一个数组类型的GVariant， 需要迭代器来遍历
-    g_variant_get (retval, "(a(susdut))", &iter);
-    gchar *device_id;
-    guint device_type;
-    gchar *icon;
-    gdouble percent;
-    guint state;
-    guint64 time;
-    // 对每条记录获取其中的字符串、整形等等
-    // iter_loop 获取的 device_id, icon等在迭代结束后，会自动释放，不用管
-
-    while ( g_variant_iter_loop (iter, "(susdut)", &device_id, &device_type, &icon, &percent, &state, &time))
-    {
-        AppletPowerDevice *device = g_malloc0 (sizeof (AppletPowerDevice));
-        device->device_id = g_strdup(device_id);
-        device->device_type = device_type;
-        device->icon_name = g_strdup(icon);
-        device->percent = percent;
-        device->state = state;
-        device->time = time;
-        device->is_primary = FALSE;
-        if(priv->primary_device_id && g_strcmp0(priv->primary_device_id,device_id) == FALSE){
-            device->is_primary = TRUE;
-        }
-        if(priv->icon_name == NULL && device_type == AC_POWER){
-            priv->icon_name = icon;
-        }
-        priv->devices = g_list_append(priv->devices,device);
-    }
-    g_variant_iter_free (iter);
-    g_variant_unref(retval);
-} */
-
 static gboolean
 on_action_clicked (ClutterActor *actor, ClutterEvent *event, gboolean keep, gpointer data)
 {
@@ -711,13 +546,9 @@ power_devices_changed (GDBusProxy *proxy,
         }
     }
 
-    // 获取远程对象的 Icon 属性
     //GVariant *icon_name = g_dbus_proxy_get_cached_property (proxy, "IconName");
-    // 电量百分比
     GVariant *percentage = g_dbus_proxy_get_cached_property (proxy, "Percentage");
-    // 电源状态
     GVariant *power_state = g_dbus_proxy_get_cached_property (proxy, "State");
-    // 以上都是 GVariant 类型的数据，需要转换类型使用
     //gchar *iconname;
     gdouble percent;
     guint state;
@@ -726,14 +557,12 @@ power_devices_changed (GDBusProxy *proxy,
     state = g_variant_get_uint32 (power_state);
     g_debug ("Power changed: state = %d", state);
     priv->primary_device_percentage = percent;
-    // 以下，根据电源 state 的不同，需要获取不同的数据，state 描述详见文件头注释
     gint64 seconds = 0;
     GVariant *time_to_end;
     gchar *state_label = NULL;
     switch (state)
     {
         case 1:
-            // 正在充电，获取 TimeToFull, INT64, 单位秒
             time_to_end = g_dbus_proxy_get_cached_property (proxy, "TimeToFull");
             state_label = _("Charging ");
             clutter_actor_show (CLUTTER_ACTOR (priv->if_charging));
@@ -745,7 +574,6 @@ power_devices_changed (GDBusProxy *proxy,
             }
             break;
         case 2:
-            // 正在耗电，获取 TimeToEmpty, INT64, 单位秒
             time_to_end = g_dbus_proxy_get_cached_property (proxy, "TimeToEmpty");
             state_label = _("Discharging ");
             seconds = g_variant_get_int64 (time_to_end);
@@ -809,7 +637,6 @@ power_devices_changed (GDBusProxy *proxy,
         priv->icon_name = g_strdup(iconname);
     }*/
     priv->icon_name = NULL;
-    // upower 获取的 icon name 不太对，根据电量百分比主动取图
     if (state == 3)
     {
         priv->icon_name = "found-battery-empty";
@@ -956,7 +783,6 @@ power_devices_changed (GDBusProxy *proxy,
     g_free (tooltip_text);
 }
 
-
 static AppletPower *
 applet_power_new (MetaData *meta, StSide orientation)
 {
@@ -966,13 +792,6 @@ applet_power_new (MetaData *meta, StSide orientation)
     return self;
 }
 
-/**
- * applets_power_main:
- *
- * 新建对象，applet manager 新建 power 模块对象，将该 applet 的图标添加到任务栏右侧
- *
- * Return value: #AppletPower 对象
- */
 AppletPower *
 applets_power_main (MetaData *meta, guint orientation, guint panel_height, gchar *instance_id)
 {

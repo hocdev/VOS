@@ -23,7 +23,7 @@ typedef void (*DestroyActorsFunc) (AppSwitcher *self);
 
 struct _AppSwitcher
 {
-    ClutterActor *actor; // 由子类实现
+    ClutterActor *actor;
     gulong initial_delay_timeout_id;
     MetaKeyBinding *binding;
     GList *windows; // MetaWindow

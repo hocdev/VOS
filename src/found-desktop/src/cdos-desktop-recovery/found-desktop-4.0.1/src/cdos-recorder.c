@@ -1510,29 +1510,12 @@ recorder_close_pipeline (CdosRecorder *recorder)
     }
 }
 
-/**
- * cdos_recorder_new:
- * @stage: ClutterStage对象
- *
- * 创建一个新的CdosRecorder对象，用于记录ClutterStage对象的流程。
- *
- * Return value: 新建的CdosRecorder对象。
- */
 CdosRecorder *
 cdos_recorder_new (ClutterStage *stage)
 {
     return g_object_new (CDOS_TYPE_RECORDER, "stage", stage, NULL);
 }
 
-/**
- * cdos_recorder_set_framerate:
- * @recorder: CdosRecorder对象
- * @framerate: 帧速率用于记录每秒的细节。
- *
- * 设置GStreamer管道能配置的每秒帧的数目
- *
- * 默认值是15
- */
 void
 cdos_recorder_set_framerate (CdosRecorder *recorder, int framerate)
 {
@@ -1541,27 +1524,6 @@ cdos_recorder_set_framerate (CdosRecorder *recorder, int framerate)
     recorder_set_framerate (recorder, framerate);
 }
 
-/**
- * cdos_recorder_set_filename:
- * @recorder: CdosRecorder对象
- * @filename: 用于输出文件的临时文件名，默认值为NULL。
- *
- * 创建输出文件时，设置将要使用的文件名。
- * Sets the filename that will be used when creating output
- * files. This is only used if the configured pipeline has an
- * unconnected source pad (as the default pipeline does). If
- * the pipeline is complete, then the filename is unused. The
- * provided string is used as a template.It can contain
- * the following escapes:
- *
- * %d: YYYYYMMDD格式的当前日期
- * %u: 添加到文件名的字符串，其中文件名是唯一的
- *     '', 'a', 'b', ... 'aa', 'ab', ..
- * %c:当记录流暂停时，更新计数器。
- * %%: %
- *
- * 默认值是'cdos-%d%u-%c.ogg'。
- */
 void
 cdos_recorder_set_filename (CdosRecorder *recorder, const char *filename)
 {
@@ -1570,24 +1532,6 @@ cdos_recorder_set_filename (CdosRecorder *recorder, const char *filename)
     recorder_set_filename (recorder, filename);
 }
 
-/**
- * cdos_recorder_set_pipeline:
- * @recorder: CdosRecorder对象
- * @pipeline: GStreamer管道用于编码记录值，默认值时为NULL
- *
- * 设置用于编码记录值的GStreamer管道。
- * Sets the GStreamer pipeline used to encode recordings.
- * It follows the syntax used for gst-launch. The pipeline
- * should have an unconnected sink pad where the recorded
- * video is recorded. It will normally have a unconnected
- * source pad; output from that pad will be written into the
- * output file. (See cdos_recorder_set_filename().) However
- * the pipeline can also take care of its own output - this
- * might be used to send the output to an icecast server
- * via shout2send or similar.
- *
- * 默认值是'vp8enc min_quantizer=13 max_quantizer=13 cpu-used=5 deadline=1000000 threads=%T ! queue ! webmmux'。
- */
 void
 cdos_recorder_set_pipeline (CdosRecorder *recorder, const char *pipeline)
 {
@@ -1596,19 +1540,6 @@ cdos_recorder_set_pipeline (CdosRecorder *recorder, const char *pipeline)
     recorder_set_pipeline (recorder, pipeline);
 }
 
-/**
- * cdos_recorder_record:
- * @recorder: CdosRecorder对象
- *
- * 启动记录，或者继续被暂停的记录。如果输出文件不能打开或者由于其他原因输出流
- * 不能创建，则启动记录失败。这种情况下，警告打印在标准错误输出上。当前没有启
- * 动记录失败的具体细节。
- *
- * 如果成功开启记录，则一个额外的计数被添加到记录器。到记录停止时，记录对象才释
- * 放掉。如果记录状态被摧毁，记录自动停止。
- *
- * Return value: 如果记录能够重新开始，则返回TRUE。
- */
 gboolean
 cdos_recorder_record (CdosRecorder *recorder)
 {
@@ -1648,13 +1579,6 @@ cdos_recorder_record (CdosRecorder *recorder)
     return TRUE;
 }
 
-/**
- * cdos_recorder_pause:
- * @recorder: CdosRecorder对象
- *
- * 暂停记录。如果指定的文件包含C的转译，那么流关闭，同时一个新的流要被创建。否
- * 则，这个流是暂停，当再次调用cdos_recorder_record()时，该流的记录继续。
- */
 void
 cdos_recorder_pause (CdosRecorder *recorder)
 {
@@ -1683,13 +1607,6 @@ cdos_recorder_pause (CdosRecorder *recorder)
     }
 }
 
-/**
- * cdos_recorder_close:
- * @recorder: CdosRecorder对象
- *
- * 停止记录。再次调用cdos_recorder_record()可以重新打开一个新的记录流，除
- * 非改变记录流的文件名，否则将覆盖以前的记录结果。
- */
 void
 cdos_recorder_close (CdosRecorder *recorder)
 {
@@ -1712,13 +1629,6 @@ cdos_recorder_close (CdosRecorder *recorder)
     g_object_unref (recorder);
 }
 
-/**
- * cdos_recorder_is_recording:
- *
- * 检测记录是否正在进行中。（记录器没有暂停或关闭）。
- *
- * Return value: 如果记录器正在记录，返回TRUE。
- */
 gboolean
 cdos_recorder_is_recording (CdosRecorder *recorder)
 {

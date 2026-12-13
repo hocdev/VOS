@@ -13,7 +13,6 @@ struct _CdosSettingPrivate
     gpointer user_data;
 };
 
-
 enum
 {
     PROP_0,
@@ -32,7 +31,6 @@ static void cdos_setting_monitor_applet_var (CdosSetting *setting, gboolean stat
 static void cdos_setting_class_init (CdosSettingClass *klass);
 
 static void cdos_setting_init (CdosSetting *setting);
-
 
 static void cdos_setting_dispose (GObject *gobject);
 
@@ -96,7 +94,6 @@ cdos_setting_class_init (CdosSettingClass *klass)
     GObjectClass *gobject_class = G_OBJECT_CLASS (klass);
     GParamSpec *pspec;
 
-
     gobject_class->dispose = cdos_setting_dispose;
     gobject_class->finalize = cdos_setting_finalize;
     gobject_class->set_property = cdos_setting_set_property;
@@ -154,21 +151,6 @@ cdos_setting_get_applet_var (CdosSetting *setting)
     g_return_val_if_fail (CDOS_IS_SETTING (setting), NULL);
     return setting->priv->applet_var;
 }
-
-/**
- * cdos_setting_new_with_params
- * @sync_type: 同步类型。三种类型：IN、OUT、BIDIRECTIONAL
- * @obj: 一个#GObject对象
- * @key_name: 键
- * @setting_obj: 一个#CdosSettingObj对象
- * @applet_var: 应用的名称
- * @applet_callback: 应用的回调函数
- * @user_data: 传递给回调函数的参数
- *
- * 根据传入的参数创建#CdosSetting对象，并设置相应属性
- *
- * Returns: 一个#CdosSetting对象
- */
 
 CdosSetting *
 cdos_setting_new_with_params (BINDINGDIRECTION sync_type,
@@ -236,7 +218,6 @@ cdos_setting_monitor_applet_var (CdosSetting *setting, gboolean state)
     // pass
 }
 
-
 static void
 cdos_setting_file_changed (CdosSetting *setting)
 {
@@ -247,31 +228,12 @@ cdos_setting_file_changed (CdosSetting *setting)
     }
 }
 
-/**
- * cdos_setting_get_data
- * @setting: 一个#CdosSetting对象
- * @value: 需要获取的键
- *
- * 获取value所对应的字符串，该方法调用cdos_setting_obj_get_data。
- *
- * Returns: value所对应的字符串;如果没有找到，则返回NULL。
- */
-
 gchar *
 cdos_setting_get_data (CdosSetting *setting, const gchar *value)
 {
     g_return_val_if_fail (CDOS_IS_SETTING (setting), NULL);
     return cdos_setting_obj_get_data (setting->priv->settings_obj, setting->priv->key_name, value);
 }
-
-/**
- * cdos_setting_get_value
- * @setting: 一个#CdosSetting对象
- *
- * 获取键"value"所对应的字符串，该方法调用cdos_setting_obj_get_data。
- *
- * Returns: 键"value"所对应的字符串;如果没有找到，则返回NULL。
- */
 
 gchar *
 cdos_setting_get_value (CdosSetting *setting)
@@ -281,15 +243,6 @@ cdos_setting_get_value (CdosSetting *setting)
     return cdos_setting_obj_get_data (setting->priv->settings_obj, setting->priv->key_name, "value");
 }
 
-/**
- * cdos_setting_set_val
- * @setting: 一个#CdosSetting对象
- * @value: 一个新的字符串
- *
- * 设置键"value"所对应的字符串，该方法调用cdos_setting_obj_set_value。
- *
- */
-
 void
 cdos_setting_set_val (CdosSetting *setting, const gchar *value)
 {
@@ -297,15 +250,6 @@ cdos_setting_set_val (CdosSetting *setting, const gchar *value)
 
     cdos_setting_obj_set_value (setting->priv->settings_obj, setting->priv->key_name, value);
 }
-
-/**
- * cdos_setting_set_applet_var_and_cb
- * @setting: 一个#CdosSetting对象
- * @new_val: 一个新的应用名称
- *
- * 设置应用名称和回调函数。
- *
- */
 
 void
 cdos_setting_set_applet_var_and_cb (CdosSetting *setting, gchar *new_val)

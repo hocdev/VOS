@@ -455,7 +455,6 @@ nemo_window_slot_open_location_full (NemoWindowSlot *slot,
 
 	DEBUG ("Opening location, old: %s, new: %s", old_uri, new_uri);
 
-	// 从根目录打开/home
 	if (is_special_version) {
 		is_home = g_strcmp0 (new_uri, "file:///home") == 0;
 		if (g_strcmp0 (old_uri, "file:///") == 0 && is_home) {
@@ -545,7 +544,6 @@ nemo_window_slot_open_location_full (NemoWindowSlot *slot,
 		}
 	}
 
-    //如果location上一次已经打开，不重新加载location
     if (target_window == window && target_slot == slot &&
         old_location && g_file_equal (old_location, location) &&
         !is_desktop && !is_home) {
@@ -962,7 +960,6 @@ got_file_info_for_view_selection_callback (NemoFile *file,
 
 	if (view_id != NULL) {
 		gchar *uri = nemo_file_get_uri (file);
-		//默认视图设置以后，使用默认视图
 		if (uri && default_folder_viewer_changed && !eel_uri_is_desktop (uri)) {
 			view_id = nemo_global_preferences_get_default_folder_viewer_preference_as_iid ();
 		}
@@ -1809,7 +1806,6 @@ display_view_selection_failure (NemoWindow *window, NemoFile *file,
 	g_free (error_message);
 	g_free (detail_message);
 }
-
 
 void
 nemo_window_slot_stop_loading (NemoWindowSlot *slot)

@@ -2,14 +2,6 @@
 #include "cdos-app.h"
 #include "cdos-app-system.h"
 #include "cdos-global.h"
-/**
- * SECTION: cdos-app-favorites
- * @short_description: 用来处理用户喜爱的应用程序
- * @include: cdos-app-favorites.h
- *
- * CdosAppFavorites 该类与用户喜爱的应用程序有关。主要是通过读取和设置gsettings org.cdos
- * favorite-apps，该类中使用GHashTable保存喜爱的应用程序列表。
- */
 
 #define FAVORITE_APPS_KEY "favorite-apps"
 
@@ -116,7 +108,6 @@ cdos_app_favorites_reload (CdosAppFavorites *app)
     CdosAppFavoritesPrivate *priv = app->priv;
     gchar **ids = g_settings_get_strv (priv->settings, FAVORITE_APPS_KEY);
     gint ids_length = g_strv_length (ids); // added
-    // g_print ("ids_length=%d\n", ids_length);   //////调试
     // test
     /*for (i = 0; i < ids_length; i++)
         {
@@ -153,7 +144,6 @@ cdos_app_favorites_reload (CdosAppFavorites *app)
 
     for (i = start_num; i < ids_length; i++)
     {
-        ////g_print ("ids_tmp[%d]=%s\n", i, ids_tmp[i]);   //////调试
         favorite = g_strdup (ids_tmp[i]);
         if (favorite)
         {
@@ -172,7 +162,6 @@ cdos_app_favorites_reload (CdosAppFavorites *app)
     {
         ap = g_ptr_array_index (apps, i);
         const gchar *id = cdos_app_get_id (ap);
-        // g_print ("id=%s\n", id);   //////调试
         g_hash_table_insert (priv->favorites, (gchar *)id, ap);
     }
 
@@ -180,14 +169,6 @@ cdos_app_favorites_reload (CdosAppFavorites *app)
     g_strfreev (ids);
 }
 
-/**
- * cdos_app_favorites_get_favorites_map
- * @app: 一个#CdosAppFavorites对象
- *
- * 获取存有喜爱应用信息的哈希表
- *
- * Returns: #GHashTable对象
- */
 GHashTable *
 cdos_app_favorites_get_favorites_map (CdosAppFavorites *app)
 {
@@ -195,14 +176,6 @@ cdos_app_favorites_get_favorites_map (CdosAppFavorites *app)
     return app->priv->favorites;
 }
 
-/**
- * cdos_app_favorites_get_favorites
- * @app: 一个#CdosAppFavorites对象
- *
- * 获取喜爱应用程序的列表，从GHashTable中取得values
- *
- * Returns: 返回喜爱应用程序的列表，一个#GList对象
- */
 GList *
 cdos_app_favorites_get_favorites (CdosAppFavorites *app)
 {
@@ -210,15 +183,6 @@ cdos_app_favorites_get_favorites (CdosAppFavorites *app)
     return g_hash_table_get_values (app->priv->favorites);
 }
 
-/**
- * cdos_app_favorites_is_favorite
- * @app: 一个#CdosAppFavorites对象
- * @appId: 应用程序ID
- *
- * 判断一个应用是否是喜欢的应用程序
- *
- * Returns: TRUE，是喜欢的应用程序;FALSE，不是喜欢的应用程序
- */
 gboolean
 cdos_app_favorites_is_favorite (CdosAppFavorites *app, const gchar *appId)
 {
@@ -249,7 +213,6 @@ cdos_app_favorites_add_favorite_real (CdosAppFavorites *app, gchar *appId, gint 
     else
         ids = g_list_insert (ids, appId, pos);
 
-
     gchar **result = change_list_array (ids);
     g_hash_table_insert (app->priv->favorites, appId, ap);
     g_settings_set_strv (app->priv->settings, FAVORITE_APPS_KEY, (const gchar **)result);
@@ -258,16 +221,6 @@ cdos_app_favorites_add_favorite_real (CdosAppFavorites *app, gchar *appId, gint 
     return TRUE;
 }
 
-/**
- * cdos_app_favorites_add_favorite
- * @app: 一个#CdosAppFavorites对象
- * @appId: 应用程序ID
- * @pos: 添加应用程序的位置
- *
- * 添加应用程序到pos指定的列表位置，并设置gsettings org.cdos
- * favorite-apps的值;如果pos=-1，将会以追加的方式把应用程序添加到列表
- *
- */
 void
 cdos_app_favorites_add_favorite (CdosAppFavorites *app, gchar *appId, gint pos)
 {
@@ -275,15 +228,6 @@ cdos_app_favorites_add_favorite (CdosAppFavorites *app, gchar *appId, gint pos)
     cdos_app_favorites_add_favorite_real (app, appId, pos);
 }
 
-/**
- * cdos_app_favorites_add_favorite_to_pos
- * @app: 一个#CdosAppFavorites对象
- * @appId: 应用程序ID
- * @pos: 添加应用程序的位置
- *
- * 添加应用程序到pos指定的列表位置，可以参考cdos_app_favorites_add_favorite
- *
- */
 void
 cdos_app_favorites_add_favorite_to_pos (CdosAppFavorites *app, gchar *appId, gint pos)
 {
@@ -291,15 +235,6 @@ cdos_app_favorites_add_favorite_to_pos (CdosAppFavorites *app, gchar *appId, gin
     cdos_app_favorites_add_favorite_real (app, appId, pos);
 }
 
-/**
- * cdos_app_favorites_move_favorite_to_pos
- * @app: 一个#CdosAppFavorites对象
- * @appId: 应用程序ID
- * @pos: 添加应用程序的位置
- *
- * 移动喜爱的应用程序到pos指定的列表位置;如果pos=-1，将会以追加的方式把应用程序添加到列表
- *
- */
 void
 cdos_app_favorites_move_favorite_to_pos (CdosAppFavorites *app, gchar *appId, gint pos)
 {
@@ -329,21 +264,12 @@ cdos_app_favorites_remove_favorite_real (CdosAppFavorites *app, gchar *appId)
     return TRUE;
 }
 
-/**
- * cdos_app_favorites_remove_favorite
- * @app: 一个#CdosAppFavorites对象
- * @appId: 应用程序ID
- *
- * 移除appId对应的应用程序，并重新设置gsettings org.cdos favorite-apps
- *
- */
 void
 cdos_app_favorites_remove_favorite (CdosAppFavorites *app, gchar *appId)
 {
     g_return_if_fail (CDOS_IS_APP_FAVORITES (app));
     cdos_app_favorites_remove_favorite_real (app, appId);
 }
-
 
 static gchar **
 change_list_array (GList *list)
@@ -366,13 +292,6 @@ change_list_array (GList *list)
     return res;
 }
 
-/**
- * cdos_app_favorites_get_default
- *
- * 获取#CdosAppFavorites对象
- *
- * Returns: 一个#CdosAppFavorites对象
- */
 CdosAppFavorites *
 cdos_app_favorites_get_default (void)
 {

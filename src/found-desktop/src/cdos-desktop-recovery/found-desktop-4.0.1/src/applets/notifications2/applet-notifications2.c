@@ -8,13 +8,6 @@
  * by email <support_os@cpu-os.ac.cn>  
  * 
  **/
-/**
- * SECTION: AppletNotification
- * @short_description: 通知应用
- * @include: applet-notification.h
- * 
- * AppletNotificationClass 类用来接收，展示，处理 #CdosMessageTray 发送来地消息
- */
 #include <stdio.h>
 #include <string.h>
 #include <sys/time.h>
@@ -322,7 +315,6 @@ applet_notifications2_settings_center_init (AppletNotifications2 *self)
                                               "vertical", FALSE,
                                               NULL);
     clutter_actor_add_child (self->actor, CLUTTER_ACTOR (self->settings_center_box));
-    /*设置中心在通知底部显示*/
     clutter_actor_set_x_expand ((ClutterActor *)self->settings_center_box, TRUE);
     clutter_actor_set_y_align ((ClutterActor *)self->settings_center_box, CLUTTER_ACTOR_ALIGN_END);
     ClutterLayoutManager *box_layout = clutter_actor_get_layout_manager ((ClutterActor *)self->settings_center_box);
@@ -475,11 +467,8 @@ applet_notifications2_notification_added_cb (CdosMessageTray *message_tray,
     if (s == NULL)
         clutter_actor_insert_child_at_index (self->box, (ClutterActor *)source, 0);
 
-    g_object_ref (notification);//引用计数加1，防止被释放
+    g_object_ref (notification);
     clutter_actor_remove_child (parent, child);
-    /*
-     * 设置引用。否则notification引用数会 +1,导致无法完全释放内存
-     */
     g_object_force_floating ((GObject *)notification);
 
     notification->in_notification_center = TRUE;
@@ -547,7 +536,6 @@ on_captured_event (ClutterStage *stage,
     {
         g_debug ("in CLUTTER_KEY_MonBrightnessUp or CLUTTER_KEY_MonBrightnessDown");
         //applet_notifications2_hide (self);
-        //通知面板打开时，若按下亮度调节热键，显示当前亮度值。直接获取亮度值会比实际亮度值滞后一档，需要延迟后再获取。
         return FALSE;
     }
     return FALSE;
@@ -775,17 +763,6 @@ applet_notifications2_init (AppletNotifications2 *self)
                       G_CALLBACK (applet_notifications2_notification_added_cb), self);
 }
 
-/**
- * applet_notifications2_main:
- * @metadata: applet的元数据
- * @orientation: 方向
- * @panel_height: 面板高度
- * @instanceId： 字符串类型的id
- *
- * 新建一个 #CdosApplet 类的实例。
- *
- * Returns: 返回一个 #CdosApplet 的实例。
- */
 CdosApplet *
 applet_notifications2_main (MetaData *metadata,
                             StSide orientation,

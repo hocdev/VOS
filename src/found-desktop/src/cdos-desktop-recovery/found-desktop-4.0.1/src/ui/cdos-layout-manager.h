@@ -32,8 +32,8 @@ struct _CdosLayoutManagerClass
 
 /* Flags of add_chrome() */
 #define TRACK_FULLSCREEN 1
-#define AFFECT_STRUTS 2       /* 影响 workarea */
-#define AFFECT_INPUT_REGION 4 /* 影响输入区域 */
+#define AFFECT_STRUTS 2
+#define AFFECT_INPUT_REGION 4
 #define ABOVE_TOP_WINDOW_GROUP 8
 
 GType cdos_layout_manager_get_type (void);

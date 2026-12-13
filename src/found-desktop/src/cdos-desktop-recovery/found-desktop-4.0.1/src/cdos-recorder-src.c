@@ -234,12 +234,6 @@ cdos_recorder_src_class_init (CdosRecorderSrcClass *klass)
                                           "Owen Taylor <otaylor@redhat.com>");
 }
 
-/**
- * cdos_recorder_src_add_buffer:
- *
- * 增加一个缓冲到内部队列，为了下次机会时被推出。因为没有流的控制，所以队列缓冲可以用任意数量的内存。
- * 缓冲区的内容必须与GstCaps对象集合一致。
- */
 void
 cdos_recorder_src_add_buffer (CdosRecorderSrc *src, GstBuffer *buffer)
 {
@@ -252,11 +246,6 @@ cdos_recorder_src_add_buffer (CdosRecorderSrc *src, GstBuffer *buffer)
     g_async_queue_push (src->queue, gst_buffer_ref (buffer));
 }
 
-/**
- * cdos_recorder_src_close:
- *
- * 指示输入流结束。所有添加到缓存的数据都被推出，结束流的消息会被发送。
- */
 void
 cdos_recorder_src_close (CdosRecorderSrc *src)
 {
@@ -275,10 +264,6 @@ plugin_init (GstPlugin *plugin)
     return TRUE;
 }
 
-/**
- * cdos_recorder_src_register:
- * 注册一个在应用程序中单独使用的插件。能够安全的被多次调用。
- */
 void
 cdos_recorder_src_register (void)
 {

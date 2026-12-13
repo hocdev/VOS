@@ -1,14 +1,4 @@
 
-//该模块在src/ui/cdos-auto-mount-manager.c中被使用，但是cdos-auto-mount-manager暂时没有被使用。
-/**
- * SECTION: cdos-mount-operation
- * @short_description: 处理挂载操作的相关类型和方法
- * @include: cdos-mount-operation.h
- *
- * 包括ProcessesDialog类, MountQuestionDialog类,
- * CdosMountOperation类和MountPasswordNotification类,
- * 用来处理挂载操作
- */
 #include <clutter/clutter.h>
 #include <gio/gio.h>
 
@@ -290,7 +280,6 @@ cdos_set_apps_for_pids (ProcessesDialog *processes, GArray *pids)
     }
 }
 
-
 static void
 cdos_processes_dialog_update (ProcessesDialog *dialog, gchar *message, GArray *processes, GStrv choices)
 {
@@ -358,14 +347,6 @@ cdos_mount_question_dialog_update (ModalDialog *dialog, gchar *message, gchar **
     cdos_mount_operation_set_button_for_choices (dialog, choices);
 }
 
-/**
- * cdos_mount_operation_set_label_text:
- * @label: A #StLabel
- * @text: 设置标签
- *
- * 设置选项的标签
- *
- */
 static void
 cdos_mount_operation_set_label_text (StLabel *label, const gchar *text)
 {
@@ -431,7 +412,6 @@ cdos_mount_operation_dialog_on_response (ModalDialog *dialog, int choice, CdosMo
     priv->dialog = NULL;
 }
 
-
 static void
 cdos_mount_operation_on_ask_question (GMountOperation *base_mount_operation,
                                       gchar *message,
@@ -482,7 +462,6 @@ cdos_mount_operation_source_on_destroy (CdosMountOperation *self)
     g_mount_operation_reply (G_MOUNT_OPERATION (self), G_MOUNT_OPERATION_ABORTED);
 }
 
-
 static void
 cdos_mount_operation_on_ask_password (GMountOperation *base_mount_operation, gchar *message, CdosMountOperation *self)
 {
@@ -505,7 +484,6 @@ cdos_mount_operation_on_ask_password (GMountOperation *base_mount_operation, gch
                      G_CALLBACK(cdos_mount_operation_source_on_destroy),
                      NULL);
 }
-
 
 static void
 cdos_mount_operation_on_aborted (GMountOperation *base_mount_operation, CdosMountOperation *self)
@@ -564,15 +542,6 @@ cdos_mount_operation_on_show_processes2 (CdosBaseMountOperation *base_mount_oper
     cdos_processes_dialog_update ((ProcessesDialog *)self, priv->message, priv->processes, priv->choices);
 }
 
-/**
- * cdos_mount_operation_new:
- * @source: #CdosSource
- * @reask_password: 是否有请求密码
- *
- * 新建一个 #CdosMountOperation 类的实例。
- * Notice:该模块的代码未进行全面的调试和优化，如有使用，请重新调试和优化。
- * Returns: 返回一个 #CdosMountOperation 的实例。
- */
 CdosMountOperation *
 cdos_mount_operation_new (GVolume *source, gboolean reask_password)
 {
@@ -614,7 +583,6 @@ cdos_mount_operation_destroy_password_source (MountPasswordSource *password_sour
     g_free (password_source->strings);
     g_free (password_source);
 }
-
 
 static void
 cdos_on_entry_activated (MountPasswordNotification *pnotification, CdosSource *source)

@@ -334,7 +334,7 @@ nemo_toolbar_constructed (GObject *obj)
         " border: none; border-radius: 3px; box-shadow: none; background: none; }"
         "button:hover, button:active, button:checked {"
         " background-color: alpha(@theme_selected_bg_color, 0.24); }"
-        "entry { min-height: 28px; padding-top: 0; padding-bottom: 0;"
+        "entry { min-height: 32px; padding-top: 0; padding-bottom: 0;"
         " margin-top: 0; margin-bottom: 0; border-width: 1px; }",
         -1, NULL);
 
@@ -428,9 +428,14 @@ nemo_toolbar_constructed (GObject *obj)
 
     /* Entry-Like Location Bar */
     self->priv->location_bar = nemo_location_bar_new ();
+    gtk_widget_set_valign (self->priv->location_bar, GTK_ALIGN_CENTER);
+    style_compact_toolbar_control (
+        GTK_WIDGET (nemo_location_bar_get_entry (NEMO_LOCATION_BAR (self->priv->location_bar))),
+        compact_controls);
     gtk_stack_add_named(GTK_STACK (self->priv->stack), GTK_WIDGET (self->priv->location_bar), "location_bar");
 
     self->priv->searchbar_box = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 2);
+    gtk_widget_set_valign (self->priv->searchbar_box, GTK_ALIGN_CENTER);
     gtk_style_context_add_class (gtk_widget_get_style_context (self->priv->searchbar_box), "search-box");
     self->priv->search_bar = gtk_search_entry_new ();
     style_compact_toolbar_control (self->priv->search_bar, compact_controls);

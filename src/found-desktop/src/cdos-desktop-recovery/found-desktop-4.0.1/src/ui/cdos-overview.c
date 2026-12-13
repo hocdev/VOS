@@ -1,25 +1,6 @@
 //
 // Created by zhangtao on 16-3-17.
 // source:overview.js
-/**
- * SECTION: cdos-overview
- * @short_description:用于工作起切换时，生成各工作区的概观图示。
- * @title: CdosOverview
- * @include: cdos-overview.h
- *
- * #CdosOverview在激活工作区切换时，生成各工作区相应可视化缩略图，辅助标识当前各个工作区的桌面视图状态。
- *
- * CdosOverview结构关系:
- *
- * |________ cover_pane:ClutterActor
- *
- * |____ background.actor:ClutterActor
- *
- * |____ background_shade:StWidget
- *
- * |____ workspaces_view_actor:ClutterActor
- */
-//添加依赖库;
 
 #define CLUTTER_DISABLE_DEPRECATION_WARNINGS
 
@@ -84,7 +65,7 @@ struct _CdosOverviewPrivate
     guint last_active_workspace_index;
     MetaWindow *last_hovered_window;
 
-    gint result; // 为了传递动画complete 回调参数
+    gint result;
 };
 
 G_DEFINE_TYPE_WITH_PRIVATE (CdosOverview, cdos_overview, ST_TYPE_WIDGET);
@@ -424,14 +405,6 @@ cdos_overview_cover_pane_event_callback (ClutterActor *actor, ClutterEvent *even
     return TRUE;
 }
 
-
-/**
- * cdos_overview_new:
- *
- * 创建一个新的实例对象；
- *
- * Returns:返回一个#CdosOverview的实例对象
- */
 CdosOverview *
 cdos_overview_new (void)
 {
@@ -468,12 +441,6 @@ cdos_overview_get (void)
 {
     return cdos_overview_new ();
 }
-/**
- * cdos_overview_toggle:
- * @self: 当前实例对象
- *
- * 来回切换当前实例元素的显示和隐藏。
- */
 void
 cdos_overview_toggle (CdosOverview *self)
 {
@@ -599,12 +566,6 @@ cdos_overview_class_init (CdosOverviewClass *klass)
     actor_class->key_press_event = cdos_overview_on_key_press;
     actor_class->key_release_event = cdos_overview_on_key_release;
 
-    /**
-     * CdosOverview::hidden
-     * @self: 信号发射实例
-     *
-     * 实例元素动画隐藏已经完成。
-     */
     cdos_overview_signals[OVERVIEW_HIDDEN] = g_signal_new ("hidden",
                                                            G_TYPE_FROM_CLASS (klass),
                                                            G_SIGNAL_RUN_LAST,
@@ -614,12 +575,6 @@ cdos_overview_class_init (CdosOverviewClass *klass)
                                                            g_cclosure_marshal_VOID__VOID,
                                                            G_TYPE_NONE,
                                                            0);
-    /**
-     * CdosOverview::hiding
-     * @self: 信号发射实例
-     *
-     * 实例元素动画隐藏正在进行中。
-     */
     cdos_overview_signals[OVERVIEW_HIDING] = g_signal_new ("hiding",
                                                            G_TYPE_FROM_CLASS (klass),
                                                            G_SIGNAL_RUN_LAST,
@@ -629,12 +584,6 @@ cdos_overview_class_init (CdosOverviewClass *klass)
                                                            g_cclosure_marshal_VOID__VOID,
                                                            G_TYPE_NONE,
                                                            0);
-    /**
-     * CdosOverview::showing
-     * @self: 信号发射实例
-     *
-     * 实例元素动画显示正在进行中。
-     */
     cdos_overview_signals[OVERVIEW_SHOWING] = g_signal_new ("showing",
                                                             G_TYPE_FROM_CLASS (klass),
                                                             G_SIGNAL_RUN_LAST,
@@ -644,12 +593,6 @@ cdos_overview_class_init (CdosOverviewClass *klass)
                                                             g_cclosure_marshal_VOID__VOID,
                                                             G_TYPE_NONE,
                                                             0);
-    /**
-     * CdosOverview::shown
-     * @self: 信号发射实例
-     *
-     * 实例元素动画显示已经完成。
-     */
     cdos_overview_signals[OVERVIEW_SHOWN] = g_signal_new ("shown",
                                                           G_TYPE_FROM_CLASS (klass),
                                                           G_SIGNAL_RUN_LAST,

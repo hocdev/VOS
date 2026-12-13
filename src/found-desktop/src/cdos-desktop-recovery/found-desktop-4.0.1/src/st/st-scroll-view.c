@@ -20,14 +20,6 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-/**
- * SECTION:st-scroll-view
- * @short_description: 滚动子对象容器
- *
- * StScrollView是一个单个子容器，该容器存储实现StScrollable对象的actor。
- * 该容器提供围绕子对象的滚动条，以允许用户在滚动区域内移动。
- */
-
 /* TODO: The code here currently only deals with height-for-width
  * allocation; width-for-height allocation would need a second set of
  * code paths through get_preferred_height()/get_preferred_width()/allocate()
@@ -182,13 +174,6 @@ st_scroll_view_get_property (GObject    *object,
     }
 }
 
-/**
- * st_scroll_view_update_vfade_effect:
- * @self: StScrollView对象
- * @fade_offset: 像素内，fade effect的长度
- *
- * 在像素内，设置fade area的高度。值为0时没有效果的。
- */
 void
 st_scroll_view_update_fade_effect (StScrollView *self,
                                    float vfade_offset,
@@ -316,7 +301,6 @@ is_in_auto_scroll_regions (gint   mouse_x,
 static gboolean
 do_auto_scroll (ClutterActor *self)
 {
-
 
     StScrollViewPrivate *priv = ST_SCROLL_VIEW (self)->priv;
     gfloat box_x, box_y, width, height;
@@ -1272,14 +1256,6 @@ st_scroll_view_new (void)
   return g_object_new (ST_TYPE_SCROLL_VIEW, NULL);
 }
 
-/**
- * st_scroll_view_get_hscroll_bar:
- * @scroll: StScrollView对象
- *
- * 获取scrollview的水平滚动条
- *
- * Return value: (transfer none): 水平StScrollbar
- */
 ClutterActor *
 st_scroll_view_get_hscroll_bar (StScrollView *scroll)
 {
@@ -1288,14 +1264,6 @@ st_scroll_view_get_hscroll_bar (StScrollView *scroll)
   return scroll->priv->hscroll;
 }
 
-/**
- * st_scroll_view_get_vscroll_bar:
- * @scroll: #StScrollView 对象
- *
- * 获取 #scrollview 的垂直滚动条
- *
- * Returns: (transfer none): 垂直的 #StScrollbar
- */
 ClutterActor *
 st_scroll_view_get_vscroll_bar (StScrollView *scroll)
 {
@@ -1559,14 +1527,6 @@ st_scroll_view_get_auto_scrolling (StScrollView *scroll)
   return priv->auto_scroll;
 }
 
-/**
- * st_scroll_view_set_policy:
- * @scroll: #StScrollView 对象
- * @hscroll: 是否能够水平滚动
- * @vscroll: 是否能够垂直滚动
- *
- * 设置滚动策略
- */
 void
 st_scroll_view_set_policy (StScrollView   *scroll,
                            GtkPolicyType   hscroll,
@@ -1602,13 +1562,6 @@ st_scroll_view_set_policy (StScrollView   *scroll,
   g_object_thaw_notify ((GObject *) scroll);
 }
 
-/**
- * st_scroll_view_add_child:
- * @scroll: #StScrollView 对象
- * @child: #ClutterActor 对象
- *
- * Add a child.
- */
 void
 st_scroll_view_add_child (StScrollView *scroll,
                           ClutterActor *child)

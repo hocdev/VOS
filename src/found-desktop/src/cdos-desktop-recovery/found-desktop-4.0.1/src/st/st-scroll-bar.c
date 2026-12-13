@@ -20,13 +20,6 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-/**
- * SECTION:st-scroll-bar
- * @short_description: 控制滚动区域的用户接口元素
- *
- * StScrollBar允许用户通过步长、页数或者认为拖动句柄的方式滚动可滚动actor。
- */
-
 #ifdef HAVE_CONFIG_H
 #include "config.h"
 #endif
@@ -220,7 +213,6 @@ scroll_bar_allocate_children (StScrollBar           *bar,
       trough_box.y2 = content_box.y2;
       clutter_actor_allocate (priv->trough, &trough_box, flags);
     }
-
 
   if (priv->adjustment)
     {
@@ -956,14 +948,6 @@ st_scroll_bar_set_adjustment (StScrollBar  *bar,
   g_object_notify_by_pspec (G_OBJECT (bar), props[PROP_ADJUSTMENT]);
 }
 
-/**
- * st_scroll_bar_get_adjustment:
- * @bar: StScrollbar对象
- *
- * 获取存储当前位置的滚动条的自适应对象
- *
- * Return value: (transfer none): 自适应对象
- */
 StAdjustment *
 st_scroll_bar_get_adjustment (StScrollBar *bar)
 {
@@ -972,13 +956,6 @@ st_scroll_bar_get_adjustment (StScrollBar *bar)
   return bar->priv->adjustment;
 }
 
-/**
- * st_scroll_get_scrolling:
- *
- * 获取是否正在滚动。用于PopupMenuManager captured-event处理motion事件
- *
- * Return value: 自适应对象
- */
 gboolean
 st_scroll_get_scrolling (void)
 {

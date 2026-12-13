@@ -15,7 +15,6 @@ static void
 applet_nm_wired_section_title_menu_item_dispose (GObject *gobject)
 {
     // AppletNMWiredSectionTitleMenuItem *self = APPLET_NM_WIRED_SECTION_TITLE_MENU_ITEM (gobject);
-    /* 调用父类的 finalize() 方法 */
     G_OBJECT_CLASS (applet_nm_wired_section_title_menu_item_parent_class)->dispose (gobject);
 }
 static void
@@ -53,8 +52,6 @@ static void
 applet_nm_wired_section_title_menu_item_init (AppletNMWiredSectionTitleMenuItem *self)
 {
 }
-
-/*公有函数定义*/
 
 AppletNMWiredSectionTitleMenuItem *
 applet_nm_wired_section_title_menu_item_new (const char *label)

@@ -4,15 +4,6 @@
 #include <glib.h>
 #include "st.h"
 
-/**
- * SECTION: cdos-popup-alternating-menu-item.c
- * @Title: CdosPopupAlternatingMenuItem
- * @short_description: 继承自CdosPopupBaseMenuItem, 提供了一个可选择的text
- * 
- *
- * CdosPopupAlternatingMenuItem 提供一个可选择的text文本。
- */
-
 static void 
 cdos_popup_alternating_menu_item_init(CdosPopupAlternatingMenuItem *item);
 
@@ -92,15 +83,6 @@ cdos_popup_alternating_menu_item_init(CdosPopupAlternatingMenuItem *item)
 		G_CALLBACK(cdos_popup_alternating_menu_item_on_mapped), item);
 }
 
-/**
- * cdos_popup_alternating_menu_item_set_text:
- * @item: A #CdosPopupAlternatingMenuItem
- * @text:  CdosPopupAlternatingMenuItem显示的text
- * @alternateText: 可选text
- *
- * 设置item的text和可选text
- *
- */
 void 
 cdos_popup_alternating_menu_item_set_text(CdosPopupAlternatingMenuItem  *item,
 					const gchar *text, 
@@ -126,7 +108,6 @@ static void
 cdos_popup_alternating_menu_item_class_init(CdosPopupAlternatingMenuItemClass *klass)
 {
 	GObjectClass *gobject_class = G_OBJECT_CLASS(klass);
-
 
 	gobject_class->finalize = cdos_popup_alternating_menu_item_finalize;
 	gobject_class->dispose = cdos_popup_alternating_menu_item_dispose;
@@ -262,16 +243,6 @@ cdos_popup_alternating_menu_item_can_alternate(CdosPopupAlternatingMenuItem *ite
 	return TRUE;
 }
 
-/**
- * cdos_popup_alternating_menu_item_new:
- * @text: 显示的text 
- * @alternateText: 可选的text
- * @params: 初始化的参数
- * 
- * 新建一个 #CdosPopupAlternatingMenuItem 类的实例。
- *
- * Returns: 返回一个 #CdosPopupAlternatingMenuItem 的实例。
- */
 CdosPopupAlternatingMenuItem *
 cdos_popup_alternating_menu_item_new(const gchar *text, 
 			const gchar *alternateText,
@@ -285,15 +256,6 @@ cdos_popup_alternating_menu_item_new(const gchar *text,
 	 cdos_popup_alternating_menu_item_set_text(gobject, text, alternateText);
 }
 
-/**
- * cdos_popup_alternating_menu_item_update_text:
- * @item: A #CdosPopupAlternatingMenuItem
- * @text:  CdosPopupAlternatingMenuItem显示的text
- * @alternateText: 可选text
- *
- * 更新item的text和可选text
- *
- */
 void 
 cdos_popup_alternating_menu_item_update_text(CdosPopupAlternatingMenuItem *item,
 				 gchar *text, 

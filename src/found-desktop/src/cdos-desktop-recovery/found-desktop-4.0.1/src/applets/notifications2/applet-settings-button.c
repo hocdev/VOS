@@ -38,16 +38,15 @@ struct _AppletSettingsButtonPrivate
     StIcon *icon;
     StLabel *label;
     
-    /*属性*/
     gchar *icon_name;
     gint icon_size;
     gchar *text;
-    gboolean open;    //打开/关闭状态
+    gboolean open;
     
     AppletNotifications2 *notification;
     StBin *actor;
-    gboolean keep_notification;   //是否显示通知中心
-    gboolean show_open_state;   //是否显示打开状态
+    gboolean keep_notification;
+    gboolean show_open_state;
 };
 
 G_DEFINE_TYPE_WITH_PRIVATE (AppletSettingsButton, applet_settings_button, ST_TYPE_WIDGET);
@@ -92,7 +91,7 @@ applet_settings_button_set_text (AppletSettingsButton *settings_button,
     AppletSettingsButtonPrivate *priv;
 
     g_return_if_fail (APPLET_IS_SETTINGS_BUTTON (settings_button));
-    g_return_if_fail (text != NULL);   //text不为NULL
+    g_return_if_fail (text != NULL);
 
     priv = settings_button->priv;
 
@@ -391,7 +390,6 @@ applet_settings_button_init (AppletSettingsButton *self)
     st_widget_set_track_hover (actor, TRUE);
 
     priv->icon = ST_ICON(st_icon_new ());
-    /*设置默认的图标大小*/
     st_icon_set_icon_size (priv->icon, priv->icon_size);
     st_widget_add_style_class_name ((StWidget *)priv->icon, "notification-settings-button-icon");
 
@@ -399,7 +397,6 @@ applet_settings_button_init (AppletSettingsButton *self)
 	                           "style-class", "notification-settings-button-label",
 	                           NULL);
     //test
-    /*设置文本过长时，自动换行显示*/
     clutter_text = st_label_get_clutter_text (priv->label);
     clutter_text_set_ellipsize (CLUTTER_TEXT (clutter_text), PANGO_ELLIPSIZE_NONE);
     clutter_text_set_line_wrap (CLUTTER_TEXT (clutter_text), TRUE);

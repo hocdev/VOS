@@ -99,15 +99,6 @@ struct _StWidgetPrivate
   int current_paint_state : 2;
 };
 
-/**
- * SECTION:st-widget
- * @short_description: stylable actors的基类
- *
- * #StWidget 是 #ClutterActor 的简单抽象的父类。它提供基本的主题属性。
- *
- * St库内的Actors，如果计划遵循一定的StStyle格式，那么他们应是 #StWidget 的子类。
- */
-
 enum
 {
   PROP_0,
@@ -365,7 +356,6 @@ st_widget_finalize (GObject *gobject)
   G_OBJECT_CLASS (st_widget_parent_class)->finalize (gobject);
 }
 
-
 static void
 st_widget_get_preferred_width (ClutterActor *self,
                                gfloat        for_height,
@@ -588,19 +578,6 @@ get_root_theme_node (ClutterStage *stage)
   return st_theme_context_get_root_node (context);
 }
 
-/**
- * st_widget_get_theme_node:
- * @widget: #StWidget 对象
- *
- * widget获取有格式信息的主题节点。这个主题节点用于访问widget的标准和自定
- * 义的CSS属性。
- *
- * 注意：调用没有添加到stage的widget是严重的错误。
- *
- * Returns: (transfer none): widget的主题节点。该主题节点只为widget拥有。当影响widget
- * 的属性或者环境变化时，将重新创建该主题节点。同时 ::style-changed 信号将被
- * widget发送。
- */
 StThemeNode *
 st_widget_get_theme_node (StWidget *widget)
 {
@@ -670,18 +647,6 @@ st_widget_get_theme_node (StWidget *widget)
   return priv->theme_node;
 }
 
-/**
- * st_widget_peek_theme_node:
- * @widget: StWidget对象
- *
- * 如果widget已经被计算，则返回widget的主题节点；如果widget没被添加到stage或
- * 者该主题没被计算，则返回NULL。如果返回NULL，则在widget被分配或着色前，
- * ::style-changed信号被可靠的发送。
- *
- * Return value: (transfer none): widget的主题节点。该主题节点只为widget拥有。当影响widget
- * 的属性或者环境变化时，将重新创建该主题节点。同时::style-changed信号将被
- * widget发送。
- */
 StThemeNode *
 st_widget_peek_theme_node (StWidget *widget)
 {
@@ -904,11 +869,6 @@ st_widget_class_init (StWidgetClass *klass)
   klass->get_accessible_type = st_widget_accessible_get_type;
   klass->get_focus_chain = st_widget_real_get_focus_chain;
 
-  /**
-   * StWidget:pseudo-class:
-   *
-   * actor的pseudo-class类。典型的值包括hover、active、focus。
-   */
   props[PROP_PSEUDO_CLASS] =
     g_param_spec_string ("pseudo-class",
                          "Pseudo Class",
@@ -916,11 +876,6 @@ st_widget_class_init (StWidgetClass *klass)
                          "",
                          ST_PARAM_READWRITE);
 
-  /**
-   * StWidget:style-class:
-   *
-   * 设置样式时，actor需要用的style-class类。
-   */
   props[PROP_STYLE_CLASS] =
     g_param_spec_string ("style-class",
                          "Style Class",
@@ -928,11 +883,6 @@ st_widget_class_init (StWidgetClass *klass)
                          "",
                          ST_PARAM_READWRITE);
 
-  /**
-   * StWidget:style:
-   *
-   * actor的内嵌样式信息，由";"分割的CSS属性列表。
-   */
   props[PROP_STYLE] =
      g_param_spec_string ("style",
                           "Style",
@@ -940,11 +890,6 @@ st_widget_class_init (StWidgetClass *klass)
                           "",
                           ST_PARAM_READWRITE);
 
-  /**
-   * StWidget:theme:
-   *
-   * actor的主题改写其全局主题和其子主题。
-   */
   props[PROP_TRACK_HOVER] =
      g_param_spec_boolean ("track-hover",
                            "Track hover",
@@ -989,11 +934,6 @@ st_widget_class_init (StWidgetClass *klass)
                           "Label that identifies this widget",
                           CLUTTER_TYPE_ACTOR,
                           ST_PARAM_READWRITE);
-  /**
-   * StWidget:has-tooltip:
-   *
-   * 检测widget是否有tooltip。如果是TRUE，则widget监视hove状态。
-   */
   props[PROP_HAS_TOOLTIP] =
     g_param_spec_boolean ("has-tooltip",
                           "Has Tooltip",
@@ -1001,11 +941,6 @@ st_widget_class_init (StWidgetClass *klass)
                           FALSE,
                           ST_PARAM_READWRITE);
 
-  /**
-   * StWidget:tooltip-text:
-   *
-   * tooltip的文本显示
-   */
   props[PROP_TOOLTIP_TEXT] =
     g_param_spec_string ("tooltip-text",
                          "Tooltip Text",
@@ -1040,12 +975,6 @@ st_widget_class_init (StWidgetClass *klass)
 
   g_object_class_install_properties (gobject_class, N_PROPS, props);
 
-  /**
-   * StWidget::style-changed:
-   * @widget: StWidget对象
-   *
-   * 当从主题衍生的widget样式信息改变时发送该信号
-   */
   signals[STYLE_CHANGED] =
     g_signal_new ("style-changed",
                   G_TYPE_FROM_CLASS (klass),
@@ -1054,12 +983,6 @@ st_widget_class_init (StWidgetClass *klass)
                   NULL, NULL, NULL,
                   G_TYPE_NONE, 0);
 
-  /**
-   * StWidget::popup-menu:
-   * @widget: StWidget对象
-   *
-   * 当用户请求上下文菜单时发送该信号。
-   */
   signals[POPUP_MENU] =
     g_signal_new ("popup-menu",
                   G_TYPE_FROM_CLASS (klass),
@@ -1177,14 +1100,6 @@ remove_class_name (gchar       **class_list,
   return TRUE;
 }
 
-/**
- * st_widget_set_style_class_name:
- * @actor: StWidget对象
- * @style_class_list: (allow-none): 一个新的样式类列表字符串
- *
- * 设置样式类名称列表。如果没有类时，style_class_list可以是NULL,或者是空格分的样式类列表名称。参考
- * st_widget_add_style_class_name()和st_widget_remove_style_class_name()。
- */
 void
 st_widget_set_style_class_name (StWidget    *actor,
                                 const gchar *style_class_list)
@@ -1199,13 +1114,6 @@ st_widget_set_style_class_name (StWidget    *actor,
     }
 }
 
-/**
- * st_widget_add_style_class_name:
- * @actor: StWidget对象
- * @style_class: 样式类名字符串
- *
- * 如果style_class不存在，则添加style_class到actor样式类名称列表。
- */
 void
 st_widget_add_style_class_name (StWidget    *actor,
                                 const gchar *style_class)
@@ -1221,13 +1129,6 @@ st_widget_add_style_class_name (StWidget    *actor,
     }
 }
 
-/**
- * st_widget_remove_style_class_name:
- * @actor: StWidget对象
- * @style_class: 样式类名称字符串
- *
- * 如果style_class已经存在，则从actor样式类名中移除该style_class。
- */
 void
 st_widget_remove_style_class_name (StWidget    *actor,
                                    const gchar *style_class)
@@ -1243,14 +1144,6 @@ st_widget_remove_style_class_name (StWidget    *actor,
     }
 }
 
-/**
- * st_widget_get_style_class_name:
- * @actor: StWidget对象
- *
- * 获取当前的样式类名
- *
- * Returns: 类名称字符串。Stwidget拥有的字符串，不应该被改变或释放。
- */
 const gchar*
 st_widget_get_style_class_name (StWidget *actor)
 {
@@ -1260,15 +1153,6 @@ st_widget_get_style_class_name (StWidget *actor)
   return priv->style_class;
 }
 
-/**
- * st_widget_has_style_class_name:
- * @actor: StWidget对象
- * @style_class: 样式类字符串
- *
- * 检查actor的样式类列表是否包含style_class类。
- *
- * Returns: actor的样式类列表是否包含style_class类。
- */
 gboolean
 st_widget_has_style_class_name (StWidget    *actor,
                                 const gchar *style_class)
@@ -1279,17 +1163,6 @@ st_widget_has_style_class_name (StWidget    *actor,
   return find_class_name (priv->style_class, style_class) != NULL;
 }
 
-/**
- * st_widget_get_style_pseudo_class:
- * @actor: StWidget对象
- *
- * 获取当前样式伪类列表。
- *
- * 注意：actor可以有多个伪类。如果只是为了测试特定伪类的存在，可以使
- * 用st_widget_has_style_pseudo_class()函数。
- *
- * Returns: 伪类列表字符串。该字符串是StWidget拥有，不应该被更改或释放。
- */
 const gchar*
 st_widget_get_style_pseudo_class (StWidget *actor)
 {
@@ -1299,15 +1172,6 @@ st_widget_get_style_pseudo_class (StWidget *actor)
   return priv->pseudo_class;
 }
 
-/**
- * st_widget_has_style_pseudo_class:
- * @actor: StWidget对象
- * @pseudo_class: 伪类字符串
- *
- * 测试actor的伪类列表是否包含pseudo_class类。
- *
- * Returns: actor的伪类列表是否包含pseudo_class类。
- */
 gboolean
 st_widget_has_style_pseudo_class (StWidget    *actor,
                                   const gchar *pseudo_class)
@@ -1318,15 +1182,6 @@ st_widget_has_style_pseudo_class (StWidget    *actor,
   return find_class_name (priv->pseudo_class, pseudo_class) != NULL;
 }
 
-/**
- * st_widget_set_style_pseudo_class:
- * @actor: StWidget对象
- * @pseudo_class_list: (allow-none): 新的伪类类表字符串
- *
- * 设置样式伪类列表。如果没有类，pseudo_class_list可以为NULL；也可以空格分割
- * 的伪类名列表。参考st_widget_add_style_pseudo_class()
- * 和st_widget_remove_style_pseudo_class()。
- */
 void
 st_widget_set_style_pseudo_class (StWidget    *actor,
                                   const gchar *pseudo_class_list)
@@ -1341,13 +1196,6 @@ st_widget_set_style_pseudo_class (StWidget    *actor,
     }
 }
 
-/**
- * st_widget_add_style_pseudo_class:
- * @actor: StWidget对象
- * @pseudo_class: 伪类字符串
- *
- * 如果pseudo_class不存在，则添加pseudo_class到actor的伪类列表。
- */
 void
 st_widget_add_style_pseudo_class (StWidget    *actor,
                                   const gchar *pseudo_class)
@@ -1363,13 +1211,6 @@ st_widget_add_style_pseudo_class (StWidget    *actor,
     }
 }
 
-/**
- * st_widget_remove_style_pseudo_class:
- * @actor: StWidget对象
- * @pseudo_class: 伪类字符串
- *
- * 如果pseudo_class存在，则从actor的伪类列表中移除pseudo_class类。
- */
 void
 st_widget_remove_style_pseudo_class (StWidget    *actor,
                                      const gchar *pseudo_class)
@@ -1385,16 +1226,6 @@ st_widget_remove_style_pseudo_class (StWidget    *actor,
     }
 }
 
-/**
- * st_widget_set_style:
- * @actor: StWidget对象
- * @style: (allow-none): 内嵌样式类，或者为NULL。
- *
- * 设置widget内嵌样式类。
- * Set the inline style string for this widget. The inline style string is an
- * optional ';'-separated list of CSS properties that override the style as
- * determined from the stylesheets of the current theme.
- */
 void
 st_widget_set_style (StWidget  *actor,
                      const gchar *style)
@@ -1415,14 +1246,6 @@ st_widget_set_style (StWidget  *actor,
     }
 }
 
-/**
- * st_widget_get_style:
- * @actor: StWidget对象
- *
- * 获取当前的内嵌样式类。参考st_widget_set_style()。
- *
- * Returns: 内嵌样式字符串，或者为NULL。StWidget拥有的字符串，不应该被更改或释放。
- */
 const gchar*
 st_widget_get_style (StWidget *actor)
 {
@@ -1809,13 +1632,6 @@ st_widget_recompute_style (StWidget    *widget,
   priv->is_style_dirty = FALSE;
 }
 
-/**
- * st_widget_ensure_style:
- * @widget: StWidget对象
- *
- * 确保widget已经读取到它的样式信息。
- *
- */
 void
 st_widget_ensure_style (StWidget *widget)
 {
@@ -1850,17 +1666,6 @@ st_widget_ensure_tooltip_parented (StWidget *widget, ClutterStage *stage)
     }
 }
 
-/**
- * st_widget_set_has_tooltip:
- * @widget: StWidget对象
- * @has_tooltip: 如果widget显示tooltip，则返回TRUE。
- *
- * StWidget支持tooltip。
- *
- * 注意：如果设置hat-tooltip 为TRUE，则ClutterActor:reactive和
- * StWidget:track-hover也被设置为TRUE；但是，如果has-tooltip被
- * 设置为FALSE时，必须清除这些标志位。
- */
 void
 st_widget_set_has_tooltip (StWidget *widget,
                            gboolean  has_tooltip)
@@ -1909,14 +1714,6 @@ st_widget_set_has_tooltip (StWidget *widget,
     }
 }
 
-/**
- * st_widget_get_has_tooltip:
- * @widget: StWidget对象
- *
- * 返回has-tooltip属性的当前值。更多信息参考 st_widget_set_has_tooltip()。
- *
- * Returns: widget的has-tooltip的当前值。
- */
 gboolean
 st_widget_get_has_tooltip (StWidget *widget)
 {
@@ -1925,15 +1722,6 @@ st_widget_get_has_tooltip (StWidget *widget)
   return ((StWidgetPrivate *)st_widget_get_instance_private (widget))->has_tooltip;
 }
 
-/**
- * st_widget_set_tooltip_text:
- * @widget: StWidget对象
- * @text: 设置为tooltip的文本
- *
- * 设置widget的tooltip文本。这需要设置StWidget::has-tooltip为TRUE。tooltip不设置
- * 为NULL,has-tooltip被设置为FALSE。
- *
- */
 void
 st_widget_set_tooltip_text (StWidget    *widget,
                             const gchar *text)
@@ -1953,14 +1741,6 @@ st_widget_set_tooltip_text (StWidget    *widget,
     }
 }
 
-/**
- * st_widget_get_tooltip_text:
- * @widget: StWidget对象
- *
- * 获取当前的tooltip字符串
- *
- * Returns: 当前StWidget的tooltip字符串。
- */
 const gchar*
 st_widget_get_tooltip_text (StWidget *widget)
 {
@@ -1975,13 +1755,6 @@ st_widget_get_tooltip_text (StWidget *widget)
   return st_tooltip_get_label (priv->tooltip);
 }
 
-/**
- * st_widget_show_tooltip:
- * @widget: StWidget对象
- *
- * 强制显示widget的tooltip。
- *
- */
 void
 st_widget_show_tooltip (StWidget *widget)
 {
@@ -2011,13 +1784,6 @@ st_widget_do_show_tooltip (StWidget *widget)
     }
 }
 
-/**
- * st_widget_hide_tooltip:
- * @widget: StWidget对象
- *
- * 隐藏widget的tooltip。
- *
- */
 void
 st_widget_hide_tooltip (StWidget *widget)
 {
@@ -2037,24 +1803,6 @@ st_widget_do_hide_tooltip (StWidget *widget)
     clutter_actor_hide (CLUTTER_ACTOR (priv->tooltip));
 }
 
-/**
- * st_widget_set_track_hover:
- * @widget: StWidget对象
- * @track_hover: 如果widget跟踪指针悬浮状态，则为TRUE。
- *
- * 开启StWidget的悬浮跟踪。
- *
- * 如果开启悬浮跟踪，则widget是可视和激活的，那么widget的StWidget:hover属性
- * 应该被自动更新。
- * If hover tracking is enabled, and the widget is visible and
- * reactive, then @widget's #StWidget:hover property will be updated
- * automatically to reflect whether the pointer is in @widget (or one
- * of its children), and @widget's #StWidget:pseudo-class will have
- * the "hover" class added and removed from it accordingly.
- *
- * 注意：当另一个actor捕获指针时，更新跟踪悬浮状态是不可能的。在这种情况，可以人
- * 为调用st_widget_sync_hover()来更新属性。
- */
 void
 st_widget_set_track_hover (StWidget *widget,
                            gboolean  track_hover)
@@ -2077,14 +1825,6 @@ st_widget_set_track_hover (StWidget *widget,
     }
 }
 
-/**
- * st_widget_get_track_hover:
- * @widget: StWidget对象
- *
- * 返回track-hover属性的当前值。更多信息参见st_tooltip_set_track_hover()。
- *
- * Returns: widget的track-hover的当前值。
- */
 gboolean
 st_widget_get_track_hover (StWidget *widget)
 {
@@ -2120,17 +1860,6 @@ st_widget_start_tooltip_timeout (StWidget *widget)
   priv->tooltip_timeout_id = g_timeout_add (timeout, (GSourceFunc)tooltip_timeout, widget);
 }
 
-/**
- * st_widget_set_hover:
- * @widget: StWidget对象
- * @hover: 指针是否悬浮在widget上。
- *
- * 设置widget的悬浮属性，根据情况从其伪类列表中添加或移除hover。如
- * 果StWidget:has-tooltip为TRUE，则根据条件显示或隐藏tooltip。
- *
- * 如果已经设置StWidget:track-hover值，则不需要直接调用该值。如果由于另一个
- * actor的指针捕获，悬浮状态不同步，则能够调用st_widget_sync_hover()实现同步。
- */
 void
 st_widget_set_hover (StWidget *widget,
                      gboolean  hover)
@@ -2167,12 +1896,6 @@ st_widget_set_hover (StWidget *widget,
     }
 }
 
-/**
- * st_widget_sync_hover:
- * @widget: StWidget对象
- *
- * 根据当前指针位置设置widget的悬浮状态。可以调用该函数确保指针捕获后的正确性。
- */
 void
 st_widget_sync_hover (StWidget *widget)
 {
@@ -2190,14 +1913,6 @@ st_widget_sync_hover (StWidget *widget)
     st_widget_set_hover (widget, FALSE);
 }
 
-/**
- * st_widget_get_hover:
- * @widget: StWidget对象
- *
- * 如果StWidget:track-hover被设置，返回该指针当前是否悬浮在widget上。
- *
- * Returns: widget的当前悬浮值。
- */
 gboolean
 st_widget_get_hover (StWidget *widget)
 {
@@ -2208,13 +1923,6 @@ st_widget_get_hover (StWidget *widget)
   return 0x01 & priv->hover;
 }
 
-/**
- * st_widget_set_can_focus:
- * @widget: StWidget对象
- * @can_focus: 如果widget能够通过键盘导航收到键盘聚焦，则返回TRUE。
- *
- * 标记widget能够收到通过键盘导航收到的键盘聚焦。
- */
 void
 st_widget_set_can_focus (StWidget *widget,
                          gboolean  can_focus)
@@ -2232,14 +1940,6 @@ st_widget_set_can_focus (StWidget *widget,
     }
 }
 
-/**
- * st_widget_get_can_focus:
- * @widget: StWidget对象
- *
- * 返回can-focus属性的当前值。详细信息参见st_widget_set_can_focus()。
- *
- * Returns: widget的can-focus的当前值。
- */
 gboolean
 st_widget_get_can_focus (StWidget *widget)
 {
@@ -2320,7 +2020,6 @@ filter_by_position (GList            *children,
   g_list_free (children);
   return ret;
 }
-
 
 static void
 get_midpoint (ClutterActorBox *box,
@@ -2507,41 +2206,6 @@ st_widget_real_navigate_focus (StWidget         *widget,
   return FALSE;
 }
 
-/**
- * st_widget_navigate_focus:
- * @widget: the "top level" container
- * @from: (nullable): the actor that the focus is coming from
- * @direction: the direction focus is moving in
- * @wrap_around: whether focus should wrap around
- *
- * Tries to update the keyboard focus within @widget in response to a
- * keyboard event.
- *
- * If @from is a descendant of @widget, this attempts to move the
- * keyboard focus to the next descendant of @widget (in the order
- * implied by @direction) that has the #StWidget:can-focus property
- * set. If @from is %NULL, or outside of @widget, this attempts to
- * focus either @widget itself, or its first descendant in the order
- * implied by @direction.
- *
- * If a container type is marked #StWidget:can-focus, the expected
- * behavior is that it will only take up a single slot on the focus
- * chain as a whole, rather than allowing navigation between its child
- * actors (or having a distinction between itself being focused and
- * one of its children being focused).
- *
- * Some widget classes might have slightly different behavior from the
- * above, where that would make more sense.
- *
- * If @wrap_around is %TRUE and @from is a child of @widget, but the
- * widget has no further children that can accept the focus in the
- * given direction, then st_widget_navigate_focus() will try a second
- * time, using a %NULL @from, which should cause it to reset the focus
- * to the first available widget in the given direction.
- *
- * Return value: 如果actor调用clutter_actor_grab_key_focus()，则返
- * 回TRUE；如果没调用，则返回FALSE。
- */
 gboolean
 st_widget_navigate_focus (StWidget         *widget,
                           ClutterActor     *from,
@@ -2577,15 +2241,6 @@ append_actor_text (GString      *desc,
     return FALSE;
 }
 
-/**
- * st_describe_actor:
- * @actor: ClutterActor对象
- *
- * 为了调试，新建一个字符串描述actor。这包括类名和actor名，如果actor是StWidget的
- * 对象，添加样式类和伪类名。
- *
- * Return value: 调试名称。
- */
 char *
 st_describe_actor (ClutterActor *actor)
 {
@@ -2653,14 +2308,6 @@ st_describe_actor (ClutterActor *actor)
   return g_string_free (desc, FALSE);
 }
 
-/**
- * st_widget_get_label_actor:
- * @widget: StWidget对象
- *
- * 如果标识widget的label被定义，则获取该label。
- *
- * Return value: (transfer none): 标识widget的label。
- */
 ClutterActor *
 st_widget_get_label_actor (StWidget *widget)
 {
@@ -2669,14 +2316,6 @@ st_widget_get_label_actor (StWidget *widget)
   StWidgetPrivate *priv = st_widget_get_instance_private (widget);
   return priv->label_actor;
 }
-
-/**
- * st_widget_set_label_actor:
- * @widget: StWidget对象
- * @label: ClutterActor对象
- *
- * 如果widget不再用于标记，则label设置为NULL。
- */
 
 void
 st_widget_set_label_actor (StWidget     *widget,
@@ -2787,7 +2426,6 @@ st_widget_set_accessible_role (StWidget *widget,
 
   g_object_notify_by_pspec (G_OBJECT (widget), props[PROP_ACCESSIBLE_ROLE]);
 }
-
 
 /**
  * st_widget_get_accessible_role:
@@ -3264,15 +2902,6 @@ st_ui_root_destroyed (ClutterActor *actor,
   g_signal_handlers_disconnect_by_func (actor, st_ui_root_destroyed, stage);
 }
 
-/**
- * st_set_ui_root:
- * @stage: ClutterStage对象
- * @container: 新的UI root。    the new UI root
- *
- * 在程序中，设置ClutterActor为所有UI的父程序。当St需要添加新超
- * 出widget级别的内容时（例如，显示超出widget范围的tooltip），该容器
- * 需要被用。
- */
 void
 st_set_ui_root (ClutterStage     *stage,
                 ClutterActor     *container)
@@ -3293,12 +2922,6 @@ st_set_ui_root (ClutterStage     *stage,
     }
 }
 
-/**
- * st_get_ui_root:
- * @stage: ClutterStage对象
- *
- * Returns: (transfer none): 所有用户接口根源的容器，能够被st_set_ui_root()设置。如果没有设置，则返回stage。
- */
 ClutterActor *
 st_get_ui_root (ClutterStage *stage)
 {

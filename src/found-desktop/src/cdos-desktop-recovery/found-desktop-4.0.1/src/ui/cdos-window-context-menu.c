@@ -5,15 +5,7 @@
 #include "cdos-layout-manager.h"
 #include "cdos-ui-plugin.h"
 
-/**
- * SECTION:cdos-window-context-menu
- * @Title: CdosWindowContextMenu
- * @Short_description: 右键菜单
- *
- * 缩略图模式下，右键某个克隆窗体，弹出的菜单，目测包含的功能有：移动到上一个或者下一个工作区、关闭这个窗口等，
- */
 G_DEFINE_TYPE (CdosWindowContextMenu, cdos_window_context_menu, G_TYPE_OBJECT);
-
 
 static gboolean
 onSourceKeyPress (GObject *gobject, ClutterEvent *event, gpointer user_data)
@@ -26,14 +18,12 @@ onSourceKeyPress (GObject *gobject, ClutterEvent *event, gpointer user_data)
 
     if (symbol == CLUTTER_KEY_space || symbol == CLUTTER_KEY_Return)
     {
-        //等同于this.menu.toggle();
         cdos_popup_menu_base_toggle (menu);
 
         return TRUE;
     }
     else if (symbol == CLUTTER_KEY_Escape && menu->is_open)
     {
-        //等同于this.menu.close();
         obj->close (menu, FALSE);
 
         return TRUE;
@@ -53,7 +43,6 @@ onSourceKeyPress (GObject *gobject, ClutterEvent *event, gpointer user_data)
     }
 }
 
-
 static void
 onToggled (GObject *gobject, gboolean opening, gpointer user_data)
 {
@@ -72,7 +61,6 @@ onToggled (GObject *gobject, gboolean opening, gpointer user_data)
     else
         cdos_popup_menu_item_set_label (self->on_all_workspaces, _("Visible on all workspaces"));
 
-
     mWorkspace = meta_window_get_workspace (self->metaWindow);
     neighbor_L = meta_workspace_get_neighbor (mWorkspace, META_MOTION_LEFT);
 
@@ -88,12 +76,11 @@ onToggled (GObject *gobject, gboolean opening, gpointer user_data)
     else
         clutter_actor_hide (CLUTTER_ACTOR (self->move_to_right_workspace));
 
-    if (meta_window_get_maximized (self->metaWindow)) //水平為0, 垂直為1
+    if (meta_window_get_maximized (self->metaWindow))
         cdos_popup_menu_item_set_label (self->maximize_window, _("Unmaximize"));
     else
         cdos_popup_menu_item_set_label (self->maximize_window, _("Maximize"));
 }
-
 
 static void
 onCloseWindowActivate (GObject *gobject, ClutterEvent *event, gpointer user_data)
@@ -102,7 +89,6 @@ onCloseWindowActivate (GObject *gobject, ClutterEvent *event, gpointer user_data
 
     meta_window_delete (self->metaWindow, cdos_global_get_current_time (cdos_global_get ()));
 }
-
 
 static void
 onMinimizeWindowActivate (GObject *gobject, ClutterEvent *event, gpointer user_data)
@@ -119,7 +105,6 @@ onMinimizeWindowActivate (GObject *gobject, ClutterEvent *event, gpointer user_d
         meta_window_minimize (self->metaWindow);
 }
 
-
 static void
 onMaximizeWindowActivate (GObject *gobject, ClutterEvent *event, gpointer user_data)
 {
@@ -131,12 +116,10 @@ onMaximizeWindowActivate (GObject *gobject, ClutterEvent *event, gpointer user_d
         meta_window_maximize (self->metaWindow, META_MAXIMIZE_HORIZONTAL | META_MAXIMIZE_VERTICAL);
 }
 
-
 static void
 onMoveToLeftWorkspace (GObject *gobject, ClutterEvent *event, gpointer user_data)
 {
 }
-
 
 static void
 onMoveToRightWorkspace (GObject *gobject, ClutterEvent *event, gpointer user_data)
@@ -150,7 +133,6 @@ onMoveToRightWorkspace (GObject *gobject, ClutterEvent *event, gpointer user_dat
         meta_window_change_workspace (self->metaWindow, neighbor_L);
 }
 
-
 static void
 toggleOnAllWorkspaces (GObject *gobject, gpointer user_data)
 {
@@ -163,13 +145,11 @@ toggleOnAllWorkspaces (GObject *gobject, gpointer user_data)
         meta_window_change_workspace (self->metaWindow, neighbor_R);
 }
 
-
 static void
 onMoveWindowToNewWorkspace (GObject *gobject, gpointer user_data)
 {
     /* TODO */
 }
-
 
 static void
 onAddMenuItem_func (gpointer data, gpointer user_data)
@@ -179,7 +159,6 @@ onAddMenuItem_func (gpointer data, gpointer user_data)
     cdos_popup_menu_base_add_menu_item (CDOS_POPUP_MENU_BASE (self), CDOS_POPUP_BASE_MENU_ITEM (data), -1);
 }
 
-
 static void
 onItemChangeMonitor (GObject *gobject, gpointer user_data)
 {
@@ -187,7 +166,6 @@ onItemChangeMonitor (GObject *gobject, gpointer user_data)
 
     meta_window_move_to_monitor (self->metaWindow, self->index);
 }
-
 
 static void
 iter_func (gpointer data, gpointer user_data)
@@ -211,19 +189,15 @@ iter_func (gpointer data, gpointer user_data)
     }
 }
 
-
 static void
 cdos_window_context_menu_class_init (CdosWindowContextMenuClass *klass)
 {
 }
 
-
-
 static void
 cdos_window_context_menu_init (CdosWindowContextMenu *self)
 {
 }
-
 
 static void
 cdos_window_context_menu_post_init (CdosWindowContextMenu *self,
@@ -238,9 +212,7 @@ cdos_window_context_menu_post_init (CdosWindowContextMenu *self,
     CdosLayoutManager *layout_manager = cdos_layout_manager_get_default ();
     gboolean isMinimized;
 
-
     // PopupMenu.PopupComboMenu.prototype._init.call(this, actor);
-    //进行popupComboMenu继承动作
 
     clutter_actor_add_child (uiGroup, (ClutterActor *)self);
 
@@ -319,14 +291,6 @@ cdos_window_context_menu_post_init (CdosWindowContextMenu *self,
     }
 }
 
-/**
- * cdos_window_context_menu_new:
- * @actor: 待定
- * @metaWindow: 待定
- * @onClose： 待定
- *
- * 待定
- */
 CdosWindowContextMenu *
 cdos_window_context_menu_new (ClutterActor *actor, MetaWindow *metaWindow)
 {

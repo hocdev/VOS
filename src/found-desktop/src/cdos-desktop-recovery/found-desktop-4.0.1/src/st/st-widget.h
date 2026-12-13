@@ -40,11 +40,6 @@ G_DECLARE_DERIVABLE_TYPE (StWidget, st_widget, ST, WIDGET, ClutterActor)
 
 typedef struct _StWidgetClass          StWidgetClass;
 
-/**
- * StWidgetClass:
- *
- * 样式actors的基类
- */
 struct _StWidgetClass
 {
   /*< private >*/

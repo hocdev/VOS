@@ -1,7 +1,3 @@
-/**
- * 显示 #CdosMessageTray 的时候进行焦点的处理
- * Inherits: #GObject
- */
 #ifndef __CDOS_FOCUS_GRABBER_H__
 #define __CDOS_FOCUS_GRABBER_H__
 
@@ -21,7 +17,6 @@
 
 typedef struct _CdosFocusGrabber CdosFocusGrabber;
 typedef struct _CdosFocusGrabberClass CdosFocusGrabberClass;
-
 
 struct _CdosFocusGrabber
 {
@@ -43,10 +38,6 @@ struct _CdosFocusGrabberClass
 };
 
 GType cdos_focus_grabber_get_type (void);
-
-
-
-/* FocusGrabber 公有函数 */
 
 void cdos_focus_grabber_grab_focus (CdosFocusGrabber *self, ClutterActor *actor);
 

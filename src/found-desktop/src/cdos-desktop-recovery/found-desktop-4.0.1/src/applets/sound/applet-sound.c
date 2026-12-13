@@ -1,10 +1,3 @@
-/**
- * SECTION: AppletSound
- * @short_description: 声音应用
- * @include: applet-sound.h
- *
- * AppletSoundClass 类用来调节，开启或者禁用声音的输入输出
- */
 #include "common.h"
 #include <sys/fcntl.h>
 #include <stddef.h>
@@ -29,10 +22,8 @@ G_STATIC_ASSERT (sizeof (AppletSound) == 416);
 #define KEY_SOUNDS_SCHEMA "org.gnome.desktop.sound"
 #define KEY_SOUND "allow-volume-above-100-percent"
 
-/* 全局变量 */
 // static PopupBaseMenuItemInit *params_for_new_item;
 
-/* 自定义数据结构 */
 typedef struct _paramsInChanged paramsInChanged;
 typedef struct _paramsInActivate paramsInActivate;
 
@@ -49,7 +40,6 @@ typedef struct _paramsInActivate
     AppletSound *self;
 } paramsInActivate;
 
-/* 信号 */
 enum
 {
     PLAYERS_LOADED,
@@ -93,7 +83,6 @@ static void applet_sound_volume_changed_cb (GObject *obj, GParamSpec *param_spec
 
 static gboolean applet_sound_on_click_sound_settings_cb (GObject *obj, ClutterEvent *event, gpointer user_data);
 
-//输出声音(output)的ui框架
 static void 
 applet_sound_create_output_ui_frame (AppletSound *self, StBoxLayout *menu_box)
 {
@@ -141,7 +130,6 @@ applet_sound_create_output_ui_frame (AppletSound *self, StBoxLayout *menu_box)
     
 }
 
-//输入声音(input)的ui框架
 static void 
 applet_sound_create_input_ui_frame (AppletSound *self, StBoxLayout *menu_box)
 {
@@ -149,7 +137,6 @@ applet_sound_create_input_ui_frame (AppletSound *self, StBoxLayout *menu_box)
     st_box_layout_set_vertical (ST_BOX_LAYOUT(self->input_box), TRUE);
     _add_actor (menu_box, self->input_box);
 
-    //“输入声音”
     StWidget *p_input_title = st_label_new (_("Input Volume"));
     st_widget_add_style_class_name (ST_WIDGET (p_input_title), "sound-title");
     _add_actor (self->input_box, p_input_title);
@@ -164,7 +151,6 @@ applet_sound_create_input_ui_frame (AppletSound *self, StBoxLayout *menu_box)
     st_box_layout_set_vertical (ST_BOX_LAYOUT (input_item_box), FALSE);
     _add_actor (input_main_box,input_item_box);
 
-    //静音按钮
     self->mute_in_switch = st_button_new ();
     st_widget_add_style_class_name (ST_WIDGET (self->mute_in_switch), "sound-mute");
     _add_actor (input_item_box, self->mute_in_switch);
@@ -174,17 +160,14 @@ applet_sound_create_input_ui_frame (AppletSound *self, StBoxLayout *menu_box)
                   "x-align", CLUTTER_ACTOR_ALIGN_START,
                   "y-align", CLUTTER_ACTOR_ALIGN_CENTER,
                   NULL);
-    //静音按钮内嵌图
     self->input_icon = ST_ICON (st_icon_new ());
     st_icon_set_icon_size (self->input_icon, 24);
     st_bin_set_child (ST_BIN (self->mute_in_switch), CLUTTER_ACTOR (self->input_icon));
 
-    //滑杆
     self->input_item_class = st_box_layout_new ();
     st_widget_add_style_class_name (ST_WIDGET (self->input_item_class), "sound-slider");
     _add_actor (input_item_box, self->input_item_class);
 
-    //音量百分比
     self->input_text = st_label_new ("");
     ClutterText *input_text = (ClutterText *)st_label_get_clutter_text ((StLabel *)self->input_text);
     clutter_text_set_ellipsize (input_text, PANGO_ELLIPSIZE_NONE);
@@ -329,7 +312,6 @@ applet_sound_scroll_event (ClutterActor *actor, ClutterScrollEvent *scroll_event
     return TRUE;
 }
 
-//鼠标悬浮、点击时，静音图片状态
 static void 
 applet_sound_out_button_on_state (GObject *obj, GParamSpec *pspec, gpointer user_data)
 {
@@ -404,7 +386,6 @@ applet_sound_muted_changed_cb (GObject *obj, GParamSpec *param_spec, paramsInCha
     
     if (is_output)
     {
-        //_output,下面两句公有
         gfloat tmp = (gvc_mixer_stream_get_volume (self->p_output)) / (guint) (self->p_volume_max);
         muted = gvc_mixer_stream_get_is_muted (self->p_output);
         gchar *volume_tip = NULL, *volume_text = NULL;
@@ -462,7 +443,6 @@ applet_sound_muted_changed_cb (GObject *obj, GParamSpec *param_spec, paramsInCha
     }
     else if (!is_output)
     {
-        //_input,下面两句公有
         gfloat tmp = (gvc_mixer_stream_get_volume (self->p_input)) / (guint) (self->p_volume_max);
         muted = gvc_mixer_stream_get_is_muted (self->p_input);
         gchar *volume_text = NULL;
@@ -548,7 +528,7 @@ applet_sound_volume_changed_cb (GObject *obj, GParamSpec *param_spec, paramsInCh
 
             gint percent_tooltip = (gint)ceil (gvc_mixer_stream_get_volume (self->p_output) * 100 / self->p_volume_max);
             gchar *text = NULL, *volume_tip = NULL, *volume_text = NULL;
-            text = g_strdup_printf (" %3d%%", percent_tooltip); //输出%格式是%%
+            text = g_strdup_printf (" %3d%%", percent_tooltip);
             volume_tip = g_strconcat (_("Volume"), ":", text, NULL);
             volume_text = g_strconcat (text, NULL);
             cdos_applet_set_applet_tooltip (CDOS_APPLET (self), volume_tip);
@@ -577,7 +557,7 @@ applet_sound_volume_changed_cb (GObject *obj, GParamSpec *param_spec, paramsInCh
 
             gint percent_tooltip = (gint)ceil (gvc_mixer_stream_get_volume (self->p_input) * 100 / self->p_volume_max);
             gchar *text = NULL, *volume_text = NULL;
-            text = g_strdup_printf (" %3d%%", percent_tooltip); //输出%格式是%%
+            text = g_strdup_printf (" %3d%%", percent_tooltip);
             volume_text = g_strconcat (text, NULL);
             // cdos_applet_set_applet_tooltip (CDOS_APPLET (self), volume_value);
             st_label_set_text (ST_LABEL (self->input_text), volume_text);
@@ -707,12 +687,10 @@ applet_sound_read_output_cb (GObject *obj, guint state, gpointer user_data)
         }
 
         if (is_analog_stereo && g_file_test (ANALOG_STEREO_NOT_MUTED, G_FILE_TEST_EXISTS) && once) {
-            // 模拟立体声，上一次状态是非静音
             if (gvc_mixer_stream_get_is_muted (self->p_output)) {
                 gvc_mixer_stream_change_is_muted (self->p_output, FALSE);
                 //g_timeout_add_seconds (5, timeout_fixed_cb, self);
             }
-            // 只修正一次
             once = once - 1;
         }
 
@@ -1001,7 +979,6 @@ applet_sound_class_init (AppletSoundClass *klass)
     actor_class->scroll_event = applet_sound_scroll_event;
     actor_class->button_release_event = applet_sound_button_release_event;
 
-    /*创建信号*/
     applet_sound_signals[PLAYERS_LOADED] = g_signal_new ("players-loaded",
                                                          G_TYPE_FROM_CLASS (klass),
                                                          G_SIGNAL_RUN_LAST,
@@ -1057,17 +1034,6 @@ applet_sound_init (AppletSound *self)
     self->p_volume_control_shown = FALSE;
 }
 
-/**
- * applet_sound_main:
- * @metadata: applet元数据
- * @orientation: 方向
- * @panel_height: 面板高度
- * @instanceId: 字符串类型的id
- *
- * 新建一个 #CdosApplet 类的实例。
- *
- * Returns: 返回一个 #CdosApplet 的实例。
- */
 CdosApplet *
 applet_sound_main (MetaData *metadata, StSide orientation, guint panel_height, gchar *instanceId)
 {
@@ -1115,13 +1081,6 @@ applet_sound_main (MetaData *metadata, StSide orientation, guint panel_height, g
     return CDOS_APPLET (self);
 }
 
-/**
- * applet_sound_on_applet_removed_from_panel:
- * @self: A #AppletSound
- *
- * 从面板移除applet
- *
- */
 void
 applet_sound_on_applet_removed_from_panel (AppletSound *self)
 {
@@ -1131,14 +1090,6 @@ applet_sound_on_applet_removed_from_panel (AppletSound *self)
     }
 }
 
-/**
- * applet_sound_set_icon_name:
- * @self: A #AppletSound
- * @icon: 图标名称
- *
- * 设置图标名称
- *
- */
 void
 applet_sound_set_icon_name (AppletSound *self, const gchar *icon)
 {
@@ -1151,44 +1102,18 @@ applet_sound_set_icon_name (AppletSound *self, const gchar *icon)
     cdos_iconapplet_set_icon_name (CDOS_ICONAPPLET (self), icon);
 }
 
-/*
- * applet_sound_set_applet_icon:
- * @self: A #AppletSound
- * @player: player对象
- * @path: 路径
- *
- * 设置applet里player的名称，未完成
- *
- */
 void
 applet_sound_set_applet_icon (AppletSound *self, GObject *player, gchar *path)
 {
     // FIXME
-    // Player相关,暂时不写!
 }
 
-/*
- * applet_sound_set_applet_text:
- * @self: A #AppletSound
- * @player: player对象
- *
- * 设置applet里player的图标，未完成
- *
- */
 void
 applet_sound_set_applet_text (AppletSound *self, GObject *player)
 {
     // FIXME
 }
 
-/*
- * applet_sound_set_applet_text_icon:
- * @self: A #AppletSound
- * @player: player对象
- * @path: 路径
- *
- * 设置applet里player的文本，未完成
- */
 void
 applet_sound_set_applet_text_icon (AppletSound *self, GObject *player, gchar *path)
 {
@@ -1206,9 +1131,6 @@ applet_sound_show_fixed_elements (AppletSound *self)
     }
 
     self->p_volume_control_shown = TRUE;
-    /* FIXME:
-     * 是否需要?
-     */
     st_button_set_checked (ST_BUTTON (self->mute_out_switch), FALSE);
     st_icon_set_icon_name (self->output_icon, "found-audio-volume-high");
     g_signal_connect (self->mute_out_switch, 
@@ -1225,7 +1147,6 @@ applet_sound_show_fixed_elements (AppletSound *self)
     self->output_slider = cdos_scale_new_with_range (CLUTTER_ORIENTATION_HORIZONTAL, 0, max_slider, 0);
     cdos_scale_set_direction (self->output_slider, CLUTTER_TEXT_DIRECTION_LTR);
     st_widget_add_style_class_name ((StWidget *)self->output_slider, "sound-scale");
-    //track-hover指针是否悬浮在部件上，只在为TRUE时跟踪
     StWidget *output_item = st_box_layout_new ();
     g_object_set (output_item, "track-hover", FALSE, NULL);
     st_widget_add_style_class_name ((StWidget *)output_item, "sound-scale-item");
@@ -1273,11 +1194,6 @@ applet_sound_show_fixed_elements (AppletSound *self)
                       "value-changed", G_CALLBACK (applet_sound_slider_changed_cb), params_in);
     _add_actor (self->input_item_class, input_item);
     g_signal_connect (self->mute_in_switch, "clicked", G_CALLBACK (applet_sound_toggle_in_mute_cb), self);
-
-    /* FIXME:
-     * 替换:cdos_popup_menu_base_add_settings_action (CDOS_POPUP_MENU_BASE (self->menu), "Sound Settings", "sound");
-     * 暂时不写:self->p_select_device_item = cdos_popup_submenu_menu_item_new (_("Output device..."), TRUE);
-     */
 
     /* CdosPopupSeparatorMenuItem *item2 = cdos_popup_separator_menu_item_new ();
     cdos_popup_menu_base_add_menu_item (CDOS_POPUP_MENU_BASE (self->menu), CDOS_POPUP_BASE_MENU_ITEM (item2), -1); */

@@ -73,23 +73,12 @@ cdos_fixed_layout_new (ClutterActor *actor)
     return (ClutterLayoutManager *)layout;
 }
 
-/**
- * SECTION:cdos-overview-window-clone
- * @Title: CdosOverviewWindowClone
- * @Short_description: 工作区中打开窗口的克隆窗口
- *
- * CdosOverviewWindowClone 就是每个工作区内，窗口的克隆体。我们通过组合键进入工作区缩略图模式，
- * 除了每个工作区的缩略图，还需要显示这个工作区内所有打开的窗口的缩略图（同 CdosOverview 的工作，不过是缩小版的），
- * 这个对象就是每个窗口的克隆体，由于是克隆体，关闭这个窗口时，需要将这个克隆对象销毁，
- * 更改窗口大小时，需要刷新 clone 的大小坐标鼠标等。
- */
 #define ICON_OPACITY 230 /* round(255 * 0.9) */
 #define DRAGGING_WINDOW_OPACITY 204 /* round(255 * 0.8) */
 #define WINDOW_DND_SIZE 256
 #define ICON_SIZE 128
 
 #define DEMANDS_ATTENTION_CLASS_NAME "window-list-item-demands-attention"
-
 
 /*signal*/
 
@@ -171,10 +160,6 @@ onButtonPressEvent (GObject *gobject, ClutterEvent *event, gpointer user_data)
 static void
 cdos_overview_window_clone_dispose (GObject *object)
 {
-    /*
-     * dispose() 为什么会被调用两次?
-    cdos_debug ("%p", object);
-    */
     CdosOverviewWindowClone *self = CDOS_OVERVIEW_WINDOW_CLONE (object);
     disconnect_signals (self);
 
@@ -200,7 +185,6 @@ cdos_overview_window_clone_class_init (CdosOverviewWindowCloneClass *klass)
                                                                           G_TYPE_INT);
 }
 
-/* 实例初始化 */
 static void
 cdos_overview_window_clone_init (CdosOverviewWindowClone *self)
 {
@@ -252,14 +236,6 @@ cdos_overview_window_clone_post_init (CdosOverviewWindowClone *self, MetaWindowA
     onPositionChanged (self->realWindow, self);
 }
 
-/**
- * cdos_overview_window_clone_new:
- * @windowActor: #MetaWindowActor 对象
- *
- * 根据传递过来的 #MetaWindowActor，也就是实际的窗口对象，创建克隆体
- *
- * Return value: #CdosOverviewWindowClone 对象
- */
 CdosOverviewWindowClone *
 cdos_overview_window_clone_new (MetaWindowActor *windowActor)
 {
@@ -268,13 +244,6 @@ cdos_overview_window_clone_new (MetaWindowActor *windowActor)
     return instance;
 }
 
-/**
- * cdos_overview_window_clone_set_stack_above:
- * @self: #CdosOverviewWindowClone 对象
- * @actor: 需要放在窗口栈顶的 #ClutterActor 对象
- *
- * 将 actor 置顶（同一 parent 的所有 actor 控件）
- */
 void
 cdos_overview_window_clone_set_stack_above (CdosOverviewWindowClone *self, ClutterActor *actor)
 {

@@ -16,13 +16,6 @@
 #include <libxml/xpath.h>
 #include <sys/stat.h>
 
-
-// 参数为文件名、编码类型和枚举变量(下面一个或多个的组合）
-// XML_PARSE_RECOVER = 1<<0, recover on errors 尝试修复错误语法
-// XML_PARSE_NOERROR = 1<<5, suppress error reports 不输出错误日志
-// XML_PARSE_NOWARNING = 1<<6, suppress warning reports 不输出警告日志
-// XML_PARSE_PEDANTIC = 1<<7, pedantic error reporting 输出详细的错误日志
-// XML_PARSE_NOERROR和XML_PARSE_NOWARNING的功能是“当运行命令行程序时不输出错误/警告日志”。
 const int usage_options = XML_PARSE_PEDANTIC | XML_PARSE_RECOVER;
 const gchar *usage_encoding = "UTF-8";
 
@@ -31,21 +24,10 @@ const int USAGE_CLEAN_DAYS = 7; // If after 7 days we haven't seen an app, purge
 const gchar *PRIVACY_SCHEMA = "org.cdos.desktop.privacy";
 const gchar *ENABLE_MONITORING_KEY = "remember-app-usage";
 
-/*
- * 排序算法：
- * 每当有任一 APP 的 score 达到 SCORE_MAX 时，将所有 score 全部除以 2;
- * 每一个 SAVE_APPS_TIMEOUT 秒都提高一个单元的分数。当一个新的应用被密集使用的时候，
- * 这个机制允许列表跟新较快。
- * 为了保持列表的整洁，一个星期没都没有看到的应用程序，或者 score 小于 SCORE_MIN 都会被移除。
- */
-
-// 多少秒保存一次结果
 const int SAVE_APPS_TIMEOUT = 300;
 
-// 试用上限50达到小时，认为被经常使用
 #define SCORE_MAX (3600 * 50 / FOCUS_TIME_MIN_SECONDS)
 
-// 保留数据的下限
 #define SCORE_MIN (SCORE_MAX >> 3)
 
 struct _CdosAppUsagePrivate
@@ -106,7 +88,6 @@ static void update_enable_monitoring (CdosAppUsage *self);
 static gboolean create_empty_file (const gchar *file_name);
 
 static void cdos_app_usage_load_data (CdosAppUsage *self);
-
 
 // ===== Private Method =====
 static gint
@@ -171,7 +152,6 @@ static xmlDocPtr
 get_doc (CdosAppUsage *self)
 {
     g_return_val_if_fail (CDOS_IS_APP_USAGE (self), NULL);
-    // 设置输出内容不要保留空白
     xmlKeepBlanksDefault (0);
     CdosAppUsagePrivate *priv = self->priv;
 
@@ -208,7 +188,6 @@ get_doc (CdosAppUsage *self)
 static xmlNodePtr
 get_root (CdosAppUsage *self)
 {
-    // 设置输出内容不要保留空白
     xmlKeepBlanksDefault (0);
     CdosAppUsagePrivate *priv = self->priv;
 
@@ -420,7 +399,6 @@ ensure_list_saved (CdosAppUsage *self)
     g_debug ("Ensure list saved.");
 
     CdosAppUsagePrivate *priv = self->priv;
-    // 过于频繁的排序操作，在同时打开几十个APP时，CDOS处理不过来会崩溃
     priv->previously_running = sort_usage_struct_list (self, priv->previously_running);
     self->save_id = g_timeout_add_seconds (SAVE_APPS_TIMEOUT, interval_save_usage_for_xml, self);
     g_source_set_name_by_id (self->save_id, "[cdos-desktop] interval_save_usage_for_xml");
@@ -476,7 +454,6 @@ on_app_state_changed (CdosAppSystem *app_system, CdosApp *app, gpointer user_dat
     }
 }
 
-// 每当由任一APP超过最大限定值，全员score除以2
 static void
 normalize_usage (CdosAppUsage *self)
 {
@@ -508,7 +485,6 @@ increment_useage_for_app_at_time (CdosAppUsage *self, CdosApp *watched_app, glon
     priv->watched_app = watched_app;
 
     usage = get_usage_for_app (self, watched_app);
-    // 不再限定关注超过7秒，记录APP
     // if (usage_count > 0)
     // {
     if (usage != NULL)
@@ -527,7 +503,6 @@ increment_useage_for_app_at_time (CdosAppUsage *self, CdosApp *watched_app, glon
 
         if (NULL != info)
         {
-            // info为空，会造成段错误
             no_display = g_desktop_app_info_get_nodisplay (info);
         }
 
@@ -636,7 +611,6 @@ trans_struct_to_app_list (CdosAppUsage *self, GList *previously_running)
     UsageData *usg = NULL;
     self->app_list = NULL;
     gint i = 0;
-    //“最常使用”默认显示12个
     while (previously_running)
     {
         usg = previously_running->data;
@@ -698,7 +672,6 @@ cdos_app_usage_load_data (CdosAppUsage *self)
                 child = child->next;
             }
 
-            // 从xml移除不合适的项目
             g_debug ("should removed length %d", g_list_length (should_removed));
             while (should_removed)
             {
@@ -724,7 +697,6 @@ remove_app_usage_for_xml (CdosAppSystem *appsys, const gchar *desktop_id, gpoint
     if (!res)
     {
         g_debug ("Remove_app failed in %s!", __func__);
-        // 这里如果return可能会造成软件已经卸载，GList无法清空
         // return;
     }
 
@@ -750,7 +722,6 @@ remove_app_usage_for_xml (CdosAppSystem *appsys, const gchar *desktop_id, gpoint
         interval_save_usage_for_xml (self);
     }
 }
-
 
 // ===== Public Method =====
 static CdosAppUsage *instance = NULL;
@@ -830,7 +801,6 @@ cdos_app_usage_init (CdosAppUsage *self)
 
     g_signal_connect (tracker, "notify::focus-app", G_CALLBACK (on_focus_app_changed), self);
     g_signal_connect (appsys, "app-state-changed", G_CALLBACK (on_app_state_changed), self);
-    // CdosAppSystem已将 installed-changed 拆分成 installed-changed 和 removed-changed
     g_signal_connect (appsys, "removed-changed", G_CALLBACK (remove_app_usage_for_xml), self);
     // self->privacy_settings = g_settings_new (PRIVACY_SCHEMA);
     // g_signal_connect (self->privacy_settings,

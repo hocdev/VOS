@@ -18,13 +18,6 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-/**
- * SECTION:st-focus-manager
- * @short_description: 键盘焦点管理
- *
- * StFocusManager处理stage的所有actor的键盘聚焦
- */
-
 #ifdef HAVE_CONFIG_H
 #include "config.h"
 #endif
@@ -128,14 +121,6 @@ st_focus_manager_stage_event (ClutterActor *stage,
   return FALSE;
 }
 
-/**
- * st_focus_manager_get_for_stage:
- * @stage: ClutterStage对象
- *
- * 获取stage的StFocusManager，如果需要，创建StFocusManager对象
- *
- * Return value: (transfer none): stage的聚焦管理
- */
 StFocusManager *
 st_focus_manager_get_for_stage (ClutterStage *stage)
 {
@@ -164,14 +149,6 @@ remove_destroyed_group (ClutterActor *actor,
   st_focus_manager_remove_group (manager, ST_WIDGET (actor));
 }
 
-/**
- * st_focus_manager_add_group:
- * @manager: StFocusManager对象
- * @root: 群组根容器
- *
- * 为manager添加新的聚焦组。当聚焦在root子对象的actor时，manager要处理从一
- * 个actor到另一个actor的移动聚焦，该移动基于键盘事件。
- */
 void
 st_focus_manager_add_group (StFocusManager *manager,
                             StWidget       *root)
@@ -182,13 +159,6 @@ st_focus_manager_add_group (StFocusManager *manager,
   g_hash_table_insert (manager->priv->groups, root, GINT_TO_POINTER (1));
 }
 
-/**
- * st_focus_manager_remove_group:
- * @manager: StFocusManager对象
- * @root: 群组的根容器
- *
- * 从manager移除root的根组
- */
 void
 st_focus_manager_remove_group (StFocusManager *manager,
                                StWidget       *root)
@@ -196,15 +166,6 @@ st_focus_manager_remove_group (StFocusManager *manager,
   g_hash_table_remove (manager->priv->groups, root);
 }
 
-/**
- * st_focus_manager_get_group:
- * @manager: StFocusManager对象
- * @widget: StWidget对象
- *
- * 检查widget是否在聚焦组内，如果是，返回组的root。
- *
- * Return value: (transfer none): 聚焦组root;如果widget不再聚焦组内，则返回NULL。
- */
 StWidget *
 st_focus_manager_get_group (StFocusManager *manager,
                             StWidget       *widget)

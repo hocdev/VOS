@@ -10,15 +10,6 @@ G_BEGIN_DECLS
 
 typedef struct _StIconColors StIconColors;
 
-/**
- * StIconColors:
- * @foreground: 前景色
- * @warning: 指示警告状态的颜色
- * @error: 指示错误状态的颜色
- * @success: 指示成功嗯操作的颜色
- *
- * StIconColors结构体囊括为指定icon着色的颜色。
- */
 struct _StIconColors {
   volatile guint ref_count;
 

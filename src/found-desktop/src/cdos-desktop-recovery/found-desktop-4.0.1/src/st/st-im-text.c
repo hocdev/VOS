@@ -24,18 +24,6 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-/**
- * SECTION:StIMText
- * @short_description: 输入法支持的文本部件
- * @stability: Unstable
- * @see_also: ClutterText对象
- * @include: st-imtext/st-imtext.h
- *
- * #StIMText derives from ClutterText and hooks up better text input
- * via #GtkIMContext. It is meant to be a drop-in replacement for
- * ClutterIMText but using GtkIMContext rather than ClutterIMContext.
- */
-
 /* Places where this actor doesn't support all of GtkIMContext:
  *
  *  A) It doesn't support preedit. This makes it fairly useless for
@@ -508,14 +496,6 @@ st_im_text_init (StIMText *self)
                     G_CALLBACK (st_im_text_delete_surrounding_cb), self);
 }
 
-/**
- * st_im_text_new:
- * @text: 要设置的文本
- *
- * 用指定文本新建 #StIMText。
- *
- * Returns: (transfer none): #ClutterActor 对象。
- */
 ClutterActor *
 st_im_text_new (const gchar *text)
 {
@@ -524,13 +504,6 @@ st_im_text_new (const gchar *text)
                        NULL);
 }
 
-/**
- * st_im_text_get_im_context:
- *
- * Return a #GtkIMContext。
- *
- * Returns: (transfer none): #GtkIMContext 对象。
- */
 GtkIMContext *
 st_im_text_get_im_context (StIMText *self)
 {

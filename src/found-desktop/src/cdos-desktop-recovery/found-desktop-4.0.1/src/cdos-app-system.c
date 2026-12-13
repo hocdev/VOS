@@ -31,7 +31,6 @@
 #include "st.h"
 #include "cdos-app-system.h"
 
-
 /* Vendor prefixes are something that can be preprended to a .desktop
  * file name.  Undo this.
  */
@@ -132,7 +131,6 @@ setup_merge_dir_symlink(void)
     g_object_unref (merge_file);
     g_object_unref (sym_file);
 }
-
 
 static void
 cdos_app_system_init (CdosAppSystem *self)
@@ -436,14 +434,6 @@ on_apps_tree_changed_cb (GMenuTree *tree,
        * hash table we need to replace the key so that the new id
        * string is pointed to.
        */
-      /*
-      const gchar *app_name = cdos_app_get_name (app);
-      if (!g_str_has_prefix (app_name, "OpenJDK") &&
-          !(g_strcmp0 (app_name, "输入法") == 0) &&
-          !(g_strcmp0 (app_name, "蓝牙管理器") == 0) &&
-          !(g_strcmp0 (app_name, "Bluetooth Manager") == 0) &&
-          !(g_strcmp0 (app_name, "Input Method") == 0))
-      */
         g_hash_table_replace (self->priv->id_to_app, (char*)id, app);
 
       if (old_entry)
@@ -490,12 +480,6 @@ cdos_app_system_get_tree (CdosAppSystem *self)
   return self->priv->apps_tree;
 }
 
-/**
- * cdos_app_system_get_default:
- *
- * Return Value: 全局CdosAppSystem单例模式
- */
-
 CdosAppSystem *
 cdos_app_system_get_default (void)
 {
@@ -508,13 +492,6 @@ cdos_app_system_get_default (void)
   return instance;
 }
 
-/**
- * cdos_app_system_lookup_app:
- *
- * 通过id找到相关的CdosApp对象。
- *
- * Return value: id对应的CdosApp对象，如果没有，则返回NULL
- */
 CdosApp *
 cdos_app_system_lookup_app (CdosAppSystem   *self,
                             const char       *id)
@@ -528,14 +505,6 @@ cdos_app_system_lookup_app (CdosAppSystem   *self,
   return result;
 }
 
-/**
- * cdos_app_system_lookup_app_by_tree_entry:
- * @self: CdosAppSystem对象
- *
- * 查找GMenuTreeEntry对应的CdosApp对象
- *
- * Return value: entry对应的CdosApp对象，如果没有，则返回NULL
- */
 CdosApp *
 cdos_app_system_lookup_app_by_tree_entry (CdosAppSystem  *self,
                                           GMenuTreeEntry  *entry)
@@ -546,16 +515,6 @@ cdos_app_system_lookup_app_by_tree_entry (CdosAppSystem  *self,
   return cdos_app_system_lookup_app (self, gmenu_tree_entry_get_desktop_file_id (entry));
 }
 
-/**
- * cdos_app_system_lookup_app_for_path:
- * @system: CdosAppSystem对象
- * @desktop_path: UTF-8编码格式的完全文件名
- *
- * 查找或者创建有标准路径的完全文件名的CdosApp应用程序。对于数据目录的外部文
- * 件，该函数返回NULL。
- *
- * Return value: 有id的CdosApp对象，如果没有，则返回NULL
- */
 CdosApp *
 cdos_app_system_lookup_app_for_path (CdosAppSystem   *system,
                                      const char       *desktop_path)
@@ -581,15 +540,6 @@ cdos_app_system_lookup_app_for_path (CdosAppSystem   *system,
   return app;
 }
 
-/**
- * cdos_app_system_lookup_heuristic_basename:
- * @system: CdosAppSystem对象
- * @id: 应用程序标识符
- *
- * 查找检测应用程序标识符串的有效应用程序，如果没有，则返回NULL。
- *
- * Returns: 有name的CdosApp对象
- */
 CdosApp *
 cdos_app_system_lookup_heuristic_basename (CdosAppSystem *system,
                                             const char     *name)
@@ -613,12 +563,6 @@ cdos_app_system_lookup_heuristic_basename (CdosAppSystem *system,
   return NULL;
 }
 
-/**
- * cdos_app_system_get_all:
- * @self: CdosAppSystem对象
- *
- * Returns: 所有安装的应用程序
- */
 GSList *
 cdos_app_system_get_all (CdosAppSystem  *self)
 {
@@ -665,14 +609,6 @@ _cdos_app_system_notify_app_state_changed (CdosAppSystem *self,
     }
 }
 
-/**
- * cdos_app_system_get_running:
- * @self: CdosAppSystem对象
- *
- * 返回环境中只有有一个打开窗口的应用程序集合。返回列表以cdos_app_compare()排序。
- *
- * Returns: 激活的应用程序
- */
 GSList *
 cdos_app_system_get_running (CdosAppSystem *self)
 {
@@ -695,12 +631,6 @@ cdos_app_system_get_running (CdosAppSystem *self)
   return ret;
 }
 
-/**
- * normalize_terms:
- * @terms: 输入查询条件
- *
- * Returns: Unicode标准格式的小写术语
- */
 static GSList *
 normalize_terms (GSList *terms)
 {
@@ -743,15 +673,6 @@ search_tree (CdosAppSystem *self,
   return g_slist_concat (prefix_results, substring_results);
 }
 
-/**
- * cdos_app_system_initial_search:
- * @system: CdosAppSystem对象
- * @terms: 术语列表，逻辑与
- *
- * 根据搜索条件查找应用程序。
- *
- * Returns: 应用程序列表
- */
 GSList *
 cdos_app_system_initial_search (CdosAppSystem  *self,
                                  GSList          *terms)
@@ -759,21 +680,6 @@ cdos_app_system_initial_search (CdosAppSystem  *self,
   return search_tree (self, terms, self->priv->id_to_app);
 }
 
-/**
- * cdos_app_system_subsearch:
- * @system: CdosAppSystem对象
- * @previous_results: 先前结果列表
- * @terms: 术语列表，逻辑与
- *
- * 查找以前的结果集合，想了解更多，查看js/ui/search.js。
- *   注意，prefs的值必须和传递到cdos_app_system_initial_search()的值一样；
- * Search through a previous result set; for more information, see
- * js/ui/search.js.  Note the value of @prefs must be
- * the same as passed to cdos_app_system_initial_search().  Note that returned
- * strings are only valid until a return to the main loop.
- *
- * Returns: 应用程序标识符列表
- */
 GSList *
 cdos_app_system_subsearch (CdosAppSystem   *system,
                             GSList           *previous_results,

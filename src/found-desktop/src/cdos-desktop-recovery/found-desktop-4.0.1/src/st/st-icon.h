@@ -41,11 +41,6 @@ G_DECLARE_FINAL_TYPE (StIcon, st_icon, ST, ICON, StWidget)
 
 typedef struct _StIconPrivate       StIconPrivate;
 
-/**
- * StIcon:
- *
- * 该结构体的内容时私有的，只能通过公共API访问。
- */
 struct _StIcon {
   /*< private >*/
   StWidget parent;

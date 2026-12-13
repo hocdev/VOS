@@ -3,14 +3,6 @@
 #include "cdos-looking-glass.h"
 #include "cdos-types.h"
 
-/**
- * SECTION: cdos-looking-glass
- * @Title: CdosLookingGlass
- * @short_description: 用于UI调试
- *
- * 查看一个 #ClutterActor 的所有可读属性。
- */
-
 struct _CdosLookingGlass
 {
     gboolean open;
@@ -228,14 +220,6 @@ on_scroll_event (ClutterActor *actor,
     return TRUE;
 }
 
-
-/**
- * cdos_get_actor_properties:
- * @actor: #ClutterActor
- *
- * 获取 #ClutterActor 的所有属性
- *
- */
 void
 cdos_get_actor_properties (void *actor)
 {
@@ -403,7 +387,6 @@ on_button_press_event (ClutterActor *actor,
 
     printf ("%s: %p\n", g_type_name (G_OBJECT_TYPE (target)), target);
 
-    /* 获取属性 */
     cdos_get_actor_properties (target);
 
     g_signal_handler_disconnect (cdos_global_get_stage (global), lg->inspect_id);
@@ -447,12 +430,6 @@ start_inspect (ClutterActor *icon,
     return TRUE;
 }
 
-/**
- * cdos_looking_glass_init:
- *
- * 新建一个 CdosLookingGlass
- *
- */
 void
 cdos_looking_glass_init (void)
 {

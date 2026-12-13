@@ -1,10 +1,3 @@
-/**
- * SECTION: AppletNotification
- * @short_description: 通知应用
- * @include: applet-notification.h
- *
- * AppletNotificationClass 类用来接收，展示，处理 #CdosMessageTray 发送来地消息
- */
 #include <sys/time.h>
 #include <math.h>
 
@@ -14,12 +7,7 @@
 
 #define APPLET_NOTIFICATIONS_MAX_COUNT 48
 
-/* 注册函数 */
 G_DEFINE_TYPE (AppletNotifications, applet_notifications, CDOS_TYPE_TEXT_ICON_APPLET)
-
-/* 继承关系
- * AppletNotifications->CdosTextIconApplet->IconApplet->Applet
- */
 
 typedef struct _DataItemClicked DataItemClicked;
 struct _DataItemClicked
@@ -27,7 +15,6 @@ struct _DataItemClicked
     AppletNotifications *self;
     gboolean destroyed;
 };
-
 
 static void applet_notifications_update_list (AppletNotifications *self);
 static void applet_notifications_item_destroy_cb (CdosNotification *notification, AppletNotifications *self);
@@ -78,7 +65,7 @@ applet_notifications_notification_added_cb (GObject *obj, CdosNotification *noti
         return;
     }
 
-    g_object_ref (notification); //引用计数加1，防止被释放
+    g_object_ref (notification);
 
     ClutterActor *parent = clutter_actor_get_parent (CLUTTER_ACTOR (notification));
     if (parent != NULL)
@@ -117,7 +104,7 @@ applet_notifications_notification_added_cb (GObject *obj, CdosNotification *noti
     self->notification_count += 1;
     cdos_notification_collapse (notification);
     clutter_actor_add_child (CLUTTER_ACTOR (self->p_notification_bin), CLUTTER_ACTOR (notification));
-    g_object_unref (notification); //减去1
+    g_object_unref (notification);
 
     st_widget_add_style_class_name (ST_WIDGET (notification), "applet-notification-padding");
 
@@ -187,7 +174,6 @@ applet_notifications_item_destroy_cb (CdosNotification *notification, AppletNoti
 
     applet_notifications_update_list (self);
 }
-
 
 static void
 applet_notifications_item_clicked_cb (GObject *obj, gpointer user_data)
@@ -283,17 +269,6 @@ applet_notifications_init (AppletNotifications *self)
     g_signal_connect (message_tray, "notify-applet-update", G_CALLBACK (applet_notifications_notification_added_cb), self);
 }
 
-/**
- * applet_notifications_main:
- * @metadata: applet的元数据
- * @orientation: 方向
- * @panel_height: 面板高度
- * @instanceId： 字符串类型的id
- *
- * 新建一个 #CdosApplet 类的实例。
- *
- * Returns: 返回一个 #CdosApplet 的实例。
- */
 CdosApplet *
 applet_notifications_main (MetaData *metadata, StSide orientation, gfloat panel_height, gchar *instanceId)
 {
@@ -341,7 +316,6 @@ applet_notifications_display (AppletNotifications *self)
                   "can-focus",
                   FALSE,
                   NULL);
-    /*第一个参数类型,CdosGenericContainer *actor, 设置属性是在CdosPopupBaseMenuItem内完成的 */
     st_widget_add_style_class_name (ST_WIDGET (cdos_popup_menu_item_get_label (self->menu_label)),
                                     "applet-notification-title");
     self->clear_action = cdos_popup_menu_item_new_with_params (_("Clear notifications"), &params_for_new_item);
@@ -392,14 +366,6 @@ applet_notifications_display (AppletNotifications *self)
     applet_notifications_update_list (self);
 }
 
-/**
- * applet_notifications_on_orientation_changed:
- * @self: A #AppletNotifications
- * @orientation: 方向
- *
- * 处理通知展示的方向。
- *
- */
 /*
 static void
 applet_notifications_on_orientation_changed (AppletNotifications *self, StSide orientation)
@@ -417,13 +383,6 @@ applet_notifications_on_orientation_changed (AppletNotifications *self, StSide o
 }
 */
 
-/**
- * applet_notifications_update_list:
- * @self: A #AppletNotifications
- *
- * 更新applet里notifications的排序，包括特定情况下的图标，紧急程度高的上浮等等。
- *
- */
 static void
 applet_notifications_update_list (AppletNotifications *self)
 {
@@ -451,7 +410,6 @@ applet_notifications_update_list (AppletNotifications *self)
             }
         }
 
-        //测试critical_message时图标状态：max_urgency = 3;
         switch (max_urgency)
         {
             case CDOS_NOTIFICATION_LOW:
@@ -460,7 +418,6 @@ applet_notifications_update_list (AppletNotifications *self)
             case CDOS_NOTIFICATION_NORMAL:
             case CDOS_NOTIFICATION_CRITICAL:
                 break;
-
 
             default:
                 g_warning ("Have not correct max_urgency %s:%d %d", __func__, __LINE__, max_urgency);
@@ -498,14 +455,6 @@ applet_notifications_update_list (AppletNotifications *self)
     }
 }
 
-/**
- * applet_notifications_on_applet_clicked_cb:
- * @actor: A #ClutterActor
- * @event: 事件类型
- * @user_data: 回调函数传入参数
- *
- * 这个函数是对父类on_applet_clicked方法地重写，监听applet的“button-press-event” 信号回调；弹出，收起applet
- */
 static gboolean
 applet_notifications_on_applet_clicked_cb (ClutterActor *actor, ClutterEvent *event, gpointer user_data)
 {

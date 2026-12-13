@@ -228,13 +228,6 @@ cdos_message_dialog_class_init (CdosMessageDialogClass *klass)
     StWidgetClass *widget_class = ST_WIDGET_CLASS (klass);
     widget_class->style_changed = cdos_message_dialog_style_changed;
 
-    /**
-     * CdosMessageDialog::response:
-     * @widget: #CdosMessageDialog 对象
-     * @id: response id of button
-     *
-     * 按钮点击时时发送该信号
-     */
     signals[RESPONSE] =
         g_signal_new ("response",
                       G_TYPE_FROM_CLASS (klass),

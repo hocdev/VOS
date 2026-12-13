@@ -37,7 +37,6 @@ AppletWindowList *app_window_list_get_default (void);
 
 gfloat applet_window_list_get_panel_height (void);
 
-// applet入口函数；
 CdosApplet *applets_window_list_main (MetaData *metadata, StSide orientation, gfloat panel_height, gchar *instance_id);
 
 GSettings *applet_window_list_get_settings (void);

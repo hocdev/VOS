@@ -3,16 +3,6 @@
 
 #include "st.h"
 
-/* 
- * CdosLightBox:
- * @container: parent ClutterActor
- *
- * lightbox 创建一个 黑色半透明的“阴影”actor 遮盖住 @container 的内容，
- * 可以通过改变 actors 在 @container 中的顺序使特定 actor 高亮。在活动状
- * 态时，lightbox 会跟踪 @container 中添加或删除的 actors,保證在 lightbox
- * 被移除时，actors 仍然保持正确顺序。
- *
- */
 GType cdos_lightbox_get_type (void);
 
 #define CDOS_TYPE_LIGHTBOX (cdos_lightbox_get_type())

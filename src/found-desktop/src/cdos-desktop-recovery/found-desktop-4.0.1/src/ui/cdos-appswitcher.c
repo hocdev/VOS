@@ -84,15 +84,6 @@ primary_modifier (guint mask)
     return primary;
 }
 
-/**
- * g_list_filter:
- * @list: GList
- * @filter_func: 过滤函数
- *
- * 对 %list 中的每个元素a调用 filter_func(a),对 %list 中的元素进行筛选。
- *
- * Returns: GList.
- */
 GList *
 g_list_filter (const GList *list, FilterFunc filter_func)
 {
@@ -110,17 +101,6 @@ g_list_filter (const GList *list, FilterFunc filter_func)
     return ret;
 }
 
-
-/**
- * g_list_filter_p:
- * @list: GList
- * @filter_func: 过滤函数
- * @data: user data
- *
- * 对 %list 中的每个元素a调用 filter_func(a, data),对 %list 中的元素进行筛选。
- *
- * Returns: GList.
- */
 GList *
 g_list_filter_p (const GList *list, FilterFunc_p filter_func, const void *data)
 {
@@ -138,14 +118,6 @@ g_list_filter_p (const GList *list, FilterFunc_p filter_func, const void *data)
     return ret;
 }
 
-/**
- * cdos_get_windows_for_binding:
- * @binding: MetaKeyBinding
- *
- * 根据 %binding 的值返回一个 元素类型为 MetaWindow 的GList。
- *
- * Returns: GList(元素类型为 MetaWindow)
- */
 GList *
 cdos_get_windows_for_binding (MetaKeyBinding *binding)
 {
@@ -211,7 +183,6 @@ appswitcher_init (AppSwitcher *switcher, MetaKeyBinding *binding)
     switcher->window_manager = cdos_global_get_window_manager (global);
 
     switcher->dcid = g_signal_connect (switcher->window_manager, "destroy", G_CALLBACK (window_destroyed), switcher);
-    /* 在 key_press_event() 中已经激活 window, 不需要连接 map 信号 */
     // switcher->mcid = g_signal_connect (switcher->window_manager, "map",
     //        G_CALLBACK (appswitcher_activate_selected), switcher);
 
@@ -220,7 +191,6 @@ appswitcher_init (AppSwitcher *switcher, MetaKeyBinding *binding)
     update_active_monitor (switcher);
 }
 
-/* 虚函数 */
 static gboolean appswitcher_show (AppSwitcher *switcher);
 // static void appswitcher_hide (AppSwitcher *switcher);
 
@@ -276,7 +246,6 @@ appswitcher_setup_modal (AppSwitcher *switcher)
     {
         // Initially disable hover so we ignore the enter-event if
         // the switcher appears underneath the current pointer location
-        // disable_hover (switcher); // 不懂
         g_signal_connect (switcher->actor, "key-press-event", G_CALLBACK (key_press_event), switcher);
         g_signal_connect (switcher->actor, "key-release-event", G_CALLBACK (key_release_event), switcher);
         g_signal_connect (switcher->actor, "scroll-event", G_CALLBACK (scroll_event), switcher);
@@ -569,7 +538,6 @@ key_release_event (ClutterActor *actor, ClutterEvent *event, AppSwitcher *switch
             // switcher->current_index =
             //        w->next ? w->next : switcher->windows;
         }
-        /* 防止 map 最小化窗口时崩溃 ?*/
         /*
         MetaWindow *w = META_WINDOW (switcher->current_index->data);
         gboolean m = 0;
@@ -717,7 +685,6 @@ appswitcher_destroy (ClutterActor *actor, ClutterEvent *event, AppSwitcher *swit
 {
     pop_modal (switcher);
     switcher_running = FALSE;
-    /* FIXME initial_delay_timeout_id 不懂 */
     // if (switcher->initial_delay_timeout_id != 0)
 
     appswitcher_on_destroy (switcher);

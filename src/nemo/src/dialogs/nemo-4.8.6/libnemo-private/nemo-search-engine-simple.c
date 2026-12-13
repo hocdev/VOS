@@ -56,7 +56,6 @@ typedef struct {
 	GPtrArray *size_range;
 } SearchThreadData;
 
-
 struct NemoSearchEngineSimpleDetails {
 	NemoQuery *query;
 
@@ -250,7 +249,6 @@ typedef struct {
 	SearchThreadData *thread_data;
 } SearchHits;
 
-
 static gboolean
 search_thread_add_hits_idle (gpointer user_data)
 {
@@ -380,11 +378,6 @@ visit_directory (GFile *dir, SearchThreadData *data)
 		}
 		g_free (lower_name);
 
-		/* 类型 */
-		/*
-		 *支持搜索文字为空串时，改变搜索过滤条件也能进行搜索
-		 *上一个搜索条件满足，才会进入下一个搜索条件
-		 */
 		if (hit && data->mime_types) {
 			mime_type = g_file_info_get_content_type (info);
 			hit = FALSE;
@@ -397,7 +390,6 @@ visit_directory (GFile *dir, SearchThreadData *data)
 			}
 		}
 
-		/* 修改日期 */
 		mtime = g_file_info_get_attribute_uint64 (info, G_FILE_ATTRIBUTE_TIME_MODIFIED);
 
 		if (hit && data->date_range != NULL) {
@@ -409,8 +401,6 @@ visit_directory (GFile *dir, SearchThreadData *data)
                                              end_date);
 		}
 
-		/* 文件大小 */
-		//目前只支持文件大小搜索，不支持文件夹
         if (hit && data->size_range != NULL)
         {
 			goffset current_file_size;
@@ -457,7 +447,6 @@ visit_directory (GFile *dir, SearchThreadData *data)
 
 	g_object_unref (enumerator);
 }
-
 
 static gpointer
 search_thread_func (gpointer user_data)

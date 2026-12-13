@@ -155,7 +155,6 @@ cdos_key_constructor (CdosKey *self, CaribouKeyModel *key)
     cdos_key_make_key (self);
 
     const gchar *key_name = caribou_key_model_get_name (self->key);
-    //当切换到大写时，输入完毕，则不再切换到小写；
     guint keyval = caribou_key_model_get_keyval (self->key);
     self->keyval = keyval;
     if ((keyval >= 21 && keyval <= 127) || g_strcmp0 (key_name, "Return") == 0)
@@ -207,12 +206,6 @@ cdos_key_class_init (CdosKeyClass *klass)
 
     gobject_class->dispose = cdos_key_dispose;
     gobject_class->finalize = cdos_key_finalize;
-    /**
-	 * CdosKey::show-subkeys:
-	 * @key:当前按键的实例对象
-	 *
-	 * 显示子键时触发该信号
-	 */
     cdos_key_signals[SHOW_SUBKEYS] =
                     g_signal_new ("show-subkeys",
                     CDOS_TYPE_KEY,
@@ -221,12 +214,6 @@ cdos_key_class_init (CdosKeyClass *klass)
                     NULL, NULL,
                     g_cclosure_marshal_VOID__VOID,
                     G_TYPE_NONE, 0);
-    /**
-	 * CdosKey::hide-subkeys:
-	 * @key:当前按键的实例对象
-	 *
-	 * 隐藏子键时触发该信号
-	 */
     cdos_key_signals[HIDE_SUBKEYS] =
                     g_signal_new ("hide-subkeys",
                     CDOS_TYPE_KEY,
@@ -358,14 +345,6 @@ cdos_key_get_subkeys_box (CdosKey *self)
     return self->box_pointer;
 }
 
-/**
- * cdos_key_new:
- * @key: CaribouKeyMdoule * key
- *
- * 新建一个 #CdosKey 类的实例。
- *
- * Returns: 返回一个 #CdosKey 的实例。
- */
 CdosKey*
 cdos_key_new (CaribouKeyModel *key)
 {
@@ -375,14 +354,6 @@ cdos_key_new (CaribouKeyModel *key)
     return self;
 }
 
-/**
- * cdos_key_get_actor_extended_keyboard:
- * @actor: #CdosKey 对象
- *
- * get actor extended keys.
- *
- * Returns: a #StWidget instance
- */
 StWidget *
 cdos_key_get_actor_extended_keyboard (CdosKey *self)
 {
@@ -390,14 +361,6 @@ cdos_key_get_actor_extended_keyboard (CdosKey *self)
     return self->extended_keyboard;
 }
 
-/**
- * cdos_key_get_key_width:
- * @actor: #CdosKey 对象
- *
- * Get key width of self->key.
- *
- * Returns: key width
- */
 gfloat
 cdos_key_get_key_width (CdosKey *self)
 {

@@ -8,13 +8,6 @@
  * by email <support_os@cpu-os.ac.cn>
  *
  **/
-/**
- * SECTION: cdos-summary-item
- * @short_description: 构建通知条目
- * @include: cdos-summary-item.h
- *
- * CdosSummaryItemClass 类用构建条目和处理某些事件.
- */
 #include "cdos-summary-item.h"
 #include "cdos-notification.h"
 #include "cdos-source.h"
@@ -26,7 +19,6 @@
 
 #include "cdos-global.h"
 #include "cdos-generic-container.h"
-
 
 G_DEFINE_TYPE (CdosSummaryItem, cdos_summary_item, G_TYPE_OBJECT);
 
@@ -46,9 +38,7 @@ enum
     LAST_SIGNAL
 };
 
-
 static guint cdos_summary_item_signals[LAST_SIGNAL] = {0};
-
 
 static void
 contentUpdated (CdosNotification *notification, gpointer user_data)
@@ -58,7 +48,6 @@ contentUpdated (CdosNotification *notification, gpointer user_data)
     g_signal_emit_by_name (self, "content-updated");
 }
 
-
 static void
 notificationDoneDisplaying (GObject *gobject, gpointer user_data)
 {
@@ -66,7 +55,6 @@ notificationDoneDisplaying (GObject *gobject, gpointer user_data)
 
     g_signal_emit_by_name (self, "done-displaying-content");
 }
-
 
 static void
 notificationDestroyed (CdosNotification *notification, gpointer user_data)
@@ -107,7 +95,6 @@ notificationDestroyed (CdosNotification *notification, gpointer user_data)
     }
 }
 
-
 static void
 appendNotificationToStack (CdosSummaryItem *self, CdosNotification *notification)
 {
@@ -139,7 +126,6 @@ appendNotificationToStack (CdosSummaryItem *self, CdosNotification *notification
     cdos_notification_expand (notification, FALSE);
 }
 
-
 static void
 notificationAddedToSource (GObject *gobject, gpointer user_data)
 {
@@ -153,7 +139,6 @@ notificationAddedToSource (GObject *gobject, gpointer user_data)
     }
 }
 
-
 static void
 onTitleChanged (GObject *gobject, gpointer user_data)
 {
@@ -164,7 +149,6 @@ onTitleChanged (GObject *gobject, gpointer user_data)
     st_label_set_text (self->sourceTitle, source->name);
 }
 
-
 static void
 onChanged (GObject *gobject, gpointer user_data)
 {
@@ -173,7 +157,6 @@ onChanged (GObject *gobject, gpointer user_data)
     StAdjustment *adjustment = ST_ADJUSTMENT (gobject);
 
     gdouble currentValue, value, lower, upper, page_size;
-
 
     st_adjustment_get_values (adjustment, &value, &lower, &upper, NULL, NULL, &page_size);
 
@@ -184,7 +167,6 @@ onChanged (GObject *gobject, gpointer user_data)
 
     self->oldMaxScrollAdjustment = upper;
 }
-
 
 static void
 onActivateOpen (GObject *gobject, gpointer user_data)
@@ -197,7 +179,6 @@ onActivateOpen (GObject *gobject, gpointer user_data)
 
     g_signal_emit_by_name (self, "done-displaying-content");
 }
-
 
 static void
 onActivateDestroy (GObject *gobject, gpointer user_data)
@@ -222,13 +203,6 @@ cdos_summary_item_class_init (CdosSummaryItemClass *klass)
 {
     GObjectClass *gobject_class = G_OBJECT_CLASS (klass);
 
-    /**
-     * CdosSummaryItem::content-update:
-     * @object: 绑定信号的对象
-     * @user_data: 真对回调函数所传入的参数
-     *
-     * 该信号对#CdosSummaryItem 的内容更新进行监听
-     */
     cdos_summary_item_signals[CONTENT_UPDATE] = g_signal_new ("content-updated",
                                                               G_TYPE_FROM_CLASS (klass),
                                                               G_SIGNAL_RUN_LAST,
@@ -239,13 +213,6 @@ cdos_summary_item_class_init (CdosSummaryItemClass *klass)
                                                               G_TYPE_NONE,
                                                               0);
 
-    /**
-     * CdosSummaryItem::done-displaying-content:
-     * @object: 绑定信号的对象
-     * @user_data: 真对回调函数所传入的参数
-     *
-     * 该信号对#CdosSummaryItem 的展示内容进行监听
-     */
     cdos_summary_item_signals[DONE_DISPLAY_CONTENT] = g_signal_new ("done-displaying-content",
                                                                     G_TYPE_FROM_CLASS (klass),
                                                                     G_SIGNAL_RUN_LAST,
@@ -255,7 +222,6 @@ cdos_summary_item_class_init (CdosSummaryItemClass *klass)
                                                                     g_cclosure_marshal_VOID__VOID,
                                                                     G_TYPE_NONE,
                                                                     0);
-
 
     gobject_class->finalize = cdos_summary_item_finalize;
 }
@@ -277,13 +243,11 @@ cdos_summary_item_init (CdosSummaryItem *self)
     st_button_set_button_mask (self->actor, ST_BUTTON_ONE | ST_BUTTON_TWO | ST_BUTTON_THREE);
     st_widget_set_track_hover (ST_WIDGET (self->actor), TRUE);
 
-
     self->sourceBox = ST_BOX_LAYOUT (st_box_layout_new ());
 
     st_widget_set_style_class_name (ST_WIDGET (self->sourceBox), "summary-source");
 
     self->sourceIcon = NULL; // ST_BIN ( cdos_source_get_summary_icon ( self->source ) );
-
 
     self->sourceTitleBin = ST_BIN (st_bin_new ());
     g_object_set (self->sourceTitleBin, "y-fill", TRUE, "y-align", ST_ALIGN_MIDDLE, NULL);
@@ -325,7 +289,6 @@ cdos_summary_item_init (CdosSummaryItem *self)
                                         GTK_POLICY_NEVER );
         st_widget_set_style_class_name ( ST_WIDGET( self->notificationStackView ), "vfade" );
 
-
         self->notificationStack = ST_BOX_LAYOUT ( st_box_layout_new () );
         clutter_actor_set_name ( CLUTTER_ACTOR( self->notificationStack ), "summary-notification-stack" );
         st_box_layout_set_vertical ( self->notificationStack, TRUE );
@@ -366,18 +329,6 @@ cdos_summary_item_init (CdosSummaryItem *self)
     */
 }
 
-
-
-/*公有函数定义*/
-
-/**
- * cdos_summary_item_scroll_to:
- * @self: A #CdosSummaryItem
- * @side: 滑动的方向
- *
- * 滚动条滑动展示信息
- *
- */
 void
 cdos_summary_item_scroll_to (CdosSummaryItem *self, guint side)
 {
@@ -386,7 +337,6 @@ cdos_summary_item_scroll_to (CdosSummaryItem *self, guint side)
     StAdjustment *adjustment = st_scroll_bar_get_adjustment (vscroll);
 
     gdouble value, lower, upper, page_size;
-
 
     st_adjustment_get_values (adjustment, &value, &lower, &upper, NULL, NULL, &page_size);
 
@@ -397,14 +347,6 @@ cdos_summary_item_scroll_to (CdosSummaryItem *self, guint side)
         st_adjustment_set_value (adjustment, upper);
 }
 
-/**
- * cdos_summary_item_new:
- * @source: A #CdosSource
- *
- * 新建一个 #CdosSource 类的实例。
- *
- * Returns: 返回一个 #CdosSource 的实例。
- */
 CdosSummaryItem *
 cdos_summary_item_new (CdosSource *source)
 {

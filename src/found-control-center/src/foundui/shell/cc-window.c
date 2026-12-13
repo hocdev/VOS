@@ -805,7 +805,6 @@ cc_window_constructed (GObject *object)
 
   /* After everything is loaded, select the last used panel, if any,
    * or the first visible panel */
-  /* 关闭上次使用功能 */
   // id = g_settings_get_string (self->settings, "last-panel");
   if (id != NULL && cc_shell_model_has_panel (self->store, id))
     cc_panel_list_set_active_panel (self->panel_list, id);

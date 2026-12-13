@@ -126,7 +126,6 @@ static const char * const default_view_values[] = {
 	"medium-icon",
 	"small-icon",
 	"list-view",
-	//默认视图中去掉紧凑视图
 	// "compact-view",
 	NULL
 };
@@ -622,7 +621,6 @@ bind_builder_enum (GtkBuilder *builder,
 				      enum_values, NULL);
 }
 
-
 typedef struct {
 	const guint64 *values;
 	int n_values;
@@ -858,7 +856,6 @@ nemo_file_management_properties_dialog_setup (GtkBuilder  *builder,
 							       3);
 	create_date_format_menu (builder);
 
-
 	/* nemo patch */
 	bind_builder_bool (builder, nemo_preferences,
 			   NEMO_FILE_MANAGEMENT_PROPERTIES_SHOW_PREVIOUS_ICON_TOOLBAR_WIDGET,
@@ -989,7 +986,6 @@ nemo_file_management_properties_dialog_setup (GtkBuilder  *builder,
 			   NEMO_FILE_MANAGEMENT_PROPERTIES_OPEN_ITEMS_WIDGET,
 			   NEMO_PREFERENCES_CLICK_POLICY,
 			   (const char **) click_behavior_values);
-
 
 	bind_builder_radio (builder, nemo_preferences,
 			    (const char **) click_behavior_components,

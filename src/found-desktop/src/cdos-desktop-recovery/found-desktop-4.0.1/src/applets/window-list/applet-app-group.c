@@ -16,7 +16,6 @@
 #include "applet-window-button.h"
 #include "applet-tree.h"
 
-
 struct _AppletAppGroupPrivate
 {
     gboolean is_favorite_app;
@@ -379,7 +378,6 @@ applet_app_group_setup (AppletAppGroup *self)
     priv->menu_manager = cdos_popup_menu_manager_new ((ClutterActor *)self);
     cdos_popup_menu_manager_add_menu (priv->menu_manager, CDOS_POPUP_MENU_BASE (priv->right_click_menu), -1);
 
-    // new:当右键菜单激活后，不触发窗口预览。
     applet_app_thumbnail_hover_menu_set_context_menu (priv->hover_menu, priv->right_click_menu);
     applet_app_group_update_buttons (self);
 

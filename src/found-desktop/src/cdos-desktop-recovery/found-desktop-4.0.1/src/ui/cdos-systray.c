@@ -1,17 +1,7 @@
-/**
- * SECTION: cdos-systray
- * @short_description: 管理 Systray
- * @include: cdos-systray.h
- *
- * CdosSystrayManagerClass 类用来处理Systray相关的方法
- */
 #include "cdos-systray.h"
 #include <string.h>
 
-/*注册函数*/
 G_DEFINE_TYPE (CdosSystrayManager, cdos_systray_manager, G_TYPE_OBJECT);
-
-/*声明*/
 
 typedef struct _RoleNode RoleNode;
 
@@ -34,7 +24,6 @@ cdos_systray_manager_finalize (GObject *gobject)
 {
     CdosSystrayManager *self = CDOS_SYSTRAY_MANAGER (gobject);
 
-    /*释放父类的GList*/
     GList *roles = self->roles;
     if (roles)
     {
@@ -51,7 +40,6 @@ cdos_systray_manager_finalize (GObject *gobject)
         g_list_free (self->roles);
     }
 
-    /* 调用父类的 finalize() 方法 */
     G_OBJECT_CLASS (cdos_systray_manager_parent_class)->finalize (gobject);
 };
 
@@ -59,11 +47,9 @@ cdos_systray_manager_finalize (GObject *gobject)
 static void
 cdos_systray_manager_class_init (CdosSystrayManagerClass *klass)
 {
-    /*继承*/
     GObjectClass *gobject_class = G_OBJECT_CLASS (klass);
     gobject_class->finalize = cdos_systray_manager_finalize;
 
-    /*创建信号*/
     cdos_systray_manager_signals[SYSTRAY_CHANGED] =
         g_signal_new ("changed",
                       G_TYPE_FROM_CLASS (klass),
@@ -83,15 +69,6 @@ cdos_systray_manager_init (CdosSystrayManager *self)
     self->roles = NULL;
 };
 
-/**
- * cdos_systray_manager_register_role:
- * @self: A #CdosSystrayManager
- * @role: 成员
- * @id: 序号
- *
- * 为 #CdosSystrayManager 注册成员
- *
- */
 void
 cdos_systray_manager_register_role (CdosSystrayManager *self, const gchar *role, const gchar *id)
 {
@@ -106,15 +83,6 @@ cdos_systray_manager_register_role (CdosSystrayManager *self, const gchar *role,
     g_signal_emit_by_name (self, "changed");
 }
 
-/**
- * cdos_systray_manager_unregister_role:
- * @self: A #CdosSystrayManager
- * @role: 成员
- * @id: 序号
- *
- * 为 #CdosSystrayManager 注销成员
- *
- */
 void
 cdos_systray_manager_unregister_role (CdosSystrayManager *self, const gchar *role, const gchar *id)
 {
@@ -143,14 +111,6 @@ cdos_systray_manager_unregister_role (CdosSystrayManager *self, const gchar *rol
         g_signal_emit_by_name (self, "changed");
 };
 
-/**
- * cdos_systray_manager_unregister_id:
- * @self: A #CdosSystrayManager
- * @id: 序号
- *
- * 通过(const #gchar *) id 注销 #CdosSystrayManager 的成员
- *
- */
 void
 cdos_systray_manager_unregister_id (CdosSystrayManager *self, const gchar *id)
 {
@@ -179,15 +139,6 @@ cdos_systray_manager_unregister_id (CdosSystrayManager *self, const gchar *id)
         g_signal_emit_by_name (self, "changed");
 }
 
-/**
- * cdos_systray_manager_get_roles:
- * @self: #CdosSystrayManager
- * @id: 序号,id参数没有用到.
- *
- * 遍历所有成员并放入一个新的链表之中.
- *
- * Returns (GList *): 由所有成员构建的新链表.
- */
 GList *
 cdos_systray_manager_get_roles (CdosSystrayManager *self, const gchar *id)
 {
@@ -201,13 +152,6 @@ cdos_systray_manager_get_roles (CdosSystrayManager *self, const gchar *id)
     return ret;
 }
 
-/**
- * cdos_systray_manager_new:
- *
- * 新建一个 #CdosSystrayManager 类的实例。
- *
- * Returns (CdosSystrayManager): 返回一个 #CdosSystrayManager 的实例。
- */
 CdosSystrayManager *
 cdos_systray_manager_new (void)
 {

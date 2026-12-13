@@ -35,7 +35,6 @@
 #define APPLET_APPLICATION_BUTTON_GET_PRIVATE(obj)      \
 (applet_application_button_get_instance_private ((obj)))
 
-
 struct _AppletApplicationButtonPrivate
 {
     gboolean                is_draggable;
@@ -84,7 +83,6 @@ static void context_menu_item_on_uninstall_activate (CdosPopupBaseMenuItem *item
                                                 gboolean               keepMenu,
                                                 AppletApplicationButton *self);
 
-//获取右键菜单项的icon和label文本
 static void context_menu_update_favorite_item (AppletApplicationButton *self, CdosPopupImageMenuItem *item);
 static void context_menu_update_desktop_item (AppletApplicationButton *self, CdosPopupImageMenuItem *item);
 static void context_menu_update_panel_item (AppletApplicationButton *self, CdosPopupImageMenuItem *item);
@@ -138,7 +136,6 @@ action_on_drag_end (ClutterDragAction  *action,
 
 static void
 button_on_focus_out (ClutterActor *actor, gpointer user_data);
-
 
 static void
 button_on_applet_menu_open_state_changed (CdosPopupMenuBase *popup_menu_base,
@@ -199,7 +196,6 @@ applet_application_button_init (AppletApplicationButton *self)
                      "drag-end",
                      G_CALLBACK (action_on_drag_end),
                      self);
-    //使用cdos_drop_action_new，会导致组容器无法接收drop相关信号；
     //priv->drop_action = (ClutterDropAction *) cdos_drop_action_new ((ClutterActor *)self);
     priv->drop_action = (ClutterDropAction *) clutter_drop_action_new ();
     clutter_actor_add_action ((ClutterActor *)self, CLUTTER_ACTION(priv->drop_action));
@@ -273,7 +269,6 @@ applet_application_button_dispose (GObject *object)
         g_signal_handler_disconnect (settings, priv->settings_launchers_changed_id);
         priv->settings_launchers_changed_id = 0;
     }
-
 
     G_OBJECT_CLASS (applet_application_button_parent_class)->dispose (object);
 }
@@ -733,7 +728,6 @@ context_menu_item_update_icon_and_label (CdosPopupImageMenuItem *item,
                                         const gchar *icon_name,
                                         const gchar *label_text)
 {
-    //暂时不显示图标
     //if (icon_name)
     //    cdos_popup_image_menu_item_set_icon_by_gicon (item, icon_name);
     cdos_popup_image_menu_item_set_label (item, label_text);
@@ -962,9 +956,7 @@ action_on_drag_end (ClutterDragAction  *action,
     }
 
     if (event_y < screen_height - 50 && event_x > menu_box_w){
-        // 拷贝到桌面
         copy_app_to_desktop (self);
-        // 关闭菜单？
         // priv->popup_menu_manager
         // cdos_popup_menu_manager_close_menu
     }

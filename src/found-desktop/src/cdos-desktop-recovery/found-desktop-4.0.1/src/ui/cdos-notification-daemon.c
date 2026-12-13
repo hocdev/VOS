@@ -8,13 +8,6 @@
  * by email <support_os@cpu-os.ac.cn>
  *
  **/
-/**
- * SECTION: cdos-notification-daemon
- * @short_description: 通知守护进程
- * @include: cdos-notification-daemon.h
- *
- * CdosNotificationDaemonClass 类用来处理消息转发
- */
 #include <stdio.h>
 #include <string.h>
 #include <glib.h>
@@ -34,7 +27,6 @@ G_DEFINE_TYPE (CdosNotificationDaemon, cdos_notification_daemon, G_TYPE_OBJECT)
 /*G_CALLBACK user_data*/
 /*use in notification.connect-destroy*/
 typedef struct _notificationParams notificationParams;
-/*use in Notify, 二级回调*/
 typedef struct _sourceParams sourceParams;
 typedef struct _callMethodParams callMethodParams;
 typedef struct _ndataStruct ndataStruct;
@@ -92,7 +84,7 @@ struct _callMethodParams
     guint id;
     gchar *sender;
     CdosNotificationDaemon *self;
-    GObject *ex;//没用到
+    GObject *ex;
 };
 
 struct _ActionInvokedData
@@ -102,7 +94,6 @@ struct _ActionInvokedData
     gchar *action;
 };
 
-/*ndata结构*/
 struct _ndataStruct
 {
     gchar **actions;
@@ -163,13 +154,9 @@ static void generate_new_proxy (CdosNotificationDaemon *self)
     self->bus_proxy = NULL;
     /*GDBusInterfaceInfo *interfaceInfo = org_freedesktop_dbus_interface_info();*/
 
-    /*新建代理*/
     const gchar *bus_name = "org.freedesktop.DBus";
     const gchar *bus_path = "/org/freedesktop/DBus";
     const gchar *interface_name = "org.freedesktop.DBus";
-
-    /*原型:g_dbus_proxy_new_sync(connection, G_DBUS_PROXY_FLAGS_NONE, interfaceInfo, bus_name,bus_path, cancellable, &error);*/
-    /*该函数是生成函数, ,类型转换:OrgFreedesktopDBus->GDBusProxy*/
 
     self->bus_proxy = g_dbus_proxy_new_for_bus_sync (G_BUS_TYPE_SESSION,
                                                      G_DBUS_PROXY_FLAGS_DO_NOT_LOAD_PROPERTIES,
@@ -197,7 +184,6 @@ static void generate_new_proxy (CdosNotificationDaemon *self)
  hints_resident,
  hints_action-icons
 */
-
 
 /**
  * image-data: (iiibiiay)
@@ -259,7 +245,6 @@ cdos_image_from_data (GVariant *image_data)
     return image;
 }
 
-/*解析hints:所有版本的image path, 解析hints:image-path, Latest Version*/
 static const
 gchar *get_hints_image_path (GHashTable *hints)
 {
@@ -546,14 +531,6 @@ cdos_notification_daemon_icon_for_notification_data (const gchar *icon, GHashTab
 
     ClutterActor *actor;
 
-    /**
-     * 优先级：
-     * 1. image-data
-     * 2. image-path
-     * 3. app_icon
-     * 4. icon_data
-     * 如果同时指定了几个上面的属性，只显示一个
-     */
     GVariant *image_data = NULL;
     image_data = g_hash_table_lookup (hints, "image-data");
     if (!image_data)
@@ -627,7 +604,6 @@ cdos_notification_daemon_icon_for_notification_data (const gchar *icon, GHashTab
     }
     else
     {
-        /* 处理 icon_data */
         GVariant *icon_data = NULL;
         icon_data = g_hash_table_lookup (hints, "icon_data");
         if (icon_data)
@@ -678,7 +654,6 @@ cdos_notification_daemon_lookup_source (CdosNotificationDaemon *self,
                                         pid_t pid)
 {
     // g_debug ("title is: %s, pid: %d\n", title, pid);
-    // 将所有的 notify-send 的通知统一作为同一个 source 来处理
     if (!pid )
         return NULL;
 
@@ -754,7 +729,6 @@ cdos_notification_daemon_get_source (CdosNotificationDaemon *self,
     source = cdos_notification_daemon_lookup_source (self, title, pid);
     if (source)
     {
-        /*调用CdosNotificationDaemonSource的父类CdosSource中的方法*/
         cdos_source_set_name (CDOS_SOURCE (source), title);
         cdos_source_set_app_name (CDOS_SOURCE (source), title);
 
@@ -762,7 +736,6 @@ cdos_notification_daemon_get_source (CdosNotificationDaemon *self,
     }
 
     source = cdos_notification_daemon_source_new (title, pid, sender);
-    /*调用CdosNotificationDaemonSource的父类CdosSource中的方法*/
     cdos_source_set_transient (CDOS_SOURCE(source), is_transient);
 
     self->sources = g_list_append (self->sources, source);
@@ -774,24 +747,6 @@ cdos_notification_daemon_get_source (CdosNotificationDaemon *self,
     return CDOS_SOURCE (source);
 }
 
-/**
- * cdos_notification_daemon_notify:
- * @self: A #CdosNotificationDaemon
- * @app_name: 应用名
- * @replace_id: 待替换元素的位置
- * @icon: 图标
- * @summary: 消息内容
- * @body: 消息主体
- * @actions: notification自定义的按钮动作
- * @hints: notification DBus相关数据
- * @timeout: 过期时间
- * @out_id: 返回结果
- * @sender: 发送者(C语言中不好获取,所以在此当参数传过来使用).
- *
- * notification的守护进程,负责转发通知.
- *
- * Returns: %TRUE 表示工作正常.
- */
 static gboolean
 cdos_notification_daemon_notify (CdosNotificationDaemon *self,
                                  gchar                  *app_name,
@@ -809,7 +764,6 @@ cdos_notification_daemon_notify (CdosNotificationDaemon *self,
 
     ndataStruct *ndata = NULL;
     ndata = g_hash_table_lookup (self->notifications, GUINT_TO_POINTER(replace_id));
-
 
     if (replace_id != 0 && ndata)
     {
@@ -950,15 +904,6 @@ cdos_notification_daemon_notify_for_source (CdosNotificationDaemon *self,
     cdos_notification_daemon_source_process_notification (source, notification);
 }
 
-/**
- * cdos_notification_daemon_close_notification:
- * @self: A #CdosNotificationDaemon
- * @reason: 关闭原因
- *
- * 关闭通知，并说明原因。
- *
- * Returns: 正常调用，返回 %TURE
- */
 static gboolean
 cdos_notification_daemon_close_notification (CdosNotificationDaemon *self, guint id)
 {
@@ -970,7 +915,6 @@ cdos_notification_daemon_close_notification (CdosNotificationDaemon *self, guint
             cdos_notification_destroy (ndata->notification, CDOS_NOTIFICATION_SOURCE_CLOSED);
         }
         g_strfreev (ndata->actions);
-        /* TODO 释放 hints 中的 string 内存 */
         g_hash_table_unref(ndata->hints);
         g_hash_table_remove (self->notifications, GUINT_TO_POINTER(id));
         g_free (ndata);
@@ -978,13 +922,6 @@ cdos_notification_daemon_close_notification (CdosNotificationDaemon *self, guint
     return TRUE;
 }
 
-/**
- * cdos_notification_daemon_get_capabilities:
- * @self: A #CdosNotificationDaemon
- * @vBuilder: 能被dbus读取的数据结构
- *
- * 被dbus使用到，获取某些属性。
- */
 static void
 cdos_notification_daemon_get_capabilities (CdosNotificationDaemon* self, GVariantBuilder* vBuilder)
 {
@@ -999,16 +936,6 @@ cdos_notification_daemon_get_capabilities (CdosNotificationDaemon* self, GVarian
     g_variant_builder_add (vBuilder, "s", "sound");
 }
 
-/**
- * cdos_notification_daemon_get_server_information:
- * @self: A #CdosNotificationDaemon
- * @out_name: 桌面名称
- * @out_vendor: GNOME
- * @out_version: 1.0
- * @out_sepc_ver: 0.1
- *
- * 获取系统服务信息
- */
 static void
 cdos_notification_daemon_get_server_information (CdosNotificationDaemon *self,
                                                  const gchar **out_name,
@@ -1146,8 +1073,8 @@ handle_method_call(GDBusConnection *connection G_GNUC_UNUSED,
         gchar *icon = NULL;
         gchar *summary;
         gchar *body;
-        GVariantIter *actions_iter; // 为"as"类型的GVariant
-        GVariantIter *hints; // 为"a{sv}"类型的GVariant
+        GVariantIter *actions_iter;
+        GVariantIter *hints;
         guint timeout;
         guint out_id = 0;
         g_variant_get (parameters, "(&susssasa{sv}i)", &app_name, &replace_id, &icon, &summary, &body, &actions_iter, &hints, &timeout);

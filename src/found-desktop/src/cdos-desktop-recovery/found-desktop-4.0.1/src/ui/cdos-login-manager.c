@@ -96,13 +96,6 @@ cdos_login_manager_class_init (CdosLoginManagerClass *klass)
                                                       G_TYPE_BOOLEAN);
 }
 
-/**
- * cdos_login_manager_new:
- *
- * 新建一个 #CdosLoginManager 类的实例。
- *
- * Returns: 返回一个 #CdosLoginManager 的实例。
- */
 CdosLoginManager *
 cdos_login_manager_new (void)
 {
@@ -181,7 +174,6 @@ cdos_login_manager_suspend (CdosLoginManager *self, gboolean interactive)
 {
     call_method (self, "Suspend", interactive);
 }
-
 
 struct CallMethodData
 {

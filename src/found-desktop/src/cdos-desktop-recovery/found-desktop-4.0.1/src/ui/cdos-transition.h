@@ -3,7 +3,6 @@
 
 #include <clutter/clutter.h>
 
-/* clutter 动画 api 封装 */
 typedef void (*TransCallback) (ClutterTimeline *tml, void *data);
 enum TransPropType
 {

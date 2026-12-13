@@ -1,10 +1,3 @@
-/**
- * SECTION: cdos-theme-manager
- * @short_description: 管理主题
- * @include: cdos-theme-manager.h
- *
- * CdosThemeManagerClass 类用来处理主题相关操作.
- */
 #include <gio/gio.h>
 #include <gtk/gtk.h>
 #include <string.h>
@@ -23,10 +16,8 @@ G_DEFINE_TYPE (CdosThemeManager, cdos_theme_manager, G_TYPE_OBJECT);
 
 static gchar* cdos_theme_manager_create_path (const gchar *originPath, const gchar *theme_name);
 
-/*寻找主题*/
 static gchar* cdos_theme_manager_find_theme (const gchar *theme_name);
 
-/*改变主题*/
 static void cdos_theme_manager_changed_theme (GSettings *settings,
                                               gchar *key,
                                               CdosThemeManager *tm);
@@ -134,7 +125,6 @@ cdos_theme_manager_changed_theme (GSettings *settings,
 
         gchar **search_path = NULL;
         gint i, n_elements;
-        /*后面两个参数是接收第一个参数传入后返回的两个结果*/
         gtk_icon_theme_get_search_path (icon_theme, &search_path, &n_elements);
         gboolean find_icon_dir = FALSE;
         for (i = 0; i < n_elements; i++)

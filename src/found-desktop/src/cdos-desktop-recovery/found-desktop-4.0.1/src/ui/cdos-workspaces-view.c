@@ -8,16 +8,6 @@
 #include "cdos-layout-manager.h"
 #include "cdos-transition.h"
 
-/**
- * SECTION:cdos-workspaces-view
- * @Title: CdosWorkspacesView
- * @Short_description: 工作区视图
- *
- * CdosWorkspacesView 的成员 actor 保存所有 workspace，cdos 桌面环境默认有四个工作区，不提供增加删除功能，
- * 作为 CdosOverview 和 CdosWorkspace 之间的桥梁， CdosWorkspacesView 在初始化时会先获取当前所有的工作
- * 区，保存到链表中，并隐藏非 active 的工作区。
- */
-
 typedef struct _CdosWorkspacesView
 {
     StWidget parent;
@@ -385,13 +375,6 @@ cdos_workspaces_view_class_init (CdosWorkspacesViewClass *klass)
     actor_class->hide = cdos_workspaces_view_hide;
 }
 
-/**
- * cdos_workspaces_view_new:
- *
- * 新建 #CdosWorkspacesView 对象
- *
- * Return value: 工作区视图对象
- */
 CdosWorkspacesView *
 cdos_workspaces_view_new (void)
 {
@@ -402,13 +385,6 @@ cdos_workspaces_view_new (void)
     return self;
 }
 
-/**
- * cdos_workspaces_view_set_avail_size:
- * @workspaces_view: #CdosWorkspacesView 对象
- * @height: 去除 thumbnail_box 之后的高度
- *
- * 设置去除 thumbnail_box 之后的高度
- */
 void cdos_workspaces_view_set_avail_size (CdosWorkspacesView *self,
                                           gint avail_height)
 {

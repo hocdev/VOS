@@ -28,7 +28,6 @@ remove_preview_data (gpointer key, PreviewData *data, gpointer user_data)
         g_free (data);
 }
 
-/* 虚函数 */
 static gboolean appswitcher3d_show (AppSwitcher *self);
 static void appswitcher3d_hide (AppSwitcher *self);
 
@@ -162,7 +161,6 @@ appswitcher3d_hide_previews (AppSwitcher3D *switcher, guint8 end_opacity)
 static void
 appswitcher3d_hide (AppSwitcher *self)
 {
-    /* 不使用 initail_timeout_id, 不需要该函数 */
     AppSwitcher3D *switcher = (AppSwitcher3D *)self;
     appswitcher3d_hide_previews (switcher, 255);
     appswitcher3d_disable_monitor_fix (switcher);
@@ -327,7 +325,6 @@ appswitcher3d_create_list (AppSwitcher *self)
             clutter_actor_add_child (switcher->preview_actor, preview);
         }
     }
-    // adapt_clones (); /* 空函数 */
 }
 
 static void
@@ -363,7 +360,6 @@ appswitcher3d_set_current_window (AppSwitcher *self, MetaWindow *window)
     const MetaRectangle *monitor = self->active_monitor;
     AppSwitcher3D *switcher = (AppSwitcher3D *)self;
 
-    // 删除当前 window title label
     if (switcher->window_title != NULL)
     {
         clutter_actor_remove_child (self->actor, switcher->window_title);
