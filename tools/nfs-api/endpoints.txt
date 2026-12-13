@@ -1,6 +1,8 @@
 COS_SoftWareCenter/backupImg/1710238809060/cdos
+COS_SoftWareCenter/backupImg/1797206400000/cdos
 COS_SoftWareCenter/category/softwareCategory/queryAllList
 COS_SoftWareCenter/db/1710238809060/cdos
+COS_SoftWareCenter/db/1797206400000/cdos
 COS_SoftWareCenter/drive/driveCategory/queryAllList
 COS_SoftWareCenter/drive/driveInfo/queryPageListByCategoryId
 COS_SoftWareCenter/drive/driveInfo/searchDrive

@@ -23,7 +23,7 @@ for route in routes:
 declare(strict_types=1);
 const VOS_ENDPOINT = '/{route}';
 require dirname(__DIR__, {len(route.split('/'))}) . '/COS_SoftWareCenter/api.php';
-""")
+""", newline="\n")
     files.append(name)
 
 # Optional Apache VirtualHost mapping for clients that don't follow redirects.
@@ -38,11 +38,11 @@ for full in ((False,) if '--api-only' in sys.argv else (False, True)):
     dest = out / ('linux.hocdev.com-nfs-full.zip' if full else 'linux.hocdev.com-nfs-api.zip')
     with ZipFile(dest, 'w', compression=ZIP_DEFLATED) as z:
         if full:
-            with ZipFile(out/'linux.hocdev.com-nfs-appstore.zip') as data:
+            with ZipFile(out/'linux.hocdev.com-vos-catalog.zip') as data:
                 for item in data.infolist():
                     if item.filename in routes or item.filename in files:
                         continue
-                    with data.open(item) as src, z.open(item.filename,'w') as dst:
+                    with data.open(item) as src, z.open(item,'w') as dst:
                         shutil.copyfileobj(src,dst)
         for name in files:
             info = ZipInfo(name, (2026,12,14,0,0,0))

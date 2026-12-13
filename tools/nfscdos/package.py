@@ -5,7 +5,8 @@ import json
 from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_STORED
 
-work = Path('/var/local/vos-apt')
+import sys
+work = Path(sys.argv[1] if len(sys.argv) > 1 else '/var/local/vos-apt')
 build = Path(__file__).resolve().parents[2] / 'build'
 repo = work / 'site/nfscdos'
 manifest = json.loads((work / 'manifest.json').read_text())

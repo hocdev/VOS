@@ -6,7 +6,7 @@ header('X-Content-Type-Options: nosniff');
 header('Cache-Control: no-store');
 const BASE='https://linux.hocdev.com';
 const PREFIX='/COS_SoftWareCenter/';
-const REV='1710238809060';
+const REV='1797206400000';
 function reply($value, int $status=200, string $message='success'): never {
     http_response_code($status);
     echo json_encode(['code'=>$status,'success'=>$status===200,'message'=>$message,'result'=>$value],
