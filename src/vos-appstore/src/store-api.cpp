@@ -6,6 +6,7 @@
 #include <QRegularExpression>
 #include <QTimer>
 #include <QWidget>
+#include <QScreen>
 #include <QSqlDatabase>
 #include <QStandardPaths>
 #include <QDir>
@@ -37,9 +38,25 @@ public:
             || widget->inherits("UserInfoForm") || widget->inherits("CommentForm")) {
             widget->setEnabled(false);
             widget->hide();
-        } else if (widget->isWindow() && widget->inherits("FramelessWindow") &&
-                   widget->windowTitle() != "VOS App Store") {
-            widget->setWindowTitle("VOS App Store");
+        } else if (widget->isWindow() && widget->inherits("FramelessWindow")) {
+            if (widget->windowTitle() != "VOS App Store")
+                widget->setWindowTitle("VOS App Store");
+            if (!widget->isVisible() || widget->property("vosSized").toBool()) return;
+            widget->setProperty("vosSized", true);
+            QTimer::singleShot(0, widget, [widget] {
+                auto *body = widget->findChild<QWidget *>("Widget", Qt::FindDirectChildrenOnly);
+                if (!body || !widget->screen()) return;
+                const QRect area = widget->screen()->availableGeometry();
+                const QSize limit = area.adjusted(16, 16, -16, -16).size();
+                const QSize target = widget->size().boundedTo(limit);
+                if (target == widget->size() && !widget->isMaximized() && !widget->isFullScreen()) return;
+                // Relax only the two fixed outer sizes. Keep the inner layout intact.
+                body->setMinimumSize(body->minimumSizeHint().boundedTo(target));
+                widget->setMinimumSize(body->minimumSize());
+                widget->showNormal();
+                widget->resize(target);
+                widget->move(area.center() - widget->rect().center());
+            });
         }
     }
     bool eventFilter(QObject *obj, QEvent *event) override

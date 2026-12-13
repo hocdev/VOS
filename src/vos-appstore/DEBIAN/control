@@ -1,5 +1,5 @@
 Package: vos-appstore
-Version: 1.0.1-m50+1vos5
+Version: 1.0.1-m50+1vos6
 Provides: nfs-appstore
 Conflicts: nfs-appstore
 Replaces: nfs-appstore
