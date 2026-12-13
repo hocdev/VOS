@@ -88,6 +88,7 @@ jobs:
 
       - name: Build .deb packages from src/ & Verify all .deb packages
         run: |
+          mkdir -p build/debs out
           docker run --rm -v "${{ github.workspace }}:/work" \
             -w /work debian:trixie bash -c '
             set -euo pipefail
@@ -130,8 +131,8 @@ jobs:
         if: env.INCLUDE_VOS_BROWSER == '1'
         run: |
           package="${{ steps.browser-release.outputs.asset }}"
-          rm -f build/debs/vos-browser_*_amd64.deb
-          install -D -m 0644 "build/browser-release/$package" "build/debs/$package"
+          sudo rm -f build/debs/vos-browser_*_amd64.deb
+          sudo install -D -m 0644 "build/browser-release/$package" "build/debs/$package"
 
       - name: Build VOS Live ISO
         run: |
