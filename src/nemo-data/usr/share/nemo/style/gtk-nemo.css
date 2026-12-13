@@ -154,6 +154,11 @@ NemoDesktopWindow GtkPaned {
     background-color: @wm_bg_a;
 }
 
+.nemo-window-headerbar button.titlebutton {
+    margin-left: 5px;
+    margin-right: 5px;
+}
+
 .primary-toolbar,
 .primary-toolbar * {
     padding: 0px;

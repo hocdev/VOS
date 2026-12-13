@@ -138,6 +138,8 @@ if [[ "$INCLUDE_VOS_BROWSER" == 0 ]]; then
     sed -i "s/'vos-browser.desktop', //g" "$includes/usr/share/glib-2.0/schemas/99_vos-debian.gschema.override"
     sed -i '/<item>vos-browser\.desktop<\/item>/d' "$includes/usr/share/found-desktop/data/favorites-apps.xml"
     sed -i '/=vos-browser\.desktop$/d' "$includes/etc/xdg/mimeapps.list"
+    rm -f "$includes/etc/xdg/autostart/vos-browser-prewarm.desktop" \
+          "$includes/usr/libexec/vos-browser-prewarm"
 fi
 chmod +x "${WORK_DIR}/config/hooks/live/"*.hook.{chroot,binary}
 gcc -Wall -Wextra -O2 "${ROOT_DIR}/live-build/vos-x11-splash.c" \

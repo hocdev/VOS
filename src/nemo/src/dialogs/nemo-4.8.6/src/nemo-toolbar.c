@@ -334,7 +334,7 @@ nemo_toolbar_constructed (GObject *obj)
         " border: none; border-radius: 3px; box-shadow: none; background: none; }"
         "button:hover, button:active, button:checked {"
         " background-color: alpha(@theme_selected_bg_color, 0.24); }"
-        "entry { min-height: 32px; padding-top: 0; padding-bottom: 0;"
+        "entry { min-height: 28px; padding-top: 0; padding-bottom: 0;"
         " margin-top: 0; margin-bottom: 0; border-width: 1px; }",
         -1, NULL);
 

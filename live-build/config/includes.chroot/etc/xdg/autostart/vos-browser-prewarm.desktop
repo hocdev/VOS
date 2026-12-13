@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=VOS Browser Prewarm
+Exec=/usr/libexec/vos-browser-prewarm
+OnlyShowIn=CDOS;GNOME;MATE;XFCE;
+X-GNOME-Autostart-enabled=true
+NoDisplay=true

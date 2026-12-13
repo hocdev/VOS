@@ -1,0 +1,43 @@
+#!/bin/sh
+# Pre-warm VOS Browser binary and core data files into the Linux page cache
+# at idle I/O and lowest CPU priority after desktop login completes.
+set -eu
+
+sleep 4
+
+browser_dir=""
+if command -v vos-browser >/dev/null 2>&1; then
+    bin_path="$(readlink -f "$(command -v vos-browser)" 2>/dev/null || true)"
+    case "$bin_path" in
+        /usr/bin/*|/bin/*) ;;
+        *) [ -n "$bin_path" ] && browser_dir="$(dirname "$bin_path")" ;;
+    esac
+fi
+
+if [ -z "$browser_dir" ] || [ ! -d "$browser_dir" ]; then
+    for candidate in /usr/lib/vos-browser /opt/vos-browser /usr/lib/chromium; do
+        if [ -d "$candidate" ]; then
+            browser_dir="$candidate"
+            break
+        fi
+    done
+fi
+
+[ -n "$browser_dir" ] && [ -d "$browser_dir" ] || exit 0
+
+prewarm_files=""
+for name in vos-browser chrome chromium icudtl.dat resources.pak chrome_100_percent.pak v8_context_snapshot.bin snapshot_blob.bin; do
+    if [ -f "$browser_dir/$name" ]; then
+        prewarm_files="$prewarm_files $browser_dir/$name"
+    fi
+done
+
+[ -n "$prewarm_files" ] || exit 0
+
+if command -v ionice >/dev/null 2>&1; then
+    # shellcheck disable=SC2086
+    exec ionice -c 3 nice -n 19 cat $prewarm_files >/dev/null 2>&1
+else
+    # shellcheck disable=SC2086
+    exec nice -n 19 cat $prewarm_files >/dev/null 2>&1
+fi

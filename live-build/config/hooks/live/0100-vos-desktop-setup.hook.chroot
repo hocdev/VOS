@@ -128,6 +128,7 @@ rm -f /usr/share/found-desktop/data/feedback \
 
 # Mark desktop installer launcher executable
 chmod 0755 /etc/skel/Desktop/vos-install.desktop /usr/share/applications/vos-install.desktop /usr/libexec/vos-audio-unmute
+[ -f /usr/libexec/vos-browser-prewarm ] && chmod 0755 /usr/libexec/vos-browser-prewarm || true
 
 # Write the VOS identity to /etc so updates to base-files can replace /usr/lib/os-release.
 if [ -L /etc/os-release ]; then
@@ -178,7 +179,14 @@ if dpkg-query -W -f='${Status}\n' vos-browser 2>/dev/null | grep -q "install ok 
   "RestoreOnStartup": 4,
   "RestoreOnStartupURLs": [
     "$START_PAGE"
-  ]
+  ],
+  "BackgroundModeEnabled": false,
+  "MetricsReportingEnabled": false,
+  "PromotionalTabsEnabled": false,
+  "WelcomePageOnOSUpgradeEnabled": false,
+  "DefaultBrowserSettingEnabled": false,
+  "BrowserSignin": 0,
+  "SyncDisabled": true
 }
 EOF
     done
@@ -189,6 +197,17 @@ EOF
         if [ -d "$browser_dir" ] && [ ! -f "$browser_dir/initial_preferences" ]; then
             cat > "$browser_dir/initial_preferences" <<EOF
 {
+  "distribution": {
+    "skip_first_run_ui": true,
+    "import_bookmarks": false,
+    "import_history": false,
+    "import_search_engine": false,
+    "do_not_create_desktop_shortcut": true,
+    "do_not_create_quick_launch_shortcut": true,
+    "make_chrome_default": false,
+    "suppress_first_run_bubble": true,
+    "suppress_first_run_default_browser_prompt": true
+  },
   "homepage": "$START_PAGE",
   "homepage_is_newtabpage": false,
   "first_run_tabs": [

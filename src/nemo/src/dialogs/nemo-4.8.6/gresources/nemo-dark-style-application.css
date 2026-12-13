@@ -157,6 +157,11 @@ NemoDesktopWindow GtkPaned {
     margin: 0px;
 }
 
+.nemo-window-headerbar button.titlebutton {
+    margin-left: 5px;
+    margin-right: 5px;
+}
+
 /* 工具栏 */
 /* 去除工具栏中所有默认padding和margin */
 .primary-toolbar,
