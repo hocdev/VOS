@@ -9,5 +9,6 @@ G_BEGIN_DECLS
 G_DECLARE_FINAL_TYPE (AppletCalendarRest, applet_calendar_rest, APPLET, CALENDAR_REST, GObject)
 
 gint applet_calendar_rest_is_rest_day (AppletCalendarRest *self, GDateTime *date);
+const gchar *applet_calendar_rest_get_holiday_name (AppletCalendarRest *self, GDateTime *date);
 
 G_END_DECLS

@@ -1,0 +1,10 @@
+[Unit]
+Description=app store data sync service
+After=multi-user.target
+ 
+[Service]
+Type=idle
+ExecStart=/usr/bin/cdos-appstore-datesync
+  
+[Install]
+WantedBy=multi-user.target

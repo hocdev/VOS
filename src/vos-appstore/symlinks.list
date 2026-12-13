@@ -1,0 +1,4 @@
+usr/bin/cdos-appstore	../share/cdos-appstore/cdos-appstore.sh
+usr/bin/vos-appstore	cdos-appstore
+usr/bin/cdos-appstore-datesync	../share/cdos-appstore/cdos-appstore-datesync
+usr/bin/cdos-appstore-updater	../share/cdos-appstore/cdos-appstore-updater

@@ -1,0 +1,4 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^getServerConfig/?$ /COS_SoftWareCenter/api.php [END]
+</IfModule>

@@ -110,6 +110,25 @@ build_pkg_archive() (
   rm -rf -- "$stage/src" "$stage/taskbar"
 
   case "$name" in
+    vos-appstore)
+      local app="$stage/usr/share/cdos-appstore"
+      # The Qt client fetches remote iconPath and banner URLs at runtime.
+      install -d -m 0755 "$app/data/images"
+      # The vendor executables query dpkg by package name. Keep ELF offsets intact.
+      python3 - "$app"/cdos-appstore{,-datesync,-updater} <<'PY'
+from pathlib import Path
+import sys
+
+for filename in sys.argv[1:]:
+    path = Path(filename)
+    data = path.read_bytes()
+    for encoding in ("ascii", "utf-16le"):
+        data = data.replace("nfs-appstore".encode(encoding), "vos-appstore".encode(encoding))
+    path.write_bytes(data)
+PY
+      find "$stage" -type f -exec chmod 0644 {} +
+      chmod 0755 "$app"/cdos-appstore{,-datesync,-updater} "$app"/*.sh "$app"/*.py
+      ;;
     found-control-center)
       bash "$src_dir/src/build.sh" "$stage/usr/bin/found-control-center" \
         "$desktop_compat_libdir" "$desktop_compat_libdir"
@@ -358,6 +377,7 @@ readonly -a DESKTOP_PACKAGES=(
   "nemo:nemo_4.8.6-m262+1vos5_amd64.deb"
   "found-icon-theme-dark:found-icon-theme-dark_4.0.6-m10+1vos5_all.deb"
   "vos-installer:vos-installer_1.0.0+1vos6_amd64.deb"
+  "vos-appstore:vos-appstore_1.0.1-m50+1vos3_amd64.deb"
 )
 for entry in "${DESKTOP_PACKAGES[@]}"; do
   build_pkg_from_src "${entry%%:*}" "${entry#*:}"

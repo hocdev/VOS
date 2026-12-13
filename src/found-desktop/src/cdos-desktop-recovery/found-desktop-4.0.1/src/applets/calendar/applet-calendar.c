@@ -47,6 +47,7 @@ struct _AppletCalendarPrivate
     gint day_month[6][7];
     gint day[6][7];
     const gchar *lunar_day[6][7];
+    const gchar *festival_day[6][7];
 
     gint focus_unit;
 
@@ -441,6 +442,20 @@ applet_calendar_new (void)
 }
 
 static void
+compute_lunar_and_festival (int year, int month, int day,
+                            const gchar **out_lunar,
+                            const gchar **out_festival)
+{
+    const gchar *lunar_month = NULL;
+    const gchar *lunar_day = NULL;
+    const gchar *festival = NULL;
+    int is_chuyi = cdos_sun_to_lunar (year, month, day, NULL,
+                                      &lunar_month, &lunar_day, &festival);
+    *out_lunar = is_chuyi ? lunar_month : lunar_day;
+    *out_festival = festival;
+}
+
+static void
 calendar_compute_days (AppletCalendar *calendar)
 {
     // g_print("%s --> enter!\n", __func__);
@@ -479,9 +494,11 @@ calendar_compute_days (AppletCalendar *calendar)
     for (col = 0; col < first_day; ++col)
     {
         priv->day[0][col] = day;
-        priv->lunar_day[0][col] = cdos_sun_to_lunar_festival (month == 1 ? year - 1 : year,
-                                                              month == 1 ? 12 : month - 1,
-                                                              day);
+        compute_lunar_and_festival (month == 1 ? year - 1 : year,
+                                    month == 1 ? 12 : month - 1,
+                                    day,
+                                    &priv->lunar_day[0][col],
+                                    &priv->festival_day[0][col]);
         priv->day_month[0][col] = MONTH_PREV;
         ++day;
     }
@@ -491,7 +508,9 @@ calendar_compute_days (AppletCalendar *calendar)
     for (day = 1; day <= ndays_in_month; ++day)
     {
         priv->day[row][col] = day;
-        priv->lunar_day[row][col] = cdos_sun_to_lunar_festival (year, month, day);
+        compute_lunar_and_festival (year, month, day,
+                                    &priv->lunar_day[row][col],
+                                    &priv->festival_day[row][col]);
         priv->day_month[row][col] = MONTH_CURRENT;
 
         ++col;
@@ -508,9 +527,11 @@ calendar_compute_days (AppletCalendar *calendar)
         for (; col <= 6; ++col)
         {
             priv->day[row][col] = day;
-            priv->lunar_day[row][col] = cdos_sun_to_lunar_festival (month == 12 ? year + 1 : year,
-                                                                    month == 12 ? 1 : month + 1,
-                                                                    day);
+            compute_lunar_and_festival (month == 12 ? year + 1 : year,
+                                        month == 12 ? 1 : month + 1,
+                                        day,
+                                        &priv->lunar_day[row][col],
+                                        &priv->festival_day[row][col]);
             priv->day_month[row][col] = MONTH_NEXT;
             ++day;
         }
@@ -795,6 +816,16 @@ set_date (AppletCalendar *calendar, GDateTime *date, gboolean isForceLoad, GTime
 }
 
 static void
+on_holidays_updated (AppletCalendarRest *rest G_GNUC_UNUSED, gpointer user_data)
+{
+    AppletCalendar *calendar = APPLET_CALENDAR (user_data);
+    if (calendar->priv->view_type == VIEWTYPE_DAY)
+    {
+        update_day_view (calendar, TRUE, 0);
+    }
+}
+
+static void
 update_day_view (AppletCalendar *calendar, gboolean isForceLoad, GTimeSpan changed)
 {
     // g_print("%s --> enter!\n", __func__);
@@ -816,6 +847,8 @@ update_day_view (AppletCalendar *calendar, gboolean isForceLoad, GTimeSpan chang
     {
         rest_days = g_object_new (APPLET_TYPE_CALENDAR_REST, NULL);
         g_object_set_data_full (G_OBJECT (calendar), "calendar-rest-days", rest_days, g_object_unref);
+        g_signal_connect_object (rest_days, "holidays-updated",
+                                 G_CALLBACK (on_holidays_updated), calendar, 0);
     }
 
     priv->view_type = VIEWTYPE_DAY;
@@ -907,14 +940,30 @@ update_day_view (AppletCalendar *calendar, gboolean isForceLoad, GTimeSpan chang
                     gint day = priv->day[row - 1][col - offsetCols];
                     gint month_offset = priv->day_month[row - 1][col - offsetCols] - MONTH_CURRENT;
                     const gchar *lunar = priv->lunar_day[row - 1][col - offsetCols];
+                    const gchar *festival = priv->festival_day[row - 1][col - offsetCols];
                     g_autoptr(GDateTime) month_start = g_date_time_add_months (first_day, month_offset);
                     g_autoptr(GDateTime) date = g_date_time_add_days (month_start, day - 1);
+                    const gchar *online_holiday = applet_calendar_rest_get_holiday_name (rest_days, date);
                     gint rest = applet_calendar_rest_is_rest_day (rest_days, date);
 
                     g_snprintf (buffer, sizeof (buffer), "%d", day);
                     StWidget *daybtn = rest == -1 ?
                         applet_calendar_item_new_with_label_day_and_lunar (buffer, day, lunar) :
                         applet_calendar_item_new_with_label_day_and_lunar_and_rest (buffer, day, lunar, rest);
+                    if (online_holiday != NULL && festival != NULL &&
+                        g_strcmp0 (online_holiday, festival) != 0)
+                    {
+                        g_autofree gchar *combined = g_strdup_printf ("%s • %s", online_holiday, festival);
+                        applet_calendar_item_set_festival (APPLET_CALENDAR_ITEM (daybtn), combined);
+                    }
+                    else if (online_holiday != NULL)
+                    {
+                        applet_calendar_item_set_festival (APPLET_CALENDAR_ITEM (daybtn), online_holiday);
+                    }
+                    else if (festival != NULL)
+                    {
+                        applet_calendar_item_set_festival (APPLET_CALENDAR_ITEM (daybtn), festival);
+                    }
 
                     st_widget_add_style_class_name (ST_WIDGET (daybtn), "calendar-day-base");
                     st_widget_add_style_class_name (ST_WIDGET (daybtn), "calendar-day");

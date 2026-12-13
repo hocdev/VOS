@@ -42,6 +42,7 @@ StWidget *applet_calendar_item_new_with_label_day_of_month (const gchar *text, i
 StWidget *applet_calendar_item_new_with_label_day_and_lunar (const gchar *text, int day_of_month, const gchar *lunar);
 
 StWidget *applet_calendar_item_new_with_label_day_and_lunar_and_rest (const gchar *text, int day_of_month, const gchar *lunar, int rest);
+void applet_calendar_item_set_festival (AppletCalendarItem *item, const gchar *festival);
 
 CalendarItemOption applet_calendar_item_get_option (AppletCalendarItem *item);
 int applet_calendar_item_get_item_data (AppletCalendarItem *item);

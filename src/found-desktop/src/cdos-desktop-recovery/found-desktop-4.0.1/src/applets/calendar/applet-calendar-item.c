@@ -1,5 +1,6 @@
 #include <glib/gi18n.h>
 #include "common.h"
+#include "cdos-tooltip.h"
 #include "applet-calendar-item.h"
 
 struct _AppletCalendarItemPrivate
@@ -10,6 +11,7 @@ struct _AppletCalendarItemPrivate
     StLabel *label;
     StLabel *lunar_label;
     StLabel *rest_label;
+    StWidget *festival_dot;
 };
 
 G_DEFINE_TYPE_WITH_PRIVATE (AppletCalendarItem, applet_calendar_item, ST_TYPE_WIDGET)
@@ -107,11 +109,12 @@ applet_calendar_item_allocate (ClutterActor *actor,
 
     gfloat avail_width = content_box.x2 - content_box.x1;
     gfloat avail_height = content_box.y2 - content_box.y1;
+    gfloat dot_reserve = self->priv->festival_dot ? 4.0f : 0.0f;
     gfloat hh = nat_label_height + nat_lunar_height;
 
     child_box.x1 = (int)(0.5 + (avail_width - nat_label_width) / 2);
     child_box.x2 = child_box.x1 + nat_label_width;
-    child_box.y1 = (int)(0.5 + (avail_height - hh) / 2);
+    child_box.y1 = (int)(0.5 + (avail_height - dot_reserve - hh) / 2);
     child_box.y2 = child_box.y1 + nat_label_height;
     clutter_actor_allocate ((ClutterActor *)self->priv->label, &child_box, flags);
 
@@ -121,8 +124,22 @@ applet_calendar_item_allocate (ClutterActor *actor,
         child_box.x1 = content_box.x1 + (int)(0.5 + (avail_width - lunar_width) / 2);
         child_box.x2 = child_box.x1 + lunar_width;
         child_box.y1 = child_box.y2;
-        child_box.y2 = MIN (content_box.y2, child_box.y1 + nat_lunar_height);
+        child_box.y2 = MIN (content_box.y2 - dot_reserve, child_box.y1 + nat_lunar_height);
         clutter_actor_allocate ((ClutterActor *)self->priv->lunar_label, &child_box, flags);
+    }
+
+    if (self->priv->festival_dot)
+    {
+        gfloat dot_w = 0, dot_h = 0;
+        ClutterActor *dot = CLUTTER_ACTOR (self->priv->festival_dot);
+        clutter_actor_get_preferred_size (dot, NULL, NULL, &dot_w, &dot_h);
+        if (dot_w <= 0) dot_w = 5.0f;
+        if (dot_h <= 0) dot_h = 5.0f;
+        child_box.x1 = content_box.x1 + (int)(0.5 + (avail_width - dot_w) / 2);
+        child_box.x2 = child_box.x1 + dot_w;
+        child_box.y2 = MAX (content_box.y1 + dot_h, content_box.y2 - 2.0f);
+        child_box.y1 = child_box.y2 - dot_h;
+        clutter_actor_allocate (dot, &child_box, flags);
     }
 
     if (self->priv->rest_label)
@@ -254,4 +271,23 @@ applet_calendar_item_new_with_label_day_and_lunar_and_rest (const gchar *text,
     st_widget_set_style_class_name (ST_WIDGET (priv->rest_label), style);
     _add_actor (item, priv->rest_label);
     return item;
+}
+
+void
+applet_calendar_item_set_festival (AppletCalendarItem *item,
+                                   const gchar        *festival)
+{
+    g_return_if_fail (APPLET_IS_CALENDAR_ITEM (item));
+    if (festival == NULL || *festival == '\0')
+        return;
+
+    AppletCalendarItemPrivate *priv = item->priv;
+    if (priv->festival_dot == NULL)
+    {
+        priv->festival_dot = g_object_new (ST_TYPE_WIDGET,
+                                           "style-class", "calendar-festival-dot",
+                                           NULL);
+        _add_actor (item, priv->festival_dot);
+    }
+    cdos_tooltip_new (CLUTTER_ACTOR (item), festival);
 }

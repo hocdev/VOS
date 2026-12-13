@@ -1,0 +1,14 @@
+[Desktop Entry]
+Encoding=UTF-8
+Exec=vos-appstore
+Name=VOS App Store
+Name[vi]=Kho ứng dụng VOS
+Name[zh_CN]=软件中心
+X-KDE-StartupNotify=true
+Comment=Browse and install applications
+Comment[zh_CN]=软件中心程序
+Icon=/usr/share/pixmaps/cdos-appstore.png
+Terminal=false
+Type=Application
+Uninstall=no
+Categories=System;PackageManager;
