@@ -15,7 +15,7 @@ target=src/libmutter-6.so.0.0.0
 meson setup "$work/build" "$work/source" --prefix=/usr --libdir=lib/x86_64-linux-gnu \
     --buildtype=plain -Dc_args=-O2 -Dtests=false -Dinstalled_tests=false \
     -Dintrospection=false -Dprofiler=false
-ninja -C "$work/build" -j 6 "$target"
+ninja -C "$work/build" -j"${VOS_JOBS:-$(nproc)}" "$target"
 
 meson install -C "$work/build" --no-rebuild --tags vos-mutter --destdir "$work/stage"
 install -D -s -m 755 "$work/stage/usr/lib/x86_64-linux-gnu/libmutter-6.so.0.0.0" "$output"

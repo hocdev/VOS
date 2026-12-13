@@ -1,1 +1,4 @@
 etc/xdg/menus/cdos-applications.menu	found-applications.menu
+usr/share/found-desktop/data/bg-unregistered-en.png	bg-unregistered.png
+usr/share/found-desktop/data/bg-watermark-unregistered.png	bg-watermark.png
+usr/share/found-desktop/data/newly-install.xml	usage-app.xml

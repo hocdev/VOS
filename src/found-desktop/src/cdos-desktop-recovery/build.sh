@@ -57,7 +57,7 @@ EOF
 export PKG_CONFIG_PATH="$work/pc${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
 meson setup "$work/build" "$sources/found-desktop-4.0.1" --prefix=/usr --libdir=lib/x86_64-linux-gnu \
     --libexecdir=libexec --buildtype=plain -Dtests=false -Dgtk_doc=false -Dintrospection=false -Dalsa=false
-ninja -C "$work/build" -j 4 src/libcdos-desktop.so
+ninja -C "$work/build" -j"${VOS_JOBS:-$(nproc)}" src/libcdos-desktop.so
 
 meson install -C "$work/build" --no-rebuild --tags vos-cdos-desktop --destdir "$work/stage"
 install -D -s -m 755 "$work/stage/usr/lib/x86_64-linux-gnu/found-desktop/libcdos-desktop.so" "$output"

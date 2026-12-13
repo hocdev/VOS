@@ -11,7 +11,7 @@ cogl=cogl/cogl/libmutter-cogl-6.so.0.0.0
 clutter=clutter/clutter/libmutter-clutter-6.so.0.0.0
 meson setup "$work/build" "$source" --prefix=/usr --libdir=lib/x86_64-linux-gnu \
     --buildtype=plain '-Dc_args=-O2 -fstack-protector-strong -D_FORTIFY_SOURCE=2'
-ninja -C "$work/build" -j 4 "$cogl" "$clutter"
+ninja -C "$work/build" -j"${VOS_JOBS:-$(nproc)}" "$cogl" "$clutter"
 meson install -C "$work/build" --no-rebuild --tags vos-graphics --destdir "$work/stage"
 for library in "$cogl" "$clutter"; do
     install -D -s -m 755 "$work/stage/usr/lib/x86_64-linux-gnu/mutter-6/${library##*/}" "$libdir/${library##*/}"

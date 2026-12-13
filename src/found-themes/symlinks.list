@@ -1,0 +1,1050 @@
+usr/share/themes/Amber/gtk-3.0/assets/bullet-symbolic.svg	../../../Cyan/gtk-3.0/assets/bullet-symbolic.svg
+usr/share/themes/Amber/gtk-3.0/assets/bullet-symbolic.symbolic.png	../../../Cyan/gtk-3.0/assets/bullet-symbolic.symbolic.png
+usr/share/themes/Amber/gtk-3.0/assets/check-symbolic.svg	../../../Cyan/gtk-3.0/assets/check-symbolic.svg
+usr/share/themes/Amber/gtk-3.0/assets/check-symbolic.symbolic.png	../../../Cyan/gtk-3.0/assets/check-symbolic.symbolic.png
+usr/share/themes/Amber/gtk-3.0/assets/dash-symbolic.svg	../../../Cyan/gtk-3.0/assets/dash-symbolic.svg
+usr/share/themes/Amber/gtk-3.0/assets/dash-symbolic.symbolic.png	../../../Cyan/gtk-3.0/assets/dash-symbolic.symbolic.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-horz-scale-has-marks-above-active-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-active-dark.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-horz-scale-has-marks-above-active-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-active-dark@2.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-horz-scale-has-marks-above-active.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-active.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-horz-scale-has-marks-above-active@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-active@2.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-dark.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-dark@2.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-insensitive-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-dark.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-insensitive-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-dark@2.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-insensitive.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-insensitive.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-insensitive@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-insensitive@2.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop@2.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-horz-scale-has-marks-above-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-dark.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-horz-scale-has-marks-above-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-dark@2.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-horz-scale-has-marks-above-hover-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-hover-dark.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-horz-scale-has-marks-above-hover-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-hover-dark@2.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-horz-scale-has-marks-above-hover.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-hover.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-horz-scale-has-marks-above-hover@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-hover@2.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-horz-scale-has-marks-above-insensitive-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-dark.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-horz-scale-has-marks-above-insensitive-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-dark@2.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-horz-scale-has-marks-above-insensitive.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-insensitive.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-horz-scale-has-marks-above-insensitive@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-insensitive@2.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-horz-scale-has-marks-above.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-horz-scale-has-marks-above@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above@2.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-horz-scale-has-marks-below-active-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-active-dark.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-horz-scale-has-marks-below-active-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-active-dark@2.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-horz-scale-has-marks-below-active.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-active.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-horz-scale-has-marks-below-active@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-active@2.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-dark.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-dark@2.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-insensitive-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-dark.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-insensitive-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-dark@2.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-insensitive.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-insensitive.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-insensitive@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-insensitive@2.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop@2.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-horz-scale-has-marks-below-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-dark.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-horz-scale-has-marks-below-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-dark@2.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-horz-scale-has-marks-below-hover-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-hover-dark.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-horz-scale-has-marks-below-hover-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-hover-dark@2.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-horz-scale-has-marks-below-hover.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-hover.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-horz-scale-has-marks-below-hover@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-hover@2.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-horz-scale-has-marks-below-insensitive-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-dark.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-horz-scale-has-marks-below-insensitive-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-dark@2.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-horz-scale-has-marks-below-insensitive.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-horz-scale-has-marks-below-insensitive@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop@2.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-horz-scale-has-marks-below.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-horz-scale-has-marks-below@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below@2.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-vert-scale-has-marks-above-active-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-active-dark.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-vert-scale-has-marks-above-active-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-active-dark@2.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-vert-scale-has-marks-above-active.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-active.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-vert-scale-has-marks-above-active@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-active@2.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-dark.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-dark@2.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-insensitive-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-dark.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-insensitive-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-dark@2.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-insensitive.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-insensitive.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-insensitive@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-insensitive@2.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop@2.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-vert-scale-has-marks-above-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-dark.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-vert-scale-has-marks-above-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-dark@2.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-vert-scale-has-marks-above-hover-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-hover-dark.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-vert-scale-has-marks-above-hover-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-hover-dark@2.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-vert-scale-has-marks-above-hover.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-hover.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-vert-scale-has-marks-above-hover@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-hover@2.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-vert-scale-has-marks-above-insensitive-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-dark.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-vert-scale-has-marks-above-insensitive-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-dark@2.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-vert-scale-has-marks-above-insensitive.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-insensitive.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-vert-scale-has-marks-above-insensitive@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-insensitive@2.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-vert-scale-has-marks-above.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-vert-scale-has-marks-above@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above@2.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-vert-scale-has-marks-below-active-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-active-dark.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-vert-scale-has-marks-below-active-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-active-dark@2.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-vert-scale-has-marks-below-active.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-active.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-vert-scale-has-marks-below-active@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-active@2.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-dark.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-dark@2.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-insensitive-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-dark.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-insensitive-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-dark@2.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-insensitive.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-insensitive.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-insensitive@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-insensitive@2.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop@2.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-vert-scale-has-marks-below-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-dark.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-vert-scale-has-marks-below-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-dark@2.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-vert-scale-has-marks-below-hover-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-hover-dark.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-vert-scale-has-marks-below-hover-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-hover-dark@2.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-vert-scale-has-marks-below-hover.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-hover.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-vert-scale-has-marks-below-hover@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-hover@2.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-vert-scale-has-marks-below-insensitive-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-dark.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-vert-scale-has-marks-below-insensitive-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-dark@2.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-vert-scale-has-marks-below-insensitive.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-vert-scale-has-marks-below-insensitive@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-insensitive@2.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-vert-scale-has-marks-below.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below.png
+usr/share/themes/Amber/gtk-3.0/assets/slider-vert-scale-has-marks-below@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below@2.png
+usr/share/themes/Amber/gtk-3.0/assets/text-select-end-active-dark.png	../../../Cyan/gtk-3.0/assets/text-select-end-active-dark.png
+usr/share/themes/Amber/gtk-3.0/assets/text-select-end-active-dark@2.png	../../../Cyan/gtk-3.0/assets/text-select-end-active-dark@2.png
+usr/share/themes/Amber/gtk-3.0/assets/text-select-end-active.png	../../../Cyan/gtk-3.0/assets/text-select-end-active.png
+usr/share/themes/Amber/gtk-3.0/assets/text-select-end-active@2.png	../../../Cyan/gtk-3.0/assets/text-select-end-active@2.png
+usr/share/themes/Amber/gtk-3.0/assets/text-select-end-dark.png	../../../Cyan/gtk-3.0/assets/text-select-end-dark.png
+usr/share/themes/Amber/gtk-3.0/assets/text-select-end-dark@2.png	../../../Cyan/gtk-3.0/assets/text-select-end-dark@2.png
+usr/share/themes/Amber/gtk-3.0/assets/text-select-end-hover-dark.png	../../../Cyan/gtk-3.0/assets/text-select-end-hover-dark.png
+usr/share/themes/Amber/gtk-3.0/assets/text-select-end-hover-dark@2.png	../../../Cyan/gtk-3.0/assets/text-select-end-hover-dark@2.png
+usr/share/themes/Amber/gtk-3.0/assets/text-select-end-hover.png	../../../Cyan/gtk-3.0/assets/text-select-end-hover.png
+usr/share/themes/Amber/gtk-3.0/assets/text-select-end-hover@2.png	../../../Cyan/gtk-3.0/assets/text-select-end-hover@2.png
+usr/share/themes/Amber/gtk-3.0/assets/text-select-end.png	../../../Cyan/gtk-3.0/assets/text-select-end.png
+usr/share/themes/Amber/gtk-3.0/assets/text-select-end@2.png	../../../Cyan/gtk-3.0/assets/text-select-end@2.png
+usr/share/themes/Amber/gtk-3.0/assets/text-select-start-active-dark.png	../../../Cyan/gtk-3.0/assets/text-select-start-active-dark.png
+usr/share/themes/Amber/gtk-3.0/assets/text-select-start-active-dark@2.png	../../../Cyan/gtk-3.0/assets/text-select-start-active-dark@2.png
+usr/share/themes/Amber/gtk-3.0/assets/text-select-start-active.png	../../../Cyan/gtk-3.0/assets/text-select-start-active.png
+usr/share/themes/Amber/gtk-3.0/assets/text-select-start-active@2.png	../../../Cyan/gtk-3.0/assets/text-select-start-active@2.png
+usr/share/themes/Amber/gtk-3.0/assets/text-select-start-dark.png	../../../Cyan/gtk-3.0/assets/text-select-start-dark.png
+usr/share/themes/Amber/gtk-3.0/assets/text-select-start-dark@2.png	../../../Cyan/gtk-3.0/assets/text-select-start-dark@2.png
+usr/share/themes/Amber/gtk-3.0/assets/text-select-start-hover-dark.png	../../../Cyan/gtk-3.0/assets/text-select-start-hover-dark.png
+usr/share/themes/Amber/gtk-3.0/assets/text-select-start-hover-dark@2.png	../../../Cyan/gtk-3.0/assets/text-select-start-hover-dark@2.png
+usr/share/themes/Amber/gtk-3.0/assets/text-select-start-hover.png	../../../Cyan/gtk-3.0/assets/text-select-start-hover.png
+usr/share/themes/Amber/gtk-3.0/assets/text-select-start-hover@2.png	../../../Cyan/gtk-3.0/assets/text-select-start-hover@2.png
+usr/share/themes/Amber/gtk-3.0/assets/text-select-start.png	../../../Cyan/gtk-3.0/assets/text-select-start.png
+usr/share/themes/Amber/gtk-3.0/assets/text-select-start@2.png	../../../Cyan/gtk-3.0/assets/text-select-start@2.png
+usr/share/themes/Amber/gtk-3.0/gtk-widgets.css	../../Cyan/gtk-3.0/gtk-widgets.css
+usr/share/themes/Amber/gtk-3.0/gtk.css	../../Cyan/gtk-3.0/gtk.css
+usr/share/themes/Amber/gtk-3.0/window-headbar.css	../../Cyan/gtk-3.0/window-headbar.css
+usr/share/themes/Chloe/gtk-3.0/assets/bullet-symbolic.svg	../../../Cyan/gtk-3.0/assets/bullet-symbolic.svg
+usr/share/themes/Chloe/gtk-3.0/assets/bullet-symbolic.symbolic.png	../../../Cyan/gtk-3.0/assets/bullet-symbolic.symbolic.png
+usr/share/themes/Chloe/gtk-3.0/assets/check-symbolic.svg	../../../Cyan/gtk-3.0/assets/check-symbolic.svg
+usr/share/themes/Chloe/gtk-3.0/assets/check-symbolic.symbolic.png	../../../Cyan/gtk-3.0/assets/check-symbolic.symbolic.png
+usr/share/themes/Chloe/gtk-3.0/assets/dash-symbolic.svg	../../../Cyan/gtk-3.0/assets/dash-symbolic.svg
+usr/share/themes/Chloe/gtk-3.0/assets/dash-symbolic.symbolic.png	../../../Cyan/gtk-3.0/assets/dash-symbolic.symbolic.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-horz-scale-has-marks-above-active-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-active-dark.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-horz-scale-has-marks-above-active-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-active-dark@2.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-horz-scale-has-marks-above-active.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-active.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-horz-scale-has-marks-above-active@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-active@2.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-dark.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-dark@2.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-insensitive-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-dark.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-insensitive-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-dark@2.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-insensitive.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-insensitive.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-insensitive@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-insensitive@2.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop@2.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-horz-scale-has-marks-above-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-dark.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-horz-scale-has-marks-above-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-dark@2.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-horz-scale-has-marks-above-hover-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-hover-dark.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-horz-scale-has-marks-above-hover-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-hover-dark@2.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-horz-scale-has-marks-above-hover.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-hover.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-horz-scale-has-marks-above-hover@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-hover@2.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-horz-scale-has-marks-above-insensitive-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-dark.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-horz-scale-has-marks-above-insensitive-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-dark@2.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-horz-scale-has-marks-above-insensitive.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-insensitive.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-horz-scale-has-marks-above-insensitive@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-insensitive@2.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-horz-scale-has-marks-above.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-horz-scale-has-marks-above@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above@2.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-horz-scale-has-marks-below-active-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-active-dark.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-horz-scale-has-marks-below-active-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-active-dark@2.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-horz-scale-has-marks-below-active.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-active.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-horz-scale-has-marks-below-active@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-active@2.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-dark.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-dark@2.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-insensitive-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-dark.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-insensitive-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-dark@2.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-insensitive.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-insensitive.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-insensitive@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-insensitive@2.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop@2.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-horz-scale-has-marks-below-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-dark.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-horz-scale-has-marks-below-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-dark@2.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-horz-scale-has-marks-below-hover-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-hover-dark.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-horz-scale-has-marks-below-hover-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-hover-dark@2.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-horz-scale-has-marks-below-hover.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-hover.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-horz-scale-has-marks-below-hover@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-hover@2.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-horz-scale-has-marks-below-insensitive-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-dark.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-horz-scale-has-marks-below-insensitive-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-dark@2.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-horz-scale-has-marks-below-insensitive.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-horz-scale-has-marks-below-insensitive@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop@2.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-horz-scale-has-marks-below.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-horz-scale-has-marks-below@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below@2.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-vert-scale-has-marks-above-active-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-active-dark.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-vert-scale-has-marks-above-active-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-active-dark@2.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-vert-scale-has-marks-above-active.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-active.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-vert-scale-has-marks-above-active@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-active@2.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-dark.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-dark@2.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-insensitive-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-dark.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-insensitive-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-dark@2.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-insensitive.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-insensitive.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-insensitive@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-insensitive@2.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop@2.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-vert-scale-has-marks-above-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-dark.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-vert-scale-has-marks-above-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-dark@2.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-vert-scale-has-marks-above-hover-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-hover-dark.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-vert-scale-has-marks-above-hover-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-hover-dark@2.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-vert-scale-has-marks-above-hover.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-hover.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-vert-scale-has-marks-above-hover@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-hover@2.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-vert-scale-has-marks-above-insensitive-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-dark.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-vert-scale-has-marks-above-insensitive-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-dark@2.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-vert-scale-has-marks-above-insensitive.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-insensitive.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-vert-scale-has-marks-above-insensitive@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-insensitive@2.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-vert-scale-has-marks-above.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-vert-scale-has-marks-above@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above@2.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-vert-scale-has-marks-below-active-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-active-dark.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-vert-scale-has-marks-below-active-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-active-dark@2.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-vert-scale-has-marks-below-active.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-active.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-vert-scale-has-marks-below-active@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-active@2.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-dark.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-dark@2.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-insensitive-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-dark.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-insensitive-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-dark@2.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-insensitive.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-insensitive.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-insensitive@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-insensitive@2.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop@2.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-vert-scale-has-marks-below-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-dark.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-vert-scale-has-marks-below-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-dark@2.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-vert-scale-has-marks-below-hover-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-hover-dark.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-vert-scale-has-marks-below-hover-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-hover-dark@2.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-vert-scale-has-marks-below-hover.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-hover.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-vert-scale-has-marks-below-hover@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-hover@2.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-vert-scale-has-marks-below-insensitive-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-dark.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-vert-scale-has-marks-below-insensitive-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-dark@2.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-vert-scale-has-marks-below-insensitive.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-vert-scale-has-marks-below-insensitive@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-insensitive@2.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-vert-scale-has-marks-below.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below.png
+usr/share/themes/Chloe/gtk-3.0/assets/slider-vert-scale-has-marks-below@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below@2.png
+usr/share/themes/Chloe/gtk-3.0/assets/text-select-end-active-dark.png	../../../Cyan/gtk-3.0/assets/text-select-end-active-dark.png
+usr/share/themes/Chloe/gtk-3.0/assets/text-select-end-active-dark@2.png	../../../Cyan/gtk-3.0/assets/text-select-end-active-dark@2.png
+usr/share/themes/Chloe/gtk-3.0/assets/text-select-end-active.png	../../../Cyan/gtk-3.0/assets/text-select-end-active.png
+usr/share/themes/Chloe/gtk-3.0/assets/text-select-end-active@2.png	../../../Cyan/gtk-3.0/assets/text-select-end-active@2.png
+usr/share/themes/Chloe/gtk-3.0/assets/text-select-end-dark.png	../../../Cyan/gtk-3.0/assets/text-select-end-dark.png
+usr/share/themes/Chloe/gtk-3.0/assets/text-select-end-dark@2.png	../../../Cyan/gtk-3.0/assets/text-select-end-dark@2.png
+usr/share/themes/Chloe/gtk-3.0/assets/text-select-end-hover-dark.png	../../../Cyan/gtk-3.0/assets/text-select-end-hover-dark.png
+usr/share/themes/Chloe/gtk-3.0/assets/text-select-end-hover-dark@2.png	../../../Cyan/gtk-3.0/assets/text-select-end-hover-dark@2.png
+usr/share/themes/Chloe/gtk-3.0/assets/text-select-end-hover.png	../../../Cyan/gtk-3.0/assets/text-select-end-hover.png
+usr/share/themes/Chloe/gtk-3.0/assets/text-select-end-hover@2.png	../../../Cyan/gtk-3.0/assets/text-select-end-hover@2.png
+usr/share/themes/Chloe/gtk-3.0/assets/text-select-end.png	../../../Cyan/gtk-3.0/assets/text-select-end.png
+usr/share/themes/Chloe/gtk-3.0/assets/text-select-end@2.png	../../../Cyan/gtk-3.0/assets/text-select-end@2.png
+usr/share/themes/Chloe/gtk-3.0/assets/text-select-start-active-dark.png	../../../Cyan/gtk-3.0/assets/text-select-start-active-dark.png
+usr/share/themes/Chloe/gtk-3.0/assets/text-select-start-active-dark@2.png	../../../Cyan/gtk-3.0/assets/text-select-start-active-dark@2.png
+usr/share/themes/Chloe/gtk-3.0/assets/text-select-start-active.png	../../../Cyan/gtk-3.0/assets/text-select-start-active.png
+usr/share/themes/Chloe/gtk-3.0/assets/text-select-start-active@2.png	../../../Cyan/gtk-3.0/assets/text-select-start-active@2.png
+usr/share/themes/Chloe/gtk-3.0/assets/text-select-start-dark.png	../../../Cyan/gtk-3.0/assets/text-select-start-dark.png
+usr/share/themes/Chloe/gtk-3.0/assets/text-select-start-dark@2.png	../../../Cyan/gtk-3.0/assets/text-select-start-dark@2.png
+usr/share/themes/Chloe/gtk-3.0/assets/text-select-start-hover-dark.png	../../../Cyan/gtk-3.0/assets/text-select-start-hover-dark.png
+usr/share/themes/Chloe/gtk-3.0/assets/text-select-start-hover-dark@2.png	../../../Cyan/gtk-3.0/assets/text-select-start-hover-dark@2.png
+usr/share/themes/Chloe/gtk-3.0/assets/text-select-start-hover.png	../../../Cyan/gtk-3.0/assets/text-select-start-hover.png
+usr/share/themes/Chloe/gtk-3.0/assets/text-select-start-hover@2.png	../../../Cyan/gtk-3.0/assets/text-select-start-hover@2.png
+usr/share/themes/Chloe/gtk-3.0/assets/text-select-start.png	../../../Cyan/gtk-3.0/assets/text-select-start.png
+usr/share/themes/Chloe/gtk-3.0/assets/text-select-start@2.png	../../../Cyan/gtk-3.0/assets/text-select-start@2.png
+usr/share/themes/Chloe/gtk-3.0/gtk-widgets.css	../../Cyan/gtk-3.0/gtk-widgets.css
+usr/share/themes/Chloe/gtk-3.0/gtk.css	../../Cyan/gtk-3.0/gtk.css
+usr/share/themes/Chloe/gtk-3.0/window-headbar.css	../../Cyan/gtk-3.0/window-headbar.css
+usr/share/themes/Cinnabar/gtk-3.0/assets/bullet-symbolic.svg	../../../Cyan/gtk-3.0/assets/bullet-symbolic.svg
+usr/share/themes/Cinnabar/gtk-3.0/assets/bullet-symbolic.symbolic.png	../../../Cyan/gtk-3.0/assets/bullet-symbolic.symbolic.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/check-symbolic.svg	../../../Cyan/gtk-3.0/assets/check-symbolic.svg
+usr/share/themes/Cinnabar/gtk-3.0/assets/check-symbolic.symbolic.png	../../../Cyan/gtk-3.0/assets/check-symbolic.symbolic.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/dash-symbolic.svg	../../../Cyan/gtk-3.0/assets/dash-symbolic.svg
+usr/share/themes/Cinnabar/gtk-3.0/assets/dash-symbolic.symbolic.png	../../../Cyan/gtk-3.0/assets/dash-symbolic.symbolic.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-horz-scale-has-marks-above-active-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-active-dark.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-horz-scale-has-marks-above-active-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-active-dark@2.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-horz-scale-has-marks-above-active.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-active.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-horz-scale-has-marks-above-active@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-active@2.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-dark.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-dark@2.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-insensitive-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-dark.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-insensitive-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-dark@2.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-insensitive.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-insensitive.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-insensitive@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-insensitive@2.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop@2.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-horz-scale-has-marks-above-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-dark.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-horz-scale-has-marks-above-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-dark@2.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-horz-scale-has-marks-above-hover-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-hover-dark.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-horz-scale-has-marks-above-hover-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-hover-dark@2.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-horz-scale-has-marks-above-hover.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-hover.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-horz-scale-has-marks-above-hover@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-hover@2.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-horz-scale-has-marks-above-insensitive-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-dark.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-horz-scale-has-marks-above-insensitive-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-dark@2.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-horz-scale-has-marks-above-insensitive.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-insensitive.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-horz-scale-has-marks-above-insensitive@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-insensitive@2.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-horz-scale-has-marks-above.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-horz-scale-has-marks-above@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above@2.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-horz-scale-has-marks-below-active-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-active-dark.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-horz-scale-has-marks-below-active-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-active-dark@2.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-horz-scale-has-marks-below-active.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-active.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-horz-scale-has-marks-below-active@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-active@2.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-dark.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-dark@2.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-insensitive-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-dark.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-insensitive-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-dark@2.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-insensitive.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-insensitive.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-insensitive@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-insensitive@2.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop@2.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-horz-scale-has-marks-below-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-dark.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-horz-scale-has-marks-below-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-dark@2.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-horz-scale-has-marks-below-hover-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-hover-dark.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-horz-scale-has-marks-below-hover-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-hover-dark@2.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-horz-scale-has-marks-below-hover.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-hover.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-horz-scale-has-marks-below-hover@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-hover@2.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-horz-scale-has-marks-below-insensitive-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-dark.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-horz-scale-has-marks-below-insensitive-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-dark@2.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-horz-scale-has-marks-below-insensitive.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-horz-scale-has-marks-below-insensitive@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop@2.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-horz-scale-has-marks-below.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-horz-scale-has-marks-below@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below@2.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-vert-scale-has-marks-above-active-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-active-dark.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-vert-scale-has-marks-above-active-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-active-dark@2.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-vert-scale-has-marks-above-active.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-active.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-vert-scale-has-marks-above-active@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-active@2.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-dark.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-dark@2.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-insensitive-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-dark.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-insensitive-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-dark@2.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-insensitive.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-insensitive.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-insensitive@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-insensitive@2.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop@2.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-vert-scale-has-marks-above-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-dark.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-vert-scale-has-marks-above-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-dark@2.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-vert-scale-has-marks-above-hover-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-hover-dark.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-vert-scale-has-marks-above-hover-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-hover-dark@2.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-vert-scale-has-marks-above-hover.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-hover.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-vert-scale-has-marks-above-hover@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-hover@2.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-vert-scale-has-marks-above-insensitive-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-dark.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-vert-scale-has-marks-above-insensitive-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-dark@2.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-vert-scale-has-marks-above-insensitive.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-insensitive.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-vert-scale-has-marks-above-insensitive@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-insensitive@2.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-vert-scale-has-marks-above.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-vert-scale-has-marks-above@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above@2.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-vert-scale-has-marks-below-active-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-active-dark.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-vert-scale-has-marks-below-active-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-active-dark@2.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-vert-scale-has-marks-below-active.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-active.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-vert-scale-has-marks-below-active@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-active@2.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-dark.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-dark@2.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-insensitive-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-dark.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-insensitive-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-dark@2.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-insensitive.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-insensitive.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-insensitive@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-insensitive@2.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop@2.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-vert-scale-has-marks-below-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-dark.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-vert-scale-has-marks-below-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-dark@2.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-vert-scale-has-marks-below-hover-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-hover-dark.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-vert-scale-has-marks-below-hover-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-hover-dark@2.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-vert-scale-has-marks-below-hover.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-hover.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-vert-scale-has-marks-below-hover@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-hover@2.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-vert-scale-has-marks-below-insensitive-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-dark.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-vert-scale-has-marks-below-insensitive-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-dark@2.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-vert-scale-has-marks-below-insensitive.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-vert-scale-has-marks-below-insensitive@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-insensitive@2.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-vert-scale-has-marks-below.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/slider-vert-scale-has-marks-below@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below@2.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/text-select-end-active-dark.png	../../../Cyan/gtk-3.0/assets/text-select-end-active-dark.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/text-select-end-active-dark@2.png	../../../Cyan/gtk-3.0/assets/text-select-end-active-dark@2.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/text-select-end-active.png	../../../Cyan/gtk-3.0/assets/text-select-end-active.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/text-select-end-active@2.png	../../../Cyan/gtk-3.0/assets/text-select-end-active@2.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/text-select-end-dark.png	../../../Cyan/gtk-3.0/assets/text-select-end-dark.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/text-select-end-dark@2.png	../../../Cyan/gtk-3.0/assets/text-select-end-dark@2.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/text-select-end-hover-dark.png	../../../Cyan/gtk-3.0/assets/text-select-end-hover-dark.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/text-select-end-hover-dark@2.png	../../../Cyan/gtk-3.0/assets/text-select-end-hover-dark@2.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/text-select-end-hover.png	../../../Cyan/gtk-3.0/assets/text-select-end-hover.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/text-select-end-hover@2.png	../../../Cyan/gtk-3.0/assets/text-select-end-hover@2.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/text-select-end.png	../../../Cyan/gtk-3.0/assets/text-select-end.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/text-select-end@2.png	../../../Cyan/gtk-3.0/assets/text-select-end@2.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/text-select-start-active-dark.png	../../../Cyan/gtk-3.0/assets/text-select-start-active-dark.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/text-select-start-active-dark@2.png	../../../Cyan/gtk-3.0/assets/text-select-start-active-dark@2.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/text-select-start-active.png	../../../Cyan/gtk-3.0/assets/text-select-start-active.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/text-select-start-active@2.png	../../../Cyan/gtk-3.0/assets/text-select-start-active@2.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/text-select-start-dark.png	../../../Cyan/gtk-3.0/assets/text-select-start-dark.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/text-select-start-dark@2.png	../../../Cyan/gtk-3.0/assets/text-select-start-dark@2.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/text-select-start-hover-dark.png	../../../Cyan/gtk-3.0/assets/text-select-start-hover-dark.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/text-select-start-hover-dark@2.png	../../../Cyan/gtk-3.0/assets/text-select-start-hover-dark@2.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/text-select-start-hover.png	../../../Cyan/gtk-3.0/assets/text-select-start-hover.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/text-select-start-hover@2.png	../../../Cyan/gtk-3.0/assets/text-select-start-hover@2.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/text-select-start.png	../../../Cyan/gtk-3.0/assets/text-select-start.png
+usr/share/themes/Cinnabar/gtk-3.0/assets/text-select-start@2.png	../../../Cyan/gtk-3.0/assets/text-select-start@2.png
+usr/share/themes/Cinnabar/gtk-3.0/gtk-widgets.css	../../Cyan/gtk-3.0/gtk-widgets.css
+usr/share/themes/Cinnabar/gtk-3.0/gtk.css	../../Cyan/gtk-3.0/gtk.css
+usr/share/themes/Cinnabar/gtk-3.0/window-headbar.css	../../Cyan/gtk-3.0/window-headbar.css
+usr/share/themes/Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-insensitive-dark.png	slider-horz-scale-has-marks-above-backdrop-dark.png
+usr/share/themes/Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-insensitive-dark@2.png	slider-horz-scale-has-marks-above-backdrop-dark@2.png
+usr/share/themes/Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-insensitive-dark.png	slider-horz-scale-has-marks-above-backdrop-dark.png
+usr/share/themes/Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-insensitive-dark@2.png	slider-horz-scale-has-marks-above-backdrop-dark@2.png
+usr/share/themes/Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-insensitive-dark.png	slider-horz-scale-has-marks-below-backdrop-dark.png
+usr/share/themes/Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-insensitive-dark@2.png	slider-horz-scale-has-marks-below-backdrop-dark@2.png
+usr/share/themes/Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-insensitive-dark.png	slider-horz-scale-has-marks-below-backdrop-dark.png
+usr/share/themes/Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-insensitive-dark@2.png	slider-horz-scale-has-marks-below-backdrop-dark@2.png
+usr/share/themes/Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-insensitive.png	slider-horz-scale-has-marks-below-backdrop.png
+usr/share/themes/Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-insensitive@2.png	slider-horz-scale-has-marks-below-backdrop@2.png
+usr/share/themes/Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-insensitive-dark.png	slider-vert-scale-has-marks-above-backdrop-dark.png
+usr/share/themes/Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-insensitive-dark@2.png	slider-vert-scale-has-marks-above-backdrop-dark@2.png
+usr/share/themes/Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-insensitive-dark.png	slider-vert-scale-has-marks-above-backdrop-dark.png
+usr/share/themes/Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-insensitive-dark@2.png	slider-vert-scale-has-marks-above-backdrop-dark@2.png
+usr/share/themes/Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-insensitive-dark.png	slider-vert-scale-has-marks-below-backdrop-dark.png
+usr/share/themes/Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-insensitive-dark@2.png	slider-vert-scale-has-marks-below-backdrop-dark@2.png
+usr/share/themes/Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-insensitive-dark.png	slider-vert-scale-has-marks-below-backdrop-dark.png
+usr/share/themes/Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-insensitive-dark@2.png	slider-vert-scale-has-marks-below-backdrop-dark@2.png
+usr/share/themes/Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-insensitive.png	slider-vert-scale-has-marks-below-backdrop.png
+usr/share/themes/Emerald/gtk-3.0/assets/bullet-symbolic.svg	../../../Cyan/gtk-3.0/assets/bullet-symbolic.svg
+usr/share/themes/Emerald/gtk-3.0/assets/bullet-symbolic.symbolic.png	../../../Cyan/gtk-3.0/assets/bullet-symbolic.symbolic.png
+usr/share/themes/Emerald/gtk-3.0/assets/check-symbolic.svg	../../../Cyan/gtk-3.0/assets/check-symbolic.svg
+usr/share/themes/Emerald/gtk-3.0/assets/check-symbolic.symbolic.png	../../../Cyan/gtk-3.0/assets/check-symbolic.symbolic.png
+usr/share/themes/Emerald/gtk-3.0/assets/dash-symbolic.svg	../../../Cyan/gtk-3.0/assets/dash-symbolic.svg
+usr/share/themes/Emerald/gtk-3.0/assets/dash-symbolic.symbolic.png	../../../Cyan/gtk-3.0/assets/dash-symbolic.symbolic.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-horz-scale-has-marks-above-active-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-active-dark.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-horz-scale-has-marks-above-active-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-active-dark@2.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-horz-scale-has-marks-above-active.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-active.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-horz-scale-has-marks-above-active@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-active@2.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-dark.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-dark@2.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-insensitive-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-dark.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-insensitive-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-dark@2.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-insensitive.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-insensitive.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-insensitive@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-insensitive@2.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop@2.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-horz-scale-has-marks-above-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-dark.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-horz-scale-has-marks-above-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-dark@2.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-horz-scale-has-marks-above-hover-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-hover-dark.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-horz-scale-has-marks-above-hover-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-hover-dark@2.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-horz-scale-has-marks-above-hover.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-hover.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-horz-scale-has-marks-above-hover@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-hover@2.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-horz-scale-has-marks-above-insensitive-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-dark.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-horz-scale-has-marks-above-insensitive-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-dark@2.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-horz-scale-has-marks-above-insensitive.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-insensitive.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-horz-scale-has-marks-above-insensitive@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-insensitive@2.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-horz-scale-has-marks-above.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-horz-scale-has-marks-above@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above@2.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-horz-scale-has-marks-below-active-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-active-dark.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-horz-scale-has-marks-below-active-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-active-dark@2.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-horz-scale-has-marks-below-active.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-active.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-horz-scale-has-marks-below-active@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-active@2.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-dark.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-dark@2.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-insensitive-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-dark.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-insensitive-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-dark@2.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-insensitive.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-insensitive.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-insensitive@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-insensitive@2.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop@2.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-horz-scale-has-marks-below-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-dark.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-horz-scale-has-marks-below-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-dark@2.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-horz-scale-has-marks-below-hover-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-hover-dark.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-horz-scale-has-marks-below-hover-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-hover-dark@2.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-horz-scale-has-marks-below-hover.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-hover.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-horz-scale-has-marks-below-hover@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-hover@2.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-horz-scale-has-marks-below-insensitive-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-dark.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-horz-scale-has-marks-below-insensitive-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-dark@2.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-horz-scale-has-marks-below-insensitive.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-horz-scale-has-marks-below-insensitive@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop@2.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-horz-scale-has-marks-below.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-horz-scale-has-marks-below@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below@2.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-vert-scale-has-marks-above-active-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-active-dark.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-vert-scale-has-marks-above-active-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-active-dark@2.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-vert-scale-has-marks-above-active.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-active.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-vert-scale-has-marks-above-active@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-active@2.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-dark.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-dark@2.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-insensitive-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-dark.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-insensitive-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-dark@2.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-insensitive.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-insensitive.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-insensitive@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-insensitive@2.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop@2.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-vert-scale-has-marks-above-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-dark.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-vert-scale-has-marks-above-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-dark@2.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-vert-scale-has-marks-above-hover-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-hover-dark.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-vert-scale-has-marks-above-hover-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-hover-dark@2.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-vert-scale-has-marks-above-hover.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-hover.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-vert-scale-has-marks-above-hover@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-hover@2.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-vert-scale-has-marks-above-insensitive-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-dark.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-vert-scale-has-marks-above-insensitive-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-dark@2.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-vert-scale-has-marks-above-insensitive.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-insensitive.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-vert-scale-has-marks-above-insensitive@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-insensitive@2.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-vert-scale-has-marks-above.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-vert-scale-has-marks-above@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above@2.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-vert-scale-has-marks-below-active-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-active-dark.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-vert-scale-has-marks-below-active-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-active-dark@2.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-vert-scale-has-marks-below-active.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-active.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-vert-scale-has-marks-below-active@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-active@2.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-dark.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-dark@2.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-insensitive-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-dark.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-insensitive-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-dark@2.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-insensitive.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-insensitive.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-insensitive@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-insensitive@2.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop@2.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-vert-scale-has-marks-below-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-dark.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-vert-scale-has-marks-below-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-dark@2.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-vert-scale-has-marks-below-hover-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-hover-dark.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-vert-scale-has-marks-below-hover-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-hover-dark@2.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-vert-scale-has-marks-below-hover.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-hover.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-vert-scale-has-marks-below-hover@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-hover@2.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-vert-scale-has-marks-below-insensitive-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-dark.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-vert-scale-has-marks-below-insensitive-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-dark@2.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-vert-scale-has-marks-below-insensitive.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-vert-scale-has-marks-below-insensitive@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-insensitive@2.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-vert-scale-has-marks-below.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below.png
+usr/share/themes/Emerald/gtk-3.0/assets/slider-vert-scale-has-marks-below@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below@2.png
+usr/share/themes/Emerald/gtk-3.0/assets/text-select-end-active-dark.png	../../../Cyan/gtk-3.0/assets/text-select-end-active-dark.png
+usr/share/themes/Emerald/gtk-3.0/assets/text-select-end-active-dark@2.png	../../../Cyan/gtk-3.0/assets/text-select-end-active-dark@2.png
+usr/share/themes/Emerald/gtk-3.0/assets/text-select-end-active.png	../../../Cyan/gtk-3.0/assets/text-select-end-active.png
+usr/share/themes/Emerald/gtk-3.0/assets/text-select-end-active@2.png	../../../Cyan/gtk-3.0/assets/text-select-end-active@2.png
+usr/share/themes/Emerald/gtk-3.0/assets/text-select-end-dark.png	../../../Cyan/gtk-3.0/assets/text-select-end-dark.png
+usr/share/themes/Emerald/gtk-3.0/assets/text-select-end-dark@2.png	../../../Cyan/gtk-3.0/assets/text-select-end-dark@2.png
+usr/share/themes/Emerald/gtk-3.0/assets/text-select-end-hover-dark.png	../../../Cyan/gtk-3.0/assets/text-select-end-hover-dark.png
+usr/share/themes/Emerald/gtk-3.0/assets/text-select-end-hover-dark@2.png	../../../Cyan/gtk-3.0/assets/text-select-end-hover-dark@2.png
+usr/share/themes/Emerald/gtk-3.0/assets/text-select-end-hover.png	../../../Cyan/gtk-3.0/assets/text-select-end-hover.png
+usr/share/themes/Emerald/gtk-3.0/assets/text-select-end-hover@2.png	../../../Cyan/gtk-3.0/assets/text-select-end-hover@2.png
+usr/share/themes/Emerald/gtk-3.0/assets/text-select-end.png	../../../Cyan/gtk-3.0/assets/text-select-end.png
+usr/share/themes/Emerald/gtk-3.0/assets/text-select-end@2.png	../../../Cyan/gtk-3.0/assets/text-select-end@2.png
+usr/share/themes/Emerald/gtk-3.0/assets/text-select-start-active-dark.png	../../../Cyan/gtk-3.0/assets/text-select-start-active-dark.png
+usr/share/themes/Emerald/gtk-3.0/assets/text-select-start-active-dark@2.png	../../../Cyan/gtk-3.0/assets/text-select-start-active-dark@2.png
+usr/share/themes/Emerald/gtk-3.0/assets/text-select-start-active.png	../../../Cyan/gtk-3.0/assets/text-select-start-active.png
+usr/share/themes/Emerald/gtk-3.0/assets/text-select-start-active@2.png	../../../Cyan/gtk-3.0/assets/text-select-start-active@2.png
+usr/share/themes/Emerald/gtk-3.0/assets/text-select-start-dark.png	../../../Cyan/gtk-3.0/assets/text-select-start-dark.png
+usr/share/themes/Emerald/gtk-3.0/assets/text-select-start-dark@2.png	../../../Cyan/gtk-3.0/assets/text-select-start-dark@2.png
+usr/share/themes/Emerald/gtk-3.0/assets/text-select-start-hover-dark.png	../../../Cyan/gtk-3.0/assets/text-select-start-hover-dark.png
+usr/share/themes/Emerald/gtk-3.0/assets/text-select-start-hover-dark@2.png	../../../Cyan/gtk-3.0/assets/text-select-start-hover-dark@2.png
+usr/share/themes/Emerald/gtk-3.0/assets/text-select-start-hover.png	../../../Cyan/gtk-3.0/assets/text-select-start-hover.png
+usr/share/themes/Emerald/gtk-3.0/assets/text-select-start-hover@2.png	../../../Cyan/gtk-3.0/assets/text-select-start-hover@2.png
+usr/share/themes/Emerald/gtk-3.0/assets/text-select-start.png	../../../Cyan/gtk-3.0/assets/text-select-start.png
+usr/share/themes/Emerald/gtk-3.0/assets/text-select-start@2.png	../../../Cyan/gtk-3.0/assets/text-select-start@2.png
+usr/share/themes/Emerald/gtk-3.0/gtk-widgets.css	../../Cyan/gtk-3.0/gtk-widgets.css
+usr/share/themes/Emerald/gtk-3.0/gtk.css	../../Cyan/gtk-3.0/gtk.css
+usr/share/themes/Emerald/gtk-3.0/window-headbar.css	../../Cyan/gtk-3.0/window-headbar.css
+usr/share/themes/Found/gtk-3.0/assets/bullet-symbolic.svg	../../../Cyan/gtk-3.0/assets/bullet-symbolic.svg
+usr/share/themes/Found/gtk-3.0/assets/bullet-symbolic.symbolic.png	../../../Cyan/gtk-3.0/assets/bullet-symbolic.symbolic.png
+usr/share/themes/Found/gtk-3.0/assets/check-symbolic.svg	../../../Cyan/gtk-3.0/assets/check-symbolic.svg
+usr/share/themes/Found/gtk-3.0/assets/check-symbolic.symbolic.png	../../../Cyan/gtk-3.0/assets/check-symbolic.symbolic.png
+usr/share/themes/Found/gtk-3.0/assets/dash-symbolic.svg	../../../Cyan/gtk-3.0/assets/dash-symbolic.svg
+usr/share/themes/Found/gtk-3.0/assets/dash-symbolic.symbolic.png	../../../Cyan/gtk-3.0/assets/dash-symbolic.symbolic.png
+usr/share/themes/Found/gtk-3.0/assets/slider-horz-scale-has-marks-above-active-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-active-dark.png
+usr/share/themes/Found/gtk-3.0/assets/slider-horz-scale-has-marks-above-active-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-active-dark@2.png
+usr/share/themes/Found/gtk-3.0/assets/slider-horz-scale-has-marks-above-active.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-active.png
+usr/share/themes/Found/gtk-3.0/assets/slider-horz-scale-has-marks-above-active@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-active@2.png
+usr/share/themes/Found/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-dark.png
+usr/share/themes/Found/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-dark@2.png
+usr/share/themes/Found/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-insensitive-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-dark.png
+usr/share/themes/Found/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-insensitive-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-dark@2.png
+usr/share/themes/Found/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-insensitive.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-insensitive.png
+usr/share/themes/Found/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-insensitive@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-insensitive@2.png
+usr/share/themes/Found/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop.png
+usr/share/themes/Found/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop@2.png
+usr/share/themes/Found/gtk-3.0/assets/slider-horz-scale-has-marks-above-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-dark.png
+usr/share/themes/Found/gtk-3.0/assets/slider-horz-scale-has-marks-above-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-dark@2.png
+usr/share/themes/Found/gtk-3.0/assets/slider-horz-scale-has-marks-above-hover-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-hover-dark.png
+usr/share/themes/Found/gtk-3.0/assets/slider-horz-scale-has-marks-above-hover-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-hover-dark@2.png
+usr/share/themes/Found/gtk-3.0/assets/slider-horz-scale-has-marks-above-hover.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-hover.png
+usr/share/themes/Found/gtk-3.0/assets/slider-horz-scale-has-marks-above-hover@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-hover@2.png
+usr/share/themes/Found/gtk-3.0/assets/slider-horz-scale-has-marks-above-insensitive-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-dark.png
+usr/share/themes/Found/gtk-3.0/assets/slider-horz-scale-has-marks-above-insensitive-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-dark@2.png
+usr/share/themes/Found/gtk-3.0/assets/slider-horz-scale-has-marks-above-insensitive.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-insensitive.png
+usr/share/themes/Found/gtk-3.0/assets/slider-horz-scale-has-marks-above-insensitive@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-insensitive@2.png
+usr/share/themes/Found/gtk-3.0/assets/slider-horz-scale-has-marks-above.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above.png
+usr/share/themes/Found/gtk-3.0/assets/slider-horz-scale-has-marks-above@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above@2.png
+usr/share/themes/Found/gtk-3.0/assets/slider-horz-scale-has-marks-below-active-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-active-dark.png
+usr/share/themes/Found/gtk-3.0/assets/slider-horz-scale-has-marks-below-active-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-active-dark@2.png
+usr/share/themes/Found/gtk-3.0/assets/slider-horz-scale-has-marks-below-active.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-active.png
+usr/share/themes/Found/gtk-3.0/assets/slider-horz-scale-has-marks-below-active@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-active@2.png
+usr/share/themes/Found/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-dark.png
+usr/share/themes/Found/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-dark@2.png
+usr/share/themes/Found/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-insensitive-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-dark.png
+usr/share/themes/Found/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-insensitive-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-dark@2.png
+usr/share/themes/Found/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-insensitive.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-insensitive.png
+usr/share/themes/Found/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-insensitive@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-insensitive@2.png
+usr/share/themes/Found/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop.png
+usr/share/themes/Found/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop@2.png
+usr/share/themes/Found/gtk-3.0/assets/slider-horz-scale-has-marks-below-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-dark.png
+usr/share/themes/Found/gtk-3.0/assets/slider-horz-scale-has-marks-below-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-dark@2.png
+usr/share/themes/Found/gtk-3.0/assets/slider-horz-scale-has-marks-below-hover-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-hover-dark.png
+usr/share/themes/Found/gtk-3.0/assets/slider-horz-scale-has-marks-below-hover-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-hover-dark@2.png
+usr/share/themes/Found/gtk-3.0/assets/slider-horz-scale-has-marks-below-hover.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-hover.png
+usr/share/themes/Found/gtk-3.0/assets/slider-horz-scale-has-marks-below-hover@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-hover@2.png
+usr/share/themes/Found/gtk-3.0/assets/slider-horz-scale-has-marks-below-insensitive-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-dark.png
+usr/share/themes/Found/gtk-3.0/assets/slider-horz-scale-has-marks-below-insensitive-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-dark@2.png
+usr/share/themes/Found/gtk-3.0/assets/slider-horz-scale-has-marks-below-insensitive.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop.png
+usr/share/themes/Found/gtk-3.0/assets/slider-horz-scale-has-marks-below-insensitive@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop@2.png
+usr/share/themes/Found/gtk-3.0/assets/slider-horz-scale-has-marks-below.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below.png
+usr/share/themes/Found/gtk-3.0/assets/slider-horz-scale-has-marks-below@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below@2.png
+usr/share/themes/Found/gtk-3.0/assets/slider-vert-scale-has-marks-above-active-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-active-dark.png
+usr/share/themes/Found/gtk-3.0/assets/slider-vert-scale-has-marks-above-active-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-active-dark@2.png
+usr/share/themes/Found/gtk-3.0/assets/slider-vert-scale-has-marks-above-active.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-active.png
+usr/share/themes/Found/gtk-3.0/assets/slider-vert-scale-has-marks-above-active@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-active@2.png
+usr/share/themes/Found/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-dark.png
+usr/share/themes/Found/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-dark@2.png
+usr/share/themes/Found/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-insensitive-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-dark.png
+usr/share/themes/Found/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-insensitive-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-dark@2.png
+usr/share/themes/Found/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-insensitive.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-insensitive.png
+usr/share/themes/Found/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-insensitive@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-insensitive@2.png
+usr/share/themes/Found/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop.png
+usr/share/themes/Found/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop@2.png
+usr/share/themes/Found/gtk-3.0/assets/slider-vert-scale-has-marks-above-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-dark.png
+usr/share/themes/Found/gtk-3.0/assets/slider-vert-scale-has-marks-above-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-dark@2.png
+usr/share/themes/Found/gtk-3.0/assets/slider-vert-scale-has-marks-above-hover-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-hover-dark.png
+usr/share/themes/Found/gtk-3.0/assets/slider-vert-scale-has-marks-above-hover-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-hover-dark@2.png
+usr/share/themes/Found/gtk-3.0/assets/slider-vert-scale-has-marks-above-hover.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-hover.png
+usr/share/themes/Found/gtk-3.0/assets/slider-vert-scale-has-marks-above-hover@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-hover@2.png
+usr/share/themes/Found/gtk-3.0/assets/slider-vert-scale-has-marks-above-insensitive-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-dark.png
+usr/share/themes/Found/gtk-3.0/assets/slider-vert-scale-has-marks-above-insensitive-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-dark@2.png
+usr/share/themes/Found/gtk-3.0/assets/slider-vert-scale-has-marks-above-insensitive.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-insensitive.png
+usr/share/themes/Found/gtk-3.0/assets/slider-vert-scale-has-marks-above-insensitive@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-insensitive@2.png
+usr/share/themes/Found/gtk-3.0/assets/slider-vert-scale-has-marks-above.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above.png
+usr/share/themes/Found/gtk-3.0/assets/slider-vert-scale-has-marks-above@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above@2.png
+usr/share/themes/Found/gtk-3.0/assets/slider-vert-scale-has-marks-below-active-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-active-dark.png
+usr/share/themes/Found/gtk-3.0/assets/slider-vert-scale-has-marks-below-active-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-active-dark@2.png
+usr/share/themes/Found/gtk-3.0/assets/slider-vert-scale-has-marks-below-active.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-active.png
+usr/share/themes/Found/gtk-3.0/assets/slider-vert-scale-has-marks-below-active@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-active@2.png
+usr/share/themes/Found/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-dark.png
+usr/share/themes/Found/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-dark@2.png
+usr/share/themes/Found/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-insensitive-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-dark.png
+usr/share/themes/Found/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-insensitive-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-dark@2.png
+usr/share/themes/Found/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-insensitive.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-insensitive.png
+usr/share/themes/Found/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-insensitive@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-insensitive@2.png
+usr/share/themes/Found/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop.png
+usr/share/themes/Found/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop@2.png
+usr/share/themes/Found/gtk-3.0/assets/slider-vert-scale-has-marks-below-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-dark.png
+usr/share/themes/Found/gtk-3.0/assets/slider-vert-scale-has-marks-below-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-dark@2.png
+usr/share/themes/Found/gtk-3.0/assets/slider-vert-scale-has-marks-below-hover-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-hover-dark.png
+usr/share/themes/Found/gtk-3.0/assets/slider-vert-scale-has-marks-below-hover-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-hover-dark@2.png
+usr/share/themes/Found/gtk-3.0/assets/slider-vert-scale-has-marks-below-hover.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-hover.png
+usr/share/themes/Found/gtk-3.0/assets/slider-vert-scale-has-marks-below-hover@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-hover@2.png
+usr/share/themes/Found/gtk-3.0/assets/slider-vert-scale-has-marks-below-insensitive-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-dark.png
+usr/share/themes/Found/gtk-3.0/assets/slider-vert-scale-has-marks-below-insensitive-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-dark@2.png
+usr/share/themes/Found/gtk-3.0/assets/slider-vert-scale-has-marks-below-insensitive.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop.png
+usr/share/themes/Found/gtk-3.0/assets/slider-vert-scale-has-marks-below-insensitive@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-insensitive@2.png
+usr/share/themes/Found/gtk-3.0/assets/slider-vert-scale-has-marks-below.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below.png
+usr/share/themes/Found/gtk-3.0/assets/slider-vert-scale-has-marks-below@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below@2.png
+usr/share/themes/Found/gtk-3.0/assets/text-select-end-active-dark.png	../../../Cyan/gtk-3.0/assets/text-select-end-active-dark.png
+usr/share/themes/Found/gtk-3.0/assets/text-select-end-active-dark@2.png	../../../Cyan/gtk-3.0/assets/text-select-end-active-dark@2.png
+usr/share/themes/Found/gtk-3.0/assets/text-select-end-active.png	../../../Cyan/gtk-3.0/assets/text-select-end-active.png
+usr/share/themes/Found/gtk-3.0/assets/text-select-end-active@2.png	../../../Cyan/gtk-3.0/assets/text-select-end-active@2.png
+usr/share/themes/Found/gtk-3.0/assets/text-select-end-dark.png	../../../Cyan/gtk-3.0/assets/text-select-end-dark.png
+usr/share/themes/Found/gtk-3.0/assets/text-select-end-dark@2.png	../../../Cyan/gtk-3.0/assets/text-select-end-dark@2.png
+usr/share/themes/Found/gtk-3.0/assets/text-select-end-hover-dark.png	../../../Cyan/gtk-3.0/assets/text-select-end-hover-dark.png
+usr/share/themes/Found/gtk-3.0/assets/text-select-end-hover-dark@2.png	../../../Cyan/gtk-3.0/assets/text-select-end-hover-dark@2.png
+usr/share/themes/Found/gtk-3.0/assets/text-select-end-hover.png	../../../Cyan/gtk-3.0/assets/text-select-end-hover.png
+usr/share/themes/Found/gtk-3.0/assets/text-select-end-hover@2.png	../../../Cyan/gtk-3.0/assets/text-select-end-hover@2.png
+usr/share/themes/Found/gtk-3.0/assets/text-select-end.png	../../../Cyan/gtk-3.0/assets/text-select-end.png
+usr/share/themes/Found/gtk-3.0/assets/text-select-end@2.png	../../../Cyan/gtk-3.0/assets/text-select-end@2.png
+usr/share/themes/Found/gtk-3.0/assets/text-select-start-active-dark.png	../../../Cyan/gtk-3.0/assets/text-select-start-active-dark.png
+usr/share/themes/Found/gtk-3.0/assets/text-select-start-active-dark@2.png	../../../Cyan/gtk-3.0/assets/text-select-start-active-dark@2.png
+usr/share/themes/Found/gtk-3.0/assets/text-select-start-active.png	../../../Cyan/gtk-3.0/assets/text-select-start-active.png
+usr/share/themes/Found/gtk-3.0/assets/text-select-start-active@2.png	../../../Cyan/gtk-3.0/assets/text-select-start-active@2.png
+usr/share/themes/Found/gtk-3.0/assets/text-select-start-dark.png	../../../Cyan/gtk-3.0/assets/text-select-start-dark.png
+usr/share/themes/Found/gtk-3.0/assets/text-select-start-dark@2.png	../../../Cyan/gtk-3.0/assets/text-select-start-dark@2.png
+usr/share/themes/Found/gtk-3.0/assets/text-select-start-hover-dark.png	../../../Cyan/gtk-3.0/assets/text-select-start-hover-dark.png
+usr/share/themes/Found/gtk-3.0/assets/text-select-start-hover-dark@2.png	../../../Cyan/gtk-3.0/assets/text-select-start-hover-dark@2.png
+usr/share/themes/Found/gtk-3.0/assets/text-select-start-hover.png	../../../Cyan/gtk-3.0/assets/text-select-start-hover.png
+usr/share/themes/Found/gtk-3.0/assets/text-select-start-hover@2.png	../../../Cyan/gtk-3.0/assets/text-select-start-hover@2.png
+usr/share/themes/Found/gtk-3.0/assets/text-select-start.png	../../../Cyan/gtk-3.0/assets/text-select-start.png
+usr/share/themes/Found/gtk-3.0/assets/text-select-start@2.png	../../../Cyan/gtk-3.0/assets/text-select-start@2.png
+usr/share/themes/Found/gtk-3.0/gtk.css	../../Cyan/gtk-3.0/gtk.css
+usr/share/themes/Found/gtk-3.0/window-headbar.css	../../Cyan/gtk-3.0/window-headbar.css
+usr/share/themes/FoundDark/gtk-3.0/assets/bullet-symbolic.svg	../../../Cyan/gtk-3.0/assets/bullet-symbolic.svg
+usr/share/themes/FoundDark/gtk-3.0/assets/bullet-symbolic.symbolic.png	../../../Cyan/gtk-3.0/assets/bullet-symbolic.symbolic.png
+usr/share/themes/FoundDark/gtk-3.0/assets/check-symbolic.svg	../../../Cyan/gtk-3.0/assets/check-symbolic.svg
+usr/share/themes/FoundDark/gtk-3.0/assets/check-symbolic.symbolic.png	../../../Cyan/gtk-3.0/assets/check-symbolic.symbolic.png
+usr/share/themes/FoundDark/gtk-3.0/assets/dash-symbolic.svg	../../../Cyan/gtk-3.0/assets/dash-symbolic.svg
+usr/share/themes/FoundDark/gtk-3.0/assets/dash-symbolic.symbolic.png	../../../Cyan/gtk-3.0/assets/dash-symbolic.symbolic.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-horz-scale-has-marks-above-active-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-active-dark.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-horz-scale-has-marks-above-active-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-active-dark@2.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-horz-scale-has-marks-above-active.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-active.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-horz-scale-has-marks-above-active@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-active@2.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-dark.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-dark@2.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-insensitive-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-dark.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-insensitive-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-dark@2.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-insensitive.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-insensitive.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-insensitive@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-insensitive@2.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop@2.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-horz-scale-has-marks-above-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-dark.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-horz-scale-has-marks-above-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-dark@2.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-horz-scale-has-marks-above-hover-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-hover-dark.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-horz-scale-has-marks-above-hover-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-hover-dark@2.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-horz-scale-has-marks-above-hover.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-hover.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-horz-scale-has-marks-above-hover@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-hover@2.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-horz-scale-has-marks-above-insensitive-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-dark.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-horz-scale-has-marks-above-insensitive-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-dark@2.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-horz-scale-has-marks-above-insensitive.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-insensitive.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-horz-scale-has-marks-above-insensitive@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-insensitive@2.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-horz-scale-has-marks-above.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-horz-scale-has-marks-above@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above@2.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-horz-scale-has-marks-below-active-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-active-dark.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-horz-scale-has-marks-below-active-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-active-dark@2.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-horz-scale-has-marks-below-active.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-active.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-horz-scale-has-marks-below-active@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-active@2.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-dark.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-dark@2.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-insensitive-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-dark.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-insensitive-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-dark@2.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-insensitive.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-insensitive.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-insensitive@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-insensitive@2.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop@2.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-horz-scale-has-marks-below-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-dark.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-horz-scale-has-marks-below-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-dark@2.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-horz-scale-has-marks-below-hover-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-hover-dark.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-horz-scale-has-marks-below-hover-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-hover-dark@2.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-horz-scale-has-marks-below-hover.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-hover.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-horz-scale-has-marks-below-hover@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-hover@2.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-horz-scale-has-marks-below-insensitive-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-dark.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-horz-scale-has-marks-below-insensitive-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-dark@2.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-horz-scale-has-marks-below-insensitive.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-horz-scale-has-marks-below-insensitive@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop@2.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-horz-scale-has-marks-below.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-horz-scale-has-marks-below@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below@2.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-vert-scale-has-marks-above-active-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-active-dark.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-vert-scale-has-marks-above-active-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-active-dark@2.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-vert-scale-has-marks-above-active.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-active.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-vert-scale-has-marks-above-active@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-active@2.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-dark.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-dark@2.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-insensitive-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-dark.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-insensitive-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-dark@2.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-insensitive.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-insensitive.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-insensitive@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-insensitive@2.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop@2.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-vert-scale-has-marks-above-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-dark.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-vert-scale-has-marks-above-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-dark@2.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-vert-scale-has-marks-above-hover-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-hover-dark.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-vert-scale-has-marks-above-hover-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-hover-dark@2.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-vert-scale-has-marks-above-hover.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-hover.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-vert-scale-has-marks-above-hover@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-hover@2.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-vert-scale-has-marks-above-insensitive-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-dark.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-vert-scale-has-marks-above-insensitive-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-dark@2.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-vert-scale-has-marks-above-insensitive.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-insensitive.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-vert-scale-has-marks-above-insensitive@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-insensitive@2.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-vert-scale-has-marks-above.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-vert-scale-has-marks-above@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above@2.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-vert-scale-has-marks-below-active-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-active-dark.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-vert-scale-has-marks-below-active-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-active-dark@2.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-vert-scale-has-marks-below-active.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-active.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-vert-scale-has-marks-below-active@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-active@2.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-dark.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-dark@2.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-insensitive-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-dark.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-insensitive-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-dark@2.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-insensitive.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-insensitive.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-insensitive@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-insensitive@2.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop@2.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-vert-scale-has-marks-below-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-dark.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-vert-scale-has-marks-below-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-dark@2.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-vert-scale-has-marks-below-hover-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-hover-dark.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-vert-scale-has-marks-below-hover-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-hover-dark@2.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-vert-scale-has-marks-below-hover.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-hover.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-vert-scale-has-marks-below-hover@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-hover@2.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-vert-scale-has-marks-below-insensitive-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-dark.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-vert-scale-has-marks-below-insensitive-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-dark@2.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-vert-scale-has-marks-below-insensitive.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-vert-scale-has-marks-below-insensitive@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-insensitive@2.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-vert-scale-has-marks-below.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below.png
+usr/share/themes/FoundDark/gtk-3.0/assets/slider-vert-scale-has-marks-below@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below@2.png
+usr/share/themes/FoundDark/gtk-3.0/assets/text-select-end-active-dark.png	../../../Cyan/gtk-3.0/assets/text-select-end-active-dark.png
+usr/share/themes/FoundDark/gtk-3.0/assets/text-select-end-active-dark@2.png	../../../Cyan/gtk-3.0/assets/text-select-end-active-dark@2.png
+usr/share/themes/FoundDark/gtk-3.0/assets/text-select-end-active.png	../../../Cyan/gtk-3.0/assets/text-select-end-active.png
+usr/share/themes/FoundDark/gtk-3.0/assets/text-select-end-active@2.png	../../../Cyan/gtk-3.0/assets/text-select-end-active@2.png
+usr/share/themes/FoundDark/gtk-3.0/assets/text-select-end-dark.png	../../../Cyan/gtk-3.0/assets/text-select-end-dark.png
+usr/share/themes/FoundDark/gtk-3.0/assets/text-select-end-dark@2.png	../../../Cyan/gtk-3.0/assets/text-select-end-dark@2.png
+usr/share/themes/FoundDark/gtk-3.0/assets/text-select-end-hover-dark.png	../../../Cyan/gtk-3.0/assets/text-select-end-hover-dark.png
+usr/share/themes/FoundDark/gtk-3.0/assets/text-select-end-hover-dark@2.png	../../../Cyan/gtk-3.0/assets/text-select-end-hover-dark@2.png
+usr/share/themes/FoundDark/gtk-3.0/assets/text-select-end-hover.png	../../../Cyan/gtk-3.0/assets/text-select-end-hover.png
+usr/share/themes/FoundDark/gtk-3.0/assets/text-select-end-hover@2.png	../../../Cyan/gtk-3.0/assets/text-select-end-hover@2.png
+usr/share/themes/FoundDark/gtk-3.0/assets/text-select-end.png	../../../Cyan/gtk-3.0/assets/text-select-end.png
+usr/share/themes/FoundDark/gtk-3.0/assets/text-select-end@2.png	../../../Cyan/gtk-3.0/assets/text-select-end@2.png
+usr/share/themes/FoundDark/gtk-3.0/assets/text-select-start-active-dark.png	../../../Cyan/gtk-3.0/assets/text-select-start-active-dark.png
+usr/share/themes/FoundDark/gtk-3.0/assets/text-select-start-active-dark@2.png	../../../Cyan/gtk-3.0/assets/text-select-start-active-dark@2.png
+usr/share/themes/FoundDark/gtk-3.0/assets/text-select-start-active.png	../../../Cyan/gtk-3.0/assets/text-select-start-active.png
+usr/share/themes/FoundDark/gtk-3.0/assets/text-select-start-active@2.png	../../../Cyan/gtk-3.0/assets/text-select-start-active@2.png
+usr/share/themes/FoundDark/gtk-3.0/assets/text-select-start-dark.png	../../../Cyan/gtk-3.0/assets/text-select-start-dark.png
+usr/share/themes/FoundDark/gtk-3.0/assets/text-select-start-dark@2.png	../../../Cyan/gtk-3.0/assets/text-select-start-dark@2.png
+usr/share/themes/FoundDark/gtk-3.0/assets/text-select-start-hover-dark.png	../../../Cyan/gtk-3.0/assets/text-select-start-hover-dark.png
+usr/share/themes/FoundDark/gtk-3.0/assets/text-select-start-hover-dark@2.png	../../../Cyan/gtk-3.0/assets/text-select-start-hover-dark@2.png
+usr/share/themes/FoundDark/gtk-3.0/assets/text-select-start-hover.png	../../../Cyan/gtk-3.0/assets/text-select-start-hover.png
+usr/share/themes/FoundDark/gtk-3.0/assets/text-select-start-hover@2.png	../../../Cyan/gtk-3.0/assets/text-select-start-hover@2.png
+usr/share/themes/FoundDark/gtk-3.0/assets/text-select-start.png	../../../Cyan/gtk-3.0/assets/text-select-start.png
+usr/share/themes/FoundDark/gtk-3.0/assets/text-select-start@2.png	../../../Cyan/gtk-3.0/assets/text-select-start@2.png
+usr/share/themes/FoundDark/gtk-3.0/gtk-widgets.css	../../Cyan/gtk-3.0/gtk-widgets.css
+usr/share/themes/FoundDark/gtk-3.0/gtk.css	../../Cyan/gtk-3.0/gtk.css
+usr/share/themes/FoundDark/gtk-3.0/window-headbar.css	../../Cyan/gtk-3.0/window-headbar.css
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/bullet-symbolic.svg	../../../Cyan/gtk-3.0/assets/bullet-symbolic.svg
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/bullet-symbolic.symbolic.png	../../../Cyan/gtk-3.0/assets/bullet-symbolic.symbolic.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/check-symbolic.svg	../../../Cyan/gtk-3.0/assets/check-symbolic.svg
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/check-symbolic.symbolic.png	../../../Cyan/gtk-3.0/assets/check-symbolic.symbolic.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/dash-symbolic.svg	../../../Cyan/gtk-3.0/assets/dash-symbolic.svg
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/dash-symbolic.symbolic.png	../../../Cyan/gtk-3.0/assets/dash-symbolic.symbolic.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-horz-scale-has-marks-above-active-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-active-dark.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-horz-scale-has-marks-above-active-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-active-dark@2.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-horz-scale-has-marks-above-active.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-active.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-horz-scale-has-marks-above-active@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-active@2.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-dark.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-dark@2.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-insensitive-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-dark.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-insensitive-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-dark@2.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-insensitive.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-insensitive.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-insensitive@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-insensitive@2.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop@2.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-horz-scale-has-marks-above-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-dark.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-horz-scale-has-marks-above-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-dark@2.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-horz-scale-has-marks-above-hover-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-hover-dark.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-horz-scale-has-marks-above-hover-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-hover-dark@2.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-horz-scale-has-marks-above-hover.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-hover.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-horz-scale-has-marks-above-hover@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-hover@2.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-horz-scale-has-marks-above-insensitive-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-dark.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-horz-scale-has-marks-above-insensitive-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-dark@2.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-horz-scale-has-marks-above-insensitive.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-insensitive.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-horz-scale-has-marks-above-insensitive@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-insensitive@2.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-horz-scale-has-marks-above.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-horz-scale-has-marks-above@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above@2.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-horz-scale-has-marks-below-active-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-active-dark.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-horz-scale-has-marks-below-active-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-active-dark@2.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-horz-scale-has-marks-below-active.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-active.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-horz-scale-has-marks-below-active@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-active@2.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-dark.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-dark@2.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-insensitive-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-dark.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-insensitive-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-dark@2.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-insensitive.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-insensitive.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-insensitive@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-insensitive@2.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop@2.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-horz-scale-has-marks-below-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-dark.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-horz-scale-has-marks-below-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-dark@2.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-horz-scale-has-marks-below-hover-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-hover-dark.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-horz-scale-has-marks-below-hover-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-hover-dark@2.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-horz-scale-has-marks-below-hover.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-hover.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-horz-scale-has-marks-below-hover@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-hover@2.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-horz-scale-has-marks-below-insensitive-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-dark.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-horz-scale-has-marks-below-insensitive-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-dark@2.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-horz-scale-has-marks-below-insensitive.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-horz-scale-has-marks-below-insensitive@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop@2.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-horz-scale-has-marks-below.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-horz-scale-has-marks-below@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below@2.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-vert-scale-has-marks-above-active-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-active-dark.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-vert-scale-has-marks-above-active-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-active-dark@2.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-vert-scale-has-marks-above-active.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-active.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-vert-scale-has-marks-above-active@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-active@2.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-dark.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-dark@2.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-insensitive-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-dark.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-insensitive-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-dark@2.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-insensitive.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-insensitive.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-insensitive@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-insensitive@2.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop@2.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-vert-scale-has-marks-above-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-dark.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-vert-scale-has-marks-above-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-dark@2.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-vert-scale-has-marks-above-hover-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-hover-dark.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-vert-scale-has-marks-above-hover-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-hover-dark@2.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-vert-scale-has-marks-above-hover.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-hover.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-vert-scale-has-marks-above-hover@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-hover@2.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-vert-scale-has-marks-above-insensitive-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-dark.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-vert-scale-has-marks-above-insensitive-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-dark@2.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-vert-scale-has-marks-above-insensitive.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-insensitive.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-vert-scale-has-marks-above-insensitive@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-insensitive@2.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-vert-scale-has-marks-above.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-vert-scale-has-marks-above@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above@2.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-vert-scale-has-marks-below-active-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-active-dark.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-vert-scale-has-marks-below-active-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-active-dark@2.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-vert-scale-has-marks-below-active.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-active.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-vert-scale-has-marks-below-active@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-active@2.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-dark.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-dark@2.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-insensitive-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-dark.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-insensitive-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-dark@2.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-insensitive.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-insensitive.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-insensitive@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-insensitive@2.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop@2.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-vert-scale-has-marks-below-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-dark.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-vert-scale-has-marks-below-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-dark@2.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-vert-scale-has-marks-below-hover-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-hover-dark.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-vert-scale-has-marks-below-hover-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-hover-dark@2.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-vert-scale-has-marks-below-hover.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-hover.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-vert-scale-has-marks-below-hover@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-hover@2.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-vert-scale-has-marks-below-insensitive-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-dark.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-vert-scale-has-marks-below-insensitive-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-dark@2.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-vert-scale-has-marks-below-insensitive.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-vert-scale-has-marks-below-insensitive@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-insensitive@2.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-vert-scale-has-marks-below.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/slider-vert-scale-has-marks-below@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below@2.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/text-select-end-active-dark.png	../../../Cyan/gtk-3.0/assets/text-select-end-active-dark.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/text-select-end-active-dark@2.png	../../../Cyan/gtk-3.0/assets/text-select-end-active-dark@2.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/text-select-end-active.png	../../../Cyan/gtk-3.0/assets/text-select-end-active.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/text-select-end-active@2.png	../../../Cyan/gtk-3.0/assets/text-select-end-active@2.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/text-select-end-dark.png	../../../Cyan/gtk-3.0/assets/text-select-end-dark.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/text-select-end-dark@2.png	../../../Cyan/gtk-3.0/assets/text-select-end-dark@2.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/text-select-end-hover-dark.png	../../../Cyan/gtk-3.0/assets/text-select-end-hover-dark.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/text-select-end-hover-dark@2.png	../../../Cyan/gtk-3.0/assets/text-select-end-hover-dark@2.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/text-select-end-hover.png	../../../Cyan/gtk-3.0/assets/text-select-end-hover.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/text-select-end-hover@2.png	../../../Cyan/gtk-3.0/assets/text-select-end-hover@2.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/text-select-end.png	../../../Cyan/gtk-3.0/assets/text-select-end.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/text-select-end@2.png	../../../Cyan/gtk-3.0/assets/text-select-end@2.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/text-select-start-active-dark.png	../../../Cyan/gtk-3.0/assets/text-select-start-active-dark.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/text-select-start-active-dark@2.png	../../../Cyan/gtk-3.0/assets/text-select-start-active-dark@2.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/text-select-start-active.png	../../../Cyan/gtk-3.0/assets/text-select-start-active.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/text-select-start-active@2.png	../../../Cyan/gtk-3.0/assets/text-select-start-active@2.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/text-select-start-dark.png	../../../Cyan/gtk-3.0/assets/text-select-start-dark.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/text-select-start-dark@2.png	../../../Cyan/gtk-3.0/assets/text-select-start-dark@2.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/text-select-start-hover-dark.png	../../../Cyan/gtk-3.0/assets/text-select-start-hover-dark.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/text-select-start-hover-dark@2.png	../../../Cyan/gtk-3.0/assets/text-select-start-hover-dark@2.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/text-select-start-hover.png	../../../Cyan/gtk-3.0/assets/text-select-start-hover.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/text-select-start-hover@2.png	../../../Cyan/gtk-3.0/assets/text-select-start-hover@2.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/text-select-start.png	../../../Cyan/gtk-3.0/assets/text-select-start.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/assets/text-select-start@2.png	../../../Cyan/gtk-3.0/assets/text-select-start@2.png
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/gtk-widgets.css	../../Cyan/gtk-3.0/gtk-widgets.css
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/gtk.css	../../Cyan/gtk-3.0/gtk.css
+usr/share/themes/Platycodon Grandiflorum/gtk-3.0/window-headbar.css	../../Cyan/gtk-3.0/window-headbar.css
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/bullet-symbolic.svg	../../../Cyan/gtk-3.0/assets/bullet-symbolic.svg
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/bullet-symbolic.symbolic.png	../../../Cyan/gtk-3.0/assets/bullet-symbolic.symbolic.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/check-symbolic.svg	../../../Cyan/gtk-3.0/assets/check-symbolic.svg
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/check-symbolic.symbolic.png	../../../Cyan/gtk-3.0/assets/check-symbolic.symbolic.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/dash-symbolic.svg	../../../Cyan/gtk-3.0/assets/dash-symbolic.svg
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/dash-symbolic.symbolic.png	../../../Cyan/gtk-3.0/assets/dash-symbolic.symbolic.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-horz-scale-has-marks-above-active-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-active-dark.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-horz-scale-has-marks-above-active-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-active-dark@2.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-horz-scale-has-marks-above-active.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-active.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-horz-scale-has-marks-above-active@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-active@2.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-dark.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-dark@2.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-insensitive-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-dark.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-insensitive-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-dark@2.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-insensitive.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-insensitive.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-insensitive@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-insensitive@2.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop@2.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-horz-scale-has-marks-above-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-dark.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-horz-scale-has-marks-above-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-dark@2.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-horz-scale-has-marks-above-hover-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-hover-dark.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-horz-scale-has-marks-above-hover-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-hover-dark@2.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-horz-scale-has-marks-above-hover.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-hover.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-horz-scale-has-marks-above-hover@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-hover@2.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-horz-scale-has-marks-above-insensitive-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-dark.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-horz-scale-has-marks-above-insensitive-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-backdrop-dark@2.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-horz-scale-has-marks-above-insensitive.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-insensitive.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-horz-scale-has-marks-above-insensitive@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above-insensitive@2.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-horz-scale-has-marks-above.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-horz-scale-has-marks-above@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-above@2.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-horz-scale-has-marks-below-active-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-active-dark.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-horz-scale-has-marks-below-active-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-active-dark@2.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-horz-scale-has-marks-below-active.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-active.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-horz-scale-has-marks-below-active@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-active@2.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-dark.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-dark@2.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-insensitive-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-dark.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-insensitive-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-dark@2.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-insensitive.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-insensitive.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-insensitive@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-insensitive@2.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop@2.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-horz-scale-has-marks-below-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-dark.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-horz-scale-has-marks-below-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-dark@2.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-horz-scale-has-marks-below-hover-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-hover-dark.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-horz-scale-has-marks-below-hover-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-hover-dark@2.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-horz-scale-has-marks-below-hover.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-hover.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-horz-scale-has-marks-below-hover@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-hover@2.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-horz-scale-has-marks-below-insensitive-dark.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-dark.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-horz-scale-has-marks-below-insensitive-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop-dark@2.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-horz-scale-has-marks-below-insensitive.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-horz-scale-has-marks-below-insensitive@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below-backdrop@2.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-horz-scale-has-marks-below.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-horz-scale-has-marks-below@2.png	../../../Cyan/gtk-3.0/assets/slider-horz-scale-has-marks-below@2.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-vert-scale-has-marks-above-active-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-active-dark.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-vert-scale-has-marks-above-active-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-active-dark@2.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-vert-scale-has-marks-above-active.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-active.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-vert-scale-has-marks-above-active@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-active@2.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-dark.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-dark@2.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-insensitive-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-dark.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-insensitive-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-dark@2.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-insensitive.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-insensitive.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-insensitive@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-insensitive@2.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop@2.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-vert-scale-has-marks-above-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-dark.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-vert-scale-has-marks-above-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-dark@2.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-vert-scale-has-marks-above-hover-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-hover-dark.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-vert-scale-has-marks-above-hover-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-hover-dark@2.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-vert-scale-has-marks-above-hover.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-hover.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-vert-scale-has-marks-above-hover@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-hover@2.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-vert-scale-has-marks-above-insensitive-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-dark.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-vert-scale-has-marks-above-insensitive-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-backdrop-dark@2.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-vert-scale-has-marks-above-insensitive.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-insensitive.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-vert-scale-has-marks-above-insensitive@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above-insensitive@2.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-vert-scale-has-marks-above.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-vert-scale-has-marks-above@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-above@2.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-vert-scale-has-marks-below-active-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-active-dark.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-vert-scale-has-marks-below-active-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-active-dark@2.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-vert-scale-has-marks-below-active.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-active.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-vert-scale-has-marks-below-active@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-active@2.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-dark.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-dark@2.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-insensitive-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-dark.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-insensitive-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-dark@2.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-insensitive.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-insensitive.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-insensitive@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-insensitive@2.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop@2.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-vert-scale-has-marks-below-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-dark.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-vert-scale-has-marks-below-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-dark@2.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-vert-scale-has-marks-below-hover-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-hover-dark.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-vert-scale-has-marks-below-hover-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-hover-dark@2.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-vert-scale-has-marks-below-hover.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-hover.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-vert-scale-has-marks-below-hover@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-hover@2.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-vert-scale-has-marks-below-insensitive-dark.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-dark.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-vert-scale-has-marks-below-insensitive-dark@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop-dark@2.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-vert-scale-has-marks-below-insensitive.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-backdrop.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-vert-scale-has-marks-below-insensitive@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below-insensitive@2.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-vert-scale-has-marks-below.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/slider-vert-scale-has-marks-below@2.png	../../../Cyan/gtk-3.0/assets/slider-vert-scale-has-marks-below@2.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/text-select-end-active-dark.png	../../../Cyan/gtk-3.0/assets/text-select-end-active-dark.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/text-select-end-active-dark@2.png	../../../Cyan/gtk-3.0/assets/text-select-end-active-dark@2.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/text-select-end-active.png	../../../Cyan/gtk-3.0/assets/text-select-end-active.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/text-select-end-active@2.png	../../../Cyan/gtk-3.0/assets/text-select-end-active@2.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/text-select-end-dark.png	../../../Cyan/gtk-3.0/assets/text-select-end-dark.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/text-select-end-dark@2.png	../../../Cyan/gtk-3.0/assets/text-select-end-dark@2.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/text-select-end-hover-dark.png	../../../Cyan/gtk-3.0/assets/text-select-end-hover-dark.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/text-select-end-hover-dark@2.png	../../../Cyan/gtk-3.0/assets/text-select-end-hover-dark@2.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/text-select-end-hover.png	../../../Cyan/gtk-3.0/assets/text-select-end-hover.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/text-select-end-hover@2.png	../../../Cyan/gtk-3.0/assets/text-select-end-hover@2.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/text-select-end.png	../../../Cyan/gtk-3.0/assets/text-select-end.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/text-select-end@2.png	../../../Cyan/gtk-3.0/assets/text-select-end@2.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/text-select-start-active-dark.png	../../../Cyan/gtk-3.0/assets/text-select-start-active-dark.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/text-select-start-active-dark@2.png	../../../Cyan/gtk-3.0/assets/text-select-start-active-dark@2.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/text-select-start-active.png	../../../Cyan/gtk-3.0/assets/text-select-start-active.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/text-select-start-active@2.png	../../../Cyan/gtk-3.0/assets/text-select-start-active@2.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/text-select-start-dark.png	../../../Cyan/gtk-3.0/assets/text-select-start-dark.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/text-select-start-dark@2.png	../../../Cyan/gtk-3.0/assets/text-select-start-dark@2.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/text-select-start-hover-dark.png	../../../Cyan/gtk-3.0/assets/text-select-start-hover-dark.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/text-select-start-hover-dark@2.png	../../../Cyan/gtk-3.0/assets/text-select-start-hover-dark@2.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/text-select-start-hover.png	../../../Cyan/gtk-3.0/assets/text-select-start-hover.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/text-select-start-hover@2.png	../../../Cyan/gtk-3.0/assets/text-select-start-hover@2.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/text-select-start.png	../../../Cyan/gtk-3.0/assets/text-select-start.png
+usr/share/themes/Sunset Mountain/gtk-3.0/assets/text-select-start@2.png	../../../Cyan/gtk-3.0/assets/text-select-start@2.png
+usr/share/themes/Sunset Mountain/gtk-3.0/gtk-widgets.css	../../Cyan/gtk-3.0/gtk-widgets.css
+usr/share/themes/Sunset Mountain/gtk-3.0/gtk.css	../../Cyan/gtk-3.0/gtk.css
+usr/share/themes/Sunset Mountain/gtk-3.0/window-headbar.css	../../Cyan/gtk-3.0/window-headbar.css

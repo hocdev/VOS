@@ -38,7 +38,7 @@ targets=()
 for program in "$@"; do
     targets+=("src/$program")
 done
-ninja -C "$work/build" -j 6 "${targets[@]}"
+ninja -C "$work/build" -j"${VOS_JOBS:-$(nproc)}" "${targets[@]}"
 tags=$(printf ',vos-%s' "$@")
 meson install -C "$work/build" --no-rebuild --tags "${tags:1}" --destdir "$work/stage"
 for program in "$@"; do

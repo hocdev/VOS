@@ -1,26 +1,30 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-version_file="$(dirname "$0")/vos-browser.version"
-version="$(cat "$version_file")"
 repository=${1:?GitHub browser repository in OWNER/REPO form}
-destination=${2:?Package download directory}
-asset="vos-browser_${version}_amd64.deb"
+release_tag=${2:?GitHub release tag}
+asset=${3:?Browser DEB asset name}
+destination=${4:?Package download directory}
+[[ "$asset" =~ ^vos-browser_.+_amd64\.deb$ ]] || { echo "ERROR: Invalid browser asset name." >&2; exit 1; }
 
 mkdir -p "$destination"
 temporary="$(mktemp -d)"
 trap 'rm -rf -- "$temporary"' EXIT
-
-gh release download "v$version" --repo "$repository" --dir "$temporary" \
+gh release download "$release_tag" --repo "$repository" --dir "$temporary" \
     --pattern "$asset" --pattern "$asset.sha256"
-read -r expected filename < "$temporary/$asset.sha256"
-filename=${filename#\*}
-if [[ ! "$expected" =~ ^[[:xdigit:]]{64}$ || "$filename" != "$asset" ]]; then
-    echo "ERROR: Invalid release checksum for $asset." >&2
+read -r checksum checked_asset < "$temporary/$asset.sha256"
+checked_asset=${checked_asset#\*}
+if [[ ! "$checksum" =~ ^[[:xdigit:]]{64}$ || "$checked_asset" != "$asset" ]]; then
+    echo "ERROR: Invalid VOS Browser checksum file." >&2
     exit 1
 fi
-(
-    cd "$temporary"
-    printf '%s  %s\n' "$expected" "$asset" | sha256sum --check -
-)
+(cd "$temporary" && sha256sum --check "$asset.sha256")
 install -m 0644 "$temporary/$asset" "$destination/$asset"
+version=${asset#vos-browser_}
+version=${version%_amd64.deb}
+if [[ "$(dpkg-deb -f "$destination/$asset" Package)" != vos-browser ||
+      "$(dpkg-deb -f "$destination/$asset" Version)" != "$version" ||
+      "$(dpkg-deb -f "$destination/$asset" Architecture)" != amd64 ]]; then
+    echo "ERROR: Invalid VOS Browser package metadata." >&2
+    exit 1
+fi

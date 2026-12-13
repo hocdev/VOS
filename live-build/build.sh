@@ -6,19 +6,28 @@ WORK_DIR="${ROOT_DIR}/build"
 OUT_DIR="${ROOT_DIR}/out"
 REPO_DIR="${ROOT_DIR}/.lb-repo"
 CACHE_DIR="${ROOT_DIR}/.lb-cache"
-BROWSER_VERSION="$(cat "${ROOT_DIR}/live-build/vos-browser.version")"
-BROWSER_DEB="${WORK_DIR}/debs/vos-browser_${BROWSER_VERSION}_amd64.deb"
+BROWSER_VERSION=""
+BROWSER_DEB=""
 
 INCLUDE_VOS_BROWSER=${INCLUDE_VOS_BROWSER:-1}
 case "$INCLUDE_VOS_BROWSER" in
     0|1) ;;
     *) echo "ERROR: INCLUDE_VOS_BROWSER must be 0 or 1." >&2; exit 1 ;;
 esac
-if [[ "$INCLUDE_VOS_BROWSER" == 1 ]] && { [[ ! -f "$BROWSER_DEB" ]] ||
-    [[ "$(dpkg-deb -f "$BROWSER_DEB" Package)" != vos-browser ]] ||
-    [[ "$(dpkg-deb -f "$BROWSER_DEB" Version)" != "$BROWSER_VERSION" ]]; }; then
-    echo "ERROR: Stage the VOS Browser release package before building the ISO. Expected $BROWSER_DEB" >&2
-    exit 1
+if [[ "$INCLUDE_VOS_BROWSER" == 1 ]]; then
+    browser_packages=("${WORK_DIR}"/debs/vos-browser_*_amd64.deb)
+    if [[ ${#browser_packages[@]} != 1 || ! -f "${browser_packages[0]}" ]]; then
+        echo "ERROR: Stage exactly one VOS Browser release package before building the ISO." >&2
+        exit 1
+    fi
+    BROWSER_DEB=${browser_packages[0]}
+    BROWSER_VERSION=$(dpkg-deb -f "$BROWSER_DEB" Version)
+    if [[ "$(dpkg-deb -f "$BROWSER_DEB" Package)" != vos-browser ||
+          "$(dpkg-deb -f "$BROWSER_DEB" Architecture)" != amd64 ||
+          "$(basename "$BROWSER_DEB")" != "vos-browser_${BROWSER_VERSION}_amd64.deb" ]]; then
+        echo "ERROR: Invalid VOS Browser release package." >&2
+        exit 1
+    fi
 fi
 
 if ! splash_pkg_flags=$(pkg-config --cflags --libs cairo-xlib); then

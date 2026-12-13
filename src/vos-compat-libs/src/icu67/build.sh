@@ -16,9 +16,10 @@ CFLAGS="$flags" CXXFLAGS="$flags -Wno-stringop-overflow -Wno-return-local-addr" 
     --disable-static --disable-tests --disable-samples
 
 # Link against the data stub. The package uses the full libicudata built separately.
-make -j6 -C stubdata
-make -j6 -C common
-make -j6 -C i18n
+jobs="${VOS_JOBS:-$(nproc)}"
+make -j"$jobs" -C stubdata
+make -j"$jobs" -C common
+make -j"$jobs" -C i18n
 for library in libicuuc.so.67.1 libicui18n.so.67.1; do
     install -D -s -m 755 "lib/$library" "$libdir/$library"
 done

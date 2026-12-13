@@ -44,7 +44,7 @@ desktop_targets=()
 for panel in bluetooth info-privacy info-protocol online-accounts; do
     desktop_targets+=("panels/$panel/found-$panel-panel.desktop")
 done
-ninja -C "$work/build" -j6 shell/found-control-center "${desktop_targets[@]}"
+ninja -C "$work/build" -j"${VOS_JOBS:-$(nproc)}" shell/found-control-center "${desktop_targets[@]}"
 install -D -s -m 0755 "$work/build/shell/found-control-center" "$target"
 for source_dir in libcupsfilters-2.0.0 libppd-2.1.1; do
     for notice in LICENSE NOTICE COPYING; do
