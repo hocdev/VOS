@@ -4069,6 +4069,7 @@ meta_window_move_resize_internal (MetaWindow          *window,
 
   MetaWorkspaceManager *workspace_manager = window->display->workspace_manager;
   gboolean did_placement;
+  gboolean save_initial_size = FALSE;
   MetaRectangle unconstrained_rect;
   MetaRectangle constrained_rect;
   MetaRectangle temporary_rect;
@@ -4143,7 +4144,8 @@ meta_window_move_resize_internal (MetaWindow          *window,
                              &constrained_rect,
                              &temporary_rect,
                              &rel_x,
-                             &rel_y);
+                             &rel_y,
+                             &save_initial_size);
     }
   else if (window->placement.rule)
     {
@@ -4159,6 +4161,13 @@ meta_window_move_resize_internal (MetaWindow          *window,
     {
       unconstrained_rect.x = constrained_rect.x;
       unconstrained_rect.y = constrained_rect.y;
+    }
+
+  /* Keep a capped initial size when a size hint queues another layout. */
+  if (save_initial_size)
+    {
+      unconstrained_rect.width = constrained_rect.width;
+      unconstrained_rect.height = constrained_rect.height;
     }
 
   /* Do the protocol-specific move/resize logic */

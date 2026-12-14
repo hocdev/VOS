@@ -591,7 +591,6 @@ int main(int argc, char **argv) {
     gtk_window_set_title(GTK_WINDOW(app.window), "VOS Desktop Installer");
     gtk_window_set_icon_from_file(GTK_WINDOW(app.window), INSTALLER_ICON, NULL);
     gtk_window_set_default_size(GTK_WINDOW(app.window), 780, 560);
-    gtk_window_set_position(GTK_WINDOW(app.window), GTK_WIN_POS_CENTER);
     g_signal_connect(app.window, "destroy", G_CALLBACK(gtk_main_quit), NULL);
     g_signal_connect(app.window, "delete-event", G_CALLBACK(on_window_delete), &app);
 

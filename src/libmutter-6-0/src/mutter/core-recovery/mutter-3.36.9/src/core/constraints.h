@@ -34,6 +34,7 @@ void meta_window_constrain (MetaWindow          *window,
                             MetaRectangle       *new,
                             MetaRectangle       *intermediate,
                             int                 *rel_x,
-                            int                 *rel_y);
+                            int                 *rel_y,
+                            gboolean            *save_initial_size);
 
 #endif /* META_CONSTRAINTS_H */

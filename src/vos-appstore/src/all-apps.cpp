@@ -71,18 +71,22 @@ public:
     std::function<void(const QModelIndex &)> openDetails;
     std::function<void()> toggleDownload;
     static constexpr int InstalledRole = Qt::UserRole + 17;
+    static constexpr int ActionRightInsetRole = Qt::UserRole + 18;
 
-    static QRect actionRect(const QRect &row, bool catalogue)
+    static QRect actionRect(const QRect &row, const QModelIndex &index)
     {
-        return QRect(row.right() - (catalogue ? 88 : 78), row.center().y() - 21, 70, 26);
+        const auto alignedInset = index.data(ActionRightInsetRole);
+        const bool catalogue = index.data(Qt::UserRole + 10).toInt() == 3 ||
+                               index.data(Qt::UserRole + 8).toBool();
+        const int inset = alignedInset.isValid() ? alignedInset.toInt() : (catalogue ? 19 : 9);
+        return QRect(row.right() + 1 - inset - 70, row.center().y() - 21, 70, 26);
     }
 
     static QRect taskButtonRect(const QRect &row, const QModelIndex &index)
     {
         if (!index.data(Qt::UserRole + 5).toString().isEmpty())
             return QRect(row.right() - 24, row.center().y() - 10, 20, 20);
-        const auto action = actionRect(row, index.data(Qt::UserRole + 10).toInt() == 3 ||
-                                           index.data(Qt::UserRole + 8).toBool());
+        const auto action = actionRect(row, index);
         return QRect(action.right() - 19, action.center().y() - 9, 20, 20);
     }
 
@@ -141,8 +145,7 @@ public:
             }
             if (activate && (index.data(Qt::UserRole + 11).toBool() ||
                              !index.data(Qt::UserRole + 3).toString().isEmpty()) &&
-                actionRect(option.rect, index.data(Qt::UserRole + 10).toInt() == 3 ||
-                                        index.data(Qt::UserRole + 8).toBool()).contains(mouse->pos())) {
+                actionRect(option.rect, index).contains(mouse->pos())) {
                 if (index.data(Qt::UserRole + 11).toBool()) {
                     return true;
                 }
@@ -230,7 +233,7 @@ public:
             painter->restore();
             return;
         }
-        const auto button = actionRect(option.rect, catalogue || driver);
+        const auto button = actionRect(option.rect, index);
         int textRight = area.right() - 6;
         if (downloading)
             textRight = taskButtonRect(option.rect, index).left() - 140;
@@ -256,10 +259,10 @@ public:
         } else if (!action.isEmpty()) {
             painter->setRenderHint(QPainter::Antialiasing);
             const bool installed = index.data(InstalledRole).toBool();
-            painter->setPen(QColor(installed ? "#B7D8D1" : "#ABC4F3"));
-            painter->setBrush(QColor(installed ? "#F4FAF8" : "#E4EEFF"));
-            painter->drawRoundedRect(button.adjusted(0, 0, -1, -1), 6, 6);
-            painter->setPen(QColor(installed ? "#115E59" : "#1D4EA8"));
+            painter->setPen(QColor(installed ? "#A8CFC5" : "#1D54C4"));
+            painter->setBrush(QColor(installed ? "#D7F3EB" : "#1D54C4"));
+            painter->drawRoundedRect(QRectF(button).adjusted(.5, .5, -.5, -.5), 6, 6);
+            painter->setPen(QColor(installed ? "#075B51" : "#FFFFFF"));
             painter->drawText(button.adjusted(4, 0, -4, 0), Qt::AlignCenter,
                               metrics.elidedText(action, Qt::ElideRight, button.width() - 8));
         }
@@ -843,8 +846,7 @@ protected:
             const bool action = index.data(Qt::UserRole + 11).toBool()
                 ? index.data(Qt::UserRole + 13).toInt() && CatalogueRow::taskButtonRect(row, index).contains(point)
                 : !index.data(Qt::UserRole + 3).toString().isEmpty() &&
-                    CatalogueRow::actionRect(row, index.data(Qt::UserRole + 10).toInt() == 3 ||
-                        index.data(Qt::UserRole + 8).toBool()).contains(point);
+                    CatalogueRow::actionRect(row, index).contains(point);
             if (action) apps.viewport()->setCursor(Qt::PointingHandCursor);
             else apps.viewport()->unsetCursor();
         }
@@ -1428,10 +1430,23 @@ private:
         auto *row = apps.item(0);
         if (!row) return;
         row->setHidden(bannerImage.isNull());
-        if (bannerImage.isNull()) return;
-        const int available = qMax(1, apps.viewport()->width() - 16);
+        const int viewportWidth = apps.viewport()->width();
+        const int available = qMax(1, viewportWidth - 16);
         const auto image = bannerImage.scaled(QSize(qMin(available, 780), 250),
                                               Qt::KeepAspectRatio, Qt::SmoothTransformation);
+        const int rightInset = image.isNull() ? 16 : qMax(0, viewportWidth - image.width());
+        for (auto *header : apps.findChildren<QWidget *>("hotSectionHeader")) {
+            auto *layout = header->layout();
+            auto margins = layout->contentsMargins();
+            margins.setRight(rightInset);
+            layout->setContentsMargins(margins);
+        }
+        for (int index = 0; index < apps.count(); ++index) {
+            auto *item = apps.item(index);
+            if (item->flags() & Qt::ItemIsSelectable)
+                item->setData(CatalogueRow::ActionRightInsetRole, rightInset);
+        }
+        if (bannerImage.isNull()) return;
         QPixmap rounded(image.size());
         rounded.fill(Qt::transparent);
         QPainter painter(&rounded);
@@ -1443,12 +1458,6 @@ private:
         painter.end();
         hotBanner->setPixmap(rounded);
         row->setSizeHint(QSize(0, image.height() + 16));
-        for (auto *header : apps.findChildren<QWidget *>("hotSectionHeader")) {
-            auto *layout = header->layout();
-            auto margins = layout->contentsMargins();
-            margins.setRight(qMax(0, apps.viewport()->width() - image.width()));
-            layout->setContentsMargins(margins);
-        }
     }
 
     void showHotPage(HotPage page)
@@ -1468,7 +1477,7 @@ private:
         row->setSizeHint(QSize(0, 38));
         auto *header = new QWidget;
         header->setObjectName("hotSectionHeader");
-        header->setStyleSheet(QStringLiteral("background: white;"));
+        header->setStyleSheet(QStringLiteral("QWidget#hotSectionHeader { background: white; }"));
         auto *layout = new QHBoxLayout(header);
         layout->setContentsMargins(0, 3, 8, 0);
         auto *text = new QLabel(title);
@@ -1583,10 +1592,10 @@ private:
             hotBanner->setAlignment(Qt::AlignLeft | Qt::AlignTop);
             hotBanner->setStyleSheet(QStringLiteral("background: white;"));
             apps.setItemWidget(bannerRow, hotBanner);
-            fitBanner();
             addHotHeading("hotText_label", label("Popular Apps", "Ứng dụng phổ biến", "热门应用"), HotPage::Popular);
             const auto popularApps = popular.toArray();
             appendApps(popularApps, serial, false, 65, 3);
+            fitBanner();
             apps.scrollToTop();
 
             QUrlQuery recentQuery;
@@ -1833,7 +1842,8 @@ private:
             if (validPackage(package)) {
                 auto *uninstall = new QPushButton(label("Remove", "Gỡ", "卸载"), body);
                 uninstall->setStyleSheet("QPushButton { color: #ba2534; background: #fff0f1;"
-                                         " border: 0; border-radius: 8px; padding: 6px 14px; }"
+                                         " border: 0; border-radius: 8px; padding: 6px 14px;"
+                                         " margin-right: 8px; }"
                                          "QPushButton:hover { background: #ffe2e5; }");
                 uninstall->setCursor(Qt::PointingHandCursor);
                 uninstall->hide();

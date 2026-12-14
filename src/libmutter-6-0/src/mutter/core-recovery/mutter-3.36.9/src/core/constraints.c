@@ -128,6 +128,7 @@ typedef struct
   int                  rel_y;
   ActionType           action_type;
   gboolean             is_user_action;
+  gboolean             limit_initial_size;
 
   /* I know that these two things probably look similar at first, but they
    * have much different uses.  See doc/how-constraints-works.txt for for
@@ -289,7 +290,8 @@ meta_window_constrain (MetaWindow          *window,
                        MetaRectangle       *new,
                        MetaRectangle       *temporary,
                        int                 *rel_x,
-                       int                 *rel_y)
+                       int                 *rel_y,
+                       gboolean            *save_initial_size)
 {
   ConstraintInfo info;
   ConstraintPriority priority = PRIORITY_MINIMUM;
@@ -324,6 +326,22 @@ meta_window_constrain (MetaWindow          *window,
     priority++;
   }
 
+  /* Center the final frame after the initial size constraints have run. */
+  if (info.limit_initial_size &&
+      !window->placement.rule &&
+      !window->transient_for &&
+      !(window->size_hints.flags & USPosition))
+    {
+      info.current.x = info.work_area_monitor.x +
+        MAX (0, info.work_area_monitor.width - info.current.width) / 2;
+      info.current.y = info.work_area_monitor.y +
+        MAX (0, info.work_area_monitor.height - info.current.height) / 2;
+    }
+
+  *save_initial_size = info.limit_initial_size &&
+                       (info.current.width < new->width ||
+                        info.current.height < new->height);
+
   /* Make sure we use the constrained position */
   *new = info.current;
   *temporary = info.temporary;
@@ -357,6 +375,7 @@ setup_constraint_info (ConstraintInfo      *info,
   info->rel_x = 0;
   info->rel_y = 0;
   info->flags = flags;
+  info->limit_initial_size = FALSE;
 
   if (info->current.width < 1)
     info->current.width = 1;
@@ -547,6 +566,13 @@ place_window_if_needed(MetaWindow     *window,
       info->current.x = placed_rect.x;
       info->current.y = placed_rect.y;
 
+      info->limit_initial_size =
+        !info->is_user_action &&
+        window->type == META_WINDOW_NORMAL &&
+        !window->maximize_horizontally_after_placement &&
+        !window->maximize_vertically_after_placement &&
+        window->tile_mode == META_TILE_NONE;
+
       /* Since we just barely placed the window, there's no reason to
        * consider any of the directions fixed.
        */
@@ -724,6 +750,17 @@ get_size_limits (MetaWindow           *window,
             max_size->width = info->work_area_monitor.width;
           if (max_size->height > info->work_area_monitor.height)
             max_size->height = info->work_area_monitor.height;
+
+          /* Keep some desktop visible when first placing a normal window.
+           * The minimum size hints below still take precedence.
+           */
+          if (info->limit_initial_size)
+            {
+              max_size->width = MIN (max_size->width,
+                                     info->work_area_monitor.width * 9 / 10);
+              max_size->height = MIN (max_size->height,
+                                      info->work_area_monitor.height * 9 / 10);
+            }
         }
       if (max_size->width < min_size->width)
         max_size->width = min_size->width;

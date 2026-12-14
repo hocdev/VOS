@@ -9,7 +9,6 @@
     <property name="title" translatable="yes">Avatar Switch</property>
     <property name="resizable">False</property>
     <property name="modal">True</property>
-    <property name="window-position">center-always</property>
     <property name="skip-taskbar-hint">True</property>
     <property name="startup-id">cdos-settings-avatar</property>
     <child>

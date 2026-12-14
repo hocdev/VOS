@@ -230,7 +230,6 @@ class CMSWindow(Gtk.Window):
         Gtk.Window.__init__(self, title=_("Cinnamon Multi-Monitor Switcher"))
         # Main window conf
         self.set_border_width(10)
-        self.set_position(Gtk.WindowPosition.CENTER)
         self.set_default_size(350, 270)
         self.set_resizable(False)
         self.set_decorated(False)

@@ -40,7 +40,6 @@ class GroupedManager:
         window = Gtk.Window()
         window.set_size_request(480, 480)
 
-        window.set_position(Gtk.WindowPosition.CENTER)
         window.set_title(_("Systray Settings"))
         window.set_default_icon_name("preferences-system")
         window.connect("destroy", lambda q: Gtk.main_quit())

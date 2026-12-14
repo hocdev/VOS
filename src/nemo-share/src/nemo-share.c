@@ -438,7 +438,6 @@ static void on_menu_item_activate(NemoMenuItem *item, gpointer user_data) {
     g_assert(file != NULL);
     GtkWidget *win = gtk_window_new(GTK_WINDOW_TOPLEVEL);
     gtk_window_set_title(GTK_WINDOW(win), g_dgettext("nemo-share", "Folder Sharing"));
-    gtk_window_set_position(GTK_WINDOW(win), GTK_WIN_POS_CENTER);
     PropertyPage *page = create_property_page(file);
     page->standalone_window = win;
     g_signal_connect(page->button_cancel, "clicked", G_CALLBACK(on_standalone_cancel), win);
