@@ -36,7 +36,6 @@
 #include <QScrollArea>
 #include <QStackedWidget>
 #include <QStyleOptionButton>
-#include <QSizeGrip>
 #include <QSet>
 #include <QStyle>
 #include <QTimer>
@@ -323,10 +322,12 @@ public:
         auto *frame = new QHBoxLayout(this);
         frame->setSizeConstraint(QLayout::SetNoConstraint);
         setMinimumSize(360, 360);
-        frame->setContentsMargins(0, 0, 0, 0);
+        frame->setContentsMargins(resizeMargin, resizeMargin, resizeMargin, resizeMargin);
+        setMouseTracking(true);
         frame->setSpacing(0);
         auto *sidebar = new QWidget;
         sidebar->setObjectName("left_widget");
+        sidebar->setCursor(Qt::ArrowCursor);
         sidebar->setFixedWidth(184);
         auto *sidebarLayout = new QVBoxLayout(sidebar);
         sidebarLayout->setContentsMargins(12, 12, 12, 9);
@@ -360,6 +361,7 @@ public:
         frame->addWidget(sidebar);
         auto *content = new QWidget;
         content->setObjectName("right_body_widget");
+        content->setCursor(Qt::ArrowCursor);
         frame->addWidget(content, 1);
         auto *layout = new QVBoxLayout(content);
         layout->setContentsMargins(26, 10, 10, 10);
@@ -632,7 +634,6 @@ public:
         groupPageLayout->setSpacing(4);
         navigation->addWidget(groupPages);
         groupPages->hide();
-        navigation->addWidget(new QSizeGrip(this));
         layout->addWidget(&paginationPanel);
 
         debounce.setSingleShot(true);
@@ -829,6 +830,10 @@ protected:
     {
         QWidget::changeEvent(event);
         if (event->type() != QEvent::WindowStateChange || !maximizeButton) return;
+        resizeEdges = {};
+        unsetCursor();
+        const int margin = isMaximized() || isFullScreen() ? 0 : resizeMargin;
+        layout()->setContentsMargins(margin, margin, margin, margin);
         if (startupGeometry.isValid() && (isMaximized() || isFullScreen())) {
             QTimer::singleShot(0, this, [this] {
                 if (!startupGeometry.isValid() || (!isMaximized() && !isFullScreen())) return;
@@ -895,18 +900,59 @@ protected:
 
     void mousePressEvent(QMouseEvent *event) override
     {
+        const auto edges = windowEdgesAt(event->pos());
+        if (edges && event->button() == Qt::LeftButton) {
+            startupGeometry = {};
+            if (!windowHandle() || !windowHandle()->startSystemResize(edges)) {
+                resizeEdges = edges;
+                resizeOrigin = event->globalPos();
+                resizeGeometry = geometry();
+            }
+            event->accept();
+            return;
+        }
         if (event->pos().y() >= 48 || !handleWindowDrag(event))
             QWidget::mousePressEvent(event);
     }
 
     void mouseMoveEvent(QMouseEvent *event) override
     {
-        if (!handleWindowDrag(event)) QWidget::mouseMoveEvent(event);
+        if (resizeEdges && (event->buttons() & Qt::LeftButton)) {
+            const auto delta = event->globalPos() - resizeOrigin;
+            QRect bounds = resizeGeometry;
+            if (resizeEdges.testFlag(Qt::LeftEdge))
+                bounds.setLeft(qMin(bounds.left() + delta.x(), bounds.right() - minimumWidth() + 1));
+            if (resizeEdges.testFlag(Qt::RightEdge))
+                bounds.setRight(qMax(bounds.right() + delta.x(), bounds.left() + minimumWidth() - 1));
+            if (resizeEdges.testFlag(Qt::TopEdge))
+                bounds.setTop(qMin(bounds.top() + delta.y(), bounds.bottom() - minimumHeight() + 1));
+            if (resizeEdges.testFlag(Qt::BottomEdge))
+                bounds.setBottom(qMax(bounds.bottom() + delta.y(), bounds.top() + minimumHeight() - 1));
+            setGeometry(bounds);
+            event->accept();
+            return;
+        }
+        resizeEdges = {};
+        if (handleWindowDrag(event)) return;
+        updateResizeCursor(windowEdgesAt(event->pos()));
+        QWidget::mouseMoveEvent(event);
     }
 
     void mouseReleaseEvent(QMouseEvent *event) override
     {
+        if (resizeEdges && event->button() == Qt::LeftButton) {
+            resizeEdges = {};
+            updateResizeCursor(windowEdgesAt(mapFromGlobal(event->globalPos())));
+            event->accept();
+            return;
+        }
         if (!handleWindowDrag(event)) QWidget::mouseReleaseEvent(event);
+    }
+
+    void leaveEvent(QEvent *event) override
+    {
+        unsetCursor();
+        QWidget::leaveEvent(event);
     }
 
     void resizeEvent(QResizeEvent *event) override
@@ -923,8 +969,48 @@ protected:
     }
 
 private:
+    static constexpr int resizeMargin = 6;
+    static constexpr int resizeCorner = 14;
+    Qt::Edges resizeEdges;
+    QPoint resizeOrigin;
+    QRect resizeGeometry;
     bool draggingWindow = false;
     QPoint dragOffset;
+
+    Qt::Edges windowEdgesAt(const QPoint &point) const
+    {
+        if (isMaximized() || isFullScreen() || !rect().contains(point)) return {};
+        const int left = point.x();
+        const int right = width() - 1 - point.x();
+        const int top = point.y();
+        const int bottom = height() - 1 - point.y();
+        const bool horizontal = top < resizeMargin || bottom < resizeMargin;
+        const bool vertical = left < resizeMargin || right < resizeMargin;
+        if (!horizontal && !vertical) return {};
+
+        Qt::Edges edges;
+        if (left < (horizontal ? resizeCorner : resizeMargin)) edges |= Qt::LeftEdge;
+        if (right < (horizontal ? resizeCorner : resizeMargin)) edges |= Qt::RightEdge;
+        if (top < (vertical ? resizeCorner : resizeMargin)) edges |= Qt::TopEdge;
+        if (bottom < (vertical ? resizeCorner : resizeMargin)) edges |= Qt::BottomEdge;
+        return edges;
+    }
+
+    void updateResizeCursor(Qt::Edges edges)
+    {
+        if (!edges) {
+            unsetCursor();
+            return;
+        }
+        const bool horizontal = edges & (Qt::LeftEdge | Qt::RightEdge);
+        const bool vertical = edges & (Qt::TopEdge | Qt::BottomEdge);
+        if (horizontal && vertical) {
+            const bool forward = edges.testFlag(Qt::LeftEdge) == edges.testFlag(Qt::BottomEdge);
+            setCursor(forward ? Qt::SizeBDiagCursor : Qt::SizeFDiagCursor);
+        } else {
+            setCursor(horizontal ? Qt::SizeHorCursor : Qt::SizeVerCursor);
+        }
+    }
 
     void paintEvent(QPaintEvent *) override
     {
@@ -937,7 +1023,7 @@ private:
             border.addRoundedRect(QRectF(rect()), 9, 9);
         }
         if (sidebarPanel && sidebarPanel->isVisible()) {
-            const qreal split = qreal(sidebarPanel->width()) / qMax(1, width());
+            const qreal split = qreal(sidebarPanel->geometry().right() + 1) / qMax(1, width());
             QLinearGradient colors(0, 0, width(), 0);
             colors.setColorAt(0, QColor("#e9e9e9"));
             colors.setColorAt(qMax(0.0, split - 0.0001), QColor("#e9e9e9"));
@@ -954,6 +1040,7 @@ private:
         if (event->type() == QEvent::MouseButtonPress) {
             auto *mouse = static_cast<QMouseEvent *>(event);
             if (mouse->button() != Qt::LeftButton || isMaximized() || isFullScreen()) return false;
+            startupGeometry = {};
             if (windowHandle() && windowHandle()->startSystemMove()) return true;
             draggingWindow = true;
             dragOffset = mouse->globalPos() - frameGeometry().topLeft();
