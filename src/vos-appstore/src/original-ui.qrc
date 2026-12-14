@@ -1,0 +1,31 @@
+<!DOCTYPE RCC>
+<RCC>
+  <qresource prefix="/">
+    <file alias="image/left_up_logo-22px.png">original-ui/image/left_up_logo-22px.png</file>
+    <file alias="image/search_icon.png">original-ui/image/search_icon.png</file>
+    <file alias="image/hot_recommend_icon.png">original-ui/image/hot_recommend_icon.png</file>
+    <file alias="image/hot_recommend_icon_sel.png">original-ui/image/hot_recommend_icon_sel.png</file>
+    <file alias="image/newos_necessary_icon.png">original-ui/image/newos_necessary_icon.png</file>
+    <file alias="image/newos_necessary_icon_sel.png">original-ui/image/newos_necessary_icon_sel.png</file>
+    <file alias="image/office_necessary_icon.png">original-ui/image/office_necessary_icon.png</file>
+    <file alias="image/office_necessary_icon_sel.png">original-ui/image/office_necessary_icon_sel.png</file>
+    <file alias="image/all_category_icon.png">original-ui/image/all_category_icon.png</file>
+    <file alias="image/all_category_icon_sel.png">original-ui/image/all_category_icon_sel.png</file>
+    <file alias="image/driver_icon.png">original-ui/image/driver_icon.png</file>
+    <file alias="image/driver_icon_sel.png">original-ui/image/driver_icon_sel.png</file>
+    <file alias="image/myapp_icon.png">original-ui/image/myapp_icon.png</file>
+    <file alias="image/myapp_icon_sel.png">original-ui/image/myapp_icon_sel.png</file>
+    <file alias="image/task_manager_icon.png">original-ui/image/task_manager_icon.png</file>
+    <file alias="image/kongxin_star.png">original-ui/image/kongxin_star.png</file>
+    <file alias="image/shixing_start.png">original-ui/image/shixing_start.png</file>
+    <file alias="image/ban_shixin_xing.png">original-ui/image/ban_shixin_xing.png</file>
+    <file alias="image/new_refresh.svg">original-ui/image/new_refresh.svg</file>
+    <file alias="image/new_menu.svg">original-ui/image/new_menu.svg</file>
+    <file alias="image/new_min.svg">original-ui/image/new_min.svg</file>
+    <file alias="image/new_max.svg">original-ui/image/new_max.svg</file>
+    <file alias="image/new_max_restore.svg">original-ui/image/new_max_restore.svg</file>
+    <file alias="image/new_close_normal.svg">original-ui/image/new_close_normal.svg</file>
+    <file alias="image/new_close_hover_click.svg">original-ui/image/new_close_hover_click.svg</file>
+    <file alias="qss/my.qss">original-ui/qss/my.qss</file>
+  </qresource>
+</RCC>

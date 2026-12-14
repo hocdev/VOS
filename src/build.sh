@@ -371,7 +371,7 @@ readonly -a DESKTOP_PACKAGES=(
   "nemo:nemo_4.8.6-m262+1vos5_amd64.deb"
   "found-icon-theme-dark:found-icon-theme-dark_4.0.6-m10+1vos5_all.deb"
   "vos-installer:vos-installer_1.0.0+1vos6_amd64.deb"
-  "vos-appstore:vos-appstore_1.0.1-m50+1vos12_amd64.deb"
+  "vos-appstore:vos-appstore_1.0.1-m50+1vos15_amd64.deb"
 )
 for entry in "${DESKTOP_PACKAGES[@]}"; do
   build_pkg_from_src "${entry%%:*}" "${entry#*:}"
