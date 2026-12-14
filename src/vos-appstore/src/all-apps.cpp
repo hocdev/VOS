@@ -72,10 +72,10 @@ public:
     std::function<void(const QModelIndex &)> activate;
     std::function<void(const QModelIndex &)> openDetails;
 
-    static QRect actionRect(const QRect &row)
+    static QRect actionRect(const QRect &row, bool catalogue)
     {
         const int right = qMin(row.right(), row.left() + 386);
-        return QRect(right - 68, row.center().y() - 18, 60, 20);
+        return QRect(right - (catalogue ? 78 : 68), row.center().y() - 18, 60, 20);
     }
 
     bool editorEvent(QEvent *event, QAbstractItemModel *model, const QStyleOptionViewItem &option,
@@ -85,12 +85,14 @@ public:
             auto *mouse = static_cast<QMouseEvent *>(event);
             if (mouse->button() != Qt::LeftButton) return false;
             if (index.data(Qt::CheckStateRole).isValid() &&
-                QRect(option.rect.left() + 8, option.rect.center().y() - 10, 20, 20).contains(mouse->pos())) {
+                QRect(option.rect.left(), option.rect.top(), 26, option.rect.height()).contains(mouse->pos())) {
                 return model->setData(index, index.data(Qt::CheckStateRole).toInt() == Qt::Checked
                     ? Qt::Unchecked : Qt::Checked, Qt::CheckStateRole);
             }
             if (activate && !index.data(Qt::UserRole + 3).toString().isEmpty() &&
-                actionRect(option.rect).contains(mouse->pos())) {
+                actionRect(option.rect, index.data(Qt::UserRole + 10).toInt() == 3 ||
+                                        index.data(Qt::UserRole + 8).toBool()).contains(mouse->pos())) {
+                if (index.data(Qt::UserRole + 11).toBool()) return true;
                 activate(index);
                 return true;
             }
@@ -115,12 +117,24 @@ public:
         QRect area = option.rect.adjusted(0, 0, -4, -1);
         const bool driver = index.data(Qt::UserRole + 8).toBool();
         if (!driver) area.setWidth(qMin(area.width(), 380));
-        const int dividerY = area.bottom() - 13;
+        const int separatorStyle = index.data(Qt::UserRole + 10).toInt();
+        const bool catalogue = separatorStyle == 3;
+        const int dividerY = area.bottom() - (catalogue ? 21 : 13);
         const auto icon = qvariant_cast<QIcon>(index.data(Qt::DecorationRole));
-        const int x = area.left() + (icon.isNull() ? 8 : 50);
+        const bool groupCheckbox = index.data(Qt::CheckStateRole).isValid() &&
+                                   index.data(Qt::UserRole + 5).toString().isEmpty();
+        const int inset = groupCheckbox ? 26 : 0;
+        const int x = area.left() + inset + (icon.isNull() ? 8 : 50);
         const int center = area.center().y() - 8;
-        if (!icon.isNull() && !index.data(Qt::CheckStateRole).isValid())
-            icon.paint(painter, QRect(area.left(), center - 16, 32, 32));
+        if (groupCheckbox) {
+            QStyleOptionButton check;
+            check.rect = QRect(area.left() + 5, center - 8, 16, 16);
+            check.state = QStyle::State_Enabled | (index.data(Qt::CheckStateRole).toInt() == Qt::Checked
+                ? QStyle::State_On : QStyle::State_Off);
+            QApplication::style()->drawPrimitive(QStyle::PE_IndicatorCheckBox, &check, painter);
+        }
+        if (!icon.isNull() && (groupCheckbox || !index.data(Qt::CheckStateRole).isValid()))
+            icon.paint(painter, QRect(area.left() + inset, center - 16, 32, 32));
         const auto text = index.data(Qt::DisplayRole).toString();
         const auto title = text.section('\n', 0, 0);
         const auto description = text.section('\n', 1);
@@ -181,21 +195,33 @@ public:
                 const auto name = score >= i + 0.75 ? ":/image/shixing_start.png"
                     : score >= i + 0.25 ? ":/image/ban_shixin_xing.png" : ":/image/kongxin_star.png";
                 QIcon(QString::fromLatin1(name)).paint(painter,
-                    QRect(area.right() - 76 - actionSpace + i * 13, center - 5, 10, 10));
+                    QRect(area.right() - 76 - actionSpace - (catalogue ? 10 : 0) + i * 13, center - 5, 10, 10));
             }
         }
-        if (!action.isEmpty()) {
-            const auto button = actionRect(option.rect);
+        const bool busy = index.data(Qt::UserRole + 11).toBool();
+        if (busy || !action.isEmpty()) {
+            const auto button = actionRect(option.rect, catalogue || driver);
             painter->setRenderHint(QPainter::Antialiasing);
-            painter->setPen(Qt::NoPen);
-            painter->setBrush(QColor("#f0f0f0"));
-            painter->drawRoundedRect(button, 13, 13);
-            painter->setPen(QColor("#007aff"));
-            painter->drawText(button.adjusted(4, 0, -4, 0), Qt::AlignCenter,
-                              metrics.elidedText(action, Qt::ElideRight, button.width() - 8));
+            if (busy) {
+                const QRect ring(button.center().x() - 9, button.center().y() - 9, 18, 18);
+                painter->setBrush(Qt::NoBrush);
+                painter->setPen(QPen(QColor("#d9e7fa"), 2));
+                painter->drawEllipse(ring);
+                painter->setPen(QPen(QColor("#007aff"), 2, Qt::SolidLine, Qt::RoundCap));
+                painter->drawArc(ring, index.data(Qt::UserRole + 12).toInt() * 16, 105 * 16);
+            } else {
+                painter->setPen(Qt::NoPen);
+                painter->setBrush(QColor("#f0f0f0"));
+                painter->drawRoundedRect(button, 13, 13);
+                painter->setPen(QColor("#007aff"));
+                painter->drawText(button.adjusted(4, 0, -4, 0), Qt::AlignCenter,
+                                  metrics.elidedText(action, Qt::ElideRight, button.width() - 8));
+            }
         }
-        painter->setPen(QColor("#e9e9e9"));
-        painter->drawLine(area.left(), dividerY, area.right(), dividerY);
+        if (separatorStyle != 2) {
+            const int left = separatorStyle == 1 || catalogue || driver ? x : area.left();
+            painter->fillRect(left, dividerY, qMax(0, area.right() - left + 1), 1, QColor("#e5e5e5"));
+        }
         painter->restore();
     }
 };
@@ -264,12 +290,16 @@ public:
         taskButton.setIcon(QIcon(":/image/task_manager_icon.png"));
         taskButton.setFixedHeight(32);
         taskButton.setStyleSheet(QStringLiteral("text-align: left; padding-left: 12px;"));
+        sidebarLayout->addSpacing(12);
         sidebarLayout->addWidget(&taskButton);
         connect(&taskButton, &QPushButton::clicked, this, [this] {
-            const QString text = status.text().isEmpty()
-                ? label("No tasks in this session", "Chưa có tác vụ trong phiên này", "此会话中没有任务")
-                : status.text();
-            QMessageBox::information(this, taskButton.text(), text);
+            if (!taskDrawer) createTaskDrawer();
+            taskDrawer->setVisible(!taskDrawer->isVisible());
+            if (taskDrawer->isVisible()) {
+                positionTaskDrawer();
+                taskDrawer->raise();
+                refreshTasks();
+            }
         });
         sidebarPanel = sidebar;
         frame->addWidget(sidebar);
@@ -311,6 +341,7 @@ public:
         navigationList.setObjectName("navigation");
         navigationList.setItemDelegate(new SidebarRow(&navigationList));
         navigationList.setMouseTracking(true);
+        navigationList.viewport()->installEventFilter(this);
         navigationList.setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
         navigationList.setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
         for (const int i : {1, 0, 2, 3}) addNavigationItem(i, navigationList.count());
@@ -384,7 +415,10 @@ public:
         menuButton->setMenu(menu);
         addControl("min_pushButton", label("Minimize", "Thu nhỏ", "最小化"), [this] { showMinimized(); });
         maximizeButton = addControl("max_pushButton", label("Maximize", "Phóng to", "最大化"),
-                   [this] { isMaximized() ? showNormal() : showMaximized(); });
+                   [this] {
+            startupGeometry = {};
+            isMaximized() ? showNormal() : showMaximized();
+        });
         addControl("close_pushButton", label("Close", "Đóng", "关闭"), [this] { close(); });
         layout->addWidget(header);
         layout->addWidget(&pagesStack, 1);
@@ -458,7 +492,12 @@ public:
             for (int i = 0; i < apps.count(); ++i)
                 apps.item(i)->setCheckState(checked ? Qt::Checked : Qt::Unchecked);
         });
-        connect(&apps, &QListWidget::itemChanged, this, [this](QListWidgetItem *) {
+        connect(&apps, &QListWidget::itemChanged, this, [this](QListWidgetItem *item) {
+            const auto key = item->data(Qt::UserRole + 9).toString();
+            if (!key.isEmpty()) {
+                if (item->checkState() == Qt::Checked) checkedGroupApps.insert(key);
+                else checkedGroupApps.remove(key);
+            }
             if (sections.currentIndex() != 3) return;
             bool all = apps.count() != 0;
             for (int i = 0; i < apps.count(); ++i) all &= apps.item(i)->checkState() == Qt::Checked;
@@ -588,25 +627,40 @@ public:
         connect(&install, &QPushButton::clicked, this, [this] { changePackage("install"); });
         connect(&update, &QPushButton::clicked, this, [this] { changePackage("update"); });
         connect(&remove, &QPushButton::clicked, this, [this] { changePackage("remove"); });
+        connect(&taskAnimation, &QTimer::timeout, this, [this] {
+            taskAngle = (taskAngle - 24 + 360) % 360;
+            refreshActiveRows();
+        });
         connect(&packageJob, qOverload<int, QProcess::ExitStatus>(&QProcess::finished),
                 this, [this](int code, QProcess::ExitStatus exitStatus) {
+            if (!activeTask.isEmpty() && exitStatus == QProcess::NormalExit && code == 0)
+                completedTasks.prepend(activeTask);
+            const auto finishedTask = activeTask;
+            activeTask.clear();
+            refreshActiveRows();
+            refreshTasks();
             checkInstalled();
             if (exitStatus == QProcess::NormalExit && code == 0) {
                 setStatus(label("Package operation completed", "Đã hoàn tất thao tác", "操作完成"));
                 if (sections.currentIndex() == 3) loadApps(1);
+                else loadRowActions(generation);
             } else if (exitStatus == QProcess::NormalExit && code == 126) {
                 setStatus(label("Authentication cancelled", "Đã hủy xác thực", "已取消身份验证"));
             } else if (exitStatus == QProcess::NormalExit && code == 127) {
                 setStatus(label("Authentication unavailable or denied",
                                      "Không thể xác thực hoặc yêu cầu bị từ chối", "无法验证身份或请求被拒绝"));
             } else {
-                reportPackageError();
+                reportPackageError(finishedTask);
             }
         });
         connect(&packageJob, &QProcess::errorOccurred, this, [this](QProcess::ProcessError error) {
             if (error == QProcess::FailedToStart) {
+                const auto failedTask = activeTask;
+                activeTask.clear();
+                refreshActiveRows();
+                refreshTasks();
                 updateActions();
-                reportPackageError();
+                reportPackageError(failedTask);
             }
         });
         updateActions();
@@ -631,6 +685,7 @@ public:
                 const auto title = locale.language() != QLocale::Chinese && !translated.isEmpty()
                     ? translated : category.value("title").toString(category.value("name").toString());
                 auto *button = new QToolButton(&driverPanel);
+                button->setCursor(Qt::PointingHandCursor);
                 button->setText(title);
                 button->setToolTip(title);
                 button->setCheckable(true);
@@ -677,6 +732,7 @@ public:
                 }
             }
         });
+        for (auto *button : findChildren<QAbstractButton *>()) button->setCursor(Qt::PointingHandCursor);
         if (checkSection < 0)
             sections.setCurrentIndex(1);
         else if (checkSection > 0)
@@ -689,7 +745,16 @@ public:
     ~AllApps() override
     {
         apps.viewport()->removeEventFilter(this);
+        navigationList.viewport()->removeEventFilter(this);
         for (auto *child : findChildren<QObject *>()) QObject::disconnect(child, nullptr, this, nullptr);
+    }
+
+    void openInNormalWindow(const QRect &geometry)
+    {
+        startupGeometry = geometry;
+        setGeometry(geometry);
+        showNormal();
+        QTimer::singleShot(1500, this, [this] { startupGeometry = {}; });
     }
 
 protected:
@@ -697,6 +762,13 @@ protected:
     {
         QWidget::changeEvent(event);
         if (event->type() != QEvent::WindowStateChange || !maximizeButton) return;
+        if (startupGeometry.isValid() && (isMaximized() || isFullScreen())) {
+            QTimer::singleShot(0, this, [this] {
+                if (!startupGeometry.isValid() || (!isMaximized() && !isFullScreen())) return;
+                showNormal();
+                setGeometry(startupGeometry);
+            });
+        }
         QWidget::update();
         const bool restored = !isMaximized();
         const auto title = restored ? label("Maximize", "Phóng to", "最大化")
@@ -710,6 +782,40 @@ protected:
     }
     bool eventFilter(QObject *object, QEvent *event) override
     {
+        if (object == navigationList.viewport()) {
+            if (event->type() == QEvent::MouseMove) {
+                const auto point = static_cast<QMouseEvent *>(event)->pos();
+                if (navigationList.itemAt(point)) navigationList.viewport()->setCursor(Qt::PointingHandCursor);
+                else navigationList.viewport()->unsetCursor();
+            } else if (event->type() == QEvent::Leave) {
+                navigationList.viewport()->unsetCursor();
+            }
+        }
+        if (object == apps.viewport() && event->type() == QEvent::MouseMove) {
+            const auto point = static_cast<QMouseEvent *>(event)->pos();
+            const auto index = apps.indexAt(point);
+            const bool action = !index.data(Qt::UserRole + 3).toString().isEmpty() &&
+                CatalogueRow::actionRect(apps.visualRect(index), index.data(Qt::UserRole + 10).toInt() == 3 ||
+                    index.data(Qt::UserRole + 8).toBool()).contains(point);
+            if (action) apps.viewport()->setCursor(Qt::PointingHandCursor);
+            else apps.viewport()->unsetCursor();
+        }
+        if (taskDrawer && object == taskDragBar) {
+            if (event->type() == QEvent::MouseButtonPress) {
+                auto *mouse = static_cast<QMouseEvent *>(event);
+                if (mouse->button() == Qt::LeftButton) {
+                    taskDragOffset = mapFromGlobal(mouse->globalPos()) - taskDrawer->pos();
+                    return true;
+                }
+            } else if (event->type() == QEvent::MouseMove) {
+                auto *mouse = static_cast<QMouseEvent *>(event);
+                if (mouse->buttons() & Qt::LeftButton) {
+                    taskPosition = mapFromGlobal(mouse->globalPos()) - taskDragOffset;
+                    positionTaskDrawer();
+                    return true;
+                }
+            }
+        }
         if (object == apps.viewport() && event->type() == QEvent::Resize && (hotBanner || groupBanner))
             QTimer::singleShot(0, this, [this] { fitBanner(); });
         if ((object->objectName() == "right_head_widget" || object->objectName() == "brand") &&
@@ -742,6 +848,8 @@ protected:
         sections.setVisible(!wide);
         fitCategories();
         fitBanner();
+        positionTaskDrawer();
+        positionTaskNotice();
     }
 
 private:
@@ -810,10 +918,126 @@ private:
     QPushButton backButton;
     int detailGeneration = 0;
     QPushButton *maximizeButton = nullptr;
+    QRect startupGeometry;
     QWidget actionPanel, paginationPanel, categoryPanel;
     QWidget categoryLead;
     QFrame categoryRule;
     QPushButton taskButton;
+    QWidget *taskDrawer = nullptr;
+    QWidget *taskDragBar = nullptr;
+    QPoint taskPosition{-1, -1};
+    QPoint taskDragOffset;
+    QPushButton *installingTab = nullptr, *completedTab = nullptr;
+    QWidget *emptyTasks = nullptr;
+    QListWidget *taskList = nullptr;
+    QString activeTask;
+    QTimer taskAnimation;
+    int taskAngle = 0;
+    QStringList completedTasks;
+    QPointer<QWidget> taskNotice;
+
+    void positionTaskNotice()
+    {
+        if (!taskNotice) return;
+        const int noticeWidth = qMin(330, width() - 24);
+        const int noticeHeight = taskNotice->sizeHint().height();
+        taskNotice->setGeometry(width() - noticeWidth - 12, height() - noticeHeight - 12,
+                                noticeWidth, noticeHeight);
+    }
+
+    void refreshActiveRows()
+    {
+        if (activeTask.isEmpty()) taskAnimation.stop();
+        for (int row = 0; row < apps.count(); ++row) {
+            auto *item = apps.item(row);
+            const bool busy = !activeTask.isEmpty() && item->data(Qt::UserRole).toString() == activeTask;
+            item->setData(Qt::UserRole + 11, busy);
+            if (busy) item->setData(Qt::UserRole + 12, taskAngle);
+        }
+    }
+
+    void positionTaskDrawer()
+    {
+        if (!taskDrawer || !sidebarPanel) return;
+        const int left = sidebarPanel->isVisible() ? sidebarPanel->width() : 0;
+        const int panelWidth = qMin(380, width() - 20);
+        const int panelHeight = qMin(410, height() - 24);
+        const auto position = taskPosition == QPoint(-1, -1) ? QPoint(left, 12) : taskPosition;
+        taskDrawer->setGeometry(qBound(10, position.x(), width() - panelWidth - 10),
+                                qBound(12, position.y(), height() - panelHeight - 12),
+                                panelWidth, panelHeight);
+    }
+
+    void createTaskDrawer()
+    {
+        taskDrawer = new QWidget(this);
+        taskDrawer->setObjectName("storeTaskDrawer");
+        taskDrawer->setAttribute(Qt::WA_StyledBackground);
+        taskDrawer->setStyleSheet(
+            "QWidget#storeTaskDrawer { background: #edf2f8; border: 1px solid #b9c7d7; border-radius: 9px; }"
+            "QPushButton[taskTab=true] { background: #fff; border: 1px solid #c6d1df; border-radius: 7px; }"
+            "QPushButton[taskTab=true]:checked { background: #007aff; color: white; }");
+        auto *layout = new QVBoxLayout(taskDrawer);
+        layout->setContentsMargins(16, 10, 16, 12);
+        taskDragBar = new QWidget;
+        taskDragBar->setFixedHeight(32);
+        taskDragBar->setCursor(Qt::SizeAllCursor);
+        taskDragBar->installEventFilter(this);
+        auto *top = new QHBoxLayout(taskDragBar);
+        top->setContentsMargins(0, 0, 0, 0);
+        top->addStretch();
+        auto *close = new QPushButton;
+        close->setCursor(Qt::PointingHandCursor);
+        close->setObjectName("task_manager_close_pushButton");
+        close->setAccessibleName(label("Close", "Đóng", "关闭"));
+        close->setFixedSize(30, 30);
+        connect(close, &QPushButton::clicked, taskDrawer, &QWidget::hide);
+        top->addWidget(close);
+        layout->addWidget(taskDragBar);
+        auto *tabs = new QHBoxLayout;
+        tabs->setSpacing(10);
+        auto *group = new QButtonGroup(taskDrawer);
+        installingTab = new QPushButton;
+        completedTab = new QPushButton;
+        for (auto *tab : {installingTab, completedTab}) {
+            tab->setCursor(Qt::PointingHandCursor);
+            tab->setCheckable(true);
+            tab->setProperty("taskTab", true);
+            tab->setFixedHeight(30);
+            group->addButton(tab);
+            tabs->addWidget(tab, 1);
+            connect(tab, &QPushButton::clicked, this, [this] { refreshTasks(); });
+        }
+        installingTab->setChecked(true);
+        layout->addLayout(tabs);
+        taskList = new QListWidget;
+        layout->addWidget(taskList, 1);
+        emptyTasks = new QWidget;
+        auto *empty = new QVBoxLayout(emptyTasks);
+        empty->addSpacing(64);
+        auto *icon = new QLabel;
+        icon->setPixmap(QPixmap(":/image/no_download_task_icon.png"));
+        icon->setAlignment(Qt::AlignCenter);
+        empty->addWidget(icon);
+        auto *message = new QLabel(label("No Tasks", "Không có tác vụ", "暂无任务"));
+        message->setAlignment(Qt::AlignCenter);
+        message->setStyleSheet("font-size: 18px; color: #888;");
+        empty->addWidget(message);
+        empty->addStretch();
+        layout->addWidget(emptyTasks, 1);
+    }
+
+    void refreshTasks()
+    {
+        if (!taskDrawer) return;
+        installingTab->setText(label("Installing(%1)", "Đang xử lý (%1)", "正在处理(%1)").arg(activeTask.isEmpty() ? 0 : 1));
+        completedTab->setText(label("Completed(%1)", "Hoàn tất (%1)", "已完成(%1)").arg(completedTasks.size()));
+        taskList->clear();
+        if (completedTab->isChecked()) taskList->addItems(completedTasks);
+        else if (!activeTask.isEmpty()) taskList->addItem(activeTask);
+        emptyTasks->setVisible(taskList->count() == 0);
+        taskList->setVisible(taskList->count() != 0);
+    }
     QButtonGroup categoryChips;
     QWidget driverPanel;
     QButtonGroup driverChips;
@@ -841,6 +1065,7 @@ private:
     int totalPages = 1;
     QPointer<QLabel> groupBanner;
     QHash<QString, QPixmap> groupImages;
+    QSet<QString> checkedGroupApps;
     QWidget *groupPages = nullptr;
     QPushButton install, update, remove, open, details;
     QProcess packageJob;
@@ -875,6 +1100,7 @@ private:
     void addCategoryChip(const QString &title, int index)
     {
         auto *button = new QToolButton(&categoryPanel);
+        button->setCursor(Qt::PointingHandCursor);
         button->setText(button->fontMetrics().elidedText(title, Qt::ElideRight, 70));
         button->setToolTip(title);
         button->setFixedWidth(78);
@@ -1001,6 +1227,7 @@ private:
         }
         auto add = [this, layout](const QString &text, int target, bool enabled, bool current = false) {
             auto *button = new QPushButton(text);
+            button->setCursor(Qt::PointingHandCursor);
             button->setMinimumSize(22, 22);
             button->setEnabled(enabled);
             button->setStyleSheet(current ? "background: #edf6ff; border: 1px solid #007aff; border-radius: 4px;"
@@ -1151,8 +1378,19 @@ private:
                 summary = app.value("packageName").toString();
             if (summary == title) summary.clear();
             auto *item = new QListWidgetItem(summary.isEmpty() ? title : title + "\n" + summary, &apps);
+            if (sections.currentIndex() == 1 && hotPage == HotPage::Overview)
+                item->setData(Qt::UserRole + 10, i == count - 1 ? 2 : 1);
+            else if (sections.currentIndex() == 0)
+                item->setData(Qt::UserRole + 10, 3);
             item->setData(Qt::UserRole, app.value("packageName").toString());
             if (!drivers) item->setData(Qt::UserRole + 1, app.value("id").toString());
+            if ((featuredGroup() || sections.currentIndex() == toolsSection) &&
+                !app.value("id").toString().isEmpty()) {
+                const auto key = sections.currentData().toString() + '/' + app.value("id").toString();
+                const auto checked = checkedGroupApps.contains(key);
+                item->setCheckState(checked ? Qt::Checked : Qt::Unchecked);
+                item->setData(Qt::UserRole + 9, key);
+            }
             if (drivers) item->setData(Qt::UserRole + 8, true);
             if (app.value("score").isDouble() || app.value("score").isString())
                 item->setData(Qt::UserRole + 2, app.value("score").toVariant().toDouble());
@@ -1163,7 +1401,9 @@ private:
 
     void loadHotOverview(int serial)
     {
-        request("software/hotapp/queryTop6List", {}, [this, serial](const QJsonValue &popular) {
+        QUrlQuery group;
+        group.addQueryItem("groupId", popularGroupId());
+        request("software/group/queryTop6SoftwareListByGroupId", group, [this, serial](const QJsonValue &popular) {
             if (serial != generation) return;
             hotBanner = nullptr;
             groupBanner = nullptr;
@@ -1214,6 +1454,11 @@ private:
                 }
             });
         });
+    }
+
+    static QString popularGroupId()
+    {
+        return QStringLiteral("1468875986123636738");
     }
 
     void loadIcon(QListWidgetItem *item, const QJsonObject &app, int serial)
@@ -1350,7 +1595,7 @@ private:
         detailPage.setWidget(loading);
         pagesStack.setCurrentWidget(&detailPage);
         backButton.show();
-        const auto render = [this, serial, icon, local](const QJsonValue &result) {
+        const auto render = [this, serial, icon, local, package](const QJsonValue &result) {
             if (serial != detailGeneration) return;
             auto app = result.toObject();
             if (app.isEmpty()) app = local;
@@ -1410,6 +1655,30 @@ private:
             version->setStyleSheet("color: #888;");
             name->addWidget(version);
             identity->addLayout(name, 1);
+            if (validPackage(package)) {
+                auto *uninstall = new QPushButton(label("Remove", "Gỡ", "卸载"), body);
+                uninstall->setProperty("storeAction", true);
+                uninstall->setCursor(Qt::PointingHandCursor);
+                uninstall->hide();
+                identity->addWidget(uninstall);
+                connect(uninstall, &QPushButton::clicked, this, [this, package] {
+                    if (selectedPackage() == package) changePackage("remove");
+                });
+                auto *installedQuery = new QProcess(uninstall);
+                connect(installedQuery, qOverload<int, QProcess::ExitStatus>(&QProcess::finished),
+                        uninstall, [uninstall, installedQuery](int code, QProcess::ExitStatus status) {
+                    uninstall->setVisible(status == QProcess::NormalExit && code == 0 &&
+                                          installedQuery->readAllStandardOutput().trimmed() == "installed");
+                });
+                const auto checkRemovable = [installedQuery, package] {
+                    if (installedQuery->state() == QProcess::NotRunning)
+                        installedQuery->start("/usr/bin/dpkg-query",
+                                              {"-W", "-f=${db:Status-Status}", "--", package});
+                };
+                connect(&packageJob, qOverload<int, QProcess::ExitStatus>(&QProcess::finished),
+                        uninstall, checkRemovable);
+                checkRemovable();
+            }
             layout->addLayout(identity);
 
             const auto separator = [layout] {
@@ -1545,14 +1814,42 @@ private:
         listing->start("/usr/bin/dpkg-query", {"-L", name});
     }
 
-    void reportPackageError()
+    void reportPackageError(const QString &package)
     {
-        QMessageBox message(QMessageBox::Warning, windowTitle(),
-                           label("Package operation failed", "Thao tác gói thất bại", "软件包操作失败"),
-                           QMessageBox::Ok, this);
+        if (taskNotice) {
+            taskNotice->hide();
+            taskNotice->deleteLater();
+        }
+        auto *notice = new QWidget(this);
+        taskNotice = notice;
+        notice->setObjectName("taskFailureNotice");
+        notice->setAttribute(Qt::WA_StyledBackground);
+        notice->setStyleSheet("QWidget#taskFailureNotice { background: white; border: 1px solid #c9c9c9; border-radius: 5px; }");
+        auto *row = new QHBoxLayout(notice);
+        row->setContentsMargins(12, 8, 8, 8);
+        auto *warning = new QLabel(QStringLiteral("ⓘ"));
+        warning->setStyleSheet("color: #e53935; font-size: 23px;");
+        row->addWidget(warning);
+        auto *text = new QVBoxLayout;
+        auto *title = new QLabel(label("Package operation failed", "Thao tác gói thất bại", "软件包操作失败"));
+        title->setStyleSheet("font-weight: bold;");
+        text->addWidget(title);
+        auto *summary = new QLabel(package);
+        summary->setTextFormat(Qt::PlainText);
+        summary->setWordWrap(true);
+        text->addWidget(summary);
+        row->addLayout(text, 1);
+        auto *close = new QPushButton(QStringLiteral("×"));
+        close->setCursor(Qt::PointingHandCursor);
+        close->setAccessibleName(label("Close", "Đóng", "关闭"));
+        connect(close, &QPushButton::clicked, notice, &QWidget::deleteLater);
+        row->addWidget(close, 0, Qt::AlignTop);
         const auto details = QString::fromLocal8Bit(packageJob.readAll()).trimmed();
-        message.setDetailedText(details.isEmpty() ? packageJob.errorString() : details);
-        message.exec();
+        notice->setToolTip((details.isEmpty() ? packageJob.errorString() : details).toHtmlEscaped());
+        positionTaskNotice();
+        notice->show();
+        notice->raise();
+        QTimer::singleShot(10000, notice, &QWidget::deleteLater);
     }
 
     void changePackage(const QString &action)
@@ -1566,6 +1863,10 @@ private:
         packageJob.setProcessChannelMode(QProcess::MergedChannels);
         auto arguments = packageArguments(action, name);
         arguments.prepend("--disable-internal-agent");
+        activeTask = name;
+        if (!taskAnimation.isActive()) taskAnimation.start(90);
+        refreshActiveRows();
+        refreshTasks();
         packageJob.start("/usr/bin/pkexec", arguments);
         updateActions();
         setStatus(label("Working on %1…", "Đang xử lý %1…", "正在处理 %1…").arg(name));
@@ -1755,6 +2056,10 @@ private:
         if (!hot) query.addQueryItem("keyword", search.text().trimmed());
         if (hot && hotPage == HotPage::Recent) query.addQueryItem("sort", "1");
         QString endpoint = "software/queryPageListByCategoryId";
+        if (hot && hotPage == HotPage::Popular) {
+            endpoint = "software/group/querySoftwarePageListByGroupId";
+            query.addQueryItem("groupId", popularGroupId());
+        }
         if (drivers) endpoint = "drive/driveInfo/queryPageListByCategoryId";
         if (sections.currentIndex() > 3) {
             endpoint = "software/group/querySoftwarePageListByGroupId";
@@ -1823,7 +2128,8 @@ int main(int argc, char **argv)
         return path.isEmpty() ? 1 : QProcess::execute("/usr/bin/gio", {"launch", path});
     }
     QApplication app(argc, argv);
-    app.setDesktopFileName(QStringLiteral("vos-appstore"));
+    const bool preview = app.arguments().contains(QStringLiteral("--preview"));
+    app.setDesktopFileName(preview ? QStringLiteral("vos-store-preview") : QStringLiteral("vos-appstore"));
     app.setWindowIcon(QIcon(QStringLiteral("/usr/share/pixmaps/cdos-appstore.png")));
     const QStringList checks{"--check-catalogue", "--check-hot-apps", "--check-drivers", "--check-my-apps"};
     int checkSection = -1;
@@ -1831,12 +2137,12 @@ int main(int argc, char **argv)
         if (app.arguments().contains(checks.at(i))) { checkSection = i; break; }
     AllApps window(checkSection);
     if (checkSection >= 0) return app.exec();
+    if (preview) window.setWindowTitle(QStringLiteral("VOS Store (Preview)"));
     const QRect available = window.screen()->availableGeometry();
-    const QSize limit(available.width() * 9 / 10, available.height() * 9 / 10);
-    const auto size = QSize(720, 490).boundedTo(limit).expandedTo(window.minimumSize());
+    const QSize limit = available.size() - QSize(32, 24);
+    const auto size = QSize(768, 528).boundedTo(limit).expandedTo(window.minimumSize());
     QRect geometry(QPoint(), size);
     geometry.moveCenter(available.center());
-    window.setGeometry(geometry);
-    window.showNormal();
+    window.openInNormalWindow(geometry);
     return app.exec();
 }

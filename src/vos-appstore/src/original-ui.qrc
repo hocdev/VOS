@@ -1,6 +1,7 @@
 <!DOCTYPE RCC>
 <RCC>
   <qresource prefix="/">
+    <file alias="image/no_download_task_icon.png">original-ui/image/no_download_task_icon.png</file>
     <file alias="image/left_up_logo-22px.png">original-ui/image/left_up_logo-22px.png</file>
     <file alias="image/search_icon.png">original-ui/image/search_icon.png</file>
     <file alias="image/hot_recommend_icon.png">original-ui/image/hot_recommend_icon.png</file>
