@@ -320,24 +320,9 @@ nemo_window_prompt_for_location (NemoWindow *window,
 static void
 nemo_window_set_initial_window_geometry (NemoWindow *window)
 {
-	GdkDisplay *display = gtk_widget_get_display (GTK_WIDGET (window));
-	GdkMonitor *monitor = gdk_display_get_primary_monitor (display);
-	gint width = NEMO_WINDOW_DEFAULT_WIDTH;
-	gint height = NEMO_WINDOW_DEFAULT_HEIGHT;
-
-	if (monitor == NULL)
-		monitor = gdk_display_get_monitor (display, 0);
-
-	if (monitor != NULL) {
-		GdkRectangle workarea;
-
-		gdk_monitor_get_workarea (monitor, &workarea);
-		/* Leave space for the header and stay below Mutter's auto-maximize threshold. */
-		width = MIN (width, workarea.width * 90 / 100);
-		height = MIN (height, workarea.height * 76 / 100);
-	}
-
-	gtk_window_set_default_size (GTK_WINDOW (window), width, height);
+	gtk_window_set_default_size (GTK_WINDOW (window),
+	                             NEMO_WINDOW_DEFAULT_WIDTH,
+	                             NEMO_WINDOW_DEFAULT_HEIGHT);
 }
 
 static gboolean

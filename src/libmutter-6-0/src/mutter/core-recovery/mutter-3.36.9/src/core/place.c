@@ -855,31 +855,6 @@ meta_window_place (MetaWindow        *window,
   /* Warning, on X11 this might be a round trip! */
   logical_monitor = meta_backend_get_current_logical_monitor (backend);
 
-  /* Maximize windows if they are too big for their work area (bit of
-   * a hack here). Assume undecorated windows probably don't intend to
-   * be maximized.
-   */
-  if (window->has_maximize_func && window->decorated &&
-      !window->fullscreen)
-    {
-      MetaRectangle workarea;
-      MetaRectangle frame_rect;
-
-      meta_window_get_work_area_for_logical_monitor (window,
-                                                     logical_monitor,
-                                                     &workarea);
-      meta_window_get_frame_rect (window, &frame_rect);
-
-      /* If the window is bigger than the screen, then automaximize.  Do NOT
-       * auto-maximize the directions independently.  See #419810.
-       */
-      if (frame_rect.width >= workarea.width && frame_rect.height >= workarea.height)
-        {
-          window->maximize_horizontally_after_placement = TRUE;
-          window->maximize_vertically_after_placement = TRUE;
-        }
-    }
-
   /* "Origin" placement algorithm */
   x = logical_monitor->rect.x;
   y = logical_monitor->rect.y;

@@ -1143,26 +1143,6 @@ nemo_file_management_properties_dialog_setup (GtkBuilder  *builder,
 		g_signal_connect (content, "draw", G_CALLBACK (draw_preferences_background), NULL);
 	}
 
-	GdkDisplay *display = gtk_widget_get_display (dialog);
-	GdkWindow *parent_surface = window ? gtk_widget_get_window (GTK_WIDGET (window)) : NULL;
-	GdkMonitor *monitor = parent_surface
-		? gdk_display_get_monitor_at_window (display, parent_surface)
-		: gdk_display_get_primary_monitor (display);
-	gint width = 640;
-	gint height = 400;
-
-	if (monitor == NULL)
-		monitor = gdk_display_get_monitor (display, 0);
-
-	if (monitor != NULL) {
-		GdkRectangle work_area;
-
-		gdk_monitor_get_workarea (monitor, &work_area);
-		width = MIN (width, work_area.width * 80 / 100);
-		height = MIN (height, work_area.height * 72 / 100);
-	}
-	gtk_window_set_default_size (GTK_WINDOW (dialog), width, height);
-
 	if (window) {
 		gtk_window_set_transient_for (GTK_WINDOW (dialog), GTK_WINDOW(window));
 		gtk_window_set_position (GTK_WINDOW (dialog), GTK_WIN_POS_CENTER_ON_PARENT);

@@ -30,7 +30,6 @@
 #include <QPushButton>
 #include <QRegularExpression>
 #include <QResizeEvent>
-#include <QScreen>
 #include <QSettings>
 #include <QScrollBar>
 #include <QScrollArea>
@@ -464,10 +463,7 @@ public:
         menuButton->setMenu(menu);
         addControl("min_pushButton", label("Minimize", "Thu nhỏ", "最小化"), [this] { showMinimized(); });
         maximizeButton = addControl("max_pushButton", label("Maximize", "Phóng to", "最大化"),
-                   [this] {
-            startupGeometry = {};
-            isMaximized() ? showNormal() : showMaximized();
-        });
+                   [this] { isMaximized() ? showNormal() : showMaximized(); });
         addControl("close_pushButton", label("Close", "Đóng", "关闭"), [this] { close(); });
         layout->addWidget(header);
         layout->addWidget(&pagesStack, 1);
@@ -809,14 +805,6 @@ public:
         for (auto *child : findChildren<QObject *>()) QObject::disconnect(child, nullptr, this, nullptr);
     }
 
-    void openInNormalWindow(const QRect &geometry)
-    {
-        startupGeometry = geometry;
-        setGeometry(geometry);
-        showNormal();
-        QTimer::singleShot(1500, this, [this] { startupGeometry = {}; });
-    }
-
 protected:
     void changeEvent(QEvent *event) override
     {
@@ -826,13 +814,6 @@ protected:
         unsetCursor();
         const int margin = isMaximized() || isFullScreen() ? 0 : resizeMargin;
         layout()->setContentsMargins(margin, margin, margin, margin);
-        if (startupGeometry.isValid() && (isMaximized() || isFullScreen())) {
-            QTimer::singleShot(0, this, [this] {
-                if (!startupGeometry.isValid() || (!isMaximized() && !isFullScreen())) return;
-                showNormal();
-                setGeometry(startupGeometry);
-            });
-        }
         QWidget::update();
         const bool restored = !isMaximized();
         const auto title = restored ? label("Maximize", "Phóng to", "最大化")
@@ -894,7 +875,6 @@ protected:
     {
         const auto edges = windowEdgesAt(event->pos());
         if (edges && event->button() == Qt::LeftButton) {
-            startupGeometry = {};
             if (!windowHandle() || !windowHandle()->startSystemResize(edges)) {
                 resizeEdges = edges;
                 resizeOrigin = event->globalPos();
@@ -1032,7 +1012,6 @@ private:
         if (event->type() == QEvent::MouseButtonPress) {
             auto *mouse = static_cast<QMouseEvent *>(event);
             if (mouse->button() != Qt::LeftButton || isMaximized() || isFullScreen()) return false;
-            startupGeometry = {};
             if (windowHandle() && windowHandle()->startSystemMove()) return true;
             draggingWindow = true;
             dragOffset = mouse->globalPos() - frameGeometry().topLeft();
@@ -1067,7 +1046,6 @@ private:
     QPushButton backButton;
     int detailGeneration = 0;
     QPushButton *maximizeButton = nullptr;
-    QRect startupGeometry;
     QWidget actionPanel, paginationPanel, categoryPanel;
     QWidget categoryLead;
     QFrame categoryRule;
@@ -2408,11 +2386,7 @@ int main(int argc, char **argv)
     AllApps window(checkSection);
     if (checkSection >= 0) return app.exec();
     if (preview) window.setWindowTitle(QStringLiteral("VOS Store (Preview)"));
-    const QRect available = window.screen()->availableGeometry();
-    const QSize limit = available.size() - QSize(32, 24);
-    const auto size = QSize(768, 528).boundedTo(limit).expandedTo(window.minimumSize());
-    QRect geometry(QPoint(), size);
-    geometry.moveCenter(available.center());
-    window.openInNormalWindow(geometry);
+    window.resize(768, 528);
+    window.show();
     return app.exec();
 }
