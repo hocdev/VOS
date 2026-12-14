@@ -307,9 +307,19 @@ QLabel#hotText_label,QLabel#newUpText_label,QLabel#gameText_label{
     margin:0px;
 }
 QPushButton#showAll_lebel{
-    color:#007AFF;
+    color:#115E59;
+    background-color:#EAF5F3;
     font-size:13px;
+    font-weight:600;
     border:none;
+    border-radius:6px;
+    padding:4px 9px;
+}
+QPushButton#showAll_lebel:hover,QPushButton#showAll_lebel:focus{
+    background-color:#D5EBE7;
+}
+QPushButton#showAll_lebel:pressed{
+    background-color:#C4E1DB;
 }
 /*热门应用概要描述*/
 QLabel#hotDetailDesc_label{

@@ -65,13 +65,25 @@ def clean(folder, source):
     db.execute("""INSERT INTO cos_software(id,software,title,entitle,size,cversion,cmd,status,categoryId)
                   SELECT id,software,title,en_name,size,cversion,cmd,status,categoryId FROM isoftware
                   WHERE id NOT IN (SELECT id FROM cos_software)""")
+    for table, fields in (
+        ("main.cos_software", ("score", "ratercount", "star")),
+        ("main.cos_software_comment", ("star",)),
+        ("main.drive_info", ("star",)),
+        ("localcat.isoftware", ("score", "ratercount")),
+        ("drivers.drive_info", ("star",)),
+    ):
+        schema, name = table.split(".")
+        columns = {row[1] for row in db.execute(f"PRAGMA {schema}.table_info({name})")}
+        for field in fields:
+            if field in columns:
+                db.execute(f"ALTER TABLE {table} DROP COLUMN {field}")
     db.execute("UPDATE localcat.version SET version=1797206400000")
     assert db.execute("SELECT COUNT(*) FROM cos_software").fetchone()[0] == len(selected)
     for table, col in (("advertise","img"), ("recommend","img"), ("image","url"),
                        ("group","image"), ("group","icon"), ("group","checkedIcon")):
         media.difference_update(r[0] for r in db.execute(f"SELECT {col} FROM cos_software_{table}"))
     db.commit()
-    for schema in ("main","localcat"):
+    for schema in ("main","localcat","drivers"):
         db.execute("VACUUM "+schema)
         assert db.execute(f"PRAGMA {schema}.integrity_check").fetchone() == ("ok",)
     keep = {urlsplit(p).path.lstrip("/") for p, in db.execute(

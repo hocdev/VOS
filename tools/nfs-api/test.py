@@ -61,7 +61,11 @@ assert call('software/hotapp/queryAllList')
 vlc = next(r for r in call('software/searchSoftware?keyword=vlc')['records'] if r['software']=='vlc')
 assert call(urlsplit(vlc['iconPath']).path,raw=True)
 sid=vlc['id']
-assert call('software/getSoftwareById?softwareId='+sid)['id']==sid
+details = call('software/getSoftwareById?softwareId='+sid)
+assert details['id']==sid
+for record in [vlc, details, *details['relatedList']]:
+    assert {'score', 'ratercount', 'star'}.isdisjoint(record)
+assert call('software/searchSoftware?keyword=vlc&sort=2') == call('software/searchSoftware?keyword=vlc')
 assert call('software/queryPageListByCategoryId?categoryId='+vlc['categoryId'])['records']
 assert not call('software/searchSoftware?keyword=zzzzzzzzzzzzzzzzzzzz')['records']
 driver=call('drive/driveInfo/searchDrive?keyword=savin')['records'][0]
@@ -69,7 +73,7 @@ assert call('drive/driveInfo/queryPageListByCategoryId?categoryId='+driver['cate
 assert call('drive/driveInfo/updateDownloadCount',{'driveId':driver['id']})
 assert call('software/updateDownloadCount',{'softwareId':sid})
 assert call('software/getSoftwareById?softwareId='+sid)['totalDownloadedCount']==vlc['totalDownloadedCount']+1
-assert call('software/comment/add',{'softwareId':sid,'content':'test','star':4})
+assert call('software/comment/add',{'softwareId':sid,'content':'test'})
 assert not call('software/comment/getCommentsBySoftwareId?softwareId='+sid)['records']
 call('software/comment/updateLikeNum',{'commentId':0},404)
 assert call('software/feedback/add',{'content':'test'})

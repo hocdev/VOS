@@ -17,9 +17,6 @@
     <file alias="image/myapp_icon.png">original-ui/image/myapp_icon.png</file>
     <file alias="image/myapp_icon_sel.png">original-ui/image/myapp_icon_sel.png</file>
     <file alias="image/task_manager_icon.png">original-ui/image/task_manager_icon.png</file>
-    <file alias="image/kongxin_star.png">original-ui/image/kongxin_star.png</file>
-    <file alias="image/shixing_start.png">original-ui/image/shixing_start.png</file>
-    <file alias="image/ban_shixin_xing.png">original-ui/image/ban_shixin_xing.png</file>
     <file alias="image/new_refresh.svg">original-ui/image/new_refresh.svg</file>
     <file alias="image/new_menu.svg">original-ui/image/new_menu.svg</file>
     <file alias="image/new_min.svg">original-ui/image/new_min.svg</file>

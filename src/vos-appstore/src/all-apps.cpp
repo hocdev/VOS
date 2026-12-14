@@ -74,8 +74,7 @@ public:
 
     static QRect actionRect(const QRect &row, bool catalogue)
     {
-        const int right = qMin(row.right(), row.left() + 386);
-        return QRect(right - (catalogue ? 78 : 68), row.center().y() - 18, 60, 20);
+        return QRect(row.right() - (catalogue ? 88 : 78), row.center().y() - 21, 70, 26);
     }
 
     static QRect taskButtonRect(const QRect &row, const QModelIndex &index)
@@ -84,7 +83,7 @@ public:
             return QRect(row.right() - 24, row.center().y() - 10, 20, 20);
         const auto action = actionRect(row, index.data(Qt::UserRole + 10).toInt() == 3 ||
                                            index.data(Qt::UserRole + 8).toBool());
-        return QRect(action.right() - 19, action.top(), 20, 20);
+        return QRect(action.right() - 19, action.center().y() - 9, 20, 20);
     }
 
     static void paintTask(QPainter *painter, const QStyleOptionViewItem &option,
@@ -168,9 +167,8 @@ public:
         }
         painter->save();
         painter->fillRect(option.rect, Qt::white);
-        QRect area = option.rect.adjusted(0, 0, -4, -1);
+        const QRect area = option.rect.adjusted(0, 0, -4, -1);
         const bool driver = index.data(Qt::UserRole + 8).toBool();
-        if (!driver) area.setWidth(qMin(area.width(), 380));
         const int separatorStyle = index.data(Qt::UserRole + 10).toInt();
         const bool catalogue = separatorStyle == 3;
         const int dividerY = area.bottom() - (catalogue ? 21 : 13);
@@ -232,10 +230,12 @@ public:
             painter->restore();
             return;
         }
-        const int actionSpace = busy || !action.isEmpty() ? 69 : 0;
-        const bool showStars = !downloading && index.data(Qt::UserRole + 2).isValid() && area.width() >= 350;
-        const int textRight = downloading ? taskButtonRect(option.rect, index).left() - 140
-                                          : area.right() - (showStars ? 82 : 6) - actionSpace;
+        const auto button = actionRect(option.rect, catalogue || driver);
+        int textRight = area.right() - 6;
+        if (downloading)
+            textRight = taskButtonRect(option.rect, index).left() - 140;
+        else if (busy || !action.isEmpty())
+            textRight = button.left() - 8;
         const int width = qMax(1, textRight - x);
         painter->setFont(option.font);
         painter->setPen(QColor("#272b30"));
@@ -251,24 +251,14 @@ public:
             painter->drawText(QRect(x, top + 3 + metrics.height(), width, metrics.height()),
                               Qt::AlignLeft, metrics.elidedText(description, Qt::ElideRight, width));
         }
-        if (showStars) {
-            const double score = qBound(0.0, index.data(Qt::UserRole + 2).toDouble(), 5.0);
-            for (int i = 0; i < 5; ++i) {
-                const auto name = score >= i + 0.75 ? ":/image/shixing_start.png"
-                    : score >= i + 0.25 ? ":/image/ban_shixin_xing.png" : ":/image/kongxin_star.png";
-                QIcon(QString::fromLatin1(name)).paint(painter,
-                    QRect(area.right() - 76 - actionSpace - (catalogue ? 10 : 0) + i * 13, center - 5, 10, 10));
-            }
-        }
         if (busy) {
             paintTask(painter, option, index);
         } else if (!action.isEmpty()) {
-            const auto button = actionRect(option.rect, catalogue || driver);
             painter->setRenderHint(QPainter::Antialiasing);
-            painter->setPen(Qt::NoPen);
-            painter->setBrush(QColor("#f0f0f0"));
-            painter->drawRoundedRect(button, 13, 13);
-            painter->setPen(QColor("#007aff"));
+            painter->setPen(QColor("#B7D8D1"));
+            painter->setBrush(QColor("#F4FAF8"));
+            painter->drawRoundedRect(button.adjusted(0, 0, -1, -1), 6, 6);
+            painter->setPen(QColor("#115E59"));
             painter->drawText(button.adjusted(4, 0, -4, 0), Qt::AlignCenter,
                               metrics.elidedText(action, Qt::ElideRight, button.width() - 8));
         }
@@ -1592,8 +1582,6 @@ private:
                 item->setData(Qt::UserRole + 9, key);
             }
             if (drivers) item->setData(Qt::UserRole + 8, true);
-            if (app.value("score").isDouble() || app.value("score").isString())
-                item->setData(Qt::UserRole + 2, app.value("score").toVariant().toDouble());
             item->setSizeHint(QSize(0, rowHeight));
             loadIcon(item, app, serial);
         }
@@ -1916,21 +1904,7 @@ private:
             auto category = app.value(locale.language() == QLocale::Chinese ? "categoryName" : "categoryNameEN").toString();
             addMetric(0, label("Category", "Danh mục", "分类"), category);
             addMetric(1, label("Downloads", "Lượt tải", "下载"), app.value("totalDownloadedCount").toVariant().toString());
-            addMetric(2, label("Rating", "Đánh giá", "评分"), {});
-            auto *stars = qobject_cast<QLabel *>(metrics->itemAtPosition(1, 2)->widget());
-            QPixmap starStrip(74, 14);
-            starStrip.fill(Qt::transparent);
-            QPainter starPainter(&starStrip);
-            const auto score = qBound(0.0, app.value("score").toVariant().toDouble(), 5.0);
-            for (int i = 0; i < 5; ++i) {
-                const auto name = score >= i + 0.75 ? ":/image/shixing_start.png"
-                    : score >= i + 0.25 ? ":/image/ban_shixin_xing.png" : ":/image/kongxin_star.png";
-                QIcon(QString::fromLatin1(name)).paint(&starPainter, QRect(i * 15, 1, 12, 12));
-            }
-            starPainter.end();
-            stars->setPixmap(starStrip);
-            stars->setAccessibleName(QString::number(score));
-            addMetric(3, label("Size", "Kích thước", "大小"), app.contains("size")
+            addMetric(2, label("Size", "Kích thước", "大小"), app.contains("size")
                 ? locale.formattedDataSize(app.value("size").toVariant().toLongLong())
                 : app.value("localSize").toString());
             layout->addLayout(metrics);

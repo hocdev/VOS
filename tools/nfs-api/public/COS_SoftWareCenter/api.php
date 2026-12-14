@@ -23,6 +23,7 @@ function query(PDO $db,string $sql,array $args=[]): array {
     return $s->fetchAll(PDO::FETCH_ASSOC);
 }
 function ids(array $r):array {
+    unset($r['score'],$r['ratercount'],$r['star']);
     foreach($r as $k=>$v) if($v!==null && preg_match('/^(id|pid)$|Id$|ID$/',$k)) $r[$k]=(string)$v;
     return $r;
 }
@@ -55,7 +56,7 @@ function state():PDO {
     $s->exec('PRAGMA busy_timeout=4000;
         CREATE TABLE IF NOT EXISTS counts(kind TEXT,target TEXT,n INTEGER,PRIMARY KEY(kind,target));
         CREATE TABLE IF NOT EXISTS feedback(id INTEGER PRIMARY KEY,app TEXT,body TEXT,contact TEXT,created INTEGER);
-        CREATE TABLE IF NOT EXISTS comments(id INTEGER PRIMARY KEY,softwareId TEXT,content TEXT,star INTEGER,commenttime INTEGER,likeNum INTEGER DEFAULT 0,approved INTEGER DEFAULT 0);
+        CREATE TABLE IF NOT EXISTS comments(id INTEGER PRIMARY KEY,softwareId TEXT,content TEXT,commenttime INTEGER,likeNum INTEGER DEFAULT 0,approved INTEGER DEFAULT 0);
         CREATE INDEX IF NOT EXISTS by_app ON comments(softwareId,approved,commenttime);
         CREATE TABLE IF NOT EXISTS throttle(client TEXT PRIMARY KEY,expires INTEGER,n INTEGER)');
     return $s;
@@ -173,8 +174,8 @@ case 'software/feedback/add':
     $s=writing();
     if($route==='software/comment/add'){
         $id=ident('softwareId'); existsId($id);
-        query($s,'INSERT INTO comments(softwareId,content,star,commenttime) VALUES(?,?,?,?)',
-            [$id,$body,max(0,min(5,(int)param('star'))),time()*1000]);
+        query($s,'INSERT INTO comments(softwareId,content,commenttime) VALUES(?,?,?)',
+            [$id,$body,time()*1000]);
     } else query($s,'INSERT INTO feedback(app,body,contact,created) VALUES(?,?,?,?)',
         [param('softwareId'),$body,param('contact'),time()]);
     reply(true);
@@ -182,7 +183,7 @@ case 'software/comment/getCommentsBySoftwareId':
     $id=ident('softwareId');
     $s=state();
     $filter='FROM comments WHERE approved=1 AND softwareId=?';
-    $rows=query($s,"SELECT id,softwareId,content,star,commenttime,likeNum,'Guest' username $filter ORDER BY commenttime DESC LIMIT $limit OFFSET $offset",[$id]);
+    $rows=query($s,"SELECT id,softwareId,content,commenttime,likeNum,'Guest' username $filter ORDER BY commenttime DESC LIMIT $limit OFFSET $offset",[$id]);
     foreach($rows as &$r) $r['content']=htmlspecialchars($r['content'],ENT_QUOTES|ENT_SUBSTITUTE);
     reply(page(array_map('ids',$rows),query($s,"SELECT count(*) n $filter",[$id])[0]['n']));
 case 'software/comment/updateLikeNum':
@@ -240,7 +241,6 @@ case 'drive/driveInfo/searchDrive':
         $where[]='('.implode(' OR ',$checks).')';
     }
     if(param('sort')==='1') $order=$drive?'i.create_date DESC,i.id':'i.checkedTime DESC,i.id';
-    if(param('sort')==='2') $order=$drive?'i.star DESC,i.id':'i.score DESC,i.id';
     break;
 default: reply(null,404,'Unknown API route');
 }
