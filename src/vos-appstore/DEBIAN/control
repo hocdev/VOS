@@ -6,5 +6,5 @@ Section: admin
 Priority: optional
 Installed-Size: 0
 Depends: dbus, found-desktop-common, apt, python3, pkexec, polkitd, ca-certificates, libqt5widgets5t64 | libqt5widgets5, libqt5x11extras5, libqt5sql5-sqlite, libqt5network5t64 | libqt5network5, libqt5dbus5t64 | libqt5dbus5, libglib2.0-0t64 | libglib2.0-0, libgcrypt20, libxxhash0, libsystemd0, libudev1, liblz4-1, liblzma5, libbz2-1.0, libzstd1, zlib1g
-Description: VOS App Store
+Description: VOS Store
  Desktop software catalogue with online images from linux.hocdev.com.

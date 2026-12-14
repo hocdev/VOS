@@ -94,24 +94,28 @@ public:
         auto *body = window->findChild<QWidget *>("Widget", Qt::FindDirectChildrenOnly);
         if (!body || !window->screen() || window->isMinimized()) return;
         const QRect area = window->screen()->availableGeometry();
-        const QSize limit = area.size();
+        const QRect inset = area.adjusted(16, 16, -16, -16);
+        const QSize limit = inset.size();
         if (limit.isEmpty()) return;
+        const bool restoreNormal = window->isMaximized() || window->isFullScreen();
+        QSize targetSize = restoreNormal ? window->normalGeometry().size() : window->size();
+        if (restoreNormal) {
+            window->showNormal();
+            if (targetSize.isEmpty() || targetSize == area.size())
+                targetSize = QSize(qMin(1100, limit.width()), qMin(760, limit.height()));
+        }
+        targetSize = targetSize.boundedTo(limit);
+        if (targetSize.isEmpty()) targetSize = limit;
         // Maximizing resets the vendor minimum widths to 1006 and 1016.
-        const QSize minimum = body->minimumSizeHint().boundedTo(limit);
-        if (body->minimumSize() != body->minimumSize().boundedTo(limit))
+        const QSize minimum = body->minimumSizeHint().boundedTo(targetSize);
+        if (body->minimumSize() != minimum)
             body->setMinimumSize(minimum);
-        if (window->minimumSize() != window->minimumSize().boundedTo(limit))
+        if (window->minimumSize() != minimum)
             window->setMinimumSize(minimum);
-        if (window->isMaximized()) {
-            if (window->size() != window->size().boundedTo(limit)) {
-                window->resize(limit);
-                window->showMaximized();
-            }
-        } else if (!window->isFullScreen() && !area.contains(window->geometry())) {
-            const QRect inset = area.adjusted(16, 16, -16, -16);
-            const QSize size = window->size().boundedTo(inset.size()).expandedTo(minimum);
-            QRect target(window->pos(), size);
-            if (!area.contains(target)) target.moveCenter(area.center());
+        if (restoreNormal || window->size() != targetSize || !area.contains(window->geometry())) {
+            QRect target(window->geometry());
+            target.setSize(targetSize.expandedTo(minimum));
+            if (restoreNormal || !area.contains(target)) target.moveCenter(area.center());
             window->setGeometry(target);
         }
     }
@@ -123,27 +127,14 @@ public:
             widget->setEnabled(false);
             widget->hide();
         } else if (widget->isWindow() && widget->inherits("FramelessWindow")) {
-            if (widget->windowTitle() != "VOS App Store")
-                widget->setWindowTitle("VOS App Store");
+            if (widget->windowTitle() != "VOS Store")
+                widget->setWindowTitle("VOS Store");
             if (!widget->isVisible() || widget->property("vosSized").toBool()) return;
             widget->setProperty("vosSized", true);
             if (auto *screen = widget->screen())
                 connect(screen, &QScreen::availableGeometryChanged, widget,
                         [widget] { fitWindow(widget); }, Qt::QueuedConnection);
-            QTimer::singleShot(0, widget, [widget] {
-                auto *body = widget->findChild<QWidget *>("Widget", Qt::FindDirectChildrenOnly);
-                if (!body || !widget->screen()) return;
-                const QRect area = widget->screen()->availableGeometry();
-                const QSize limit = area.adjusted(16, 16, -16, -16).size();
-                const QSize target = widget->size().boundedTo(limit);
-                if (target == widget->size() && !widget->isMaximized() && !widget->isFullScreen()) return;
-                // Relax only the two fixed outer sizes. Keep the inner layout intact.
-                body->setMinimumSize(body->minimumSizeHint().boundedTo(target));
-                widget->setMinimumSize(body->minimumSize());
-                widget->showNormal();
-                widget->resize(target);
-                widget->move(area.center() - widget->rect().center());
-            });
+            QTimer::singleShot(0, widget, [widget] { fitWindow(widget); });
         }
     }
     bool eventFilter(QObject *obj, QEvent *event) override

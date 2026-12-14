@@ -20,6 +20,61 @@ for name in ('softwarecenter', 'drivecenter'):
     db.close()
     dest.chmod(0o644)
 PY
+desktop_entry=/usr/share/applications/vos-appstore.desktop
+install -d -m 0755 /etc/skel/Desktop
+install -m 0755 "$desktop_entry" /etc/skel/Desktop/vos-appstore.desktop
+/usr/bin/python3 -I - <<'PY'
+from pathlib import Path
+import os
+import pwd
+import shutil
+
+source = Path('/usr/share/applications/vos-appstore.desktop')
+for account in pwd.getpwall():
+    home = Path(account.pw_dir)
+    if account.pw_uid < 1000 or not home.is_dir() or str(home) in ('/', '/nonexistent'):
+        continue
+
+    desktop = home / 'Desktop'
+    config = home / '.config' / 'user-dirs.dirs'
+    if config.is_file():
+        with config.open(errors='replace') as stream:
+            config_lines = stream.read().splitlines()
+        for line in config_lines:
+            if line.startswith('XDG_DESKTOP_DIR='):
+                value = line.split('=', 1)[1].strip().strip('"').replace('$HOME', str(home))
+                candidate = Path(value)
+                if not candidate.is_absolute():
+                    candidate = home / candidate
+                try:
+                    candidate.resolve().relative_to(home.resolve())
+                    desktop = candidate
+                except ValueError:
+                    pass
+                break
+
+    target = desktop / 'vos-appstore.desktop'
+    try:
+        home_path = str(home.resolve())
+        desktop_path = str(desktop.resolve())
+        if os.path.commonpath((home_path, desktop_path)) != home_path:
+            continue
+        desktop.mkdir(parents=True, exist_ok=True)
+        if target.exists():
+            if target.is_symlink() or not target.is_file():
+                continue
+            try:
+                with target.open(errors='replace') as stream:
+                    if 'Exec=vos-appstore' not in stream.read():
+                        continue
+            except OSError:
+                continue
+        shutil.copyfile(source, target)
+        os.chown(target, account.pw_uid, account.pw_gid)
+        os.chmod(target, 0o755)
+    except OSError:
+        continue
+PY
 if [ -S /run/dbus/system_bus_socket ]; then
     dbus-send --system --type=method_call --dest=org.freedesktop.DBus /org/freedesktop/DBus org.freedesktop.DBus.ReloadConfig || true
 fi
