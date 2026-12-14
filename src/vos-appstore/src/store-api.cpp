@@ -8,6 +8,8 @@
 #include <QWidget>
 #include <QScreen>
 #include <QScrollArea>
+#include <QLabel>
+#include <QSizePolicy>
 #include <QSqlDatabase>
 #include <QStandardPaths>
 #include <QDir>
@@ -39,20 +41,47 @@ public:
         auto *box = content->findChild<QWidget *>("box_widget");
         auto *banner = content->findChild<QWidget *>("switcher_widget");
         if (!box || !banner) return;
-        // Hot Apps uses 26px/16px margins and three 248px cards with two 18px gaps.
-        const int width = scroll->viewport()->width() - 42;
-        if (width < 380) return;
+        scroll->setWidgetResizable(true);
+        scroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+        const int viewportWidth = scroll->viewport()->width();
+        if (viewportWidth <= 0) return;
+        // Keep the home page and its header within the viewport at every size.
+        const int width = qMax(1, viewportWidth - 42);
+        content->setMinimumWidth(0);
+        content->setMaximumWidth(viewportWidth);
         const int imageWidth = qMin(width, 780);
-        const int height = imageWidth * 250 / 780;
+        const int height = qMax(1, imageWidth * 250 / 780);
         box->setMinimumWidth(0);
+        box->setMaximumWidth(width);
         banner->setMinimumWidth(0);
+        banner->setMaximumWidth(width);
         banner->setFixedHeight(height);
         for (auto *part : banner->findChildren<QWidget *>()) {
             if (part->objectName() == "switchContent_widget" ||
                 part->objectName() == "image_label" || part->inherits("CarouselImageW"))
                 part->setFixedSize(imageWidth, height);
         }
-        const int col = qMin(248, (width - 36) / 3);
+        // The Hot Apps title and View All share this row. Constrain it so the
+        // trailing label cannot widen the page and trigger a horizontal bar.
+        if (auto *header = content->findChild<QWidget *>("hotText_widget")) {
+            header->setMinimumWidth(0);
+            header->setMaximumWidth(width);
+            if (header->width() != width)
+                header->resize(width, header->height());
+            if (auto *title = header->findChild<QLabel *>("hotText_label"))
+                title->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
+            if (auto *all = header->findChild<QLabel *>("showAll_lebel")) {
+                all->setFixedWidth(all->sizeHint().width());
+                all->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
+            }
+        }
+        for (const auto *name : {"hotApp_widget", "hotContet_widget"}) {
+            if (auto *section = content->findChild<QWidget *>(name)) {
+                section->setMinimumWidth(0);
+                section->setMaximumWidth(width);
+            }
+        }
+        const int col = qMax(1, qMin(248, (width - 36) / 3));
         for (auto *card : box->findChildren<QWidget *>("PublicIconWithAppDetailForm")) {
             card->setFixedWidth(col);
             for (auto *child : card->findChildren<QWidget *>())
@@ -119,14 +148,23 @@ public:
     }
     bool eventFilter(QObject *obj, QEvent *event) override
     {
-        if (event->type() == QEvent::Resize || event->type() == QEvent::Show) {
+        if (event->type() == QEvent::Resize || event->type() == QEvent::Show ||
+            event->type() == QEvent::LayoutRequest || event->type() == QEvent::ChildAdded) {
             auto *w = qobject_cast<QWidget *>(obj);
             if (w && (w->objectName() == "qt_scrollarea_viewport" ||
-                      w->objectName() == "PublicIconWithAppDetailForm" || w->inherits("CarouselImageW"))) {
+                      w->objectName() == "hotText_widget" || w->objectName() == "hotApp_widget" ||
+                      w->objectName() == "box_widget" ||
+                      w->objectName() == "PublicIconWithAppDetailForm" ||
+                      w->inherits("CarouselImageW") || w->inherits("SwHotAppW"))) {
+                if (w->inherits("SwHotAppW")) {
+                    if (auto *scroll = w->findChild<QScrollArea *>())
+                        QTimer::singleShot(0, scroll, [scroll] { fitHome(scroll); });
+                }
                 for (auto *p = w->parentWidget(); p; p = p->parentWidget()) {
                     auto *scroll = qobject_cast<QScrollArea *>(p);
                     if (!scroll || !scroll->parentWidget() || !scroll->parentWidget()->inherits("SwHotAppW")) continue;
                     QTimer::singleShot(0, scroll, [scroll] { fitHome(scroll); });
+                    QTimer::singleShot(100, scroll, [scroll] { fitHome(scroll); });
                     break;
                 }
             }
