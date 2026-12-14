@@ -71,6 +71,7 @@ public:
     std::function<void(const QModelIndex &)> activate;
     std::function<void(const QModelIndex &)> openDetails;
     std::function<void()> toggleDownload;
+    static constexpr int InstalledRole = Qt::UserRole + 17;
 
     static QRect actionRect(const QRect &row, bool catalogue)
     {
@@ -255,10 +256,11 @@ public:
             paintTask(painter, option, index);
         } else if (!action.isEmpty()) {
             painter->setRenderHint(QPainter::Antialiasing);
-            painter->setPen(QColor("#B7D8D1"));
-            painter->setBrush(QColor("#F4FAF8"));
+            const bool installed = index.data(InstalledRole).toBool();
+            painter->setPen(QColor(installed ? "#B7D8D1" : "#ABC4F3"));
+            painter->setBrush(QColor(installed ? "#F4FAF8" : "#E4EEFF"));
             painter->drawRoundedRect(button.adjusted(0, 0, -1, -1), 6, 6);
-            painter->setPen(QColor("#115E59"));
+            painter->setPen(QColor(installed ? "#115E59" : "#1D4EA8"));
             painter->drawText(button.adjusted(4, 0, -4, 0), Qt::AlignCenter,
                               metrics.elidedText(action, Qt::ElideRight, button.width() - 8));
         }
@@ -1714,7 +1716,7 @@ private:
             packageStateKnown = exitStatus == QProcess::NormalExit && (code == 0 || code == 1);
             installed = code == 0 && state == "installed";
             if (packageStateKnown) {
-                if (auto *item = apps.currentItem()) item->setData(Qt::UserRole + 3, itemAction(installed));
+                if (auto *item = apps.currentItem()) setItemAction(item, installed);
             }
             updateActions();
             if (activate && packageStateKnown && packageJob.state() == QProcess::NotRunning) {
@@ -1728,9 +1730,11 @@ private:
         query->start("/usr/bin/dpkg-query", {"-W", "-f=${db:Status-Status}", "--", name});
     }
 
-    QString itemAction(bool installedPackage) const
+    void setItemAction(QListWidgetItem *item, bool installedPackage) const
     {
-        return installedPackage ? label("Open", "Mở", "打开") : label("Install", "Cài đặt", "安装");
+        item->setData(CatalogueRow::InstalledRole, installedPackage);
+        item->setData(Qt::UserRole + 3, installedPackage
+            ? label("Open", "Mở", "打开") : label("Install", "Cài đặt", "安装"));
     }
 
     void loadRowActions(int serial)
@@ -1751,7 +1755,7 @@ private:
             for (int row = 0; row < apps.count(); ++row) {
                 auto *item = apps.item(row);
                 const auto name = item->data(Qt::UserRole).toString();
-                if (validPackage(name)) item->setData(Qt::UserRole + 3, itemAction(installedPackages.contains(name)));
+                if (validPackage(name)) setItemAction(item, installedPackages.contains(name));
             }
         });
         connect(query, &QProcess::errorOccurred, query, [query](QProcess::ProcessError error) {
