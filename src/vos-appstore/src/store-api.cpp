@@ -34,6 +34,30 @@ namespace {
 class LocalStoreUi final : public QObject {
 public:
     using QObject::QObject;
+    static void fitCategory(QWidget *page)
+    {
+        auto *banner = page->findChild<QLabel *>("bigImage_label");
+        auto *title = page->findChild<QWidget *>("serialAppTitle_label");
+        if (!banner || !title) return;
+        QWidget *viewport = page;
+        for (auto *parent = banner->parentWidget(); parent && parent != page;
+             parent = parent->parentWidget()) {
+            if (parent->objectName() == "qt_scrollarea_viewport") {
+                viewport = parent;
+                break;
+            }
+        }
+        const auto origin = banner->mapToGlobal(QPoint());
+        const int width = viewport->width() - viewport->mapFromGlobal(origin).x() - 16;
+        const int slotHeight = title->mapToGlobal(QPoint()).y() - origin.y();
+        if (width <= 0 || slotHeight <= 0) return;
+        const QSize size(qMin(780, width), qMin(slotHeight, qMin(780, width) * 250 / 780));
+        if (size.isEmpty()) return;
+        banner->setScaledContents(true);
+        if (banner->minimumSize() != size || banner->maximumSize() != size)
+            banner->setFixedSize(size);
+        banner->lower();
+    }
     static void fitHome(QScrollArea *scroll)
     {
         auto *content = scroll->widget();
@@ -139,6 +163,26 @@ public:
     }
     bool eventFilter(QObject *obj, QEvent *event) override
     {
+        if (event->type() == QEvent::Resize || event->type() == QEvent::Show ||
+            event->type() == QEvent::LayoutRequest) {
+            auto *widget = qobject_cast<QWidget *>(obj);
+            if (widget && (widget->inherits("SwAppTypeAllW") ||
+                           widget->objectName() == "bigImage_label" ||
+                           widget->objectName() == "serialAppTitle_label" ||
+                           widget->objectName() == "qt_scrollarea_viewport")) {
+                for (auto *page = widget; page; page = page->parentWidget()) {
+                    if (!page->inherits("SwAppTypeAllW")) continue;
+                    if (!page->property("vosCategoryFitPending").toBool()) {
+                        page->setProperty("vosCategoryFitPending", true);
+                        QTimer::singleShot(0, page, [page] {
+                            fitCategory(page);
+                            page->setProperty("vosCategoryFitPending", false);
+                        });
+                    }
+                    break;
+                }
+            }
+        }
         if (event->type() == QEvent::Resize || event->type() == QEvent::Show ||
             event->type() == QEvent::LayoutRequest || event->type() == QEvent::ChildAdded) {
             auto *w = qobject_cast<QWidget *>(obj);
