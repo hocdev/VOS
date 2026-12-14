@@ -1,25 +1,7 @@
 #!/bin/sh
 set -eu
 [ "$1" = configure ] || exit 0
-install -d -m 0755 -o root -g root /var/lib/vos-appstore
 umask 022
-/usr/bin/python3 -I - <<'PY'
-from pathlib import Path
-import sqlite3
-
-state = Path('/var/lib/vos-appstore')
-resources = Path('/usr/share/cdos-appstore')
-for name in ('softwarecenter', 'drivecenter'):
-    dest = state / (name + '.db')
-    legacy = resources / dest.name
-    with sqlite3.connect(dest) as db:
-        if legacy.is_file() and not db.execute("SELECT 1 FROM sqlite_master").fetchone():
-            with sqlite3.connect(legacy.as_uri() + '?mode=ro', uri=True) as source:
-                source.backup(db)
-        db.executescript((resources / (name + '.sql')).read_text())
-    db.close()
-    dest.chmod(0o644)
-PY
 desktop_entry=/usr/share/applications/vos-appstore.desktop
 install -d -m 0755 /etc/skel/Desktop
 install -m 0755 "$desktop_entry" /etc/skel/Desktop/vos-appstore.desktop
@@ -77,4 +59,7 @@ for account in pwd.getpwall():
 PY
 if [ -S /run/dbus/system_bus_socket ]; then
     dbus-send --system --type=method_call --dest=org.freedesktop.DBus /org/freedesktop/DBus org.freedesktop.DBus.ReloadConfig || true
+fi
+if [ -d /run/systemd/system ]; then
+    systemctl daemon-reload
 fi

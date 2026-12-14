@@ -11,7 +11,9 @@ source "$SCRIPT_DIR/branding.env"
 source "$SCRIPT_DIR/lib-build.sh"
 
 mkdir -p "$OUT_DIR" "$DEB_CACHE_DIR"
-rm -f -- "$OUT_DIR"/*.deb "$OUT_DIR/.cache-updated"
+if [[ "${1:-}" != vos-appstore ]]; then
+  rm -f -- "$OUT_DIR"/*.deb "$OUT_DIR/.cache-updated"
+fi
 
 # Packages built via `make -C src` that install a single output binary/library.
 declare -rA PKG_MAKE_OUTPUT=(
@@ -111,30 +113,9 @@ build_pkg_archive() (
 
   case "$name" in
     vos-appstore)
-      local app="$stage/usr/share/cdos-appstore"
-      # Keep URL handling private to these vendor Qt clients.
-      local lib=libvos-store-api.so
-      g++ -std=c++17 -Wall -Wextra -O2 -fPIC -shared -Wl,-z,defs,-z,relro,-z,now \
-        "$src_dir/src/store-api.cpp" -o "$app/$lib" $(pkg-config --cflags --libs Qt5Widgets Qt5Network Qt5Sql sqlite3) -ldl
-      g++ -std=c++17 -Wall -Wextra -O2 -fPIC "$src_dir/src/launch.cpp" -o "$app/vos-launch" $(pkg-config --cflags --libs Qt5Core)
-      patchelf --remove-needed libccaccount.so.1 "$app/cdos-appstore"
-      patchelf --add-needed "\$ORIGIN/$lib" "$app/cdos-appstore" "$app/cdos-appstore-datesync"
-      # The Qt client fetches remote iconPath and banner URLs at runtime.
-      install -d -m 0755 "$app/data/images"
-      # The vendor executables query dpkg by package name. Keep ELF offsets intact.
-      python3 - "$app"/cdos-appstore{,-datesync,-updater} <<'PY'
-from pathlib import Path
-import sys
-
-for filename in sys.argv[1:]:
-    path = Path(filename)
-    data = path.read_bytes()
-    for encoding in ("ascii", "utf-16le"):
-        data = data.replace("nfs-appstore".encode(encoding), "vos-appstore".encode(encoding))
-    path.write_bytes(data)
-PY
-      find "$stage" -type f -exec chmod 0644 {} +
-      chmod 0755 "$app/vos-launch" "$app"/cdos-appstore{,-datesync,-updater} "$app"/*.sh "$app"/*.py
+      local app="$stage/usr/share/vos-appstore"
+      sh "$src_dir/src/build-qt.sh" "$app/vos-all-apps"
+      chmod 0755 "$app/vos-all-apps" "$app/vos-package-action" "$app/vos-appstore.sh"
       ;;
     found-control-center)
       bash "$src_dir/src/build.sh" "$stage/usr/bin/found-control-center" \
@@ -321,6 +302,12 @@ build_pkg_from_src() {
   build_cached_debs "$name" build_pkg_archive "$name" "$deb_file" -- "${inputs[@]}"
 }
 
+if [[ "${1:-}" == vos-appstore ]]; then
+  store_version=$(sed -n 's/^Version: //p' "$SRC_ROOT/vos-appstore/DEBIAN/control")
+  build_pkg_from_src vos-appstore "vos-appstore_${store_version}_amd64.deb"
+  exit
+fi
+
 echo "=== 2. Building packages from src/ ==="
 mutter_deb="libmutter-6-0_3.36.11-m38+1vos5_amd64.deb"
 found_desktop_lib_deb="libfound-desktop-4_4.0.10-m1+2vos5_amd64.deb"
@@ -384,7 +371,7 @@ readonly -a DESKTOP_PACKAGES=(
   "nemo:nemo_4.8.6-m262+1vos5_amd64.deb"
   "found-icon-theme-dark:found-icon-theme-dark_4.0.6-m10+1vos5_all.deb"
   "vos-installer:vos-installer_1.0.0+1vos6_amd64.deb"
-  "vos-appstore:vos-appstore_1.0.1-m50+1vos8_amd64.deb"
+  "vos-appstore:vos-appstore_1.0.1-m50+1vos12_amd64.deb"
 )
 for entry in "${DESKTOP_PACKAGES[@]}"; do
   build_pkg_from_src "${entry%%:*}" "${entry#*:}"

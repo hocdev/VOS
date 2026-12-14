@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+  "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <action id="org.vos.store.manage-packages">
+    <description>Manage packages in VOS Store</description>
+    <description xml:lang="vi">Quản lý gói bằng VOS Store</description>
+    <description xml:lang="zh">通过 VOS Store 管理软件包</description>
+    <message>Authentication is required to change packages in VOS Store</message>
+    <message xml:lang="vi">Cần xác thực để thay đổi gói trong VOS Store</message>
+    <message xml:lang="zh">需要身份验证才能在 VOS Store 中更改软件包</message>
+    <icon_name>system-software-install</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/share/vos-appstore/vos-package-action</annotate>
+  </action>
+</policyconfig>

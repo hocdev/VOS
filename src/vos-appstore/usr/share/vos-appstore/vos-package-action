@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+export LC_ALL=C
+
+[ "$#" -eq 2 ] || exit 2
+case "$2" in
+    ''|[!a-z0-9]*|*[!a-z0-9+.-]*) exit 2 ;;
+esac
+case "$1" in
+    install) exec /usr/bin/apt-get -y install --no-remove -- "$2" ;;
+    update) exec /usr/bin/apt-get -y install --no-remove --only-upgrade -- "$2" ;;
+    remove) exec /usr/bin/apt-get -y remove -- "$2" ;;
+    *) exit 2 ;;
+esac
