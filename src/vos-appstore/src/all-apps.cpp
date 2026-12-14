@@ -2,6 +2,7 @@
 #include <QButtonGroup>
 #include <QComboBox>
 #include <QFile>
+#include <QCheckBox>
 #include <QDir>
 #include <QFrame>
 #include <QHBoxLayout>
@@ -34,6 +35,7 @@
 #include <QScrollBar>
 #include <QScrollArea>
 #include <QStackedWidget>
+#include <QStyleOptionButton>
 #include <QSizeGrip>
 #include <QSet>
 #include <QStyle>
@@ -82,12 +84,18 @@ public:
         if (event->type() == QEvent::MouseButtonRelease) {
             auto *mouse = static_cast<QMouseEvent *>(event);
             if (mouse->button() != Qt::LeftButton) return false;
+            if (index.data(Qt::CheckStateRole).isValid() &&
+                QRect(option.rect.left() + 8, option.rect.center().y() - 10, 20, 20).contains(mouse->pos())) {
+                return model->setData(index, index.data(Qt::CheckStateRole).toInt() == Qt::Checked
+                    ? Qt::Unchecked : Qt::Checked, Qt::CheckStateRole);
+            }
             if (activate && !index.data(Qt::UserRole + 3).toString().isEmpty() &&
                 actionRect(option.rect).contains(mouse->pos())) {
                 activate(index);
                 return true;
             }
-            if (openDetails && !index.data(Qt::UserRole + 1).toString().isEmpty()) {
+            if (openDetails && (!index.data(Qt::UserRole + 1).toString().isEmpty() ||
+                                !index.data(Qt::UserRole + 5).toString().isEmpty())) {
                 openDetails(index);
                 return true;
             }
@@ -105,16 +113,51 @@ public:
         painter->save();
         painter->fillRect(option.rect, Qt::white);
         QRect area = option.rect.adjusted(0, 0, -4, -1);
-        area.setWidth(qMin(area.width(), 380));
+        const bool driver = index.data(Qt::UserRole + 8).toBool();
+        if (!driver) area.setWidth(qMin(area.width(), 380));
         const int dividerY = area.bottom() - 13;
         const auto icon = qvariant_cast<QIcon>(index.data(Qt::DecorationRole));
         const int x = area.left() + (icon.isNull() ? 8 : 50);
         const int center = area.center().y() - 8;
-        if (!icon.isNull()) icon.paint(painter, QRect(area.left(), center - 16, 32, 32));
+        if (!icon.isNull() && !index.data(Qt::CheckStateRole).isValid())
+            icon.paint(painter, QRect(area.left(), center - 16, 32, 32));
         const auto text = index.data(Qt::DisplayRole).toString();
         const auto title = text.section('\n', 0, 0);
         const auto description = text.section('\n', 1);
-        const auto action = index.data(Qt::UserRole + 3).toString();
+        const auto action = !driver || (option.state & (QStyle::State_MouseOver | QStyle::State_Selected))
+                          ? index.data(Qt::UserRole + 3).toString() : QString();
+        const auto installedVersion = index.data(Qt::UserRole + 5).toString();
+        if (!installedVersion.isEmpty()) {
+            const auto row = option.rect;
+            if (index.data(Qt::CheckStateRole).isValid()) {
+                QStyleOptionButton check;
+                check.rect = QRect(row.left() + 8, row.center().y() - 8, 16, 16);
+                check.state = QStyle::State_Enabled | (index.data(Qt::CheckStateRole).toInt() == Qt::Checked
+                    ? QStyle::State_On : QStyle::State_Off);
+                QApplication::style()->drawPrimitive(QStyle::PE_IndicatorCheckBox, &check, painter);
+                if (!icon.isNull()) icon.paint(painter, QRect(row.left() + 39, row.center().y() - 16, 32, 32));
+            }
+            const int versionX = row.right() - 112;
+            const int sizeX = versionX - 83;
+            const int textX = row.left() + 83;
+            painter->setFont(option.font);
+            painter->setPen(QColor("#333333"));
+            const int nameWidth = qMax(1, sizeX - textX - 6);
+            const auto text = index.data(Qt::DisplayRole).toString();
+            painter->drawText(QRect(textX, row.top() + 8, nameWidth, 20),
+                              Qt::AlignVCenter, option.fontMetrics.elidedText(text.section('\n', 0, 0), Qt::ElideRight, nameWidth));
+            painter->setPen(QColor("#888888"));
+            painter->drawText(QRect(textX, row.top() + 28, nameWidth, 20),
+                              Qt::AlignVCenter, option.fontMetrics.elidedText(text.section('\n', 1), Qt::ElideRight, nameWidth));
+            painter->drawText(QRect(sizeX, row.top(), 80, row.height()), Qt::AlignVCenter,
+                              index.data(Qt::UserRole + 6).toString());
+            painter->drawText(QRect(versionX, row.top(), 108, row.height()), Qt::AlignVCenter,
+                              option.fontMetrics.elidedText(installedVersion, Qt::ElideRight, 108));
+            painter->setPen(QColor("#e5e5e5"));
+            painter->drawLine(row.bottomLeft(), row.bottomRight());
+            painter->restore();
+            return;
+        }
         const int actionSpace = action.isEmpty() ? 0 : 69;
         const bool showStars = index.data(Qt::UserRole + 2).isValid() && area.width() >= 350;
         const int width = qMax(1, area.right() - x - (showStars ? 82 : 6) - actionSpace);
@@ -359,19 +402,86 @@ public:
         categoryLead.setFixedHeight(0);
         layout->addWidget(&categoryLead);
         layout->addWidget(&categoryPanel);
+        driverGrid = new QGridLayout(&driverPanel);
+        driverGrid->setContentsMargins(0, 0, 0, 0);
+        driverGrid->setSpacing(8);
+        driverGrid->setAlignment(Qt::AlignLeft);
+        driverPanel.setStyleSheet(
+            "QToolButton { font-size: 13px; padding: 2px 3px; border-radius: 12px; background: #efefef; }"
+            "QToolButton:checked { border: 1px solid #007aff; background: #edf6ff; color: #007aff; }");
+        driverPanel.hide();
+        layout->addWidget(&driverPanel);
         categoryRule.setFixedHeight(1);
         categoryRule.setStyleSheet(QStringLiteral("background: #e4e4e4;"));
         layout->addSpacing(4);
         layout->addWidget(&categoryRule);
         addCategoryChip(categories.itemText(0), 0);
         auto *headingRow = new QHBoxLayout;
-        headingRow->addWidget(&heading, 1);
+        headingRow->addWidget(&heading);
+        driverTotal.setStyleSheet("color: #888;");
+        driverTotal.hide();
+        headingRow->addWidget(&driverTotal);
+        headingRow->addStretch(1);
         backToHot.setText(label("Back to Hot Apps", "Về ứng dụng phổ biến", "返回热门应用"));
         backToHot.hide();
         headingRow->addWidget(&backToHot);
         layout->addLayout(headingRow);
+        auto *myLayout = new QVBoxLayout(&myHeader);
+        myLayout->setContentsMargins(0, 0, 0, 0);
+        auto *tabs = new QHBoxLayout;
+        auto addTab = [this](QHBoxLayout *row, QButtonGroup *group, const QString &text, int id) {
+            auto *tab = new QPushButton(text);
+            tab->setCheckable(true);
+            tab->setStyleSheet("QPushButton { padding: 5px 9px; font-weight: bold; }"
+                               "QPushButton:checked { color: #007aff; border-bottom: 2px solid #007aff; }");
+            group->addButton(tab, id);
+            tab->setChecked(id == 0);
+            row->addWidget(tab);
+            connect(tab, &QPushButton::clicked, this, [this] { loadApps(1); });
+        };
+        addTab(tabs, &myKinds, label("Apps", "Ứng dụng", "应用"), 0);
+        addTab(tabs, &myKinds, label("Drivers", "Trình điều khiển", "驱动程序"), 1);
+        tabs->addStretch();
+        myLayout->addLayout(tabs);
+        auto *installedRow = new QHBoxLayout;
+        addTab(installedRow, &myModes, label("Installed", "Đã cài", "已安装"), 0);
+        addTab(installedRow, &myModes, label("Update", "Cập nhật", "更新"), 1);
+        installedRow->addWidget(&myTotal);
+        installedRow->addStretch();
+        myLayout->addLayout(installedRow);
+        auto *columns = new QHBoxLayout;
+        columns->setContentsMargins(8, 0, 0, 0);
+        columns->addWidget(&selectMyPage);
+        columns->addSpacing(52);
+        selectMyPage.setAccessibleName(label("Select page", "Chọn cả trang", "选择本页"));
+        connect(&selectMyPage, &QCheckBox::clicked, this, [this](bool checked) {
+            for (int i = 0; i < apps.count(); ++i)
+                apps.item(i)->setCheckState(checked ? Qt::Checked : Qt::Unchecked);
+        });
+        connect(&apps, &QListWidget::itemChanged, this, [this](QListWidgetItem *) {
+            if (sections.currentIndex() != 3) return;
+            bool all = apps.count() != 0;
+            for (int i = 0; i < apps.count(); ++i) all &= apps.item(i)->checkState() == Qt::Checked;
+            selectMyPage.setChecked(all);
+            updateActions();
+        });
+        columns->addWidget(new QLabel(label("Name", "Tên", "名称")), 1);
+        auto *sizeTitle = new QLabel(label("Size", "Dung lượng", "大小"));
+        sizeTitle->setFixedWidth(83);
+        columns->addWidget(sizeTitle);
+        auto *versionTitle = new QLabel(label("Version", "Phiên bản", "版本"));
+        versionTitle->setFixedWidth(112);
+        columns->addWidget(versionTitle);
+        auto *columnBar = new QWidget;
+        columnBar->setStyleSheet("background: #f6f6f6;");
+        columnBar->setLayout(columns);
+        columnBar->setFixedHeight(30);
+        myLayout->addWidget(columnBar);
+        myHeader.hide();
+        layout->addWidget(&myHeader);
         apps.setObjectName("catalogue");
         apps.setIconSize(QSize(32, 32));
+        apps.setMouseTracking(true);
         auto *rows = new CatalogueRow(&apps);
         rows->activate = [this](const QModelIndex &index) {
             if (packageJob.state() != QProcess::NotRunning) return;
@@ -458,6 +568,8 @@ public:
             heading.setText(hot ? label("Popular Apps", "Ứng dụng phổ biến", "热门应用") : sections.currentText());
             hotPage = HotPage::Overview;
             heading.setVisible(!hot && !featuredGroup());
+            myHeader.setVisible(sections.currentIndex() == 3);
+            if (sections.currentIndex() == 3) heading.hide();
             backToHot.hide();
             fitCategories();
             updatePagination();
@@ -509,6 +621,34 @@ public:
                     addCategoryChip(title, categories.count() - 1);
                 }
             }
+        });
+        request("drive/driveCategory/queryAllList", {}, [this](const QJsonValue &result) {
+            for (const auto &entry : result.toArray()) {
+                const auto category = entry.toObject();
+                const auto id = category.value("id").toString();
+                if (id.isEmpty()) continue;
+                const auto translated = category.value("entitle").toString();
+                const auto title = locale.language() != QLocale::Chinese && !translated.isEmpty()
+                    ? translated : category.value("title").toString(category.value("name").toString());
+                auto *button = new QToolButton(&driverPanel);
+                button->setText(title);
+                button->setToolTip(title);
+                button->setCheckable(true);
+                button->setFixedSize(100, 24);
+                driverChips.addButton(button, driverChips.buttons().size());
+                if (driverCategory.isEmpty()) {
+                    driverCategory = id;
+                    driverCategoryTitle = title;
+                    button->setChecked(true);
+                }
+                connect(button, &QToolButton::clicked, this, [this, id, title] {
+                    driverCategory = id;
+                    driverCategoryTitle = title;
+                    loadApps(1);
+                });
+            }
+            fitCategories();
+            if (!checkCatalogue && sections.currentIndex() == 2 && !driverCategory.isEmpty()) loadApps(1);
         });
         request("software/group/queryAllList", {}, [this](const QJsonValue &result) {
             for (const auto &entry : result.toArray()) {
@@ -661,6 +801,11 @@ private:
     QStackedWidget pagesStack;
     QComboBox sections, categories;
     QWidget *sidebarPanel = nullptr;
+    QWidget myHeader;
+    QLabel myTotal;
+    QButtonGroup myKinds, myModes;
+    QCheckBox selectMyPage;
+    QHash<QString, QString> upgradeVersions;
     QScrollArea detailPage;
     QPushButton backButton;
     int detailGeneration = 0;
@@ -670,6 +815,12 @@ private:
     QFrame categoryRule;
     QPushButton taskButton;
     QButtonGroup categoryChips;
+    QWidget driverPanel;
+    QButtonGroup driverChips;
+    QGridLayout *driverGrid = nullptr;
+    QLabel driverTotal;
+    QString driverCategory, driverCategoryTitle;
+    int driverColumns = 0;
     QGridLayout *categoryGrid = nullptr;
     int categoryColumns = 0;
     int categoryChipWidth = 0;
@@ -741,10 +892,25 @@ private:
         if (!categoryGrid) return;
         const bool wide = width() >= 620;
         const bool all = sections.currentIndex() == 0;
+        const bool drivers = sections.currentIndex() == 2;
+        driverPanel.setVisible(drivers && !driverChips.buttons().isEmpty());
+        driverTotal.setVisible(drivers);
+        if (drivers || driverColumns == 0) {
+            const int space = width() - (wide ? sidebarPanel->width() : 0) - 36;
+            const int columns = qMax(1, (space + 8) / 108);
+            if (columns != driverColumns || driverGrid->count() != driverChips.buttons().size()) {
+                driverColumns = columns;
+                for (int i = 0; i < driverChips.buttons().size(); ++i) {
+                    auto *button = driverChips.button(i);
+                    driverGrid->removeWidget(button);
+                    driverGrid->addWidget(button, i / columns, i % columns, Qt::AlignLeft);
+                }
+            }
+        }
         categories.setVisible(all && !wide);
         categoryPanel.setVisible(all && wide);
         categoryLead.setVisible(all && wide);
-        categoryRule.setVisible(all && wide);
+        categoryRule.setVisible((all && wide) || drivers);
         categoryRule.setFixedHeight(1);
         if (!wide || !all) return;
         const int space = width() - sidebarPanel->width() - 36;
@@ -772,10 +938,9 @@ private:
 
     void updatePagination()
     {
-        const bool paged = sections.currentIndex() != 3 &&
-                           (sections.currentIndex() != 1 || hotPage != HotPage::Overview);
+        const bool paged = sections.currentIndex() != 1 || hotPage != HotPage::Overview;
         paginationPanel.setVisible(paged);
-        const bool numbered = featuredGroup() || sections.currentIndex() == 2;
+        const bool numbered = featuredGroup() || sections.currentIndex() == 2 || sections.currentIndex() == 3;
         previous.setVisible(!numbered);
         next.setVisible(!numbered);
         pageLabel.setVisible(!numbered);
@@ -882,6 +1047,12 @@ private:
         painter.end();
         hotBanner->setPixmap(rounded);
         row->setSizeHint(QSize(0, image.height() + 16));
+        for (auto *header : apps.findChildren<QWidget *>("hotSectionHeader")) {
+            auto *layout = header->layout();
+            auto margins = layout->contentsMargins();
+            margins.setRight(qMax(0, apps.viewport()->width() - image.width()));
+            layout->setContentsMargins(margins);
+        }
     }
 
     void showHotPage(HotPage page)
@@ -900,6 +1071,7 @@ private:
         row->setFlags(Qt::ItemIsEnabled);
         row->setSizeHint(QSize(0, 38));
         auto *header = new QWidget;
+        header->setObjectName("hotSectionHeader");
         header->setStyleSheet(QStringLiteral("background: white;"));
         auto *layout = new QHBoxLayout(header);
         layout->setContentsMargins(0, 3, 8, 0);
@@ -948,18 +1120,40 @@ private:
         for (int i = 0; i < count; ++i) {
             const auto app = entries.at(i).toObject();
             auto title = app.value(drivers ? "driveName" : "title").toString();
-            auto summary = app.value(drivers ? "packageName" : "short_desc").toString().simplified();
+            auto summary = app.value(drivers ? "descript" : "short_desc").toString().simplified();
             static const QRegularExpression han(QStringLiteral("\\p{Han}"));
             if (drivers && locale.language() != QLocale::Chinese && han.match(title).hasMatch()) {
                 const auto model = app.value("model").toString().simplified();
-                const auto package = summary;
-                title = !model.isEmpty() && !han.match(model).hasMatch() ? model : package;
+                const auto package = app.value("packageName").toString();
+                static const QHash<QString, QString> brands{
+                    {"理光", "Ricoh"}, {"夏普", "Sharp"}, {"惠普", "HP"},
+                    {"三星", "Samsung"}, {"佳能", "Canon"}, {"爱普生", "Epson"},
+                    {"兄弟", "Brother"}, {"联想", "Lenovo"}, {"赛文", "Savin"}
+                };
+                QString brand;
+                for (auto it = brands.cbegin(); it != brands.cend(); ++it) {
+                    if (title.startsWith(it.key())) { brand = it.value(); break; }
+                }
+                auto displayModel = title;
+                displayModel.remove(han);
+                displayModel = displayModel.simplified();
+                if (!displayModel.isEmpty() && displayModel.front().isLetterOrNumber()) {
+                    if (!brand.isEmpty() && !displayModel.startsWith(brand, Qt::CaseInsensitive))
+                        displayModel.prepend(brand + ' ');
+                    title = displayModel;
+                } else {
+                    title = !model.isEmpty() && !han.match(model).hasMatch() ? model : package;
+                }
                 if (title.isEmpty()) title = label("Driver", "Trình điều khiển", "驱动程序");
                 if (summary == title) summary.clear();
             }
+            if (drivers && locale.language() != QLocale::Chinese && han.match(summary).hasMatch())
+                summary = app.value("packageName").toString();
+            if (summary == title) summary.clear();
             auto *item = new QListWidgetItem(summary.isEmpty() ? title : title + "\n" + summary, &apps);
             item->setData(Qt::UserRole, app.value("packageName").toString());
             if (!drivers) item->setData(Qt::UserRole + 1, app.value("id").toString());
+            if (drivers) item->setData(Qt::UserRole + 8, true);
             if (app.value("score").isDouble() || app.value("score").isString())
                 item->setData(Qt::UserRole + 2, app.value("score").toVariant().toDouble());
             item->setSizeHint(QSize(0, rowHeight));
@@ -1059,13 +1253,15 @@ private:
     {
         const auto *item = apps.currentItem();
         actionPanel.setVisible(sections.currentIndex() == 3 &&
-                               (item != nullptr || packageJob.state() != QProcess::NotRunning));
+                               ((item && item->checkState() == Qt::Checked) ||
+                                packageJob.state() != QProcess::NotRunning));
         const bool ready = packageJob.state() == QProcess::NotRunning && packageStateKnown;
         install.setEnabled(ready && !installed);
         update.setEnabled(ready && installed);
         remove.setEnabled(ready && installed);
         open.setEnabled(ready && installed);
-        details.setEnabled(item && !item->data(Qt::UserRole + 1).toString().isEmpty());
+        details.setEnabled(item && (!item->data(Qt::UserRole + 1).toString().isEmpty() ||
+                                    !item->data(Qt::UserRole + 5).toString().isEmpty()));
     }
 
     void checkInstalled(bool activate = false)
@@ -1136,7 +1332,17 @@ private:
         const auto *item = apps.currentItem();
         if (!item) return;
         const auto id = item->data(Qt::UserRole + 1).toString();
-        if (id.isEmpty()) return;
+        const auto version = item->data(Qt::UserRole + 5).toString();
+        if (id.isEmpty() && version.isEmpty()) return;
+        const auto package = item->data(Qt::UserRole).toString();
+        const auto localVersion = item->data(Qt::UserRole + 7).toString();
+        QJsonObject local;
+        if (!version.isEmpty()) {
+            local.insert("title", item->text().section('\n', 0, 0));
+            local.insert("description", item->text().section('\n', 1));
+            local.insert("cversion", localVersion.isEmpty() ? version : localVersion);
+            local.insert("localSize", item->data(Qt::UserRole + 6).toString());
+        }
         const int serial = ++detailGeneration;
         const auto icon = item->icon();
         auto *loading = new QLabel(label("Loading details…", "Đang tải chi tiết…", "正在加载详情…"));
@@ -1144,11 +1350,11 @@ private:
         detailPage.setWidget(loading);
         pagesStack.setCurrentWidget(&detailPage);
         backButton.show();
-        QUrlQuery query;
-        query.addQueryItem("softwareId", id);
-        request("software/getSoftwareById", query, [this, serial, icon](const QJsonValue &result) {
+        const auto render = [this, serial, icon, local](const QJsonValue &result) {
             if (serial != detailGeneration) return;
-            const auto app = result.toObject();
+            auto app = result.toObject();
+            if (app.isEmpty()) app = local;
+            if (!local.isEmpty()) app.insert("cversion", local.value("cversion"));
             auto *body = new QWidget;
             body->setAttribute(Qt::WA_StyledBackground);
             body->setObjectName("storeDetail");
@@ -1244,8 +1450,9 @@ private:
             starPainter.end();
             stars->setPixmap(starStrip);
             stars->setAccessibleName(QString::number(score));
-            addMetric(3, label("Size", "Kích thước", "大小"),
-                      locale.formattedDataSize(app.value("size").toVariant().toLongLong()));
+            addMetric(3, label("Size", "Kích thước", "大小"), app.contains("size")
+                ? locale.formattedDataSize(app.value("size").toVariant().toLongLong())
+                : app.value("localSize").toString());
             layout->addLayout(metrics);
             separator();
             layout->addSpacing(4);
@@ -1284,7 +1491,31 @@ private:
             layout->addWidget(plain(app.value("description").toString()));
             layout->addStretch();
             detailPage.setWidget(body);
-        });
+        };
+        const auto fetch = [this, render](const QString &softwareId) {
+            QUrlQuery query;
+            query.addQueryItem("softwareId", softwareId);
+            request("software/getSoftwareById", query, render);
+        };
+        if (!id.isEmpty()) {
+            fetch(id);
+        } else {
+            QUrlQuery query;
+            query.addQueryItem("keyword", package);
+            query.addQueryItem("pageSize", "100");
+            request("software/queryPageListByCategoryId", query,
+                    [this, serial, package, fetch, render](const QJsonValue &result) {
+                if (serial != detailGeneration) return;
+                for (const auto &entry : result.toObject().value("records").toArray()) {
+                    const auto match = entry.toObject();
+                    if (match.value("packageName").toString() == package && !match.value("id").toString().isEmpty()) {
+                        fetch(match.value("id").toString());
+                        return;
+                    }
+                }
+                render({});
+            });
+        }
     }
 
     void closeDetails()
@@ -1380,7 +1611,7 @@ private:
         });
     }
 
-    void loadApps(int wantedPage)
+    void loadApps(int wantedPage, bool updatesLoaded = false)
     {
         const int serial = ++generation;
         previous.setEnabled(false);
@@ -1393,9 +1624,39 @@ private:
         }
         if (sections.currentIndex() == 3) {
             pageLabel.clear();
+            const bool drivers = myKinds.checkedId() == 1;
+            const bool updates = myModes.checkedId() == 1;
+            if (updates && !updatesLoaded) {
+                auto *query = new QProcess(this);
+                connect(query, qOverload<int, QProcess::ExitStatus>(&QProcess::finished), this,
+                        [this, query, serial, wantedPage](int code, QProcess::ExitStatus exitStatus) {
+                    const auto lines = QString::fromUtf8(query->readAllStandardOutput()).split('\n');
+                    query->deleteLater();
+                    if (serial != generation) return;
+                    upgradeVersions.clear();
+                    if (code != 0 || exitStatus != QProcess::NormalExit) {
+                        setStatus(label("Could not read updates", "Không đọc được bản cập nhật", "无法读取更新"));
+                        return;
+                    }
+                    for (const auto &line : lines) {
+                        const auto fields = line.simplified().split(' ');
+                        if (fields.size() >= 2 && fields[0].contains('/'))
+                            upgradeVersions.insert(fields[0].section('/', 0, 0), fields[1]);
+                    }
+                    loadApps(wantedPage, true);
+                });
+                connect(query, &QProcess::errorOccurred, this, [this, query, serial](QProcess::ProcessError error) {
+                    if (error != QProcess::FailedToStart) return;
+                    query->deleteLater();
+                    if (serial == generation)
+                        setStatus(label("Could not read updates", "Không đọc được bản cập nhật", "无法读取更新"));
+                });
+                query->start("/usr/bin/apt", {"list", "--upgradable"});
+                return;
+            }
             auto *listing = new QProcess(this);
             connect(listing, qOverload<int, QProcess::ExitStatus>(&QProcess::finished), this,
-                    [this, listing, serial](int code, QProcess::ExitStatus exitStatus) {
+                    [this, listing, serial, drivers, updates, wantedPage](int code, QProcess::ExitStatus exitStatus) {
                 const auto lines = QString::fromUtf8(listing->readAllStandardOutput()).split('\n');
                 listing->deleteLater();
                 if (serial != generation) return;
@@ -1408,9 +1669,27 @@ private:
                 }
                 for (const auto &line : lines) {
                     const auto fields = line.split('\t');
-                    if (fields.size() != 3 || fields[2] != "installed") continue;
+                    if (fields.size() != 5 || fields[2] != "installed") continue;
                     const auto package = fields[0].section(':', 0, 0);
-                    if (!validPackage(package)) continue;
+                    if (!validPackage(package) || (updates && !upgradeVersions.contains(package))) continue;
+                    const bool driver = package.endsWith("-dkms") || package.startsWith("printer-driver-") ||
+                                        fields[4].section('/', -1) == "firmware";
+                    auto addInstalled = [&](const QString &name, const QString &summary, const QIcon &icon) {
+                        auto *item = new QListWidgetItem(name + "\n" + summary, &apps);
+                        item->setData(Qt::UserRole, package);
+                        item->setData(Qt::UserRole + 5, updates ? upgradeVersions.value(package) : fields[1]);
+                        item->setData(Qt::UserRole + 7, fields[1]);
+                        item->setData(Qt::UserRole + 6, locale.formattedDataSize(fields[3].toLongLong() * 1024));
+                        item->setIcon(icon);
+                        item->setCheckState(Qt::Unchecked);
+                        item->setSizeHint(QSize(0, 59));
+                    };
+                    if (drivers) {
+                        if (driver) addInstalled(package, updates ? fields[1] : QString(),
+                                                 QIcon(":/image/driver_icon.png"));
+                        continue;
+                    }
+                    if (driver) continue;
                     QFile files(QStringLiteral("/var/lib/dpkg/info/") + fields[0] + ".list");
                     if (!files.open(QIODevice::ReadOnly)) continue;
                     for (const auto &path : QString::fromUtf8(files.readAll()).split('\n')) {
@@ -1424,22 +1703,30 @@ private:
                         const auto language = locale.name().section('_', 0, 0);
                         const auto name = desktop.value("Name[" + locale.name() + "]",
                             desktop.value("Name[" + language + "]", desktop.value("Name", package))).toString();
-                        auto *item = new QListWidgetItem(name + "\n" +
-                            label("Installed version %1", "Phiên bản đã cài %1", "已安装版本 %1").arg(fields[1]), &apps);
-                        item->setData(Qt::UserRole, package);
-                        item->setData(Qt::UserRole + 3, itemAction(true));
+                        const auto summary = desktop.value("Comment[" + locale.name() + "]",
+                            desktop.value("Comment[" + language + "]", desktop.value("Comment"))).toString().simplified();
                         const auto icon = desktop.value("Icon").toString();
-                        item->setIcon(QDir::isAbsolutePath(icon) ? QIcon(icon) :
+                        addInstalled(name, summary, QDir::isAbsolutePath(icon) ? QIcon(icon) :
                             QIcon::fromTheme(icon, style()->standardIcon(QStyle::SP_FileIcon)));
-                        item->setSizeHint(QSize(0, 65));
                         break;
                     }
                 }
                 apps.sortItems();
+                const int total = apps.count();
+                totalPages = qMax(1, (total + 4) / 5);
+                page = qBound(1, wantedPage, totalPages);
+                for (int i = total - 1; i >= 0; --i)
+                    if (i < (page - 1) * 5 || i >= page * 5) delete apps.takeItem(i);
+                selectMyPage.setChecked(false);
+                myTotal.setText(label("Total: %1", "Tổng: %1", "共 %1").arg(total));
+                updateGroupPages();
+                groupPages->setEnabled(true);
+                updatePagination();
+                apps.scrollToTop();
                 setStatus(apps.count() ? QString() : label("No installed applications",
                           "Không có ứng dụng đã cài", "没有已安装的应用"));
                 if (checkCatalogue) {
-                    qInfo("%s: %d installed applications", qPrintable(heading.text()), apps.count());
+                    qInfo("%s: %d installed applications, page %d of %d", qPrintable(heading.text()), total, page, totalPages);
                     QCoreApplication::exit(apps.count() > 0 ? 0 : 1);
                 }
             });
@@ -1451,12 +1738,17 @@ private:
                                          "无法读取已安装的软件包"));
                 if (checkCatalogue) QCoreApplication::exit(1);
             });
-            listing->start("/usr/bin/dpkg-query", {"-W", "-f=${binary:Package}\\t${Version}\\t${db:Status-Status}\\n"});
+            listing->start("/usr/bin/dpkg-query", {"-W", "-f=${binary:Package}\\t${Version}\\t${db:Status-Status}\\t${Installed-Size}\\t${Section}\\n"});
             return;
         }
         QUrlQuery query;
         const bool hot = sections.currentIndex() == 1;
         const bool drivers = sections.currentIndex() == 2;
+        if (drivers) {
+            heading.setText(driverCategoryTitle.isEmpty() ? sections.currentText() : driverCategoryTitle);
+            driverTotal.clear();
+            if (!driverCategory.isEmpty()) query.addQueryItem("categoryId", driverCategory);
+        }
         query.addQueryItem("pageNo", QString::number(wantedPage));
         query.addQueryItem("pageSize", featuredGroup() ? "1" : "20");
         if (sections.currentIndex() == 0) query.addQueryItem("categoryId", categories.currentData().toString());
@@ -1490,7 +1782,9 @@ private:
             totalPages = pages;
             const auto entries = data.value("records").toArray();
             if (featuredGroup()) addGroupHeader();
-            appendApps(entries, serial, drivers, hot || featuredGroup() ? 65 : 84);
+            appendApps(entries, serial, drivers, drivers ? 59 : hot || featuredGroup() ? 65 : 84);
+            if (drivers)
+                driverTotal.setText(label("Total: %1", "Tổng: %1", "共 %1").arg(data.value("total").toInt()));
             if (featuredGroup() || drivers) updateGroupPages();
             groupPages->setEnabled(true);
             apps.scrollToTop();
@@ -1537,8 +1831,12 @@ int main(int argc, char **argv)
         if (app.arguments().contains(checks.at(i))) { checkSection = i; break; }
     AllApps window(checkSection);
     if (checkSection >= 0) return app.exec();
-    const auto available = window.screen()->availableGeometry().size();
-    window.resize(QSize(780, 560).boundedTo(available - QSize(32, 32)));
-    window.show();
+    const QRect available = window.screen()->availableGeometry();
+    const QSize limit(available.width() * 9 / 10, available.height() * 9 / 10);
+    const auto size = QSize(720, 490).boundedTo(limit).expandedTo(window.minimumSize());
+    QRect geometry(QPoint(), size);
+    geometry.moveCenter(available.center());
+    window.setGeometry(geometry);
+    window.showNormal();
     return app.exec();
 }
