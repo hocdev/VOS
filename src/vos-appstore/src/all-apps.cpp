@@ -705,17 +705,25 @@ public:
             refreshTasks();
             checkInstalled();
             if (exitStatus == QProcess::NormalExit && code == 0) {
+                if (!downloadCountId.isEmpty()) {
+                    QUrlQuery query;
+                    query.addQueryItem(downloadCountIsDriver ? "driveId" : "softwareId", downloadCountId);
+                    request(downloadCountIsDriver ? "drive/driveInfo/updateDownloadCount" : "software/updateDownloadCount",
+                            query, [](const QJsonValue &) {}, false);
+                }
                 setStatus({});
                 if (sections.currentIndex() == 3) loadApps(1);
                 else loadRowActions(generation);
             } else if (exitStatus != QProcess::NormalExit || code != 126) {
                 reportPackageError(finishedTask);
             }
+            downloadCountId.clear();
         });
         connect(&packageJob, &QProcess::errorOccurred, this, [this](QProcess::ProcessError error) {
             if (error == QProcess::FailedToStart) {
                 const auto failedTask = activeTask;
                 activeTask.clear();
+                downloadCountId.clear();
                 refreshActiveRows();
                 refreshTasks();
                 updateActions();
@@ -993,6 +1001,8 @@ private:
     QWidget *emptyTasks = nullptr;
     QListWidget *taskList = nullptr;
     QString activeTask;
+    QString downloadCountId;
+    bool downloadCountIsDriver = false;
     QByteArray taskOutput;
     QByteArray taskLine;
     int downloadState = 0;
@@ -1485,7 +1495,8 @@ private:
             else if (sections.currentIndex() == 0)
                 item->setData(Qt::UserRole + 10, 3);
             item->setData(Qt::UserRole, app.value("packageName").toString());
-            if (!drivers) item->setData(Qt::UserRole + 1, app.value("id").toString());
+            item->setData(drivers ? Qt::UserRole + 16 : Qt::UserRole + 1,
+                          app.value("id").toString());
             if ((featuredGroup() || sections.currentIndex() == toolsSection) &&
                 !app.value("id").toString().isEmpty()) {
                 const auto key = sections.currentData().toString() + '/' + app.value("id").toString();
@@ -1690,8 +1701,13 @@ private:
             local.insert("cversion", localVersion.isEmpty() ? version : localVersion);
             local.insert("localSize", item->data(Qt::UserRole + 6).toString());
         }
+        openDetails(id, package, item->icon(), local);
+    }
+
+    void openDetails(const QString &id, const QString &package, const QIcon &icon,
+                     const QJsonObject &local = {})
+    {
         const int serial = ++detailGeneration;
-        const auto icon = item->icon();
         auto *loading = new QLabel(label("Loading details…", "Đang tải chi tiết…", "正在加载详情…"));
         loading->setAlignment(Qt::AlignTop | Qt::AlignLeft);
         detailPage.setWidget(loading);
@@ -1765,19 +1781,23 @@ private:
                 uninstall->setCursor(Qt::PointingHandCursor);
                 uninstall->hide();
                 identity->addWidget(uninstall);
-                connect(uninstall, &QPushButton::clicked, this, [this, package] {
-                    if (selectedPackage() == package) changePackage("remove");
+                const auto appTitle = app.value("title").toString();
+                connect(uninstall, &QPushButton::clicked, this, [this, package, appTitle] {
+                    changePackage("remove", package, appTitle);
                 });
-                auto *installedQuery = new QProcess(uninstall);
-                connect(installedQuery, qOverload<int, QProcess::ExitStatus>(&QProcess::finished),
-                        uninstall, [uninstall, installedQuery](int code, QProcess::ExitStatus status) {
-                    uninstall->setVisible(status == QProcess::NormalExit && code == 0 &&
-                                          installedQuery->readAllStandardOutput().trimmed() == "installed");
-                });
-                const auto checkRemovable = [installedQuery, package] {
-                    if (installedQuery->state() == QProcess::NotRunning)
-                        installedQuery->start("/usr/bin/dpkg-query",
-                                              {"-W", "-f=${db:Status-Status}", "--", package});
+                const auto checkRemovable = [this, button = QPointer<QPushButton>(uninstall), package] {
+                    auto *query = new QProcess(this);
+                    connect(query, qOverload<int, QProcess::ExitStatus>(&QProcess::finished),
+                            query, [button, query](int code, QProcess::ExitStatus status) {
+                        if (button)
+                            button->setVisible(status == QProcess::NormalExit && code == 0 &&
+                                               query->readAllStandardOutput().trimmed() == "installed");
+                        query->deleteLater();
+                    });
+                    connect(query, &QProcess::errorOccurred, query, [query](QProcess::ProcessError error) {
+                        if (error == QProcess::FailedToStart) query->deleteLater();
+                    });
+                    query->start("/usr/bin/dpkg-query", {"-W", "-f=${db:Status-Status}", "--", package});
                 };
                 connect(&packageJob, qOverload<int, QProcess::ExitStatus>(&QProcess::finished),
                         uninstall, checkRemovable);
@@ -1862,8 +1882,35 @@ private:
                 layout->addWidget(emptyPreview);
             }
             layout->addWidget(plain(app.value("description").toString()));
+            bool hasRelatedApps = false;
+            for (const auto &entry : app.value("relatedList").toArray()) {
+                const auto related = entry.toObject();
+                const auto relatedId = related.value("id").toString();
+                const auto relatedPackage = related.value("packageName").toString();
+                auto title = related.value("title").toString().simplified();
+                if (relatedId.isEmpty() || !validPackage(relatedPackage)) continue;
+                if (title.isEmpty()) title = relatedPackage;
+                if (!hasRelatedApps) {
+                    separator();
+                    auto *relatedTitle = plain(label("Related apps", "Ứng dụng liên quan", "相关应用"));
+                    relatedTitle->setObjectName("sectionHeading");
+                    layout->addWidget(relatedTitle);
+                    hasRelatedApps = true;
+                }
+                auto *link = new QPushButton(title.replace('&', QStringLiteral("&&")));
+                link->setCursor(Qt::PointingHandCursor);
+                link->setStyleSheet("QPushButton { text-align: left; padding: 8px 12px; color: #007aff;"
+                                    " background: #f6f7f9; border: 1px solid transparent; border-radius: 7px; }"
+                                    " QPushButton:hover { background: #edf4ff; }"
+                                    " QPushButton:focus { border-color: #007aff; }");
+                connect(link, &QPushButton::clicked, this, [this, relatedId, relatedPackage] {
+                    openDetails(relatedId, relatedPackage, {});
+                });
+                layout->addWidget(link);
+            }
             layout->addStretch();
             detailPage.setWidget(body);
+            detailPage.verticalScrollBar()->setValue(0);
         };
         const auto fetch = [this, render](const QString &softwareId) {
             QUrlQuery query;
@@ -1956,10 +2003,10 @@ private:
         QTimer::singleShot(10000, notice, &QWidget::deleteLater);
     }
 
-    void changePackage(const QString &action)
+    void changePackage(const QString &action, const QString &package = {}, const QString &appTitle = {})
     {
-        const auto name = selectedPackage();
-        if (name.isEmpty() || packageJob.state() != QProcess::NotRunning) return;
+        const auto name = package.isEmpty() ? selectedPackage() : package;
+        if (!validPackage(name) || packageJob.state() != QProcess::NotRunning) return;
         if (action == "remove") {
             QDialog confirmation(this);
             confirmation.setWindowTitle(label("Remove application", "Gỡ ứng dụng", "卸载应用"));
@@ -1968,7 +2015,7 @@ private:
             auto *layout = new QVBoxLayout(&confirmation);
             layout->setContentsMargins(20, 18, 20, 16);
             layout->setSpacing(12);
-            const auto title = apps.currentItem()->text().section('\n', 0, 0).trimmed();
+            const auto title = package.isEmpty() ? apps.currentItem()->text().section('\n', 0, 0).trimmed() : appTitle;
             auto *heading = new QLabel(title.isEmpty() ? name : title);
             heading->setTextFormat(Qt::PlainText);
             heading->setWordWrap(true);
@@ -2008,6 +2055,14 @@ private:
         auto arguments = packageArguments(verb, name);
         arguments.prepend("--disable-internal-agent");
         activeTask = name;
+        downloadCountId.clear();
+        if (action == "install") {
+            const auto *item = apps.currentItem();
+            if (item) {
+                downloadCountIsDriver = item->data(Qt::UserRole + 8).toBool();
+                downloadCountId = item->data(downloadCountIsDriver ? Qt::UserRole + 16 : Qt::UserRole + 1).toString();
+            }
+        }
         downloadPercent = 0;
         downloadSpeed = 0;
         downloadState = 0;
