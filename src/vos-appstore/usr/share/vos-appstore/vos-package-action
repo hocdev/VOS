@@ -1,14 +1,124 @@
-#!/bin/sh
-set -eu
-export LC_ALL=C
+#!/usr/bin/python3
+import os
+import re
+import selectors
+import shlex
+import signal
+import subprocess
+import sys
+import time
 
-[ "$#" -eq 2 ] || exit 2
-case "$2" in
-    ''|[!a-z0-9]*|*[!a-z0-9+.-]*) exit 2 ;;
-esac
-case "$1" in
-    install) exec /usr/bin/apt-get -y install --no-remove -- "$2" ;;
-    update) exec /usr/bin/apt-get -y install --no-remove --only-upgrade -- "$2" ;;
-    remove) exec /usr/bin/apt-get -y remove -- "$2" ;;
-    *) exit 2 ;;
-esac
+
+def apt_arguments(action, package):
+    args = ["/usr/bin/apt-get", "-y"]
+    if action == "remove":
+        return args + ["remove", "--", package]
+    args += ["install", "--no-remove"]
+    if action == "update":
+        args.append("--only-upgrade")
+    return args + ["--", package]
+
+
+def download_size(args):
+    plan = subprocess.run(
+        args[:1] + ["--print-uris"] + args[1:], stdout=subprocess.PIPE, text=True
+    )
+    if plan.returncode:
+        sys.exit(plan.returncode)
+    return sum(int(fields[2]) for line in plan.stdout.splitlines() if line.startswith("'")
+               for fields in [shlex.split(line)] if len(fields) >= 3 and fields[2].isdigit())
+
+
+def emit(message):
+    print(f"VOS-TASK {message}", flush=True)
+
+
+def download(args, total_size):
+    status_read, status_write = os.pipe()
+    with os.fdopen(status_read, "rb", buffering=0) as status, selectors.DefaultSelector() as events:
+        try:
+            job = subprocess.Popen(
+                args[:1] + ["--download-only", "-o", f"APT::Status-Fd={status_write}"] + args[1:],
+                stdin=subprocess.DEVNULL, pass_fds=(status_write,), start_new_session=True
+            )
+        finally:
+            os.close(status_write)
+
+        def signal_group(sig):
+            try:
+                os.killpg(job.pid, sig)
+            except ProcessLookupError:
+                pass
+
+        paused = False
+        previous_percent = 0.0
+        previous_time = time.monotonic()
+        controls = b""
+        progress = b""
+        try:
+            events.register(status, selectors.EVENT_READ)
+            events.register(sys.stdin, selectors.EVENT_READ)
+            emit("download")
+            while job.poll() is None:
+                for key, _ in events.select(timeout=0.2):
+                    data = os.read(key.fd, 8192)
+                    if key.fileobj is sys.stdin:
+                        if not data:
+                            return 1
+                        *commands, controls = (controls + data).split(b"\n")
+                        for command in commands:
+                            if command == b"pause" and not paused:
+                                signal_group(signal.SIGSTOP)
+                                paused = True
+                                emit("paused")
+                            elif command == b"resume" and paused:
+                                signal_group(signal.SIGCONT)
+                                paused = False
+                                previous_time = time.monotonic()
+                                emit("download")
+                    elif not data:
+                        events.unregister(status)
+                    else:
+                        *lines, progress = (progress + data).split(b"\n")
+                        for line in lines:
+                            fields = line.split(b":", 3)
+                            if len(fields) < 3 or fields[0] != b"dlstatus":
+                                continue
+                            percent = float(fields[2])
+                            now = time.monotonic()
+                            if paused or now - previous_time < 0.5:
+                                continue
+                            speed = max(0, (percent - previous_percent) * total_size /
+                                        (100 * (now - previous_time)))
+                            emit(f"progress {int(percent)} {int(speed)}")
+                            previous_time, previous_percent = now, percent
+            return job.returncode
+        finally:
+            if job.poll() is None:
+                signal_group(signal.SIGTERM)
+                signal_group(signal.SIGCONT)
+                job.wait()
+
+
+def main():
+    os.environ["LC_ALL"] = "C"
+    if len(sys.argv) != 3:
+        return 2
+    action, package = sys.argv[1:]
+    streaming = action in ("prepare-install", "prepare-update")
+    if streaming:
+        action = action.removeprefix("prepare-")
+    if action not in ("install", "update", "remove") or not re.fullmatch(r"[a-z0-9][a-z0-9+.-]*", package):
+        return 2
+    args = apt_arguments(action, package)
+    if streaming:
+        result = download(args, download_size(args))
+        if result:
+            return 1
+        emit("apply")
+        args.insert(1, "--no-download")
+    os.execv(args[0], args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

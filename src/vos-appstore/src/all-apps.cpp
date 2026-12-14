@@ -23,7 +23,7 @@
 #include <QPainterPath>
 #include <QPointer>
 #include <QStyledItemDelegate>
-#include <QMessageBox>
+#include <QDialog>
 #include <QMenu>
 #include <QMouseEvent>
 #include <QProcess>
@@ -71,11 +71,58 @@ public:
     using QStyledItemDelegate::QStyledItemDelegate;
     std::function<void(const QModelIndex &)> activate;
     std::function<void(const QModelIndex &)> openDetails;
+    std::function<void()> toggleDownload;
 
     static QRect actionRect(const QRect &row, bool catalogue)
     {
         const int right = qMin(row.right(), row.left() + 386);
         return QRect(right - (catalogue ? 78 : 68), row.center().y() - 18, 60, 20);
+    }
+
+    static QRect taskButtonRect(const QRect &row, const QModelIndex &index)
+    {
+        if (!index.data(Qt::UserRole + 5).toString().isEmpty())
+            return QRect(row.right() - 24, row.center().y() - 10, 20, 20);
+        const auto action = actionRect(row, index.data(Qt::UserRole + 10).toInt() == 3 ||
+                                           index.data(Qt::UserRole + 8).toBool());
+        return QRect(action.right() - 19, action.top(), 20, 20);
+    }
+
+    static void paintTask(QPainter *painter, const QStyleOptionViewItem &option,
+                          const QModelIndex &index)
+    {
+        const auto button = taskButtonRect(option.rect, index);
+        const int state = index.data(Qt::UserRole + 13).toInt();
+        const int percent = index.data(Qt::UserRole + 14).toInt();
+        painter->setRenderHint(QPainter::Antialiasing);
+        painter->setFont(option.font);
+        if (state) {
+            const auto speed = index.data(Qt::UserRole + 15).toDouble();
+            const auto rate = speed >= 1024 * 1024
+                ? QStringLiteral("%1 MiB/s").arg(speed / (1024 * 1024), 0, 'f', 1)
+                : QStringLiteral("%1 KiB/s").arg(speed / 1024, 0, 'f', 1);
+            painter->setPen(QColor("#007aff"));
+            painter->setBrush(QColor("#f0f5ff"));
+            painter->drawEllipse(button.adjusted(1, 1, -1, -1));
+            painter->drawText(button, Qt::AlignCenter,
+                              state == 2 ? QStringLiteral("▶") : QStringLiteral("Ⅱ"));
+            painter->setPen(QColor("#515963"));
+            painter->drawText(QRect(button.left() - 134, button.top(), 128, button.height()),
+                              Qt::AlignRight | Qt::AlignVCenter,
+                              QStringLiteral("%1% · %2").arg(percent).arg(rate));
+            return;
+        }
+        const auto ring = button.adjusted(1, 1, -1, -1);
+        if (percent == 100) {
+            painter->setPen(QColor("#515963"));
+            painter->drawText(QRect(button.left() - 52, button.top(), 46, button.height()),
+                              Qt::AlignRight | Qt::AlignVCenter, QStringLiteral("100%"));
+        }
+        painter->setBrush(Qt::NoBrush);
+        painter->setPen(QPen(QColor("#d9e7fa"), 2));
+        painter->drawEllipse(ring);
+        painter->setPen(QPen(QColor("#007aff"), 2, Qt::SolidLine, Qt::RoundCap));
+        painter->drawArc(ring, index.data(Qt::UserRole + 12).toInt() * 16, 105 * 16);
     }
 
     bool editorEvent(QEvent *event, QAbstractItemModel *model, const QStyleOptionViewItem &option,
@@ -89,10 +136,18 @@ public:
                 return model->setData(index, index.data(Qt::CheckStateRole).toInt() == Qt::Checked
                     ? Qt::Unchecked : Qt::Checked, Qt::CheckStateRole);
             }
-            if (activate && !index.data(Qt::UserRole + 3).toString().isEmpty() &&
+            if (index.data(Qt::UserRole + 11).toBool() &&
+                taskButtonRect(option.rect, index).contains(mouse->pos())) {
+                if (toggleDownload && index.data(Qt::UserRole + 13).toInt()) toggleDownload();
+                return true;
+            }
+            if (activate && (index.data(Qt::UserRole + 11).toBool() ||
+                             !index.data(Qt::UserRole + 3).toString().isEmpty()) &&
                 actionRect(option.rect, index.data(Qt::UserRole + 10).toInt() == 3 ||
                                         index.data(Qt::UserRole + 8).toBool()).contains(mouse->pos())) {
-                if (index.data(Qt::UserRole + 11).toBool()) return true;
+                if (index.data(Qt::UserRole + 11).toBool()) {
+                    return true;
+                }
                 activate(index);
                 return true;
             }
@@ -141,6 +196,8 @@ public:
         const auto action = !driver || (option.state & (QStyle::State_MouseOver | QStyle::State_Selected))
                           ? index.data(Qt::UserRole + 3).toString() : QString();
         const auto installedVersion = index.data(Qt::UserRole + 5).toString();
+        const bool busy = index.data(Qt::UserRole + 11).toBool();
+        const bool downloading = busy && index.data(Qt::UserRole + 13).toInt();
         if (!installedVersion.isEmpty()) {
             const auto row = option.rect;
             if (index.data(Qt::CheckStateRole).isValid()) {
@@ -163,18 +220,24 @@ public:
             painter->setPen(QColor("#888888"));
             painter->drawText(QRect(textX, row.top() + 28, nameWidth, 20),
                               Qt::AlignVCenter, option.fontMetrics.elidedText(text.section('\n', 1), Qt::ElideRight, nameWidth));
-            painter->drawText(QRect(sizeX, row.top(), 80, row.height()), Qt::AlignVCenter,
+            if (busy) {
+                paintTask(painter, option, index);
+            } else {
+                painter->drawText(QRect(sizeX, row.top(), 80, row.height()), Qt::AlignVCenter,
                               index.data(Qt::UserRole + 6).toString());
-            painter->drawText(QRect(versionX, row.top(), 108, row.height()), Qt::AlignVCenter,
+                painter->drawText(QRect(versionX, row.top(), 108, row.height()), Qt::AlignVCenter,
                               option.fontMetrics.elidedText(installedVersion, Qt::ElideRight, 108));
+            }
             painter->setPen(QColor("#e5e5e5"));
             painter->drawLine(row.bottomLeft(), row.bottomRight());
             painter->restore();
             return;
         }
-        const int actionSpace = action.isEmpty() ? 0 : 69;
-        const bool showStars = index.data(Qt::UserRole + 2).isValid() && area.width() >= 350;
-        const int width = qMax(1, area.right() - x - (showStars ? 82 : 6) - actionSpace);
+        const int actionSpace = busy || !action.isEmpty() ? 69 : 0;
+        const bool showStars = !downloading && index.data(Qt::UserRole + 2).isValid() && area.width() >= 350;
+        const int textRight = downloading ? taskButtonRect(option.rect, index).left() - 140
+                                          : area.right() - (showStars ? 82 : 6) - actionSpace;
+        const int width = qMax(1, textRight - x);
         painter->setFont(option.font);
         painter->setPen(QColor("#272b30"));
         const QFontMetrics metrics(option.font);
@@ -198,25 +261,17 @@ public:
                     QRect(area.right() - 76 - actionSpace - (catalogue ? 10 : 0) + i * 13, center - 5, 10, 10));
             }
         }
-        const bool busy = index.data(Qt::UserRole + 11).toBool();
-        if (busy || !action.isEmpty()) {
+        if (busy) {
+            paintTask(painter, option, index);
+        } else if (!action.isEmpty()) {
             const auto button = actionRect(option.rect, catalogue || driver);
             painter->setRenderHint(QPainter::Antialiasing);
-            if (busy) {
-                const QRect ring(button.center().x() - 9, button.center().y() - 9, 18, 18);
-                painter->setBrush(Qt::NoBrush);
-                painter->setPen(QPen(QColor("#d9e7fa"), 2));
-                painter->drawEllipse(ring);
-                painter->setPen(QPen(QColor("#007aff"), 2, Qt::SolidLine, Qt::RoundCap));
-                painter->drawArc(ring, index.data(Qt::UserRole + 12).toInt() * 16, 105 * 16);
-            } else {
-                painter->setPen(Qt::NoPen);
-                painter->setBrush(QColor("#f0f0f0"));
-                painter->drawRoundedRect(button, 13, 13);
-                painter->setPen(QColor("#007aff"));
-                painter->drawText(button.adjusted(4, 0, -4, 0), Qt::AlignCenter,
-                                  metrics.elidedText(action, Qt::ElideRight, button.width() - 8));
-            }
+            painter->setPen(Qt::NoPen);
+            painter->setBrush(QColor("#f0f0f0"));
+            painter->drawRoundedRect(button, 13, 13);
+            painter->setPen(QColor("#007aff"));
+            painter->drawText(button.adjusted(4, 0, -4, 0), Qt::AlignCenter,
+                              metrics.elidedText(action, Qt::ElideRight, button.width() - 8));
         }
         if (separatorStyle != 2) {
             const int left = separatorStyle == 1 || catalogue || driver ? x : area.left();
@@ -522,6 +577,12 @@ public:
         apps.setIconSize(QSize(32, 32));
         apps.setMouseTracking(true);
         auto *rows = new CatalogueRow(&apps);
+        rows->toggleDownload = [this] {
+            if (downloadState != 0 && !downloadCommandPending) {
+                downloadCommandPending = true;
+                packageJob.write(downloadState == 2 ? "resume\n" : "pause\n");
+            }
+        };
         rows->activate = [this](const QModelIndex &index) {
             if (packageJob.state() != QProcess::NotRunning) return;
             apps.setCurrentRow(index.row());
@@ -631,25 +692,23 @@ public:
             taskAngle = (taskAngle - 24 + 360) % 360;
             refreshActiveRows();
         });
+        connect(&packageJob, &QProcess::readyRead, this, [this] { readTaskProgress(); });
         connect(&packageJob, qOverload<int, QProcess::ExitStatus>(&QProcess::finished),
                 this, [this](int code, QProcess::ExitStatus exitStatus) {
             if (!activeTask.isEmpty() && exitStatus == QProcess::NormalExit && code == 0)
                 completedTasks.prepend(activeTask);
             const auto finishedTask = activeTask;
+            readTaskProgress();
+            downloadState = 0;
             activeTask.clear();
             refreshActiveRows();
             refreshTasks();
             checkInstalled();
             if (exitStatus == QProcess::NormalExit && code == 0) {
-                setStatus(label("Package operation completed", "Đã hoàn tất thao tác", "操作完成"));
+                setStatus({});
                 if (sections.currentIndex() == 3) loadApps(1);
                 else loadRowActions(generation);
-            } else if (exitStatus == QProcess::NormalExit && code == 126) {
-                setStatus(label("Authentication cancelled", "Đã hủy xác thực", "已取消身份验证"));
-            } else if (exitStatus == QProcess::NormalExit && code == 127) {
-                setStatus(label("Authentication unavailable or denied",
-                                     "Không thể xác thực hoặc yêu cầu bị từ chối", "无法验证身份或请求被拒绝"));
-            } else {
+            } else if (exitStatus != QProcess::NormalExit || code != 126) {
                 reportPackageError(finishedTask);
             }
         });
@@ -794,9 +853,12 @@ protected:
         if (object == apps.viewport() && event->type() == QEvent::MouseMove) {
             const auto point = static_cast<QMouseEvent *>(event)->pos();
             const auto index = apps.indexAt(point);
-            const bool action = !index.data(Qt::UserRole + 3).toString().isEmpty() &&
-                CatalogueRow::actionRect(apps.visualRect(index), index.data(Qt::UserRole + 10).toInt() == 3 ||
-                    index.data(Qt::UserRole + 8).toBool()).contains(point);
+            const auto row = apps.visualRect(index);
+            const bool action = index.data(Qt::UserRole + 11).toBool()
+                ? index.data(Qt::UserRole + 13).toInt() && CatalogueRow::taskButtonRect(row, index).contains(point)
+                : !index.data(Qt::UserRole + 3).toString().isEmpty() &&
+                    CatalogueRow::actionRect(row, index.data(Qt::UserRole + 10).toInt() == 3 ||
+                        index.data(Qt::UserRole + 8).toBool()).contains(point);
             if (action) apps.viewport()->setCursor(Qt::PointingHandCursor);
             else apps.viewport()->unsetCursor();
         }
@@ -931,6 +993,12 @@ private:
     QWidget *emptyTasks = nullptr;
     QListWidget *taskList = nullptr;
     QString activeTask;
+    QByteArray taskOutput;
+    QByteArray taskLine;
+    int downloadState = 0;
+    int downloadPercent = 0;
+    double downloadSpeed = 0;
+    bool downloadCommandPending = false;
     QTimer taskAnimation;
     int taskAngle = 0;
     QStringList completedTasks;
@@ -953,7 +1021,41 @@ private:
             const bool busy = !activeTask.isEmpty() && item->data(Qt::UserRole).toString() == activeTask;
             item->setData(Qt::UserRole + 11, busy);
             if (busy) item->setData(Qt::UserRole + 12, taskAngle);
+            item->setData(Qt::UserRole + 13, busy ? downloadState : 0);
+            if (busy) {
+                item->setData(Qt::UserRole + 14, downloadPercent);
+                item->setData(Qt::UserRole + 15, downloadSpeed);
+            }
         }
+    }
+
+    void readTaskProgress()
+    {
+        taskLine += packageJob.readAll();
+        int end = 0;
+        while ((end = taskLine.indexOf('\n')) >= 0) {
+            const auto line = taskLine.left(end).trimmed();
+            taskLine.remove(0, end + 1);
+            if (line == "VOS-TASK download") {
+                downloadState = 1;
+                downloadCommandPending = false;
+            } else if (line == "VOS-TASK paused") {
+                downloadState = 2;
+                downloadCommandPending = false;
+                downloadSpeed = 0;
+            } else if (line == "VOS-TASK apply") {
+                downloadState = 0;
+                downloadPercent = 100;
+            } else if (line.startsWith("VOS-TASK progress ")) {
+                const auto values = line.split(' ');
+                if (values.size() != 4) continue;
+                downloadPercent = qBound(0, values[2].toInt(), 100);
+                if (downloadState == 1) downloadSpeed = values[3].toDouble();
+            } else {
+                taskOutput = (taskOutput + line + '\n').right(8192);
+            }
+        }
+        refreshActiveRows();
     }
 
     void positionTaskDrawer()
@@ -1657,7 +1759,9 @@ private:
             identity->addLayout(name, 1);
             if (validPackage(package)) {
                 auto *uninstall = new QPushButton(label("Remove", "Gỡ", "卸载"), body);
-                uninstall->setProperty("storeAction", true);
+                uninstall->setStyleSheet("QPushButton { color: #ba2534; background: #fff0f1;"
+                                         " border: 0; border-radius: 8px; padding: 6px 14px; }"
+                                         "QPushButton:hover { background: #ffe2e5; }");
                 uninstall->setCursor(Qt::PointingHandCursor);
                 uninstall->hide();
                 identity->addWidget(uninstall);
@@ -1844,7 +1948,7 @@ private:
         close->setAccessibleName(label("Close", "Đóng", "关闭"));
         connect(close, &QPushButton::clicked, notice, &QWidget::deleteLater);
         row->addWidget(close, 0, Qt::AlignTop);
-        const auto details = QString::fromLocal8Bit(packageJob.readAll()).trimmed();
+        const auto details = QString::fromLocal8Bit(taskOutput + taskLine).trimmed();
         notice->setToolTip((details.isEmpty() ? packageJob.errorString() : details).toHtmlEscaped());
         positionTaskNotice();
         notice->show();
@@ -1856,20 +1960,66 @@ private:
     {
         const auto name = selectedPackage();
         if (name.isEmpty() || packageJob.state() != QProcess::NotRunning) return;
-        if (action == "remove" &&
-            QMessageBox::question(this, windowTitle(),
-                label("Remove %1?", "Gỡ %1?", "卸载 %1？").arg(name)) != QMessageBox::Yes) return;
+        if (action == "remove") {
+            QDialog confirmation(this);
+            confirmation.setWindowTitle(label("Remove application", "Gỡ ứng dụng", "卸载应用"));
+            confirmation.setMinimumWidth(340);
+            confirmation.setStyleSheet("QDialog { background: white; }");
+            auto *layout = new QVBoxLayout(&confirmation);
+            layout->setContentsMargins(20, 18, 20, 16);
+            layout->setSpacing(12);
+            const auto title = apps.currentItem()->text().section('\n', 0, 0).trimmed();
+            auto *heading = new QLabel(title.isEmpty() ? name : title);
+            heading->setTextFormat(Qt::PlainText);
+            heading->setWordWrap(true);
+            heading->setStyleSheet("font-size: 17px; font-weight: bold; color: #24292f;");
+            layout->addWidget(heading);
+            auto *message = new QLabel(label("Remove this application from your computer?",
+                                             "Gỡ ứng dụng này khỏi máy tính?",
+                                             "要从计算机卸载此应用吗？"));
+            message->setWordWrap(true);
+            layout->addWidget(message);
+            layout->addSpacing(6);
+            auto *actions = new QHBoxLayout;
+            actions->setSpacing(10);
+            actions->addStretch();
+            auto *cancel = new QPushButton(label("Cancel", "Hủy", "取消"));
+            auto *confirm = new QPushButton(label("Remove", "Gỡ", "卸载"));
+            cancel->setStyleSheet("QPushButton { background: #f0f1f3; color: #24292f; border: 1px solid transparent;"
+                                  " border-radius: 8px; padding: 6px 16px; } QPushButton:hover { background: #e4e7eb; }"
+                                  " QPushButton:focus { border-color: #007aff; }");
+            confirm->setStyleSheet("QPushButton { background: #c83241; color: white; border: 1px solid transparent;"
+                                   " border-radius: 8px; padding: 6px 16px; } QPushButton:hover { background: #a72533; }"
+                                   " QPushButton:focus { border-color: #641820; }");
+            cancel->setCursor(Qt::PointingHandCursor);
+            confirm->setCursor(Qt::PointingHandCursor);
+            cancel->setDefault(true);
+            confirm->setAutoDefault(false);
+            actions->addWidget(cancel);
+            actions->addWidget(confirm);
+            layout->addLayout(actions);
+            connect(cancel, &QPushButton::clicked, &confirmation, &QDialog::reject);
+            connect(confirm, &QPushButton::clicked, &confirmation, &QDialog::accept);
+            if (confirmation.exec() != QDialog::Accepted) return;
+        }
 
         packageJob.setProcessChannelMode(QProcess::MergedChannels);
-        auto arguments = packageArguments(action, name);
+        const auto verb = action == "remove" ? action : "prepare-" + action;
+        auto arguments = packageArguments(verb, name);
         arguments.prepend("--disable-internal-agent");
         activeTask = name;
+        downloadPercent = 0;
+        downloadSpeed = 0;
+        downloadState = 0;
+        downloadCommandPending = false;
+        taskLine.clear();
+        taskOutput.clear();
         if (!taskAnimation.isActive()) taskAnimation.start(90);
         refreshActiveRows();
         refreshTasks();
         packageJob.start("/usr/bin/pkexec", arguments);
         updateActions();
-        setStatus(label("Working on %1…", "Đang xử lý %1…", "正在处理 %1…").arg(name));
+        setStatus({});
     }
 
     QString label(const char *en, const char *vi, const char *zh) const
